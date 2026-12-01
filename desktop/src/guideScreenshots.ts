@@ -27,8 +27,8 @@ const toolsScreenshot: GuideScreenshot = {
 
 const texPreviewScreenshot: GuideScreenshot = {
   src: texPreview,
-  title: '并排查看 LaTeX 源码与编译后的 PDF',
-  alt: '力与运动演示题。左栏为带行号的源码，中栏为排版后的 PDF，顶部三角按钮用于编译 PDF。',
+  title: '上下对照 LaTeX 源码与编译后的 PDF',
+  alt: '上方源码带有行号，下方显示同一道演示题的 PDF。两个区域之间有可拖动的水平分隔线。',
 }
 
 export const lessonScreenshots: Record<string, Partial<Record<number, GuideScreenshot>>> = {

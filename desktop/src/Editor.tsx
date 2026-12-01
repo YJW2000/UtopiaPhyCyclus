@@ -61,6 +61,7 @@ interface Layout {
   sync: boolean
   chatWidth: number
   documentWidth: number
+  sourceHeight?: number
   pdf: Record<PdfPanel, PdfPosition>
   pdfFit?: Partial<Record<PdfPanel, PdfFit>>
   sourceScroll: number
@@ -216,6 +217,9 @@ function Workbench({
   const boundary = historyAfter ? messages.findIndex(message => message.id === historyAfter) : -1
   const taskMessages = showHistory ? messages : messages.slice(boundary + 1)
   const taskProposals = boundary < 0 || showHistory ? proposals : proposals.filter(item => taskMessages.some(message => message.proposalId === item.id))
+  const sourcePreview = layout.view === 'source' && layout.pair === 'preview'
+  const documentSizeKey = sourcePreview ? 'sourceHeight' : 'documentWidth'
+  const firstPanePercent = layout[documentSizeKey] ?? 50
   const pdfPanels: PdfPanel[] = layout.view === 'compare'
     ? layout.compareText || !proposal ? [] : ['before', 'after']
     : [layout.view, layout.pair].filter((view): view is 'preview' | 'original' => view === 'preview' || view === 'original')
@@ -706,18 +710,20 @@ function Workbench({
   }
 
   function handleDocumentResize(event: PointerEvent<HTMLDivElement>) {
-    if (event.button !== 0) return
+    if (event.button !== 0 || !event.isPrimary) return
     const divider = event.currentTarget
     const parent = divider.parentElement
     if (!parent) return
+    const bounds = parent.getBoundingClientRect()
+    const length = sourcePreview ? bounds.height : bounds.width
+    if (!length) return
+    const start = sourcePreview ? event.clientY : event.clientX
     event.preventDefault()
     divider.setPointerCapture(event.pointerId)
     const move = (moveEvent: globalThis.PointerEvent) => {
-      const bounds = parent.getBoundingClientRect()
-      if (bounds.width > 0) {
-        const width = (moveEvent.clientX - bounds.left) * 100 / bounds.width
-        setLayout(previous => ({ ...previous, documentWidth: Math.max(22, Math.min(78, width)) }))
-      }
+      const position = sourcePreview ? moveEvent.clientY : moveEvent.clientX
+      const percent = firstPanePercent + (position - start) * 100 / length
+      setLayout(previous => ({ ...previous, [documentSizeKey]: Math.max(22, Math.min(78, percent)) }))
     }
     const stop = () => { divider.removeEventListener('pointermove', move); divider.removeEventListener('lostpointercapture', stop) }
     divider.addEventListener('pointermove', move)
@@ -725,11 +731,15 @@ function Workbench({
   }
 
   function documentDivider() {
-    return <div className="wb-divider" role="separator" aria-label="调整两栏宽度" aria-orientation="vertical" tabIndex={0} onPointerDown={handleDocumentResize} onKeyDown={event => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+    const decrease = sourcePreview ? 'ArrowUp' : 'ArrowLeft'
+    const increase = sourcePreview ? 'ArrowDown' : 'ArrowRight'
+    return <div className="wb-divider" role="separator" aria-label={sourcePreview ? '调整源码与 PDF 高度' : '调整两栏宽度'}
+      aria-orientation={sourcePreview ? 'horizontal' : 'vertical'} aria-valuemin={22} aria-valuemax={78}
+      aria-valuenow={Math.round(firstPanePercent)} tabIndex={0} onPointerDown={handleDocumentResize} onKeyDown={event => {
+      if (event.key !== decrease && event.key !== increase) return
       event.preventDefault()
-      const direction = event.key === 'ArrowLeft' ? -1 : 1
-      setLayout(previous => ({ ...previous, documentWidth: Math.max(22, Math.min(78, previous.documentWidth + direction * 3)) }))
+      const step = event.key === decrease ? -3 : 3
+      setLayout(previous => ({ ...previous, [documentSizeKey]: Math.max(22, Math.min(78, (previous[documentSizeKey] ?? 50) + step)) }))
     }} />
   }
 
@@ -997,9 +1007,9 @@ function Workbench({
     { id: 'layout-chat', label: '仅看聊天', icon: 'chat', pressed: layout.mode === 'chat', onClick: () => setLayout(previous => ({ ...previous, mode: 'chat' })) },
     { id: 'source', label: '查看 LaTeX 源码', icon: 'source', pressed: layout.view === 'source' && !layout.pair, onClick: () => changeView('source') },
     { id: 'original', label: `查看${originalLabel}`, icon: 'file', pressed: layout.view === 'original' && !layout.pair, disabled: !record.pdfPath, onClick: () => changeView('original') },
-    { id: 'source-pdf', label: 'LaTeX ＋ PDF 预览', icon: 'split', pressed: layout.view === 'source' && !!layout.pair, onClick: () => changePair('source') },
+    { id: 'source-pdf', label: 'LaTeX ＋ PDF 预览', icon: 'rows', pressed: sourcePreview, onClick: () => changePair('source') },
     { id: 'original-pdf', label: `${originalLabel} ＋ 重建 PDF`, icon: 'split', pressed: layout.view === 'original' && !!layout.pair, disabled: !record.pdfPath, onClick: () => changePair('original') },
-    ...(layout.pair ? [{ id: 'single-document', label: '关闭并排', onClick: () => changeView(layout.view) }] : []),
+    ...(layout.pair ? [{ id: 'single-document', label: '关闭分屏', onClick: () => changeView(layout.view) }] : []),
     ...(layout.view === 'original' && layout.pair === 'preview' ? [{
       id: 'sync', label: '联动翻页', icon: 'sync' as const, pressed: layout.sync,
       onClick: () => setLayout(previous => ({ ...previous, sync: !previous.sync })),
@@ -1092,8 +1102,8 @@ function Workbench({
           }}>{selection.label}</button>)}
           {!pdfView?.notes.length && !draft.selections.length && <p>还没有批注。可用左侧的 PDF 批注、高亮标记和魔法笔添加。</p>}
         </section>}
-        {layout.view === 'compare' ? renderComparison() : layout.pair ? <div className="wb-document-panes">
-          <div className="wb-document-panel" style={{ flexBasis: `${layout.documentWidth}%` }}>{renderView(layout.view)}</div>
+        {layout.view === 'compare' ? renderComparison() : layout.pair ? <div className={`wb-document-panes${sourcePreview ? ' wb-source-preview' : ''}`}>
+          <div className="wb-document-panel" style={{ flexBasis: `${firstPanePercent}%` }}>{renderView(layout.view)}</div>
           {documentDivider()}
           <div className="wb-document-panel wb-document-panel-grow">{renderView(layout.pair)}</div>
         </div> : renderView(layout.view)}

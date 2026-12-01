@@ -10,8 +10,10 @@ import socket
 import subprocess
 from tempfile import TemporaryDirectory
 
+import pymupdf
 import websockets
 
+from desktop_maintenance_probe import add_question
 from desktop_speed_probe import Page, ROOT, target
 
 
@@ -41,16 +43,16 @@ class PanePage(Page):
             params['button'] = 'left'
         await self.command('Input.dispatchMouseEvent', params)
 
-    async def interact(self, selector, dx=None, y_fraction=0.5):
+    async def interact(self, selector, dx=0, y_fraction=0.5, *, dy=0):
         rect = await self.select(selector)
         assert rect and rect['w'] > 0 and rect['h'] > 0, (selector, rect)
         x, y = rect['x'] + rect['w'] / 2, rect['y'] + rect['h'] * y_fraction
         await self.mouse('mouseMoved', x, y)
         await self.mouse('mousePressed', x, y, down=True)
-        if dx is not None:
+        if dx or dy:
             for step in range(1, 7):
-                await self.mouse('mouseMoved', x + dx * step / 6, y, down=True)
-        await self.mouse('mouseReleased', x + (dx or 0), y)
+                await self.mouse('mouseMoved', x + dx * step / 6, y + dy * step / 6, down=True)
+        await self.mouse('mouseReleased', x + dx, y + dy)
         await self.paint()
 
     async def keyboard(self, selector, key, code, number):
@@ -103,7 +105,7 @@ class PanePage(Page):
 
 TOGGLE = '.pane-divider-toggle'
 GRIP = '.pane-divider-grip'
-DOC_GRIP = '.wb-divider[aria-label="调整两栏宽度"]'
+DOC_GRIP = '.wb-document-panes [role="separator"][aria-orientation="horizontal"]'
 GROUP_DRAFT = 'textarea[aria-label="发送给题库助手"]'
 EDITOR_DRAFT = '#wb-chat-prompt'
 SOURCE = 'textarea[aria-label="编辑 LaTeX 源码"]'
@@ -179,33 +181,75 @@ async def check_pane(page, draft_selector, *, name, fraction, maximum=None):
     ]}
 
 
-async def open_demo(page):
-    await page.js("document.querySelector('button[data-page=tex]').click()")
-    await page.click('打开演示题 ↗')
+async def open_question(page):
+    await page.interact('button[data-page=browse]')
+    await page.until(RENDERED)
+
+
+async def check_editor_chat(page):
+    panel = '.wb-chat-pane'
+    grip = '.wb-body .pane-divider-grip'
+    await page.type_text(EDITOR_DRAFT, '题目助手 isolated unsent draft')
+    start = (await page.select(panel))['w']
+    await page.interact('button[aria-label="收起题目助手"]')
+    assert not await page.select(panel)
+    await page.interact('button[aria-label="展开题目助手"]')
+    await page.interact(grip, 48)
+    dragged = (await page.select(panel))['w']
+    assert dragged < start - 20, (start, dragged)
+    await page.keyboard(grip, 'ArrowLeft', 'ArrowLeft', 37)
+    saved = (await page.select(panel))['w']
+    assert saved > dragged + 5, (dragged, saved)
+    assert 'isolated unsent draft' in await page.js(f'document.querySelector("{EDITOR_DRAFT}").value')
+    return dict(start=round(start), saved=round(saved))
+
+
+async def open_source_preview(page):
+    await page.js("document.querySelector('button[aria-label=工作台布局]').click()")
+    await page.click('LaTeX ＋ PDF 预览')
     await page.until(RENDERED)
 
 
 async def editor_doc_panes(page):
-    await page.js("document.querySelector('.wb-layout-tools button[aria-expanded]').click()")
-    await page.click('LaTeX ＋ PDF 预览')
-    await page.until(RENDERED)
-    source, pdf = '.wb-document-panes .wb-source', '.wb-document-panes .wb-document-panel-grow'
+    await open_source_preview(page)
+    source, pdf = '.wb-document-panes .wb-source', '.wb-document-panes .wb-pdf'
 
     async def sizes():
-        return [(await page.select(selector))['w'] for selector in (source, pdf)]
+        top, divider, bottom = [await page.select(selector) for selector in (source, DOC_GRIP, pdf)]
+        assert top and divider and bottom, (top, divider, bottom)
+        assert abs(top['x'] - bottom['x']) <= 1 and abs(top['w'] - bottom['w']) <= 1, (top, bottom)
+        assert top['y'] + top['h'] <= divider['y'] + 1, (top, divider)
+        assert divider['y'] + divider['h'] <= bottom['y'] + 1, (divider, bottom)
+        return [round(top['h']), round(bottom['h'])]
 
     start = await sizes()
-    await page.interact(DOC_GRIP, -65)
-    left = await sizes()
-    assert left[0] < start[0] - 30 and left[1] > start[1] + 30, (start, left)
-    await page.interact(DOC_GRIP, 85)
-    right = await sizes()
-    assert right[0] > left[0] + 50 and right[1] < left[1] - 50, (left, right)
-    await page.keyboard(DOC_GRIP, 'ArrowLeft', 'ArrowLeft', 37)
+    await page.interact(DOC_GRIP, dy=-65)
+    raised = await sizes()
+    assert raised[0] < start[0] - 30 and raised[1] > start[1] + 30, (start, raised)
+    await page.interact(DOC_GRIP, dy=85)
+    lowered = await sizes()
+    assert lowered[0] > raised[0] + 50 and lowered[1] < raised[1] - 50, (raised, lowered)
+    await page.keyboard(DOC_GRIP, 'ArrowUp', 'ArrowUp', 38)
     keyboard = await sizes()
-    assert keyboard[0] < right[0] - 8 and keyboard[1] > right[1] + 8, (right, keyboard)
+    assert keyboard[0] < lowered[0] - 8 and keyboard[1] > lowered[1] + 8, (lowered, keyboard)
+    await page.viewport(NARROW)
+    await sizes()
+    await page.viewport(WIDE)
     await page.until(RENDERED)
-    return {key: [round(width) for width in values] for key, values in [('start', start), ('left', left), ('right', right), ('keyboard', keyboard)]}
+    scroll_positions = [f'document.querySelector({json.dumps(selector)}).scrollTop'
+                        for selector in (SOURCE, '.wb-document-panes .wb-pdf-scroll')]
+    for index, selector in enumerate((SOURCE, '.wb-document-panes .wb-pdf-scroll')):
+        rect = await page.select(selector)
+        before = [await page.js(position) for position in scroll_positions]
+        await page.command('Input.dispatchMouseEvent', dict(type='mouseWheel', deltaX=0, deltaY=120,
+                           x=rect['x'] + rect['w'] / 2, y=rect['y'] + rect['h'] / 2))
+        await page.until(f'{scroll_positions[index]} > {before[index]}')
+        assert await page.js(scroll_positions[1 - index]) == before[1 - index], before
+    source_position = await page.js(scroll_positions[0])
+    await page.interact('button[aria-label="下一页"]')
+    await page.until("document.querySelector('input[aria-label=跳转到页码]').value === '2'")
+    assert await page.js(scroll_positions[0]) == source_position
+    return dict(start=start, raised=raised, lowered=lowered, keyboard=keyboard, independent_scroll=True, page=2)
 
 
 async def isolated_run(args, profile, bank, run):
@@ -226,8 +270,9 @@ async def isolated_run(args, profile, bank, run):
             page = PanePage(ws)
             await page.command('Page.bringToFront')
             await page.command('Emulation.setFocusEmulationEnabled', {'enabled': True})
-            await page.until("!!document.querySelector('.metrics strong') && /^\\d/.test(document.querySelector('.metrics strong').textContent)")
+            await page.until("!!document.querySelector('.statistics-metrics dd')")
             await page.viewport(WIDE)
+            await page.interact('button[data-page=tex]')
             try:
                 return await run(page)
             finally:
@@ -248,25 +293,35 @@ async def main(args):
     async def first(page):
         nonlocal screenshot
         results['library'] = await check_pane(page, GROUP_DRAFT, name='题库助手', maximum=520, fraction=.44)
-        await open_demo(page)
+        # Give the indexed question a multi-page preview in the disposable demo folder.
+        demo = await page.js("window.utopia.call('library.demo')")
+        fixture = Path(demo['previewPath']).with_name('pane-probe.pdf')
+        with pymupdf.open(demo['previewPath']) as sample, pymupdf.open() as pages:
+            pages.insert_pdf(sample)
+            pages.insert_pdf(sample)
+            pages.save(fixture)
+        params = dict(questionPath=question, previewPath=str(fixture))
+        await page.js(f"window.utopia.call('workspace.create', {json.dumps(params)})")
+        await open_question(page)
+        results['editor'] = await check_editor_chat(page)
+        results['document_split'] = await editor_doc_panes(page)
         if args.screenshot:
             await page.paint()
             screenshot = await page.command('Page.captureScreenshot', {'format': 'png'})
-        results['editor'] = await check_pane(page, EDITOR_DRAFT, name='题目助手', maximum=680, fraction=.52)
-        results['document_split'] = await editor_doc_panes(page)
         await page.type_text(SOURCE, marker)
         assert marker in await page.js(f'document.querySelector({json.dumps(SOURCE)}).value')
-        await page.interact(TOGGLE)
+        await page.interact('button[aria-label="收起题目助手"]')
         assert marker in await page.js(f'document.querySelector({json.dumps(SOURCE)}).value')
-        await page.interact(TOGGLE)
-        await page.interact('button[aria-label="返回"]')
-        await page.until('document.querySelector(".editor-mount")?.style.display === "none"')
+        await page.interact('button[aria-label="展开题目助手"]')
+        await page.interact('button[aria-label="关闭题目详情"]')
+        await page.until('!document.querySelector(".document-editor")?.checkVisibility()')
         await page.until("(async()=> (await window.utopia.call('workspace.resume')).source.includes(" + json.dumps(marker) + '))()')
 
     async def second(page):
         saved_library = (await page.pane())['width']
-        await open_demo(page)
-        saved_editor = (await page.pane())['width']
+        await open_question(page)
+        saved_editor = (await page.select('.wb-chat-pane'))['w']
+        await open_source_preview(page)
         await page.until(f'document.querySelector({json.dumps(SOURCE)})?.value.includes({json.dumps(marker)})')
         assert abs(saved_library - results['library']['saved']) <= 2, (results['library'], saved_library)
         assert abs(saved_editor - results['editor']['saved']) <= 2, (results['editor'], saved_editor)
@@ -275,7 +330,7 @@ async def main(args):
     with TemporaryDirectory(prefix='utopia-pane-qa-', ignore_cleanup_errors=True) as temporary:
         root = Path(temporary)
         bank, profile = root / 'bank', root / 'profile'
-        (bank / 'chapters').mkdir(parents=True)
+        question = add_question(bank / 'chapters', 1)
         if args.development:
             # A workspace executable can inherit a Low Mandatory Level on
             # Windows. Copy the stock Electron files into a normal temp path.

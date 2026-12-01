@@ -14,7 +14,7 @@ const icons = {
   more: 'M5 12h.1m6.9 0h.1m6.9 0h.1', export: 'M8 8H5v12h14V8h-3m-4 6V3M8 7l4-4 4 4',
   bookmarks: 'M7 4h10v16l-5-4-5 4z', bookmark: 'M6 4h9v15l-4.5-3-4.5 3zm12 5h4m-2-2v4',
   close: 'm6 6 12 12M6 18 18 6', expand: 'M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5',
-  back: 'm12 6-6 6 6 6M6 12h13', split: 'M3 5h18v14H3zM12 5v14',
+  back: 'm12 6-6 6 6 6M6 12h13', split: 'M3 5h18v14H3zM12 5v14', rows: 'M3 5h18v14H3zM3 12h18',
   source: 'm9 6-6 6 6 6m6-12 6 6-6 6m-2-14-2 16', sync: 'M19 8a7 7 0 0 0-12-2L4 9m0 0V4m0 5h5m-4 7a7 7 0 0 0 12 2l3-3m0 0v5m0-5h-5',
   find: 'M15 15l5 5m-3-9a6 6 0 1 1-12 0 6 6 0 0 1 12 0z',
   magic: 'm4 17 11-11 3 3L7 20zm8-8 3 3m3-8V2m2 4h2M4 6h4M6 4v4',
