@@ -215,12 +215,15 @@ async def editor_doc_panes(page):
     source, pdf = '.wb-document-panes .wb-source', '.wb-document-panes .wb-pdf'
 
     async def sizes():
-        top, divider, bottom = [await page.select(selector) for selector in (source, DOC_GRIP, pdf)]
+        selectors = json.dumps([source, DOC_GRIP, pdf])
+        top, divider, bottom = await page.js(f'''{selectors}.map(selector =>
+            [...document.querySelectorAll(selector)].find(el => el.checkVisibility())
+                ?.getBoundingClientRect().toJSON() ?? null)''')
         assert top and divider and bottom, (top, divider, bottom)
-        assert abs(top['x'] - bottom['x']) <= 1 and abs(top['w'] - bottom['w']) <= 1, (top, bottom)
-        assert top['y'] + top['h'] <= divider['y'] + 1, (top, divider)
-        assert divider['y'] + divider['h'] <= bottom['y'] + 1, (divider, bottom)
-        return [round(top['h']), round(bottom['h'])]
+        assert abs(top['x'] - bottom['x']) <= 1 and abs(top['width'] - bottom['width']) <= 1, (top, bottom)
+        assert top['bottom'] <= divider['top'] + 1, (top, divider)
+        assert divider['bottom'] <= bottom['top'] + 1, (divider, bottom)
+        return [round(top['height']), round(bottom['height'])]
 
     start = await sizes()
     await page.interact(DOC_GRIP, dy=-65)
@@ -331,6 +334,9 @@ async def main(args):
         root = Path(temporary)
         bank, profile = root / 'bank', root / 'profile'
         question = add_question(bank / 'chapters', 1)
+        # Keep the source scrollable even when the subject's sample is short.
+        with (bank / 'chapters' / question).open('a', encoding='utf-8') as source:
+            source.write('\n' + '% Scroll probe\n' * 60)
         if args.development:
             # A workspace executable can inherit a Low Mandatory Level on
             # Windows. Copy the stock Electron files into a normal temp path.
