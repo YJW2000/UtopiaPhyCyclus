@@ -11,8 +11,8 @@ const { createEnvironment } = require('./environment.cjs');
 const { createPapilotRuntime } = require('./papilot-runtime.cjs');
 const { createPapilotView } = require('./papilot-view.cjs');
 
-const PRODUCT_NAME = '乌托邦高中物理题库助手';
-const APPLICATION_ID = 'io.github.yjw2000.utopiaphycyclus.desktop.preview';
+const PRODUCT_NAME = '乌托邦高中化学题库助手';
+const APPLICATION_ID = 'io.github.yjw2000.utopiachem.desktop.preview';
 const SOURCE_ROOT = path.resolve(__dirname, '..');
 const RESOURCES = app.isPackaged ? process.resourcesPath : path.join(SOURCE_ROOT, '.release-work', 'desktop-preview');
 const environment = createEnvironment({ resources: RESOURCES });
@@ -48,7 +48,7 @@ protocol.registerSchemesAsPrivileged([
 ]);
 app.setName(PRODUCT_NAME);
 app.setAppUserModelId(APPLICATION_ID);
-app.setPath('userData', process.env.UTOPIA_DESKTOP_PROFILE || path.join(app.getPath('appData'), 'UtopiaPhyCyclusDesktop'));
+app.setPath('userData', process.env.UTOPIA_DESKTOP_PROFILE || path.join(app.getPath('appData'), 'UtopiaChemDesktop'));
 
 let window;
 let library;
@@ -268,7 +268,7 @@ async function connectLibrary() {
   try {
     saved = JSON.parse(await fsp.readFile(path.join(profile, 'library.json'), 'utf8')).library;
   } catch { /* The setting is created on first run. */ }
-  const existing = [explicit, saved, !app.isPackaged && SOURCE_ROOT, path.join(app.getPath('home'), 'UtopiaPhyCyclus')]
+  const existing = [explicit, saved]
     .map(libraryRoot).find(Boolean);
   if (existing) {
     await setLibrary(existing);

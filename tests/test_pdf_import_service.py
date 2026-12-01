@@ -42,6 +42,25 @@ class PdfImportTests(unittest.TestCase):
         self.assets = Path(directory.name)
         self.pdf = fixture_pdf()
 
+    def test_chemistry_ocr_preserves_primary_and_secondary_subjects(self):
+        from utils.core_config import AI_OCR_PROMPT, SUBJECTS
+        self.assertEqual((len(SUBJECTS), len(set(SUBJECTS)), SUBJECTS[-1]), (28, 28, '未分类'))
+        self.assertIn('，'.join(SUBJECTS), AI_OCR_PROMPT)
+        result = page({**fragment('q1', 'stem', '怎样判断滴定终点？', '1'),
+                       'subjects': ['酸碱中和滴定', '物质的量', '酸碱中和滴定']})
+        for image_input, manual, expected in ((True, '未分类', '酸碱中和滴定，物质的量'),
+                                               (False, '未分类', '酸碱中和滴定，物质的量'),
+                                               (False, '离子反应', '离子反应')):
+            with self.subTest(image_input=image_input, manual=manual), patch(
+                    'services.pdf_import_service.run_local_codex_json', return_value=result) as agent:
+                tex = import_pdf(self.pdf, resource_dir=self.assets, last_page=1,
+                                 image_input=image_input, defaults={'subject': manual})
+                prompt, schema, _ = agent.call_args.args
+                self.assertIn('，'.join(SUBJECTS), prompt)
+                fields = schema['properties']['fragments']['items']['properties']
+                self.assertEqual(fields['subjects']['items']['enum'], SUBJECTS)
+                self.assertEqual(parse_tex_questions(tex, '试卷.tex', {})[0].subject, expected)
+
     def test_scanned_and_digital_pages_join_questions_solutions_and_original_figures(self):
         self.assertEqual(inspect_pdf(self.pdf), 4)
         diagram = r'\begin{tikzpicture}\draw[->] (0,0)--(2,0);\end{tikzpicture}'

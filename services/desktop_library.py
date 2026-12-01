@@ -241,12 +241,12 @@ def create_library_handlers(library: Path, state_dir: Path, *, bank_lock=None):
     def demo(_):
         folder = state / 'demo'
         folder.mkdir(parents=True, exist_ok=True)
-        for name in ('力与运动.tex', '力与运动.pdf'):
+        for name in ('物质的量计算.tex', '物质的量计算.pdf'):
             source = _SAMPLE_ROOT / name
             dest = folder / name
             if not dest.exists() or dest.read_bytes() != source.read_bytes():
                 shutil.copyfile(source, dest)
-        return {'path': str(folder / '力与运动.tex'), 'previewPath': str(folder / '力与运动.pdf'), 'title': '力与运动 · 演示题'}
+        return {'path': str(folder / '物质的量计算.tex'), 'previewPath': str(folder / '物质的量计算.pdf'), 'title': '物质的量计算 · 演示题'}
 
     def image_input(p):
         import pymupdf
@@ -283,7 +283,7 @@ def create_library_handlers(library: Path, state_dir: Path, *, bank_lock=None):
                   'query': {'type':'string'}, 'ids': {'type':'array','items':{'type':'string'}}},
                   'required':['reply','action','query','ids'],'additionalProperties':False}
         material = {'当前页面及数据':context,'近几轮对话':(p.get('history') or [])[-12:], '本次请求':message}
-        result = run_agent_json(provider or selected_provider(state), '你是乌托邦高中物理题库的教研助手。用中文简洁回答。根据提供的真实题库数据回答。'
+        result = run_agent_json(provider or selected_provider(state), '你是乌托邦高中化学题库的教研助手。用中文简洁回答。根据提供的真实题库数据回答。'
                 '需要筛选时 action=search、query 写搜索词；仅当用户要求加入试卷时可用 add，ids 仅填上下文中出现的题目 ID。'
                 '操作是待确认建议，不可声称已经执行。其它情况 action=none。\n' + json.dumps(material, ensure_ascii=False), schema, [])
         return result

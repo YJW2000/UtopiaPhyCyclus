@@ -154,7 +154,7 @@ async def operations(page, out, process_id):
     pdf=folder/'20-page-scan.pdf'
     await asyncio.to_thread(create_pdf,pdf)
     tex=folder/'source.tex'
-    tex.write_bytes((ROOT/'desktop/sample/力与运动.tex').read_bytes())
+    tex.write_bytes((ROOT/'desktop/sample/物质的量计算.tex').read_bytes())
     metrics['pdf_bytes']=pdf.stat().st_size
     for kind,path in [('pdf',pdf),('tex',tex)]:
         for repeat in (False,True):

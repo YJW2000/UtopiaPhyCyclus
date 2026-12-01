@@ -863,7 +863,7 @@ function Workbench({
     try {
       await persist()
       const tags = String(data.get('tags') ?? '').split(/[,，、]/).map(value => value.trim()).filter(Boolean)
-      const result = await runTask<BankExport>('workspace.export', { source: latestDraft.current.source, chapter: data.get('chapter'), title: data.get('title'), kind: data.get('kind'), tags })
+      const result = await runTask<BankExport>('workspace.export', { source: latestDraft.current.source, chapter: data.get('chapter') || null, title: data.get('title'), kind: data.get('kind'), tags })
       const failures = result.files.filter(item => item.status !== 'success')
       if (!failures.length) {
         setSheet(undefined)
@@ -1131,7 +1131,7 @@ function Workbench({
       <form className="wb-form" onSubmit={event => void submitSheet(event)}>
         {sheet === 'library' ? <>
           <label>题目标题<input name="title" defaultValue={draft.title} required /></label>
-          <label>知识板块<select name="chapter" required defaultValue={record.chapter ?? ''}><option value="" disabled>{chapters.length ? '请选择题库小节' : '正在读取题库…'}</option>{chapters.map(chapter => <option key={chapter}>{chapter}</option>)}</select></label>
+          <label>知识板块<select name="chapter" defaultValue={record.chapter ?? ''}><option value="">沿用各题题头的知识板块</option>{chapters.map(chapter => <option key={chapter}>{chapter}</option>)}</select></label>
           <label>题型<select name="kind" required defaultValue=""><option value="" disabled>请选择题型</option>{questionKinds.map(kind => <option key={kind}>{kind}</option>)}</select></label>
           <label>标签<input name="tags" placeholder="用逗号分隔，可留空" /></label>
         </> : <div className="wb-page-range">

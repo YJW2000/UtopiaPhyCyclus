@@ -21,11 +21,11 @@ def question(body, subject='未分类'):
 
 def evidence():
     return {'parts': [{'label': '整题', 'required': True, 'routes': [{
-        'core_subject': '牛顿运动定律',
-        'points': [{'name': '胡克定律', 'subject': '平衡力学'}, {'name': '牛二', 'subject': '牛顿运动定律'}],
-        'steps': [{'id': 'F', 'conclusion': '由弹簧伸长量求弹力', 'depends_on': []},
-                  {'id': 'a', 'conclusion': '由水平合力求加速度', 'depends_on': ['F']}],
-        'coupling': 1, 'novelty': 0, 'reason': '用弹力求加速度，弹力是两个定律共有的量。',
+        'core_subject': '酸碱中和滴定',
+        'points': [{'name': '物质的量浓度', 'subject': '物质的量'}, {'name': '中和滴定', 'subject': '酸碱中和滴定'}],
+        'steps': [{'id': 'F', 'conclusion': '由浓度和体积求物质的量', 'depends_on': []},
+                  {'id': 'a', 'conclusion': '由酸碱计量关系求浓度', 'depends_on': ['F']}],
+        'coupling': 1, 'novelty': 0, 'reason': '酸的物质的量连接中和计量关系与待测浓度。',
     }]}]}
 
 
@@ -37,8 +37,8 @@ class AssessmentServiceTests(unittest.TestCase):
         cache = {}
         with patch.object(assessment, '_request_json', side_effect=lambda *a, **kw: evidence()) as api:
             results = []
-            for body in ('弹簧牵引光滑实验台上的木块', '弹簧牵引无摩擦水平运输线上的货箱'):
-                q = self.assess(question(body + '，由伸长量求加速度。'), cache=cache)
+            for body in ('用标准盐酸滴定待测氢氧化钠', '用标准碱滴定待测盐酸'):
+                q = self.assess(question(body + '，由终点读数求浓度。'), cache=cache)
                 meta = parse_meta_data(q.content)[0]
                 results.append((meta['难度星级'], assessment.assessment_detail(meta)['parts'][0]['N']))
             self.assertEqual(api.call_count, 2)
@@ -47,21 +47,21 @@ class AssessmentServiceTests(unittest.TestCase):
     @patch.object(assessment, '_request_json', side_effect=lambda *a, **kw: evidence())
     def test_cache_alternative_solutions_and_teacher_fields(self, request):
         cache = {}
-        q = question('弹簧拉动光滑桌面上的木块，求加速度。')
+        q = question('求标准盐酸滴定的待测碱浓度。')
         q.content = inject_meta_data(q.content, {'ID': '8', '题型': '计算题', '备注': '保留'})
         rated = self.assess(q, cache=cache)
-        self.assertEqual(rated.subject, '牛顿运动定律，平衡力学')
+        self.assertEqual(rated.subject, '酸碱中和滴定，物质的量')
         meta, _ = parse_meta_data(rated.content)
         self.assertEqual((meta['难度星级'], meta['评分状态'], meta['ID']), ('2.0', '暂评', '8'))
         self.assess(rated)
         self.assess(q, cache=cache)
         self.assertEqual(request.call_count, 1)
-        meta.update(难度星级='3.5', 知识点='弹簧弹力')
-        changed = inject_meta_data(rated.content, meta) + '\n' + r'\begin{solutions}先求弹力。\end{solutions}'
+        meta.update(难度星级='3.5', 知识点='滴定终点')
+        changed = inject_meta_data(rated.content, meta) + '\n' + r'\begin{solutions}先求溶质的物质的量。\end{solutions}'
         changed += '\n' + r'\begin{solutions}[另解]第二种解法。\end{solutions}'
         corrected = self.assess(replace(rated, content=changed), cache=cache)
         metadata, _ = parse_meta_data(corrected.content)
-        self.assertEqual((metadata['难度星级'], metadata['知识点'], metadata['评分状态']), ('3.5', '弹簧弹力', '正式'))
+        self.assertEqual((metadata['难度星级'], metadata['知识点'], metadata['评分状态']), ('3.5', '滴定终点', '正式'))
         self.assertEqual(json.loads(metadata['评分明细'])['difficulty'], '2.0')
         source = request.call_args.args[2]
         self.assertIn('第二种解法', source)
@@ -85,18 +85,18 @@ class AssessmentServiceTests(unittest.TestCase):
             self.assertEqual(request.call_count, 2)
 
     def test_incomplete_question_gets_a_subject_after_solution_is_supplied(self):
-        q = question('由图求加速度。')
+        q = question('由图求溶质的物质的量。')
         with patch.object(assessment, '_request_json', side_effect=[
-                {'parts': [], 'insufficient_reason': '缺少伸长量及力的关系。'}, evidence()]):
+                {'parts': [], 'insufficient_reason': '缺少终点读数或浓度数据。'}, evidence()]):
             pending = self.assess(q)
             self.assertEqual(pending.subject, '未分类')
             self.assertEqual(parse_meta_data(pending.content)[0]['难度星级'], '')
-            judged = self.assess(replace(pending, content=pending.content + r'\begin{solutions}由弹力求加速度。\end{solutions}'))
-            self.assertEqual(judged.subject, '牛顿运动定律，平衡力学')
+            judged = self.assess(replace(pending, content=pending.content + r'\begin{solutions}由标准液体积求溶质的物质的量。\end{solutions}'))
+            self.assertEqual(judged.subject, '酸碱中和滴定，物质的量')
             self.assertNotIn('知识板块', parse_meta_data(judged.content)[0].get(assessment.MANUAL, ''))
 
     def test_error_does_not_mutate_or_poison_cache_and_manual_can_clear(self):
-        q = question('求加速度。', '电场')
+        q = question('求溶质的物质的量。', '离子反应')
         q = assessment.mark_manual_fields(q, ['知识板块', '知识点'])
         cache = {}
         with patch.object(assessment, '_request_json', side_effect=[Timeout(), evidence()]):
@@ -104,7 +104,7 @@ class AssessmentServiceTests(unittest.TestCase):
                 self.assess(q, cache=cache)
             self.assertFalse(cache)
             rated = self.assess(q, cache=cache)
-        self.assertEqual(rated.subject, '电场')
+        self.assertEqual(rated.subject, '离子反应')
         meta, _ = parse_meta_data(rated.content)
         self.assertEqual(meta['知识点'], '')
         self.assertEqual(q.content.count('评分签名'), 0)
@@ -113,12 +113,12 @@ class AssessmentServiceTests(unittest.TestCase):
         invalid = evidence()
         invalid['parts'][0]['routes'][0]['points'].pop()
         with patch.object(assessment, '_request_json', side_effect=[invalid, evidence()]) as api:
-            rated = self.assess(question('求弹簧作用下木块的加速度。'))
+            rated = self.assess(question('求待测溶液浓度。'))
             self.assertIn('仅含一个知识点', api.call_args.args[1])
             self.assertEqual(parse_meta_data(rated.content)[0]['难度星级'], '2.0')
         with patch.object(assessment, '_request_json', return_value=invalid) as api:
             with self.assertRaises(ValueError):
-                self.assess(question('求加速度。'))
+                self.assess(question('求溶质的物质的量。'))
             self.assertEqual(api.call_count, 2)
 
     def test_persisted_pending_question_moves_and_updates_same_index_row_after_solution(self):
@@ -128,7 +128,7 @@ class AssessmentServiceTests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             root = Path(directory)
             (root / '评估索引.csv').write_text(','.join(CSV_HEADERS) + '\n', encoding='utf-8-sig')
-            q = question('求光滑水平桌面上木块的加速度。')
+            q = question('求待测盐酸的浓度。')
             with patch.object(assessment, '_request_json', return_value={'parts': [], 'insufficient_reason': '缺少示意图'}):
                 q = self.assess(q)
             meta, _ = parse_meta_data(q.content)
@@ -146,9 +146,9 @@ class AssessmentServiceTests(unittest.TestCase):
                 row, = csv_ops.read_csv_index()
                 self.assertEqual(row['题目ID'], str(qid))
                 self.assertEqual(row['难度星级'], '2.0')
-                self.assertEqual(row['知识点'], '胡克定律，牛顿第二定律')
-                self.assertEqual(row['知识板块'], '牛顿运动定律，平衡力学')
-                self.assertEqual(Path(saved).parent.parent.name, '牛顿运动定律')
-                self.assertIn('{牛顿运动定律，平衡力学}', content)
+                self.assertEqual(row['知识点'], '物质的量浓度，酸碱中和滴定')
+                self.assertEqual(row['知识板块'], '酸碱中和滴定，物质的量')
+                self.assertEqual(Path(saved).parent.parent.name, '酸碱中和滴定')
+                self.assertIn('{酸碱中和滴定，物质的量}', content)
                 self.assertEqual(parse_meta_data(Path(saved).read_text(encoding='utf-8'))[0]['评分状态'], '正式')
                 self.assertFalse(old.exists())

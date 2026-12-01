@@ -162,7 +162,7 @@ def _extract_and_score(config, source, images, subjects, has_solution):
             if attempt:
                 raise
             instruction += ('\n请根据题面重新核对上次输出中的证据。程序校验发现：' + str(exc)
-                            + '。只使用实际参与的物理规律；同一知识点内部的推导和纯几何关系不构成跨知识点耦合。')
+                            + '。只使用实际用到的化学原理；同一知识点内部的推导和纯几何关系不构成跨知识点耦合。')
 
 
 def assess_batch_question(question, subjects, config, *, cache=None, force=False,

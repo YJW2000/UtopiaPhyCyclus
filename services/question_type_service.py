@@ -1,4 +1,4 @@
-"""Canonical physics question types shared by editors and the derived index."""
+"""Canonical chemistry question types shared by editors and the derived index."""
 import re
 
 QUESTION_TYPES = ("单项选择题", "多项选择题", "实验题", "计算题")
@@ -49,7 +49,7 @@ def infer_question_type(content, subject=""):
             return QUESTION_TYPES[1]
         return QUESTION_TYPES[0]
     if "实验" in subject or "试验" in subject or re.search(
-        r"实验题|实验步骤|实验器材|实验数据|某(?:同学|小组).*?实验|做[“\"\s]*.*?实验|测量.*?(?:实验|装置)|实验.*?(?:测量|探究|验证)", stem, re.S
+        r"滴定管|滴定终点|(?:润洗|移取|量取).*?(?:溶液|试剂)|实验题|实验步骤|实验器材|实验数据|某(?:同学|小组).*?实验|做[“\"\s]*.*?实验|测量.*?(?:实验|装置)|实验.*?(?:测量|探究|验证)", stem, re.S
     ):
         return QUESTION_TYPES[2]
     return QUESTION_TYPES[3]

@@ -11,10 +11,10 @@ import utopia_phycyclus_app as app
 from utils.latex_ops import inject_meta_data, parse_meta_data
 
 
-def draft(number, text="求带电粒子的速度"):
+def draft(number, text="求滴定所测溶液浓度"):
     source = (
         rf"\begin{{problem}}{{2026}}{{M}}{{测试卷}}{{{number}}}{{未分类}}{text}。\end{{problem}}"
-        + "\n" + r"\begin{solutions}由电场力做功及动能定理求解。\end{solutions}"
+        + "\n" + r"\begin{solutions}由中和反应的计量关系和物质的量浓度公式求解。\end{solutions}"
     )
     source = inject_meta_data(source, {"题型": "实验题", "备注": "教师备注"})
     return f"---2026-M-测试卷-{number}-未分类.tex---\n{source}"
@@ -22,12 +22,12 @@ def draft(number, text="求带电粒子的速度"):
 
 def evidence():
     route = {
-        "core_subject": "电场", "points": [{"name": "电场力做功", "subject": "电场"},
-                                        {"name": "动能定理", "subject": "功与能量"}],
-        "steps": [{"id": "a", "conclusion": "电场力做功使动能增加", "depends_on": []}],
-        "coupling": 1, "novelty": 0, "inferred": False, "physics_methods": [], "reason": "从电场力做功得到动能变化。",
+        "core_subject": "酸碱中和滴定", "points": [{"name": "中和反应计量关系", "subject": "酸碱中和滴定"},
+                                        {"name": "物质的量浓度", "subject": "物质的量"}],
+        "steps": [{"id": "a", "conclusion": "由标准液用量求待测物质的量", "depends_on": []}],
+        "coupling": 1, "novelty": 0, "inferred": False, "physics_methods": [], "reason": "用反应计量关系求出溶质的物质的量，再求浓度。",
     }
-    return {"parts": [{"label": "全题", "required": True, "routes": [route]}], "tags": ["带电粒子"]}
+    return {"parts": [{"label": "全题", "required": True, "routes": [route]}], "tags": ["滴定"]}
 
 
 class BatchAssessmentUITests(unittest.TestCase):
@@ -58,10 +58,10 @@ class BatchAssessmentUITests(unittest.TestCase):
             with self.subTest(mode=mode):
                 view, request, writes = self.prepare(mode, [draft(1)], lambda *_a, **_kw: evidence())
                 self.assertEqual(request.call_count, 1)
-                self.assertTrue(any('主板块：电场' in m.value for m in view.markdown))
+                self.assertTrue(any('主板块：酸碱中和滴定' in m.value for m in view.markdown))
                 self.assertTrue(any('查看各小问评分' in m.value for m in view.markdown))
                 view.text_input(key="batch_label_0_难度星级").set_value("3.5").run()
-                view.multiselect(key="batch_label_0_知识板块").set_value(["功与能量", "电场"]).run()
+                view.multiselect(key="batch_label_0_知识板块").set_value(["物质的量", "酸碱中和滴定"]).run()
                 view.text_input(key="batch_knowledge_points").set_value("综合测试").run()
                 if mode == "同卷试题录入":
                     view.text_input(key="u_batch_paper").set_value("另一套卷").run()
@@ -70,14 +70,14 @@ class BatchAssessmentUITests(unittest.TestCase):
                 self.assertEqual(request.call_count, 1)
                 self.assertEqual(len(writes), 1)
                 path, year, category, paper, number, subject = writes[0]
-                self.assertEqual(subject, "功与能量，电场")
+                self.assertEqual(subject, "物质的量，酸碱中和滴定")
                 self.assertEqual(paper, "另一套卷" if mode == "同卷试题录入" else "测试卷")
                 self.assertEqual(path.name, f"{year}-{category}-{paper}-{number}-{subject}.tex")
-                self.assertEqual(path.parent.parent.name, "功与能量")
+                self.assertEqual(path.parent.parent.name, "物质的量")
                 meta, body = parse_meta_data(path.read_text(encoding="utf-8"))
                 self.assertEqual(app.extract_problem_header_fields(body)["subject_str"], subject)
                 self.assertEqual((meta["难度星级"], meta["题型"], meta["备注"]), ("3.5", "实验题", "教师备注"))
-                self.assertEqual(set(meta["知识点"].split("，")), {"电场力做功", "动能定理", "综合测试"})
+                self.assertEqual(set(meta["知识点"].split("，")), {"中和反应计量关系", "物质的量浓度", "综合测试"})
                 self.assertIn("评分明细", meta)
                 self.assertIn("难度星级", meta["评分人工字段"])
                 view.button(key=save_key).click().run()
@@ -107,7 +107,7 @@ class BatchAssessmentUITests(unittest.TestCase):
 
     def test_paste_and_direct_save_auto_splits_and_scores(self):
         view, request, writes = self.prepare("批量试题录入", [], lambda *_a, **_kw: evidence())
-        view.text_area(key="batch_content_fallback").set_value(draft(4) + "\n" + draft(5, "求电场强度")).run()
+        view.text_area(key="batch_content_fallback").set_value(draft(4) + "\n" + draft(5, "求滴定液浓度")).run()
         view.button(key="batch_save_btn").click().run()
         self.assertFalse(view.exception)
         self.assertEqual(request.call_count, 2)

@@ -1,4 +1,4 @@
-% Utopia Yuan 东北高考物理试卷
+% Utopia Yuan 东北高考化学试卷
 % 结构依据 2025 年黑吉辽蒙高考物理卷：15 题，100 分，75 分钟。
 \let\stop\empty
 \documentclass[11pt]{exam-zh}
@@ -27,7 +27,7 @@
   page/show-head=true,
   page/head-content={
     \fancyhead[L]{\small\sffamily Utopia Yuan}
-    \fancyhead[R]{\small\sffamily 物理试卷}
+    \fancyhead[R]{\small\sffamily 化学试卷}
     \renewcommand{\headrulewidth}{0.4pt}
   },
   page/foot-content={Utopia Yuan · 物理试题 · 第;页（共;页）},
@@ -175,13 +175,13 @@
 \providecommand{\vect}[1]{\boldsymbol{#1}}
 % 磁场方向沿用用户约定：向里用 $\times$，向外用 $\bullet$，不加外圈。
 
-\newcommand{\utopiaedition}{物理试卷}
+\newcommand{\utopiaedition}{化学试卷}
 \ctexset{section={
   format=\large\bfseries\color{charcoal}\utopiaheadingmark,
   aftertitle=\utopiaheadingrule,beforeskip=12pt,afterskip=8pt}}
 \makeatletter
 \renewcommand{\maketitle}{%
-  \utopiatitle{\@title}{高中物理 $\cdot$ 东北高考模拟}{%
+  \utopiatitle{\@title}{高中化学 $\cdot$ 模拟练习}{%
     \textbf{100 分 / 75 分钟}\quad 15 题\quad 共\pageref{LastPage}页\par
     \vspace{5pt}姓名：\underline{\hspace{5em}}\quad
     班级：\underline{\hspace{5em}}\quad 准考证号：\underline{\hspace{6em}}}}

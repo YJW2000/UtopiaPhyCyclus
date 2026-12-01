@@ -1,6 +1,6 @@
-appId: io.github.yjw2000.utopiaphycyclus.desktop.preview
-productName: 乌托邦高中物理题库助手桌面预览版
-executableName: UtopiaPhyCyclusDesktop
+appId: io.github.yjw2000.utopiachem.desktop.preview
+productName: 乌托邦高中化学题库助手桌面预览版
+executableName: UtopiaChemDesktop
 directories:
   output: ../dist/desktop-preview/installer
 files:
@@ -48,8 +48,8 @@ nsis:
   differentialPackage: false
   createDesktopShortcut: always
   createStartMenuShortcut: true
-  shortcutName: 乌托邦高中物理题库助手（桌面预览版）
-  uninstallDisplayName: 乌托邦高中物理题库助手（桌面预览版）
+  shortcutName: 乌托邦高中化学题库助手（桌面预览版）
+  uninstallDisplayName: 乌托邦高中化学题库助手（桌面预览版）
   installerIcon: ../static/UtopiaPhyCyclus-desktop.ico
   uninstallerIcon: ../static/UtopiaPhyCyclus-desktop.ico
   installerLanguages:

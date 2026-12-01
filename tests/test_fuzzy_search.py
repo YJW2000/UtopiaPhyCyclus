@@ -67,27 +67,27 @@ with (
 
     def test_alias_partial_typo_and_chinese_compound_queries(self):
         docs = build_documents([
-            {"题目ID": "force", "知识点": "牛顿第二定律"},
-            {"题目ID": "impact", "物理方法": "动量守恒定律", "标签": "碰撞"},
-            {"题目ID": "split", "物理方法": "运动的合成与分解"},
-            {"题目ID": "other", "题干": "光的折射"},
+            {"题目ID": "force", "知识点": "酸碱中和滴定"},
+            {"题目ID": "impact", "物理方法": "电子守恒", "标签": "电子转移"},
+            {"题目ID": "split", "物理方法": "晶体结构与性质"},
+            {"题目ID": "other", "题干": "金属材料"},
         ])
-        for query in ("牛二", "牛顿第二", "牛顿第而定律", "帮我查找关于牛二的题目"):
+        for query in ("酸碱滴定", "酸碱中和", "酸碱中合滴定", "帮我查找关于酸碱滴定的题目"):
             self.assertEqual(search(docs, query)[0]["row"]["题目ID"], "force")
-        self.assertEqual(search(docs, "动量守恒碰撞")[0]["row"]["题目ID"], "impact")
-        self.assertEqual(search(docs, "运动的合成与分解")[0]["row"]["题目ID"], "split")
+        self.assertEqual(search(docs, "电子守恒电子转移")[0]["row"]["题目ID"], "impact")
+        self.assertEqual(search(docs, "晶体结构与性质")[0]["row"]["题目ID"], "split")
         for query in ("", "  ", "！？", "没有任何匹配的关键词"):
             self.assertEqual(search(docs, query), [])
-        docs = build_documents([{"题干": "上方有一盏灯"}, {"题干": "小球放在斜面"}])
-        self.assertEqual(len(search(docs, "小球在斜面上")), 1)
+        docs = build_documents([{"题干": "上方有一盏灯"}, {"题干": "沉淀留在烧杯"}])
+        self.assertEqual(len(search(docs, "沉淀在烧杯中")), 1)
 
     def test_multi_field_coverage_and_literal_matches_rank_first(self):
         docs = build_documents([
-            {"题目ID": "related", "标签": "反冲"},
-            {"题目ID": "literal", "标签": "碰撞"},
-            {"题目ID": "both", "题干": "两个小球碰撞", "物理方法": "能量守恒"},
+            {"题目ID": "related", "标签": "氧化还原反应"},
+            {"题目ID": "literal", "标签": "电子转移"},
+            {"题目ID": "both", "题干": "判断电子转移数目", "物理方法": "电荷守恒"},
         ])
-        hits = search(docs, "碰撞 能量守恒")
+        hits = search(docs, "电子转移 电荷守恒")
         self.assertEqual([hit["row"]["题目ID"] for hit in hits], ["both", "literal", "related"])
         self.assertIn("物理方法", hits[0]["reason"])
 

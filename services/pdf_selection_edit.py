@@ -235,7 +235,7 @@ def edit_pdf_selection(source: str, pdf_bytes: bytes, page_number: int, rect, in
         "可编辑的原始LaTeX": source[selection["start"]:selection["end"]], "用户的修改要求": instruction.strip(),
     }, ensure_ascii=False)
     prompt = (
-        "你正在编辑一份高中物理题。附件是用户在 PDF 中框选部分的实际截图。根据截图、"
+        "你正在编辑一份高中化学题。附件是用户在 PDF 中框选部分的实际截图。根据截图、"
         "选区文字和附近排版，在可编辑的 LaTeX 内仅修改用户指定的部分。"
         "请直接返回 JSON。before 为精确、唯一、尽可能短的原文，after 为替换它的 LaTeX。"
         "两者均不带 Markdown 围栏。内容歧义、需要修改外部图片像素或无法完成时请返回两个空串。"

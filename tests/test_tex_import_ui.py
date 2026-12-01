@@ -41,7 +41,7 @@ def save_questions(questions):
     return []
 
 def classify(*args):
-    return dict(subject='机械振动与机械波', knowledge_points='波速公式，波形图', physics_methods='图像分析法', tags='易错题', difficulty='3')
+    return dict(subject='酸碱中和滴定', knowledge_points='滴定终点，浓度计算', physics_methods='图像分析法', tags='易错题', difficulty='3')
 
 def assess(question, *, force=False, source_dir=None):
     from dataclasses import replace
@@ -49,9 +49,9 @@ def assess(question, *, force=False, source_dir=None):
     meta, body = app.parse_meta_data(question.content)
     if question.number == st.session_state.get('test_fail_assess'):
         raise ValueError('当前题证据响应无效')
-    subject = '机械振动与机械波'
+    subject = '酸碱中和滴定'
     body = app.replace_problem_header(body, question.year, question.paper_type, question.paper, question.number, subject)
-    meta.setdefault('知识点', '波速公式，波形图')
+    meta.setdefault('知识点', '滴定终点，浓度计算')
     meta.setdefault('难度星级', '3.0')
     meta['测试评级依据'] = '已更新' if '新解析' in body else '首轮'
     return replace(question, content=app.inject_meta_data(body, meta), subject=subject)
@@ -62,6 +62,38 @@ def ai_split(question, expected, start, config):
 with patch('streamlit.file_uploader', side_effect=uploader), patch.object(app, 'compile_tex_preview', side_effect=compile_preview), patch.object(app, '_save_tex_workspace_questions', side_effect=save_questions), patch.object(app, 'classify_question', side_effect=classify), patch.object(app, 'split_question_with_ai', side_effect=ai_split), patch.object(app, '_assess_batch_question', side_effect=assess, create=True), patch.object(app, '_render_batch_assessment', create=True), patch.object(app, '_mark_batch_overrides', side_effect=lambda q, fields: q, create=True):
     app.page_tex_entry()
 '''
+
+
+def test_classic_tex_import_files_by_chemistry_subject_without_ai(tmp_path, monkeypatch):
+    import utopia_phycyclus_app as app
+    from services import operation_log, question_service
+    from utils import core_config, csv_ops, question_index
+    from utils.latex_ops import inject_meta_data
+
+    chapters = tmp_path / 'chapters'
+    chapters.mkdir()
+    csv = str(tmp_path / 'utils' / '题库索引表.csv')
+    for module in (app, core_config, csv_ops, question_service):
+        monkeypatch.setattr(module, 'CHAPTERS_DIR', str(chapters))
+    monkeypatch.setattr(core_config, 'CSV_INDEX_PATH', csv)
+    monkeypatch.setattr(csv_ops, 'CSV_INDEX_PATH', csv)
+    monkeypatch.setattr(operation_log, 'OPERATION_LOG_PATH', str(tmp_path / 'utils' / 'operations.sqlite3'))
+    monkeypatch.setattr(app.st, 'session_state', {'tex_workspace_resource_dir': str(tmp_path)})
+    source = (
+        r'\begin{problem}{2026}{M}{导入}{1}{电场}求合力。\end{problem}' + '\n'
+        + r'\begin{problem}{2026}{M}{导入}{2}{酸碱中和滴定,电场,物质的量，酸碱中和滴定}判断滴定终点。\end{problem}'
+    )
+    questions = app._tex_workspace_questions(source, '导入.tex', {}, '批量试题录入')
+    assert [q.subject for q in questions] == ['未分类', '酸碱中和滴定，物质的量']
+    for q in questions:
+        assert app.extract_problem_header_fields(q.content)['subject_str'] == q.subject
+        q.content = inject_meta_data(q.content, {'题型': app.infer_question_type(q.content, q.subject)})
+    saved = app._save_tex_workspace_questions(questions, resource_dir=str(tmp_path))
+    assert [entry['status'] for entry in saved] == ['success', 'success']
+    assert [Path(entry['path']).relative_to(chapters).parts[0] for entry in saved] == ['未分类', '酸碱中和滴定']
+    assert not (chapters / '电场').exists()
+    assert sorted((row['原卷题号'], row['知识板块'], row['题型']) for row in question_index.read_rows(csv_path=csv)) == [
+        ('1', '未分类', '计算题'), ('2', '酸碱中和滴定，物质的量', '实验题')]
 
 
 class TexImportUITests(unittest.TestCase):
@@ -197,7 +229,7 @@ class TexImportUITests(unittest.TestCase):
         self.assertFalse(app.exception)
         questions = app.session_state['tex_workspace_documents'][0]['review_questions']
         self.assertEqual([q.number for q in questions], ['8', '9', '10'])
-        self.assertTrue(all(q.subject == '机械振动与机械波' for q in questions))
+        self.assertTrue(all(q.subject == '酸碱中和滴定' for q in questions))
         app.text_input(key='tex_review_0_1_0_points').set_value('手动修改知识点').run()
         app.button(key='tex_workspace_save').click().run()
         self.assertFalse(app.exception)

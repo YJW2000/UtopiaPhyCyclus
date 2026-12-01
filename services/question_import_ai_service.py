@@ -26,9 +26,9 @@ def _request_json(config, instruction, source, timeout=45):
 
 def classify_question(content, subjects, config):
     data = _request_json(config,
-        '你是高中物理教研专家。为这一道题分类，主板块在前，只能从候选板块选择。'
-        '提取具体知识点、物理方法、自由标签，难度0到6。禁止改写题干。'
-        '自由标签不使用“AI原创”；一星题目的物理方法必须为空数组。'
+        '你是高中化学教研专家。为这一道题分类，主板块在前，只能从候选板块选择。'
+        '提取具体知识点、化学方法、自由标签，难度0到6。禁止改写题干。'
+        '自由标签不使用“AI原创”；一星题目的化学方法必须为空数组。'
         '输出 {"subjects":["板块"],"knowledge_points":["知识点"],'
         '"physics_methods":["方法"],"tags":["标签"],"difficulty":3}。'
         '\n候选板块：' + '，'.join(subjects), content)
@@ -36,7 +36,7 @@ def classify_question(content, subjects, config):
         if isinstance(value, str):
             return [v.strip() for v in re.split('[,，;；]', value) if v.strip()]
         return [str(v).strip() for v in value if str(v).strip()] if isinstance(value, list) else []
-    selected = [s for s in tags(data.get('subjects', [])) if s in subjects and s != '未分类']
+    selected = list(dict.fromkeys(s for s in tags(data.get('subjects', [])) if s in subjects and s != '未分类'))
     if not selected:
         raise ValueError('模型没有返回有效知识板块，可重试或手动填写。')
     try:
@@ -62,7 +62,7 @@ def split_question_with_ai(question, expected_count, start_number, config):
     numbered = ''.join(f'{i + 1}\t{line}' for i, line in enumerate(lines))
     count_instruction = f'必须拆为 {expected_count} 道完整题。' if expected_count else '检测所有完整独立题目。'
     data = _request_json(config,
-        '识别高中物理试题的题干起始行。每行前的数字是源码行号。'
+        '识别高中化学试题的题干起始行。每行前的数字是源码行号。'
         '选项、小问、解答、图形代码不另算题目，答案解析留给对应题。'
         + count_instruction + '输出 {"start_lines":[1,20,50]}。第一段从第1行开始，不得遗漏正文。', numbered)
     starts = data.get('start_lines', [])

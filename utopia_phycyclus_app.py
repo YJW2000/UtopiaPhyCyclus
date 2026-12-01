@@ -755,7 +755,7 @@ _LOCAL_AGENT_CONNECTION = {
 }
 
 _DEFAULT_OCR_PROMPT = (
-    "请识别图片中的高中物理题，并严格按照 LaTeX 格式输出。"
+    "请识别图片中的高中化学题，并严格按照 LaTeX 格式输出。"
     "如果图片中有多道独立题目，必须逐题输出独立的文件名分隔符和完整 problem、answer、solutions 环境，"
     r"禁止把多道题合并进同一个 problem 环境。每题内容中禁止出现 \newpage、\clearpage、\pagebreak 等分页命令。"
 )
@@ -832,7 +832,7 @@ def page_ui_settings():
     st.button("打开题库工具箱", key="open_library_tools", on_click=_set_library_tools_open, args=(True,))
 
     with st.expander("图片识别提示词"):
-        st.caption("补充要求会与物理识图规则一同发送给识别模型。")
+        st.caption("补充要求会与化学识图规则一同发送给识别模型。")
         with st.form("ocr_prompt_settings"):
             prompt = st.text_area("识别提示词", value=_read_ocr_prompt(), height=220)
             if st.form_submit_button("保存识别提示词"):
@@ -894,6 +894,10 @@ def format_question_title(filename):
         return f"【{year} {paper_name} 第{num}题】"
     else:
         return basename
+
+def _metadata_field_label(field):
+    return "化学方法" if field == "物理方法" else field
+
 
 def extract_problem_header_fields(tex: str):
     m = re.search(r'\\begin\{problem\}\{(.*?)\}\{(.*?)\}\{(.*?)\}\{(.*?)\}\{(.*?)\}', tex or "", re.DOTALL)
@@ -1630,7 +1634,7 @@ def zoom_image(img):
     """
     components.html(html_code, height=800, scrolling=True)
 
-@st.dialog("乌托邦高中物理题库助手 · UtopiaPhyCyclus", width="large")
+@st.dialog("乌托邦高中化学题库助手 · UtopiaChem", width="large")
 def show_utopiaphycyclus_intro():
     page_system_intro(section_key="intro_dialog_section")
 
@@ -2328,7 +2332,7 @@ def render_static_question_header(q_label: str, content: str, fpath: str, extra_
             <div class="static-meta-item"><span class="static-meta-label">难度星级：</span><span>{diff_text}</span></div>
             <div class="static-meta-item"><span class="static-meta-label">其他标签：</span>{tag_badges}</div>
             <div class="static-meta-item"><span class="static-meta-label">知识点：</span><span>{html.escape(knowledge_points) if knowledge_points else "未填写"}</span></div>
-            <div class="static-meta-item"><span class="static-meta-label">物理方法：</span><span>{html.escape(physics_methods) if physics_methods else "未填写"}</span></div>
+            <div class="static-meta-item"><span class="static-meta-label">化学方法：</span><span>{html.escape(physics_methods) if physics_methods else "未填写"}</span></div>
             <div class="static-meta-item"><span class="static-meta-label">备注：</span><span class="static-meta-remark">{remark_text}</span></div>
         </div>
         """,
@@ -2361,7 +2365,7 @@ def render_delete_question_item(fpath: str, q_label: str = None, content: str = 
             confirm_delete_question_dialog(fpath, q_label, key_hash)
 
 def ocr_image_to_latex(images=None, max_image_size: int = 1600, spinner_text: str = "🤖 AI 正在识别中，请稍候..."):
-    """让本机 Agent 将一张或多张物理题图片转写为 LaTeX。"""
+    """让本机 Agent 将一张或多张化学题图片转写为 LaTeX。"""
     prompt = (
         "你是 OCR 转写助手。你只需要把图片中的内容逐字逐符号转写成 LaTeX 源码。\n"
         "禁止解题、禁止推理、禁止补全缺失步骤、禁止生成答案与解析。\n"
@@ -2436,9 +2440,9 @@ def ocr_solution_images_to_answer_solutions(images=None) -> dict:
         return {"error": "没有提供图片"}
 
     prompt = (
-        "你是高中物理 OCR 转写助手。请把图片中的“答案/解答/解析”逐字逐符号转写为 LaTeX。\n"
+        "你是高中化学 OCR 转写助手。请把图片中的“答案/解答/解析”逐字逐符号转写为 LaTeX。\n"
         "禁止解题、禁止推理、禁止补全缺失步骤、禁止凭空生成内容。\n\n"
-        "忠实保留物理量、矢量、上下标、正负号、有效数字、单位、方向以及原图已有的受力图或电路图；"
+        "忠实保留化学式、离子电荷、反应条件、上下标、有效数字、单位以及原图已有的装置图或曲线；"
         "单位用 \\mathrm{} 排版，清晰的简图用 tikzpicture 转写，禁止输出宏包或完整文档前导。\n\n"
         "严格输出 JSON，且只包含两个字段：answer_tex 与 solutions_tex。\n"
         "answer_tex：必须是完整的 \\begin{answer}...\\end{answer} 环境；如果图片里没有明确答案，则输出空字符串。\n"
@@ -2955,7 +2959,7 @@ def call_ai_for_cloze_question(source_tex: str, cloze_type: str) -> dict:
         return {"error": "来源题目缺少完整的 problem 环境"}
 
     rule = CLOZE_GENERATION_RULES.get(cloze_type, CLOZE_GENERATION_RULES["简单定义基础计算挖空"])
-    prompt = fr"""你是一名高中物理教研专家。请把下面的原题制作成可供学生练习的 LaTeX 挖空题。
+    prompt = fr"""你是一名高中化学教研专家。请把下面的原题制作成可供学生练习的 LaTeX 挖空题。
 
 本次挖空类型：{cloze_type}
 具体要求：{rule}
@@ -3081,7 +3085,7 @@ def render_cloze_source_picker():
         search_cols = st.columns(3)
         for index, column in enumerate(search_cols, start=1):
             with column:
-                field = st.selectbox("检索字段", search_fields, key=f"cloze_source_field_{index}")
+                field = st.selectbox("检索字段", search_fields, format_func=_metadata_field_label, key=f"cloze_source_field_{index}")
                 if field == "题目类型":
                     query = st.selectbox("检索内容", ["", *QUESTION_TYPES], key=f"cloze_source_query_type_{index}")
                 else:
@@ -3182,7 +3186,7 @@ solutions_tex 必须是完整的 \\begin{{solutions}}...\\end{{solutions}} 环�
 
 problem_tex：
 {problem_tex}"""
-        return f"""你是一名资深高中物理教研专家。请为下面的 LaTeX problem 生成对应的答案与解析。
+        return f"""你是一名资深高中化学教研专家。请为下面的 LaTeX problem 生成对应的答案与解析。
 
 要求：
 1) 严格输出 JSON 格式，包含两个字段：answer_tex 与 solutions_tex。不要输出多余解释。
@@ -3532,7 +3536,7 @@ def render_ai_solution_panel(fpath: str, q_label: str, key_prefix: str):
 
 def call_ai_for_polish(intent_text: str) -> str:
     """调用 AI 润色用户的组卷意图"""
-    prompt = f"""你是一个资深的高中物理教研专家。请帮我润色以下组卷意图，使其更加专业、明确、富有条理。
+    prompt = f"""你是一个资深的高中化学教研专家。请帮我润色以下组卷意图，使其更加专业、明确、富有条理。
 润色后的文本将用于指导后续的 AI 抽题算法。
 要求：
 1. 保持原意不变，但语言更精准。
@@ -3919,16 +3923,16 @@ def update_batch_form_from_ocr(info):
         print(f"更新表单信息时出错: {e}")
 
 # ================= 页面：新题录入 =================
-TEX_ENTRY_EXAMPLE = r"""\begin{problem}{2026}{M}{物理模拟卷}{1}{牛顿运动定律}
-质量为 $m$ 的物体受到合力 $F$，求加速度。
+TEX_ENTRY_EXAMPLE = r"""\begin{problem}{2026}{M}{化学模拟卷}{1}{物质的量}
+求 $18\,\mathrm{g}$ 水的物质的量。
 \end{problem}
 
 \begin{answer}
-$a=F/m$
+$1.0\,\mathrm{mol}$
 \end{answer}
 
 \begin{solutions}[解析]
-由牛顿第二定律 $F=ma$ 可得。
+由 $n=m/M$ 可得 $n=18/18\,\mathrm{mol}=1.0\,\mathrm{mol}$。
 \end{solutions}
 """
 
@@ -3985,7 +3989,7 @@ def _tex_merge_ai_draft():
     current = st.session_state.get("tex_workspace_source", "").rstrip()
     defaults = dict(year=st.session_state.get("tex_workspace_year", "2026"),
                     paper_type=st.session_state.get("tex_workspace_type", "G"),
-                    paper=st.session_state.get("tex_workspace_paper", "物理模拟卷"),
+                    paper=st.session_state.get("tex_workspace_paper", "化学模拟卷"),
                     number=str(st.session_state.get("tex_workspace_number", 1)),
                     subject=st.session_state.get("tex_workspace_subject", "未分类"))
     try:
@@ -4010,6 +4014,11 @@ def _tex_merge_ai_draft():
     st.session_state["tex_workspace_source"] = merged
 
 
+def _imported_subjects(value):
+    names = [item.strip() for item in re.split('[，,]', value)]
+    return '，'.join(dict.fromkeys(name for name in names if name in SUBJECTS and name != '未分类')) or '未分类'
+
+
 def _tex_workspace_questions(source, filename, defaults, mode):
     from utils.image_assets import graphics_references, package_question_images, resolve_image
     resource_dir = st.session_state.get('tex_workspace_resource_dir', BASE_DIR)
@@ -4029,14 +4038,16 @@ def _tex_workspace_questions(source, filename, defaults, mode):
     questions = detect_tex_questions(source, filename, defaults)
     if mode == "单题录入" and len(questions) != 1:
         raise ValueError(f"当前文件包含 {len(questions)} 道题，请选择批量或同卷模式。")
-    if mode == "同卷试题录入":
-        for question in questions:
+    for question in questions:
+        source_subject = question.subject
+        question.subject = _imported_subjects(source_subject)
+        if mode == "同卷试题录入":
             question.year = defaults["year"]
             question.paper_type = defaults["paper_type"]
             question.paper = defaults["paper"]
+        if mode == "同卷试题录入" or source_subject != question.subject:
             question.content = replace_problem_header(question.content, question.year, question.paper_type,
                                                       question.paper, question.number, question.subject)
-    for question in questions:
         if question.paper_type not in _editable_paper_type_options():
             raise ValueError(f"第 {question.number} 题的类别 {question.paper_type} 不属于普通题库。")
         if not question.year.isdigit():
@@ -4241,7 +4252,7 @@ def _render_tex_question_review(doc, selected, signature, mode, resource_dir):
             c_subj.multiselect('知识板块（首个为主）', SUBJECTS, **widget('subject'))
             st.selectbox('题型（必选）', QUESTION_TYPES, **widget('question_type'))
             st.text_input('知识点', **widget('points'))
-            st.text_input('物理方法', **widget('methods'))
+            st.text_input('化学方法', **widget('methods'))
             c_tags, c_diff = st.columns([3, 1])
             c_tags.text_input('自由标签', **widget('tags'))
             c_diff.text_input('难度星级', **widget('difficulty'))
@@ -4266,6 +4277,7 @@ def _save_tex_workspace_questions(questions, *, resource_dir=None):
         require_question_type(parse_meta_data(question.content)[0].get("题型"))
     for question in questions:
         try:
+            question.subject = _imported_subjects(question.subject)
             filename = question.filename
             # Use the filename's canonical fields consistently in headers and index.
             year, paper_type, paper, number, subject = filename[:-4].split("-")
@@ -4344,7 +4356,7 @@ def page_tex_entry():
         cols = st.columns([1, 1.2, 2, 1, 2])
         year = cols[0].text_input("年份", value="2026", key="tex_workspace_year")
         paper_type = cols[1].selectbox("试卷类别", _editable_paper_type_options(), key="tex_workspace_type")
-        paper = cols[2].text_input("试卷名称", value="物理模拟卷", key="tex_workspace_paper")
+        paper = cols[2].text_input("试卷名称", value="化学模拟卷", key="tex_workspace_paper")
         number = cols[3].number_input("题号" if mode == "单题录入" else "起始题号", min_value=1, value=1, key="tex_workspace_number")
         subject = cols[4].selectbox("缺省知识板块", SUBJECTS, index=SUBJECTS.index("未分类"), key="tex_workspace_subject")
         end_number = st.text_input('终止题号', placeholder='可选，例如 10；填写后按题号范围校验题数', key='tex_workspace_end_number') if mode != '单题录入' else ''
@@ -5365,10 +5377,11 @@ def page_entry(force_single_mode: bool = False, cloze_mode: bool = False):
                     st.session_state["_ai_override_subjects"] = False
                     st.session_state["_last_inferred_content"] = current_content
                 elif (not st.session_state.get("entry_subject_user_locked", False)) and current_content != last_inferred_content and current_content.strip() != "":
-                    inferred_subjects = []
-                    for s in SUBJECTS:
-                        if len(s) > 1 and s in current_content:
-                            inferred_subjects.append(s)
+                    header = extract_problem_header_fields(current_content) or {}
+                    header_names = re.split('[，,]', header.get('subject_str', ''))
+                    inferred_subjects = [name.strip() for name in header_names if name.strip() in SUBJECTS]
+                    if not inferred_subjects:
+                        inferred_subjects = [s for s in SUBJECTS if s in current_content and s != '未分类']
                     if inferred_subjects:
                         st.session_state["entry_subject_multi"] = inferred_subjects
                     st.session_state["_last_inferred_content"] = current_content
@@ -5473,16 +5486,16 @@ def page_entry(force_single_mode: bool = False, cloze_mode: bool = False):
                 st.markdown('<span class="mc-entry-attribute-row-anchor"></span>', unsafe_allow_html=True)
                 s_knowledge_points = st.text_input(
                     "知识点",
-                    placeholder="例如：牛顿第二定律，动能定理",
+                    placeholder="例如：电子守恒，溶度积",
                     key="entry_knowledge_points",
                     help="多个知识点用中文逗号“，”分隔。",
                 )
             with c_taxonomy2:
                 s_physics_methods = st.text_input(
-                    "物理方法",
-                    placeholder="例如：整体法，隔离法，控制变量法",
+                    "化学方法",
+                    placeholder="例如：守恒法，对照实验法，控制变量法",
                     key="entry_physics_methods",
-                    help="多个物理方法用中文逗号“，”分隔。",
+                    help="多个化学方法用中文逗号“，”分隔。",
                 )
 
             def on_ai_analyze_click():
@@ -6039,13 +6052,13 @@ def page_entry(force_single_mode: bool = False, cloze_mode: bool = False):
             with batch_point_col:
                 st.text_input(
                     "知识点",
-                    placeholder="例如：牛顿第二定律，动能定理",
+                    placeholder="例如：电子守恒，溶度积",
                     key="batch_knowledge_points",
                 )
             with batch_method_col:
                 st.text_input(
-                    "物理方法",
-                    placeholder="例如：整体法，隔离法，控制变量法",
+                    "化学方法",
+                    placeholder="例如：守恒法，对照实验法，控制变量法",
                     key="batch_physics_methods",
                 )
 
@@ -6157,7 +6170,7 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                         st.multiselect("知识板块（首个为主）", SUBJECTS, key=f"batch_label_{idx}_知识板块",
                                        on_change=_update_batch_item, args=(idx, "知识板块"))
                         for field in EDITABLE_LABELS[1:]:
-                            st.text_input(field, key=f"batch_label_{idx}_{field}",
+                            st.text_input(_metadata_field_label(field), key=f"batch_label_{idx}_{field}",
                                           on_change=_update_batch_item, args=(idx, field))
 
                     split_source = it["content"]
@@ -6791,7 +6804,7 @@ def _render_browse_metadata_fields(fpath, key_prefix, fhash, content, prepared_a
     cur_paper = parts[2] if len(parts) >= 5 else ""
     cur_num = parts[3] if len(parts) >= 5 else ""
     cur_subjects = (parts[4] if len(parts) >= 5 else "").split("，")
-    valid_tags = [t for t in cur_subjects if t in SUBJECTS] or [SUBJECTS[0]]
+    valid_tags = [t for t in cur_subjects if t in SUBJECTS] or ["未分类"]
     current_label_meta = prepared_assets.get("meta") or _cached_question_meta(content)
     type_opts = _editable_paper_type_options(paper_type_scope)
     st.text_input("年份", value=str(cur_year), key=f"{key_prefix}_meta_year_{fhash}")
@@ -6815,11 +6828,11 @@ def _render_browse_metadata_fields(fpath, key_prefix, fhash, content, prepared_a
     if one_star:
         st.session_state[f"{key_prefix}_physics_methods_{fhash}"] = ""
     st.text_input(
-        "物理方法",
+        "化学方法",
         value="" if one_star else current_label_meta.get("物理方法", ""),
         key=f"{key_prefix}_physics_methods_{fhash}",
         disabled=one_star,
-        help="一星题目不填写物理方法。" if one_star else "使用中英文逗号分隔。",
+        help="一星题目不填写化学方法。" if one_star else "使用中英文逗号分隔。",
     )
 
 
@@ -8163,10 +8176,10 @@ def _page_browse_body(is_exam_mode=False, is_delete_mode=False, paper_type_scope
                 font-size: 1.06rem !important;
                 line-height: 1.1 !important;
             }
-            /* 知识板块：桌面端分两行，窄窗口继续换行以完整展示 */
+            /* 给化学板块的长名称留出换行空间。 */
             div[data-testid="stHorizontalBlock"]:has(#mc-subject-chip-start) {
                 display: grid !important;
-                grid-template-columns: repeat(11, minmax(0, 1fr)) !important;
+                grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)) !important;
                 align-items: start !important;
                 overflow: visible !important;
                 gap: 6px !important;
@@ -8180,8 +8193,8 @@ def _page_browse_body(is_exam_mode=False, is_delete_mode=False, paper_type_scope
                 display: flex !important;
             }
             div[data-testid="stHorizontalBlock"]:has(#mc-subject-chip-start) div[data-testid="stButton"] > button {
-                min-height: 28px !important;
-                height: 28px !important;
+                min-height: 32px !important;
+                height: auto !important;
                 font-size: 12.2px !important;
                 border-radius: 8px !important;
                 padding: 0 4px !important;
@@ -8264,7 +8277,7 @@ def _page_browse_body(is_exam_mode=False, is_delete_mode=False, paper_type_scope
             if st.session_state["browse_subject"] not in SUBJECTS:
                 st.session_state["browse_subject"] = SUBJECTS[0]
 
-            # 由上方网格样式将 21 个板块排成两行，保持原有选择状态与按钮顺序。
+            # 由上方网格样式将各个板块自动换行，保持原有选择状态与按钮顺序。
             chip_cols = st.columns(len(SUBJECTS), gap="small")
             for idx, subj in enumerate(SUBJECTS):
                 with chip_cols[idx]:
@@ -9113,7 +9126,7 @@ def page_exam_paper_generation():
             st.markdown("##### 2. 组卷意图与附加要求")
             c_intent_lbl, c_intent_btn = st.columns([4, 1], vertical_alignment="bottom")
             with c_intent_lbl:
-                intent_text = st.text_area("请填写您的组卷想法（例如：侧重考查牛顿运动定律与能量守恒，最后一道综合题包含电磁感应，整体难度适中）", key="ai_exam_intent", height=100)
+                intent_text = st.text_area("请填写您的组卷想法（例如：侧重考查氧化还原反应与离子反应，最后一道综合题包含原电池，整体难度适中）", key="ai_exam_intent", height=100)
             with c_intent_btn:
                 def do_polish():
                     txt = st.session_state.get("ai_exam_intent", "").strip()
@@ -9132,7 +9145,7 @@ def page_exam_paper_generation():
             st.markdown("##### 3. 试卷结构约束")
             is_paper = "试卷" in theme
             if is_paper:
-                st.info("💡 当前为“试卷类模板”，系统将按东北黑吉辽蒙物理卷结构（单选7+多选3+实验2+计算3=15题）抽取。")
+                st.info("💡 当前为“试卷类模板”，系统将按预设题量（单选7+多选3+实验2+计算3=15题）抽取。")
                 ai_q_count = 15
             else:
                 ai_q_count = st.session_state.get("exam_q_count_input", 10)
@@ -9251,13 +9264,12 @@ def page_exam_paper_generation():
                                 mq_mid = sample_questions(candidates, 1, q_type="选择题", diff_range=(3.0, 4.0), prefer_multi=True)
                                 mq_hard = sample_questions(candidates, 1, q_type="选择题", diff_range=(4.5, 6.0), prefer_multi=True)
                                 
-                                # 实验 2 题：优先从力学实验、电学实验板块抽取。
+                                # 从所选知识板块按实验题型抽取。
                                 experiment_rows = sample_questions(
                                     candidates,
                                     2,
                                     q_type="实验题",
                                     diff_range=(1.5, 4.5),
-                                    prefer_subjects=("力学试验", "电学实验"),
                                 )
 
                                 # 计算 3 题 (基础1 + 中档1 + 难题1)
@@ -9343,7 +9355,7 @@ def _clean_exam_export_filename(export_filename: str) -> str:
     """统一移除输出名称中的“模板”字样，避免出现在文件名和文档标题中。"""
     cleaned = re.sub(r"模板", "", str(export_filename or ""))
     cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
-    return cleaned or "物理组卷"
+    return cleaned or "化学组卷"
 
 
 def _exam_output_tex_path(export_filename: str, export_dir: str, variant: str = "题目（含答案）") -> str:
@@ -9561,7 +9573,7 @@ def _build_exam_intent_profile(intent_text: str) -> dict:
     stop_words = {
         "本次", "组卷", "试卷", "题目", "考察", "侧重", "希望", "需要", "可以", "必须",
         "不要", "最后", "一道", "最后一道", "最后一题", "比较", "适合", "学生", "高中",
-        "物理", "训练", "练习", "讲义", "模拟", "高考", "范围", "题型", "难度",
+        "化学", "训练", "练习", "讲义", "模拟", "高考", "范围", "题型", "难度",
     }
     chunks = re.split(r"[\s，。；、,.!?！？：:（）()\[\]【】\"'“”‘’]+", text)
     tokens = set(subjects)
@@ -10170,7 +10182,7 @@ def render_typesetting_workspace():
             
     elif theme_name == "试卷类模板":
         # 东北黑吉辽蒙物理卷分为选择题、非选择题两个固定部分。
-        st.markdown("<div style='color: var(--mc-muted); font-size: 0.9em; margin-bottom: 10px;'>💡 提示：系统已按东北黑吉辽蒙高考物理卷自动插入两个题型模块；下方按钮可用于缺失时补充。</div>", unsafe_allow_html=True)
+        st.markdown("<div style='color: var(--mc-muted); font-size: 0.9em; margin-bottom: 10px;'>💡 提示：系统已按当前模板自动插入两个题型模块；下方按钮可用于缺失时补充。</div>", unsafe_allow_html=True)
         
         # 预设的两个大题区
         exam_presets = [
@@ -10715,7 +10727,7 @@ def page_tools():
         st.markdown("""
         <div class="tool-card">
             <div class="tool-title">🔎 8. 搜索模式说明</div>
-            <div class="tool-desc">精确查找按关键词和指定字段筛选。模糊查找支持部分词语、近似词和常见物理关联词。</div>
+            <div class="tool-desc">精确查找按关键词和指定字段筛选。模糊查找支持部分词语、近似词和常见化学关联词。</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -11093,7 +11105,7 @@ def page_tag_edit():
         # 我们改用普通的容器，最后加一个搜索按钮
         c1a, c1b = st.columns([1, 2])
         with c1a: 
-            t1 = st.selectbox("一级类型", search_opts, index=0, key="te_s_t1", label_visibility="collapsed")
+            t1 = st.selectbox("一级类型", search_opts, format_func=_metadata_field_label, index=0, key="te_s_t1", label_visibility="collapsed")
         with c1b: 
             if t1 == "题目类型":
                 q1 = st.selectbox("一级检索", QUESTION_TYPES, key="te_s_q1_sel", label_visibility="collapsed")
@@ -11103,7 +11115,7 @@ def page_tag_edit():
         # Level 2
         c2a, c2b = st.columns([1, 2])
         with c2a: 
-            t2 = st.selectbox("二级类型", search_opts, index=0, key="te_s_t2", label_visibility="collapsed")
+            t2 = st.selectbox("二级类型", search_opts, format_func=_metadata_field_label, index=0, key="te_s_t2", label_visibility="collapsed")
         with c2b: 
             if t2 == "题目类型":
                 q2 = st.selectbox("二级检索", QUESTION_TYPES, key="te_s_q2_sel", label_visibility="collapsed")
@@ -11113,7 +11125,7 @@ def page_tag_edit():
         # Level 3
         c3a, c3b = st.columns([1, 2])
         with c3a: 
-            t3 = st.selectbox("三级类型", search_opts, index=0, key="te_s_t3", label_visibility="collapsed")
+            t3 = st.selectbox("三级类型", search_opts, format_func=_metadata_field_label, index=0, key="te_s_t3", label_visibility="collapsed")
         with c3b: 
             if t3 == "题目类型":
                 q3 = st.selectbox("三级检索", QUESTION_TYPES, key="te_s_q3_sel", label_visibility="collapsed")
@@ -11298,10 +11310,10 @@ def page_tag_edit():
                 current_subjects = current_meta.get("subject", "").split("，")
                 valid_current_subjects = [s for s in current_subjects if s in SUBJECTS]
                 if not valid_current_subjects:
-                    valid_current_subjects = [SUBJECTS[0]] if SUBJECTS else []
+                    valid_current_subjects = ["未分类"]
                 
                 new_subjects = st.multiselect("知识板块 (首个为主)", options=SUBJECTS, default=valid_current_subjects)
-                new_subject_str = "，".join(new_subjects) if new_subjects else (SUBJECTS[0] if SUBJECTS else "")
+                new_subject_str = "，".join(new_subjects) if new_subjects else "未分类"
                 new_question_type = st.selectbox("题型（必选）", QUESTION_TYPES,
                                                 index=QUESTION_TYPES.index(infer_question_type(content, current_meta.get("subject", ""))))
                 
@@ -11674,7 +11686,7 @@ def render_question_header(q_label, content, fpath, extra_html_label="", compact
             st.markdown(f"<div class='mc-compact-meta-row'><span class='meta-title'>知识点：</span><span class='badge-tag'>{html.escape(point_text)}</span></div>", unsafe_allow_html=True)
         with compact_methods:
             method_text = physics_methods or "未填写"
-            st.markdown(f"<div class='mc-compact-meta-row'><span class='meta-title'>物理方法：</span><span class='badge-tag'>{html.escape(method_text)}</span></div>", unsafe_allow_html=True)
+            st.markdown(f"<div class='mc-compact-meta-row'><span class='meta-title'>化学方法：</span><span class='badge-tag'>{html.escape(method_text)}</span></div>", unsafe_allow_html=True)
         with compact_remark:
             remark_text = remark or "无备注"
             st.markdown(f"<div class='mc-compact-meta-row'><span class='meta-title'>备注：</span><span class='badge-rem'>{html.escape(remark_text)}</span></div>", unsafe_allow_html=True)
@@ -12362,12 +12374,12 @@ def page_manual():
 
     所有题目的 `.tex` 文件必须严格按照以下 **“五段式”** 结构命名，各部分之间使用英文连字符 `-` 连接，格式为：
     `<font color="red">**年份-试卷类别-试卷名称-题号-知识板块.tex**</font>`
-    *示例：`2024-G-新高考I卷-12-牛顿运动定律，功与能量.tex`*
+    *示例：`2024-G-新高考I卷-12-酸碱中和滴定，物质的量.tex`*
     - **年份**：四位纯数字（如 `2024`）；
     - **试卷类别**：必须是系统预设的缩写代码，仅限 `G`(高考题)、`M`(模拟题)、`W`(外国题)、`XK`(学考题)、`XS`(线上联考)；
     - **试卷名称**：明确试卷全称，如 `新课标I卷`、`浙江学考` 等，尽量避免包含特殊符号；
     - **题号**：纯数字（如 `12`）；
-    - **知识板块**：如涉及多个板块，必须用**中文全角逗号 `，`** 分隔，且将**最核心的主板块放在最前**（如 `牛顿运动定律，功与能量`）。
+    - **知识板块**：如涉及多个板块，必须用**中文全角逗号 `，`** 分隔，且将**最核心的主板块放在最前**（如 `酸碱中和滴定，物质的量`）。
 
     **📝 二、 LaTeX 源码书写格式**
 
@@ -12437,10 +12449,10 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
     st.subheader("常用功能教程")
     with st.expander("图片识别 · 录一张截图或同一套卷"):
         st.markdown("""
-**示例**　把一张包含电路图与四个选项的试题截图存入「电路」板块。
+**示例**　把一张包含原电池装置图与四个选项的试题截图存入「原电池」板块。
 
 1. 打开「图片识别」，选择「单题录入」。用 Ctrl+V 粘贴截图，或用「上传图片或 PDF」选择文件，确认图片已出现在页面上。
-2. 点「识别所有图片」。逐一核对题干、选项、图上的数值和单位，尤其是上下标、正负号与电表示数。
+2. 点「识别所有图片」。逐一核对题干、选项、图上的数值和单位，尤其是上下标、正负号与图中标注。
 3. 填写试卷年份、类别、名称、题号与知识板块，确认题型并检查预览。用「保存题目」入库。出现查重提示时，先打开提示中的相似题再决定是否保留当前题。
 4. 多张截图来自同一套卷时，可切换「同卷试题录入」，先对齐卷名和题号，再核对每道拆分后的题目，最后点「同卷提取并保存」。在「本次录入的题目」查看保存结果。
 """)
@@ -12467,21 +12479,21 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
 
     with st.expander("全局浏览与题目查找 · 定位、改题与加标签"):
         st.markdown("""
-**示例**　找碰撞题，补上「动量守恒」和「易错」标签。
+**示例**　找滴定题，补上「滴定终点」和「易错」标签。
 
 1. 「全局浏览」顶部可切换三种方式。「按知识板块浏览」适合找专题，「按试卷浏览」适合在同一套题里找原题，「按录入顺序浏览」适合检查刚入库的题目。
-2. 记得年份、试卷类别或板块时，用「题目查找 → 精确查找」组合筛选。只记得题意时，用「模糊查找」，输入「碰撞 动量守恒」，点「开始查找」。
+2. 记得年份、试卷类别或板块时，用「题目查找 → 精确查找」组合筛选。只记得题意时，用「模糊查找」，输入「酸碱滴定 滴定终点」，点「开始查找」。
 3. 打开题目卡片，进入编辑或标签面板。补上标签后保存。如果修改了年份、试卷名、题号或主知识板块，文件可能改名或移动，索引会随保存更新。
 4. 用保存后的新条件重新查找，确认题目预览、答案和标签一致。
 """)
 
     with st.expander("组卷排版 · 选题、调整顺序并导出"):
         st.markdown("""
-**示例**　选三道电路小题，导出学生练习和教师解析。
+**示例**　选三道原电池小题，导出学生练习和教师解析。
 
 1. 打开「组卷排版 → 试卷排版工作台」，选组卷主题，填写本次题量。找到目标题，逐道点「加入组卷」，核对选题篮里的题数。
 2. 在选题篮中点「选题完成，进入排版工作台」，排列题目顺序。讲义需要分章分节时，再插入相应标题。
-3. 填写「输出文件名」，例如「电路测量练习」，点「确认生成试卷」。检查导出目录中的题目、答案、题目（含答案）三个版本和所需插图。
+3. 填写「输出文件名」，例如「物质的量练习」，点「确认生成试卷」。检查导出目录中的题目、答案、题目（含答案）三个版本和所需插图。
 4. 查看成品 PDF 的换页、图示与题号。如果只生成了 TeX，查看编译提示并确认 XeLaTeX 可用。以往的导出可在「历史组卷浏览」查找。
 """)
 
@@ -12494,7 +12506,7 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
         st.markdown("""
 **目录结构**　题目按「知识板块 / 年份」存放在 chapters 中，每题对应一个 .tex 文件。题目引用的插图随题保存在对应的「相关图」目录。
 
-**文件名**　使用「年份-试卷类别-试卷名称-题号-知识板块.tex」，例如「2024-G-全国I卷-12-电磁感应，电路.tex」。多个板块用中文逗号分隔，第一个决定归档目录。
+**文件名**　使用「年份-试卷类别-试卷名称-题号-知识板块.tex」，例如「2024-G-全国I卷-12-原电池，氧化还原反应.tex」。多个板块用中文逗号分隔，第一个决定归档目录。
 
 **题目内容**　每题使用一个 problem 环境，五个参数与文件名对应。选择题用 choices 和 choice。答案与解析分别保存在 answer 和 solutions 环境。具体结构和命令示例见本页「规范指南」或「TeX 录入」里的示例文件。
 
@@ -12510,7 +12522,7 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
 
 物理版由 YJW2000 维护，基于 JinLingxi（槿灵兮）开发的 MathCyclus 改造。项目代码采用 MIT，包含 PyMuPDF/MuPDF 的完整发行版遵循其 AGPL-3.0 许可要求。完整许可、依赖源码入口与构建脚本见项目仓库。
 
-[物理版 GitHub 仓库](https://github.com/YJW2000/UtopiaPhyCyclus) · [原 MathCyclus 数学题库助手](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant) · [原作者创作感想](https://www.zhihu.com/question/2052717294719956381/answer/2053305696041677288)
+[化学版 GitHub 仓库](https://github.com/YJW2000/UtopiaChem) · [原 MathCyclus 数学题库助手](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant) · [原作者创作感想](https://www.zhihu.com/question/2052717294719956381/answer/2053305696041677288)
 """)
 
         user_group_img_path = os.path.join(BASE_DIR, "fig", "用户群.png")
@@ -12805,19 +12817,19 @@ def render_advanced_search_inline(compact=False, search_result_count=None):
 
     if compact:
         st.markdown('<div id="adv-search-compact-inputs-anchor"></div>', unsafe_allow_html=True)
-        t1 = st.selectbox("一级类型", search_opts, index=0, key="adv_t1")
+        t1 = st.selectbox("一级类型", search_opts, format_func=_metadata_field_label, index=0, key="adv_t1")
         if t1 == "题目类型":
             q1 = st.selectbox("一级关键词", QUESTION_TYPES, key="adv_q1_sel", on_change=on_adv_search)
         else:
             q1 = st.text_input("一级关键词", placeholder="输入一级关键词...", key="adv_q1", on_change=on_adv_search)
 
-        t2 = st.selectbox("二级类型", search_opts, index=0, key="adv_t2")
+        t2 = st.selectbox("二级类型", search_opts, format_func=_metadata_field_label, index=0, key="adv_t2")
         if t2 == "题目类型":
             q2 = st.selectbox("二级关键词", QUESTION_TYPES, key="adv_q2_sel", on_change=on_adv_search)
         else:
             q2 = st.text_input("二级关键词", placeholder="输入二级关键词...", key="adv_q2", on_change=on_adv_search)
 
-        t3 = st.selectbox("三级类型", search_opts, index=0, key="adv_t3")
+        t3 = st.selectbox("三级类型", search_opts, format_func=_metadata_field_label, index=0, key="adv_t3")
         if t3 == "题目类型":
             q3 = st.selectbox("三级关键词", QUESTION_TYPES, key="adv_q3_sel", on_change=on_adv_search)
         else:
@@ -12949,6 +12961,7 @@ def render_advanced_search_inline(compact=False, search_result_count=None):
             t_val = st.selectbox(
                 f"{['一', '二', '三'][level - 1]}级类型",
                 search_opts,
+                format_func=_metadata_field_label,
                 index=0,
                 key=tkey,
                 label_visibility="collapsed",
@@ -13128,7 +13141,7 @@ def _fuzzy_search_results_cached(csv_token, query):
 
 def page_fuzzy_search():
     st.header("🔍 模糊查找")
-    st.caption("同时查找题目正文、标签、知识点、物理方法、答案解析及来源信息，支持部分词、近似词与常见物理关联词。多个关键词可用空格分隔。")
+    st.caption("同时查找题目正文、标签、知识点、化学方法、答案解析及来源信息，支持部分词、近似词与常见化学关联词。多个关键词可用空格分隔。")
 
     def reset_page():
         st.session_state["fuzzy_results_page"] = 1
@@ -13142,13 +13155,13 @@ def page_fuzzy_search():
         st.session_state["fuzzy_query"] = st.session_state.get("fuzzy_query_saved", "")
     query_column, button_column = st.columns([5, 1], gap="small")
     with query_column:
-        st.text_input("模糊关键词", placeholder="例如：碰撞 动量守恒、牛二、传送带 能量转化", key="fuzzy_query", on_change=submit_query)
+        st.text_input("模糊关键词", placeholder="例如：滴定终点、氧化还原、原电池 电极反应", key="fuzzy_query", on_change=submit_query)
     with button_column:
         st.markdown("<div style='height:28px'></div>", unsafe_allow_html=True)
         st.button("开始查找", key="fuzzy_search_submit", type="primary", use_container_width=True, on_click=submit_query)
     query = st.session_state.get("fuzzy_query_saved", "")
     if not query:
-        st.info("输入相关词后按回车或点击「开始查找」。例如「牛二」可关联「牛顿第二定律」。")
+        st.info("输入相关词后按回车或点击「开始查找」。例如「中和滴定」可关联「酸碱中和滴定」。")
         return
 
     sort_label_column, sort_options_column = st.columns([0.65, 8], gap="small", vertical_alignment="center")
@@ -13168,7 +13181,7 @@ def page_fuzzy_search():
         return
     st.subheader(f"查找结果 · {len(results)} 题")
     if not results:
-        st.info("没有找到相关题目，可缩短关键词或换用相关的物理术语。")
+        st.info("没有找到相关题目，可缩短关键词或换用相关的化学术语。")
         return
     size_column, page_column = st.columns(2)
     with size_column:
@@ -13516,7 +13529,7 @@ _MC_BOOT_MARKUP = """
       </div>
       <div class="mc-boot-dust"></div>
     </div>
-    <div class="mc-boot-title">乌托邦高中物理题库</div>
+    <div class="mc-boot-title">乌托邦高中化学题库</div>
     <div class="mc-boot-sub">西西弗斯推石 · 力与功的永恒循环</div>
     <div class="mc-boot-bar"><div class="mc-boot-fill"></div></div>
     <div class="mc-boot-hint">正在装配题库引擎<span class="mc-boot-dots"></span></div>
@@ -13550,7 +13563,7 @@ def main():
         except Exception:
             page_icon = None
     st.set_page_config(
-        page_title="乌托邦高中物理题库助手",
+        page_title="乌托邦高中化学题库助手",
         page_icon=page_icon,
         layout="wide",
         initial_sidebar_state="expanded",
@@ -13733,8 +13746,8 @@ def main():
             <div class="mc-sidebar-brand-box" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 0.5rem 0 1rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(214, 202, 185, 0.65); text-align: center;">
                 {avatar_html}
                 <div class="mc-brand-line1">乌托邦</div>
-                <div class="mc-brand-line2">高中物理题库</div>
-                <div class="mc-brand-line3">物理命题与</div>
+                <div class="mc-brand-line2">高中化学题库</div>
+                <div class="mc-brand-line3">化学命题与</div>
                 <div class="mc-brand-line4">教研工作台</div>
             </div>
         """, unsafe_allow_html=True)

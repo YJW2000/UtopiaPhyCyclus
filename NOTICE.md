@@ -1,5 +1,7 @@
 # 原作署名与改造说明
 
+UtopiaChem（乌托邦高中化学题库助手）由 YJW2000 从 UtopiaPhyCyclus 的 e7825cc 版本衍生，沿用原项目及其上游的署名和许可。
+
 UtopiaPhyCyclus（乌托邦高中物理题库助手）基于以下项目改造：
 
 - 原项目：MathCyclus — Lingxi Question Bank Assistant

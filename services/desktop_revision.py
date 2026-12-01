@@ -197,7 +197,7 @@ def chat_revision(source, prompt, scope, selections, messages, images, *, pdf=No
         最近对话=[{'角色': message['role'], '内容': message['text']} for message in messages[-12:]],
     )
     task = (
-        '你正在协助高中物理教师审阅 LaTeX。按指令用简体中文回复。'
+        '你正在协助高中化学教师审阅 LaTeX。按指令用简体中文回复。'
         '用户提问、要求分析或没有明确提出修改时，只回答，edits 为空。'
         '只有用户明确要求改稿时才提交 edits。每项 edit 的 selection 是对应可编辑片段的编号，'
         'before 必须是其中逐字复制且只出现一次的非空原文，after 是替换后的 LaTeX。'

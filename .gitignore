@@ -12,6 +12,7 @@
 # TikZ 绘图的临时图片和 PDF 缓存 (会占用大量空间，不需要上传)
 .tikz_cache/
 *.pdf
+!desktop/sample/物质的量计算.pdf
 
 
 # Python 缓存文件

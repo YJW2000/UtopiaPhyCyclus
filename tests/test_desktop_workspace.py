@@ -355,7 +355,7 @@ def test_image_draft_persists_and_recognizes_editable_source(workspace, monkeypa
     def agent(prompt, schema, images, *, timeout):
         calls.append(images)
         assert len(images) == 1 and images[0].startswith(b'\x89PNG\r\n\x1a\n')
-        assert 'physics-image-to-latex' in prompt and '磁场向里用 \\times、向外用 \\bullet' in prompt
+        assert 'physics-image-to-latex' in prompt and '保留化学式的下标、离子电荷' in prompt
         assert len(prompt) < 1500
         assert timeout == budget and selected_provider() == provider and selected_model() == model
         with Image.open(BytesIO(images[0])) as submitted:
@@ -479,10 +479,10 @@ def test_rpc_adds_only_to_connected_bank(tmp_path):
         try:
             assert Path(call('system.ping')['library']) == bank
             assert call('library.summary')['total'] == 0
-            header = r'\begin{problem}{2024}{M}{原卷}{3}{磁场运动}'
-            source = header + '\n' + r'一物体满足 $F=ma$，求加速度。\end{problem}'
+            header = r'\begin{problem}{2024}{M}{原卷}{3}{离子反应，物质的量}'
+            source = header + '\n' + r'滴定管中盛有标准溶液，怎样判断滴定终点？\end{problem}'
             document = call('workspace.create', {'title': '隔离题库样题', 'source': source})
-            queued = call('workspace.export', {'id': document['id'], 'chapter': '牛顿运动定律',
+            queued = call('workspace.export', {'id': document['id'], 'chapter': '酸碱中和滴定',
                                                'title': '测试卷', 'year': '2026', 'tags': ['桌面测试']})
             result = wait_task(lambda params: call('task.get', params), queued)
             assert result['status'] == 'succeeded', result
@@ -491,7 +491,10 @@ def test_rpc_adds_only_to_connected_bank(tmp_path):
             path = Path(saved['path'])
             written = path.read_text(encoding='utf-8')
             assert path.is_relative_to(bank / 'chapters') and '桌面测试' in written
-            assert r'\begin{problem}{2026}{M}{测试卷}{3}{牛顿运动定律}' in written
+            assert r'\begin{problem}{2026}{M}{测试卷}{3}{酸碱中和滴定，物质的量}' in written
+            assert path.parent.parent.name == '酸碱中和滴定'
+            [row] = call('library.search', {'groupModules': True, 'module': '酸碱中和滴定', 'query': '物质的量'})['rows']
+            assert row['subject'] == '酸碱中和滴定，物质的量' and row['type'] == '实验题'
             assert call('library.summary')['total'] == 1
             assert call('workspace.resume')['source'] == source
             original = Path(document['sourcePath'])

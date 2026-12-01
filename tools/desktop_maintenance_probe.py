@@ -19,14 +19,14 @@ import websockets
 from desktop_speed_probe import Page, ROOT, target
 
 
-SAMPLE = ROOT / 'desktop/sample/力与运动.tex'
+SAMPLE = ROOT / 'desktop/sample/物质的量计算.tex'
 
 
 def add_question(chapters, number):
-    relative = Path('牛顿运动定律') / '2026' / f'2026-M-生命周期验证-{number}-牛顿运动定律.tex'
+    relative = Path('物质的量') / '2026' / f'2026-M-生命周期验证-{number}-物质的量.tex'
     path = chapters / relative
     path.parent.mkdir(parents=True, exist_ok=True)
-    source = SAMPLE.read_text(encoding='utf-8').replace('}{力与运动}{1}', f'}}{{生命周期验证}}{{{number}}}')
+    source = SAMPLE.read_text(encoding='utf-8').replace('}{物质的量计算}{1}', f'}}{{生命周期验证}}{{{number}}}')
     path.write_text(source, encoding='utf-8')
     return relative.as_posix()
 

@@ -11,7 +11,7 @@ from utils.core_config import SUBJECTS
 
 def test_browse_groups_and_filters_by_primary_module(tmp_path):
     csv = str(tmp_path / 'utils' / '题库索引表.csv')
-    subjects = ['运动的描述，电场', '运动的描述,功与能量', '电场', '', '自定义板块']
+    subjects = ['酸碱中和滴定，离子反应', '酸碱中和滴定,物质的量', '离子反应', '', '自定义板块']
     question_index.replace_rows([
         {
             '题目ID': str(index),
@@ -19,7 +19,7 @@ def test_browse_groups_and_filters_by_primary_module(tmp_path):
             '相对文件路径': f'{index}.tex',
             '知识板块': subject,
             '年份': '2025' if index == 1 else '2026',
-            '题干': '速度变化' if index <= 2 else '其他题干',
+            '题干': '浓度变化' if index <= 2 else '其他题干',
         }
         for index, subject in enumerate(subjects, start=1)
     ], csv_path=csv)
@@ -27,23 +27,23 @@ def test_browse_groups_and_filters_by_primary_module(tmp_path):
     summary = library['library.summary']({})
     assert [module['name'] for module in summary['modules']] == [*SUBJECTS, '自定义板块']
     assert {module['name']: module['count'] for module in summary['modules'] if module['count']} == {
-        '运动的描述': 2, '电场': 1, '未分类': 1, '自定义板块': 1,
+        '酸碱中和滴定': 2, '离子反应': 1, '未分类': 1, '自定义板块': 1,
     }
 
     search = library['library.search']
-    browse = {'groupModules': True, 'module': '运动的描述', 'query': '速度变化', 'pageSize': 1}
+    browse = {'groupModules': True, 'module': '酸碱中和滴定', 'query': '浓度变化', 'pageSize': 1}
     first = search(browse)
     assert first['total'] == first['pages'] == 2
-    assert [(row['id'], row['module']) for row in first['rows']] == [('2', '运动的描述')]
+    assert [(row['id'], row['module']) for row in first['rows']] == [('2', '酸碱中和滴定')]
     assert [row['id'] for row in search({**browse, 'page': 2})['rows']] == ['1']
     assert [row['id'] for row in search({**browse, 'year': '2025'})['rows']] == ['1']
     assert [row['id'] for row in search({'groupModules': True, 'module': '未分类'})['rows']] == ['4']
-    assert [row['id'] for row in search({'groupModules': True, 'module': '电场'})['rows']] == ['3']
+    assert [row['id'] for row in search({'groupModules': True, 'module': '离子反应'})['rows']] == ['3']
 
-    [precise] = search({'subject': '运动的描述，电场'})['rows']
+    [precise] = search({'subject': '酸碱中和滴定，离子反应'})['rows']
     assert precise['id'] == '1'
     assert 'module' not in precise
-    assert search({'subject': '运动的描述'})['total'] == 0
+    assert search({'subject': '酸碱中和滴定'})['total'] == 0
 
 
 def test_browse_by_paper_uses_year_type_and_original_question_number(tmp_path):

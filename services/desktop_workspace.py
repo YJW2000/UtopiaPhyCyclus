@@ -1161,10 +1161,11 @@ class DesktopWorkspace:
             document = self._read(params.get('id'))
         source = _source(params, document['source'])
         chapter = params.get('chapter')
-        if not isinstance(chapter, str) or chapter not in self.chapters({}):
+        if chapter is not None and (not isinstance(chapter, str) or chapter not in self.chapters({})):
             raise ValueError('请选择题库中的知识板块。')
         defaults = self._defaults(document)
-        defaults.update(subject=chapter)
+        if chapter:
+            defaults.update(subject=chapter)
         for original_key, target in (('title', 'paper'), ('year', 'year'), ('paperType', 'paper_type'), ('number', 'number')):
             if original_key in params:
                 defaults[target] = _title(str(params[original_key]))
@@ -1190,7 +1191,13 @@ class DesktopWorkspace:
             raise RuntimeError('题库目录与当前连接不一致，已取消写入。')
         prepared = []
         for question in questions:
-            question.subject = chapter
+            names = [s.strip() for s in re.split('[，,]', question.subject)]
+            if chapter is not None:
+                names[0] = chapter
+            known = [name for name in names if name in SUBJECTS and name != '未分类']
+            if chapter and chapter not in SUBJECTS:  # Existing user-defined chapter.
+                known.insert(0, chapter)
+            question.subject = '，'.join(dict.fromkeys(known)) if known and chapter != '未分类' else '未分类'
             if 'title' in params:
                 question.paper = _title(params['title'])
             if 'year' in params:
@@ -1199,7 +1206,7 @@ class DesktopWorkspace:
                 question.paper_type = _title(params['paperType'])
             filename = question.filename
             year, paper_type, paper, number, subject = filename[:-4].split('-')
-            root = chapters / chapter / year
+            root = chapters / question.subject.split('，', 1)[0] / year
             path = (root / filename).resolve()
             if not path.is_relative_to(chapters):
                 raise ValueError('题目文件路径超出当前题库。')
