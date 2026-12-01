@@ -12,6 +12,7 @@ from services.file_service import atomic_write_bytes, backup_existing_file
 from services.tex_import_service import _mask_comments, decode_tex, repair_problem_headers, replace_parsed_problem_header
 from utils import question_index as index
 from utils.core_config import PAPER_TYPES
+from utils.subject_catalog import normalize_subjects
 from utils.image_assets import _uncomment, graphics_references, resolve_image
 from utils.index_rebuild import row_from_tex
 from utils.latex_ops import generate_filename, parse_meta_data
@@ -98,7 +99,7 @@ def _updated_fields(fields, previous):
             values = [item.strip() for item in re.split(r'[,，]', value) if item.strip()]
             if not values or any(item.endswith('.') or PureWindowsPath(item).is_reserved() for item in values):
                 raise ValueError('请选择有效的知识板块。')
-            value = '，'.join(dict.fromkeys(values))
+            value = normalize_subjects(value, strict=True)
         updated[field] = value.replace('-', '－')
     return updated
 
@@ -222,6 +223,7 @@ def _write_new_file(path, payload):
 
 
 def save_file_info(library: Path, path: str, fields: dict, expected_hash: str) -> dict:
+    from services.question_type_service import normalize_legacy_type
     library, chapters, old_path = _question_path(library, path)
     relative = old_path.relative_to(chapters).as_posix()
     with index.connection(_index_path(library), bootstrap_from_tex=False) as conn:
@@ -257,6 +259,7 @@ def save_file_info(library: Path, path: str, fields: dict, expected_hash: str) -
             if new_path.exists() or existing:
                 raise FileExistsError('目标题目文件或索引已存在，请调整文件信息。')
             source = rebase_question_assets(source, library, old_path.parent, new_path.parent)
+        source = normalize_legacy_type(source)
         payload = _encode_source(source, previous_bytes)
 
         def recheck_source():

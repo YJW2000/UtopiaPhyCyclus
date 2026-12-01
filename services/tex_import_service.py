@@ -6,6 +6,8 @@ from codecs import BOM_UTF8, BOM_UTF16_BE, BOM_UTF16_LE, BOM_UTF32_BE, BOM_UTF32
 from dataclasses import dataclass
 from pathlib import Path
 
+from utils.subject_catalog import normalize_subjects
+
 
 @dataclass
 class TexQuestion:
@@ -109,6 +111,17 @@ def replace_parsed_problem_header(source: str, fields) -> str:
     return source[:marker.end()] + replacement + source[end:]
 
 
+def format_exam_zh_question(source: str) -> str:
+    """Use the exam-zh question environment and its continuous numbering."""
+    masked = _mask_comments(source)
+    for match in reversed(list(re.finditer(r'\\(?:begin|end)\{problem\}', masked))):
+        end = match.end()
+        if match.group() == r'\begin{problem}':
+            _, end = _header(masked, end)
+        source = source[:match.start()] + match.group().replace('problem', 'question') + source[end:]
+    return re.sub(r'(\\begin\{choices\})\s*\[[0-9]+\]', r'\1', source)
+
+
 def numbered_question_boundaries(text: str) -> list[tuple[int, str]]:
     """Find top-level numbered headings, never option/subquestion environments."""
     pattern = re.compile(
@@ -138,9 +151,9 @@ def numbered_question_boundaries(text: str) -> list[tuple[int, str]]:
     return candidates
 
 
-def detect_tex_questions(text: str, filename: str, defaults: dict[str, str]) -> list[TexQuestion]:
+def detect_tex_questions(text: str, filename: str, defaults: dict[str, str], *, allowed_subjects=None) -> list[TexQuestion]:
     """Shared batch/paper detector: explicit environments, then numbered stems."""
-    parsed = parse_tex_questions(text, filename, defaults)
+    parsed = parse_tex_questions(text, filename, defaults, allowed_subjects=allowed_subjects)
     result = []
     for question in parsed:
         match = re.search(r'\\begin\{problem\}', question.content)
@@ -166,7 +179,7 @@ def detect_tex_questions(text: str, filename: str, defaults: dict[str, str]) -> 
     return result
 
 
-def parse_tex_questions(text: str, filename: str, defaults: dict[str, str]) -> list[TexQuestion]:
+def parse_tex_questions(text: str, filename: str, defaults: dict[str, str], *, allowed_subjects=None) -> list[TexQuestion]:
     """Split explicit problem blocks; one unstructured upload is one question.
 
     Supports standalone documents and ---filename.tex--- bank exports. Answers
@@ -179,7 +192,7 @@ def parse_tex_questions(text: str, filename: str, defaults: dict[str, str]) -> l
         result = []
         for i, match in enumerate(delimiters):
             end = delimiters[i + 1].start() if i + 1 < len(delimiters) else len(text)
-            result.extend(parse_tex_questions(text[match.end():end], match[1], defaults))
+            result.extend(parse_tex_questions(text[match.end():end], match[1], defaults, allowed_subjects=allowed_subjects))
         return result
     masked = _mask_comments(text)
     doc = re.search(r'\\begin\{document\}', masked)
@@ -245,6 +258,8 @@ def parse_tex_questions(text: str, filename: str, defaults: dict[str, str]) -> l
                 values[key] = fallback.get(key, '') or ('未分类' if key == 'subject' else '1' if key == 'number' else '待填写')
             if re.search(r'[<>:"/\\|*\x00-\x1f]', values[key]) or values[key] in ('.', '..'):
                 raise ValueError(f'题目参数 {key} 含有不适合题库路径的字符，请先修改。')
+        if allowed_subjects is not None:
+            values['subject'] = normalize_subjects(values['subject'], allowed_subjects)
         header = '\\begin{problem}' + ''.join('{' + values[k] + '}' for k in ('year', 'paper_type', 'paper', 'number', 'subject'))
         content = body.replace('__HEADER__', header, 1) if begin else header + '\n' + body + '\n\\end{problem}'
         # Uploaded IDs and usage counts belong to another bank; allocate on save.

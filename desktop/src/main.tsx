@@ -17,7 +17,7 @@ createRoot(document.getElementById('root')!).render(
     <div className="window-titlebar" aria-hidden="true">
       <div className="window-drag-area">
         <img src={logo} alt="" draggable={false} />
-        <span>乌托邦高中物理题库助手</span>
+        <span>乌托邦高中数学题库助手</span>
       </div>
     </div>
     <App />

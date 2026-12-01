@@ -3,7 +3,7 @@ import unittest
 from services.batch_assessment import score_evidence
 
 
-SUBJECTS = ["电场", "磁场运动", "牛顿运动定律", "功与能量", "未分类"]
+SUBJECTS = ["电场", "磁场运动", "函数", "功与能量", "未分类"]
 
 
 def point(name, subject="电场"):
@@ -63,10 +63,10 @@ class BatchAssessmentTests(unittest.TestCase):
                 self.assertEqual(score(part("1", route(steps=chain)))["parts"][0]["S"], expected)
 
     def test_aliases_do_not_inflate_knowledge_counts(self):
-        points = [point("牛二", "牛顿运动定律"), point("牛顿第二定律", "牛顿运动定律"),
-                  point("牛顿第二运动定律", "牛顿运动定律"), point("牛顿 第二定律", "牛顿运动定律")]
-        result = score(part("1", route(core_subject="牛顿运动定律", points=points)))
-        self.assertEqual(result["knowledge_points"], "牛顿第二定律")
+        points = [point("韦达公式", "函数"), point("韦达定理", "函数"),
+                  point("根与系数的关系", "函数"), point("韦达 定理", "函数")]
+        result = score(part("1", route(core_subject="函数", points=points)))
+        self.assertEqual(result["knowledge_points"], "韦达定理")
         self.assertEqual(result["parts"][0]["K"], 0)
         for count in range(1, 7):
             with self.subTest(count=count):

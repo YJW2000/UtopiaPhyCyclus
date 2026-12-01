@@ -14,8 +14,8 @@ class FuzzySearchTests(unittest.TestCase):
             for name in ("matching", "other"):
                 Path(folder, name + ".tex").write_text("test", encoding="utf-8")
             question_index.replace_rows([
-                {"题目ID": "1", "文件名称": "matching", "相对文件路径": "matching.tex", "题干": "速度变化"},
-                {"题目ID": "2", "文件名称": "other", "相对文件路径": "other.tex", "解析": "速度变化"},
+                {"题目ID": "1", "文件名称": "matching", "相对文件路径": "matching.tex", "题干": "单调区间"},
+                {"题目ID": "2", "文件名称": "other", "相对文件路径": "other.tex", "解析": "单调区间"},
             ], csv_path=csv_path)
             script = '''
 from pathlib import Path
@@ -53,7 +53,7 @@ with (
             self.assertFalse(any("result:" in item.value for item in app_test.markdown))
 
             app_test.selectbox(key="adv_t1").set_value("题目内容").run()
-            app_test.text_input(key="adv_q1").set_value("速度变化").run()
+            app_test.text_input(key="adv_q1").set_value("单调区间").run()
 
             self.assertFalse(app_test.exception)
             self.assertEqual([item.value for item in app_test.markdown if item.value.startswith("result:")],
@@ -67,27 +67,27 @@ with (
 
     def test_alias_partial_typo_and_chinese_compound_queries(self):
         docs = build_documents([
-            {"题目ID": "force", "知识点": "牛顿第二定律"},
-            {"题目ID": "impact", "物理方法": "动量守恒定律", "标签": "碰撞"},
-            {"题目ID": "split", "物理方法": "运动的合成与分解"},
-            {"题目ID": "other", "题干": "光的折射"},
+            {"题目ID": "force", "知识点": "韦达定理"},
+            {"题目ID": "impact", "物理方法": "等差数列的通项公式", "标签": "公差"},
+            {"题目ID": "split", "物理方法": "空间向量的坐标运算"},
+            {"题目ID": "other", "题干": "随机抽样"},
         ])
-        for query in ("牛二", "牛顿第二", "牛顿第而定律", "帮我查找关于牛二的题目"):
+        for query in ("根与系数的关系", "韦达定", "韦达定里", "帮我查找关于根与系数的关系的题目"):
             self.assertEqual(search(docs, query)[0]["row"]["题目ID"], "force")
-        self.assertEqual(search(docs, "动量守恒碰撞")[0]["row"]["题目ID"], "impact")
-        self.assertEqual(search(docs, "运动的合成与分解")[0]["row"]["题目ID"], "split")
+        self.assertEqual(search(docs, "等差数列公差")[0]["row"]["题目ID"], "impact")
+        self.assertEqual(search(docs, "空间向量的坐标运算")[0]["row"]["题目ID"], "split")
         for query in ("", "  ", "！？", "没有任何匹配的关键词"):
             self.assertEqual(search(docs, query), [])
-        docs = build_documents([{"题干": "上方有一盏灯"}, {"题干": "小球放在斜面"}])
-        self.assertEqual(len(search(docs, "小球在斜面上")), 1)
+        docs = build_documents([{"题干": "上方有一盏灯"}, {"题干": "直线与曲线交于两点"}])
+        self.assertEqual(len(search(docs, "直线与曲线")), 1)
 
     def test_multi_field_coverage_and_literal_matches_rank_first(self):
         docs = build_documents([
-            {"题目ID": "related", "标签": "反冲"},
-            {"题目ID": "literal", "标签": "碰撞"},
-            {"题目ID": "both", "题干": "两个小球碰撞", "物理方法": "能量守恒"},
+            {"题目ID": "related", "标签": "等差中项"},
+            {"题目ID": "literal", "标签": "公差"},
+            {"题目ID": "both", "题干": "已知一个公差", "物理方法": "数学归纳法"},
         ])
-        hits = search(docs, "碰撞 能量守恒")
+        hits = search(docs, "公差 数学归纳法")
         self.assertEqual([hit["row"]["题目ID"] for hit in hits], ["both", "literal", "related"])
         self.assertIn("物理方法", hits[0]["reason"])
 
@@ -121,7 +121,7 @@ import utopia_phycyclus_app as app
 folder = FOLDER
 route = st.radio('Test route', ['search', 'other'])
 version = st.radio('Index version', [1, 2])
-rows = [{'题目ID': str(i), '题干': '碰撞', '物理方法': '动量守恒',
+rows = [{'题目ID': str(i), '题干': '公差', '物理方法': '等差数列',
          '文件名称': str(i), '相对文件路径': f'{i}.tex',
          '初次录入的时间': f'2026-01-{i+1:02d} 12:00:00', '难度星级': str(i % 6)}
         for i in range(23 if version == 1 else 2)]
@@ -135,7 +135,7 @@ if route == 'search':
             script_path.write_text(script, encoding="utf-8")
             at = AppTest.from_file(str(script_path), default_timeout=40).run()
             self.assertFalse(at.exception, str(at.exception))
-            at.text_input(key="fuzzy_query").set_value("碰撞").run()
+            at.text_input(key="fuzzy_query").set_value("公差").run()
             self.assertFalse(at.exception)
             self.assertIn("查找结果 · 23 题", [h.value for h in at.subheader])
             at.radio(key="fuzzy_sort_order").set_value("录入时间：由新到旧").run()
@@ -151,7 +151,7 @@ if route == 'search':
             self.assertEqual(at.session_state["fuzzy_results_page"], 1)
             at.radio[0].set_value("other").run()
             at.radio[0].set_value("search").run()
-            self.assertEqual(at.text_input(key="fuzzy_query").value, "碰撞")
+            self.assertEqual(at.text_input(key="fuzzy_query").value, "公差")
             Path(folder, "1.tex").unlink()
             at.run()
             self.assertIn("查找结果 · 2 题", [h.value for h in at.subheader])

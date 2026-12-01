@@ -236,7 +236,7 @@ def wait_for_process_exit(pid):
 
 
 def make_fixture(destination):
-    source = ROOT / 'desktop' / 'sample' / '力与运动.pdf'
+    source = ROOT / 'desktop' / 'sample' / '二次函数.pdf'
     with pymupdf.open(source) as pdf:
         page = pdf[0]
         clip = pymupdf.Rect(24, 25, page.rect.width - 24, 270)

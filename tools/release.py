@@ -25,7 +25,7 @@ FILES = [
     'THIRD_PARTY_NOTICES.md', 'CHANGELOG.md', 'VERSION', 'env.example',
     'requirements.txt', 'requirements-build.txt', 'requirements-lock.txt', 'dependency-sources.json',
     'utopia_phycyclus_app.py', 'UtopiaPhyCyclus_book.cls',
-    'ocr_prompt.txt', '启动乌托邦高中物理题库助手.bat', '启动乌托邦高中物理题库助手.py',
+    'ocr_prompt.txt', '启动乌托邦高中数学题库助手.bat', '启动乌托邦高中数学题库助手.py',
     '.streamlit/config.toml', 'docs/发行与安装.md', 'docs/harness_v2_contract.md',
     'docs/物理插图矫正AGENT_Harness强化说明.md',
     'docs/SQLite索引升级.md', 'docs/Papilot 工作台.md', 'docs/open_source_skills_research.md',

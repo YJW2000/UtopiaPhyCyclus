@@ -11,7 +11,7 @@ from utils.core_config import SUBJECTS
 
 def test_browse_groups_and_filters_by_primary_module(tmp_path):
     csv = str(tmp_path / 'utils' / '题库索引表.csv')
-    subjects = ['运动的描述，电场', '运动的描述,功与能量', '电场', '', '自定义板块']
+    subjects = ['函数，导数', '函数,向量', '导数', '', '自定义板块']
     question_index.replace_rows([
         {
             '题目ID': str(index),
@@ -27,23 +27,23 @@ def test_browse_groups_and_filters_by_primary_module(tmp_path):
     summary = library['library.summary']({})
     assert [module['name'] for module in summary['modules']] == [*SUBJECTS, '自定义板块']
     assert {module['name']: module['count'] for module in summary['modules'] if module['count']} == {
-        '运动的描述': 2, '电场': 1, '未分类': 1, '自定义板块': 1,
+        '函数': 2, '导数': 1, '未分类': 1, '自定义板块': 1,
     }
 
     search = library['library.search']
-    browse = {'groupModules': True, 'module': '运动的描述', 'query': '速度变化', 'pageSize': 1}
+    browse = {'groupModules': True, 'module': '函数', 'query': '速度变化', 'pageSize': 1}
     first = search(browse)
     assert first['total'] == first['pages'] == 2
-    assert [(row['id'], row['module']) for row in first['rows']] == [('2', '运动的描述')]
+    assert [(row['id'], row['module']) for row in first['rows']] == [('2', '函数')]
     assert [row['id'] for row in search({**browse, 'page': 2})['rows']] == ['1']
     assert [row['id'] for row in search({**browse, 'year': '2025'})['rows']] == ['1']
     assert [row['id'] for row in search({'groupModules': True, 'module': '未分类'})['rows']] == ['4']
-    assert [row['id'] for row in search({'groupModules': True, 'module': '电场'})['rows']] == ['3']
+    assert [row['id'] for row in search({'groupModules': True, 'module': '导数'})['rows']] == ['3']
 
-    [precise] = search({'subject': '运动的描述，电场'})['rows']
+    [precise] = search({'subject': '函数，导数'})['rows']
     assert precise['id'] == '1'
     assert 'module' not in precise
-    assert search({'subject': '运动的描述'})['total'] == 0
+    assert search({'subject': '函数'})['total'] == 0
 
 
 def test_browse_by_paper_uses_year_type_and_original_question_number(tmp_path):
@@ -52,8 +52,8 @@ def test_browse_by_paper_uses_year_type_and_original_question_number(tmp_path):
         {'题目ID': str(i), '文件名称': f'{i}.tex', '相对文件路径': f'{i}.tex', '试卷名称': '同名试卷',
          '年份': year, '试卷类型': paper_type, '原卷题号': number, '知识板块': subject}
         for i, (year, paper_type, number, subject) in enumerate([
-            ('2026', 'M', '10', '电场'), ('2026', 'M', '2', '光学'), ('2026', 'M', '附加题', '力学试验'),
-            ('2026', 'G', '1', '电场'), ('2025', 'M', '1', '电场'),
+            ('2026', 'M', '10', '导数'), ('2026', 'M', '2', '光学'), ('2026', 'M', '附加题', '力学试验'),
+            ('2026', 'G', '1', '导数'), ('2025', 'M', '1', '导数'),
         ], 1)
     ], csv_path=csv)
     library = create_library_handlers(tmp_path, tmp_path / 'state')
@@ -89,23 +89,23 @@ def removable_questions(tmp_path, monkeypatch):
     csv = tmp_path / 'utils' / '题库索引表.csv'
     monkeypatch.setattr(operation_log, 'OPERATION_LOG_PATH', str(csv.with_name('operation_log.sqlite3')))
     chapters = tmp_path / 'chapters'
-    chapter = chapters / '电场'
-    questions = [chapter / '2026' / f'2026-M-模拟卷-{number}-电场.tex' for number in (1, 2, 3)]
+    chapter = chapters / '导数'
+    questions = [chapter / '2026' / f'2026-M-模拟卷-{number}-导数.tex' for number in (1, 2, 3)]
     stems = ['静电屏蔽', '矢量叠加', '平行板电容器']
     questions[0].parent.mkdir(parents=True)
     for number, (question, stem) in enumerate(zip(questions, stems), 1):
-        question.write_text(f'\\begin{{problem}}{{2026}}{{M}}{{模拟卷}}{{{number}}}{{电场}}\n{stem}\n\\end{{problem}}\n',
+        question.write_text(f'\\begin{{problem}}{{2026}}{{M}}{{模拟卷}}{{{number}}}{{导数}}\n{stem}\n\\end{{problem}}\n',
                             encoding='utf-8')
     paths = [question.relative_to(chapters).as_posix() for question in questions]
     figures = questions[0].with_name(questions[0].stem + ' 相关图')
     figures.mkdir()
     (figures / '实验.png').write_bytes(b'figure')
-    chapter_index = chapter / 'content_电场.tex'
+    chapter_index = chapter / 'content_导数.tex'
     chapter_index.write_text('\n'.join(r'\input{chapters/' + path.removesuffix('.tex') + '}' for path in paths),
                              encoding='utf-8')
     question_index.ensure_index(csv, bootstrap_from_tex=False)
     question_index.replace_rows([
-        {'题目ID': str(number), '文件名称': question.stem, '相对文件路径': path, '题干': stem, '知识板块': '电场'}
+        {'题目ID': str(number), '文件名称': question.stem, '相对文件路径': path, '题干': stem, '知识板块': '导数'}
         for number, (question, path, stem) in enumerate(zip(questions, paths, stems), 1)
     ], csv_path=csv)
     handlers = create_library_handlers(tmp_path, tmp_path / 'state')

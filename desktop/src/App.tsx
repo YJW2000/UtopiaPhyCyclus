@@ -95,7 +95,7 @@ export default function App() {
     [rows, setRows] = useState<Question[]>([]),
     [basket, setBasket] = useState<Question[]>([])
   const [paperDraftId, setPaperDraftId] = useState<string | null>(null)
-  const [paperTitle, setPaperTitle] = useState('高中物理练习卷')
+  const [paperTitle, setPaperTitle] = useState('高中数学练习卷')
   const [paperAnswers, setPaperAnswers] = useState(true)
   const [check, setCheck] = useState<LibraryCheck>()
   const [maintenance, setMaintenance] = useState<MaintenanceStatus>(),
@@ -421,7 +421,7 @@ export default function App() {
           <img src={logo} alt="乌托邦西西弗斯图标" />
           <div>
             <b>乌托邦</b>
-            <strong>高中物理题库</strong>
+            <strong>高中数学题库</strong>
           </div>
         </div>
         <nav aria-label="题库导航">
@@ -459,7 +459,7 @@ export default function App() {
         {!editing && (
           <header className={'top-strip' + (browseWorkbench ? ' browse-top-strip' : '')}>
             <span>
-              高中物理题库 <b> / </b> {pages[page][1]}
+              高中数学题库 <b> / </b> {pages[page][1]}
             </span>
             {browseWorkbench && <BrowseModeSelector mode={browseMode} onChange={mode => {
               setBrowseMode(mode)

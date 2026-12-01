@@ -29,6 +29,7 @@ from services.question_solution_service import fill_missing_solution, has_missin
 from services.tex_compile_service import compile_tex_preview
 from services.tex_import_service import _mask_comments, decode_tex, parse_tex_questions, replace_parsed_problem_header
 from utils.core_config import CHAPTERS_DIR, SUBJECTS
+from utils.subject_catalog import normalize_subjects
 from utils.image_assets import copy_graphics, graphics_references, package_question_images, resolve_image
 
 
@@ -506,6 +507,7 @@ class DesktopWorkspace:
             return read_file_info(self.library, params['path'])
 
     def save_file_info(self, params):
+        from services.question_type_service import normalize_legacy_type
         from services.desktop_file_info import (
             read_file_info, rebase_question_assets, save_file_info, update_question_header, update_question_tags,
         )
@@ -527,6 +529,8 @@ class DesktopWorkspace:
             updated = update_question_header(source, tuple(saved[key] for key in keys))
             if saved['tags'] != before['tags']:
                 updated = update_question_tags(updated, saved['tags'])
+            if saved['sourceHash'] != before['sourceHash']:
+                updated = normalize_legacy_type(updated)
             original_dir = Path(document.get('_sourceDirectory', path.parent))
             updated = rebase_question_assets(updated, self.library, original_dir, target.parent,
                                              draft_dir=self._directory(document['id']))
@@ -1046,9 +1050,7 @@ class DesktopWorkspace:
             return self._public(document)
 
     def chapters(self, _params):
-        root = self.library / 'chapters'
-        entries = [path.name for path in root.iterdir() if path.is_dir() and not path.name.startswith('.')]
-        return list(dict.fromkeys([*SUBJECTS, *sorted(entries)]))
+        return list(SUBJECTS)
 
     def _output(self, name, suffix):
         if not isinstance(name, str) or not name.strip() or Path(name).suffix.lower() != suffix:
@@ -1060,6 +1062,7 @@ class DesktopWorkspace:
 
     def save_question(self, params):
         from services.operation_log import record_operation
+        from services.question_type_service import normalize_legacy_type
         from utils.csv_ops import update_csv_index_for_edit
         from utils.latex_ops import parse_meta_data
 
@@ -1089,6 +1092,9 @@ class DesktopWorkspace:
             if old_meta.get('ID') != new_meta.get('ID'):
                 raise ValueError('保存原题需要保留原有题库 ID。')
 
+            normalized = normalize_legacy_type(source)
+            self._replace_source(document, normalized)
+            source = normalized
             resource_dir = self._directory(document['id'])
             references = graphics_references(source)
             if references:
@@ -1099,6 +1105,8 @@ class DesktopWorkspace:
                     resolve_image(ref['path'], self.library, resource_dir, source)
                 source = package_question_images(source, path.name, path.parent, self.library, resource_dir)
             if source == original:
+                self._link_question(document, path, previous)
+                self._write(document, touch=False)
                 return self._public(document)
             fields = path.stem.split('-')
             question = existing[0]
@@ -1160,15 +1168,16 @@ class DesktopWorkspace:
         with self.lock:
             document = self._read(params.get('id'))
         source = _source(params, document['source'])
-        chapter = params.get('chapter')
-        if not isinstance(chapter, str) or chapter not in self.chapters({}):
+        chapter = params.get('chapter', '')
+        if not isinstance(chapter, str) or (chapter and chapter not in SUBJECTS):
             raise ValueError('请选择题库中的知识板块。')
         defaults = self._defaults(document)
-        defaults.update(subject=chapter)
+        if chapter:
+            defaults.update(subject=chapter)
         for original_key, target in (('title', 'paper'), ('year', 'year'), ('paperType', 'paper_type'), ('number', 'number')):
             if original_key in params:
                 defaults[target] = _title(str(params[original_key]))
-        questions = parse_tex_questions(source, '草稿.tex', defaults)
+        questions = parse_tex_questions(source, '草稿.tex', defaults, allowed_subjects=SUBJECTS)
         tags = params.get('tags', [])
         if not isinstance(tags, list) or any(not isinstance(tag, str) or '\n' in tag or '\r' in tag for tag in tags):
             raise ValueError('题目标签应为文本列表。')
@@ -1190,7 +1199,10 @@ class DesktopWorkspace:
             raise RuntimeError('题库目录与当前连接不一致，已取消写入。')
         prepared = []
         for question in questions:
-            question.subject = chapter
+            if chapter == '未分类':
+                question.subject = chapter
+            elif chapter:
+                question.subject = normalize_subjects(chapter + '，' + question.subject)
             if 'title' in params:
                 question.paper = _title(params['title'])
             if 'year' in params:
@@ -1199,7 +1211,7 @@ class DesktopWorkspace:
                 question.paper_type = _title(params['paperType'])
             filename = question.filename
             year, paper_type, paper, number, subject = filename[:-4].split('-')
-            root = chapters / chapter / year
+            root = chapters / subject.split('，', 1)[0] / year
             path = (root / filename).resolve()
             if not path.is_relative_to(chapters):
                 raise ValueError('题目文件路径超出当前题库。')

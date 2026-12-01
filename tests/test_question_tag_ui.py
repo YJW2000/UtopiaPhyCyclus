@@ -39,8 +39,8 @@ class QuestionTagUITests(unittest.TestCase):
     def test_browse_card_saves_chips_and_manual_type(self):
         fixture = tempfile.TemporaryDirectory()
         self.addCleanup(fixture.cleanup)
-        path = Path(fixture.name) / '2026-M-标签测试-1-电场.tex'
-        path.write_text(r'\begin{problem}{2026}{M}{标签测试}{1}{电场}求电场强度。\end{problem}', encoding='utf-8')
+        path = Path(fixture.name) / '2026-M-标签测试-1-函数.tex'
+        path.write_text(r'\begin{problem}{2026}{M}{标签测试}{1}{函数}求函数的定义域。\end{problem}', encoding='utf-8')
         at = AppTest.from_string(CARD_SCRIPT, default_timeout=30)
         at.session_state['fixture_path'] = str(path)
         at.run()
@@ -50,11 +50,11 @@ class QuestionTagUITests(unittest.TestCase):
         tag_key = f'test_card_custom_tag_selection_{fhash}'
         at.text_input(key=tag_key + '_new').set_value('标签甲，标签乙').run()
         at.multiselect(key=tag_key).set_value(['标签乙']).run()
-        at.selectbox(key=f'test_card_question_type_{fhash}').set_value('计算题').run()
+        at.selectbox(key=f'test_card_question_type_{fhash}').set_value('解答题').run()
         at.button(key=f'test_card_edit_meta_{fhash}').click().run()
         self.assertFalse(at.exception)
         self.assertEqual(at.session_state['saved_meta']['标签'], '标签乙')
-        self.assertEqual(at.session_state['saved_meta']['题型'], '计算题')
+        self.assertEqual(at.session_state['saved_meta']['题型'], '解答题')
         self.assertIn('保存文件信息', at.button(key=f'test_card_edit_meta_{fhash}').label)
 
     def test_chips_add_remove_all_and_readd(self):
@@ -85,18 +85,18 @@ class QuestionTagUITests(unittest.TestCase):
         for mode in ('批量试题录入', '同卷试题录入'):
             with self.subTest(mode=mode):
                 at = AppTest.from_string(ENTRY_SCRIPT).run(timeout=30)
-                source = '\\begin{problem}{2026}{M}{卷}{1}{电场}题干\\begin{choices}\\choice{甲}\\end{choices}\\end{problem}'
+                source = '\\begin{problem}{2026}{M}{卷}{1}{函数}题干\\begin{choices}\\choice{甲}\\end{choices}\\end{problem}'
                 source += '\\begin{answer}A\\end{answer}'
                 second = source.replace('{1}', '{2}').replace('{answer}A', '{answer}BC')
-                at.session_state['batch_content'] = '---2026-M-卷-1-电场.tex---\n' + source + '\n---2026-M-卷-2-电场.tex---\n' + second
+                at.session_state['batch_content'] = '---2026-M-卷-1-函数.tex---\n' + source + '\n---2026-M-卷-2-函数.tex---\n' + second
                 at.session_state['entry_mode_sidebar'] = mode
                 at.run()
                 self.assertFalse(at.exception)
                 self.assertEqual(at.selectbox(key='batch_item_question_type_0').value, '单项选择题')
                 self.assertEqual(at.selectbox(key='batch_item_question_type_1').value, '多项选择题')
-                at.selectbox(key='batch_item_question_type_0').set_value('实验题').run()
+                at.selectbox(key='batch_item_question_type_0').set_value('填空题').run()
                 self.assertFalse(at.exception)
-                self.assertIn('% 题型: 实验题', at.session_state['batch_content'])
+                self.assertIn('% 题型: 填空题', at.session_state['batch_content'])
                 self.assertIn('% 题型: 多项选择题', at.session_state['batch_content'])
 
 

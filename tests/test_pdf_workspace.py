@@ -93,7 +93,7 @@ class PdfSaveTests(unittest.TestCase):
             self.assertEqual([item['status'] for item in logs], ['success', 'success'])
             question = Path(logs[0]['path'])
             body = question.read_text(encoding='utf-8')
-            self.assertIn('计算题', body)
+            self.assertIn('解答题', body)
             from utils.image_assets import graphics_references
             path = graphics_references(body)[0]['path']
             self.assertIn('相关图', path)

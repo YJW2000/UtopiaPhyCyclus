@@ -20,6 +20,7 @@ import time
 import uuid
 
 from utils.index_schema import CSV_HEADERS
+from services.question_type_service import QUESTION_TYPES, infer_question_type
 from services.fuzzy_search_service import (
     SearchDocument, build_documents, metadata_terms, _query_terms, _RELATED,
     _grams, search as score_documents,
@@ -86,6 +87,11 @@ def _prepare(row):
         row[field] = row[field].strip()
     if not all(row[field] for field in CSV_HEADERS[:3]):
         raise ValueError('题库索引缺少题目ID、文件名称或相对文件路径，原索引未改动。')
+    if row['题型'] and row['题型'] not in QUESTION_TYPES:
+        from utils.latex_ops import inject_meta_data
+        source = row['题干'] + r'\begin{answer}' + row['答案'] + r'\end{answer}'
+        source = inject_meta_data(source, {'题型': row['题型'], '标签': row['标签']})
+        row['题型'] = infer_question_type(source)
     document = build_documents([row])[0]
     stem = normalize_question_text(row['题干']) if row['题干'] else _row_stem(row)
     return row, document, stem
@@ -251,6 +257,15 @@ def ensure_index(csv_path=None, *, bootstrap_from_tex=True):
                     conn.execute("INSERT INTO question_fts(question_fts) VALUES('rebuild')")
                     _bump(conn)
                 conn.execute("UPDATE index_meta SET value='2' WHERE key='schema_version'")
+                placeholders = ','.join('?' for _ in QUESTION_TYPES)
+                legacy_rows = conn.execute(
+                    f'SELECT {_COLUMNS} FROM questions WHERE "题型" <> \'\' AND "题型" NOT IN ({placeholders})',
+                    QUESTION_TYPES,
+                ).fetchall()
+                for row in legacy_rows:
+                    _put(conn, dict(row), activity=False)
+                if legacy_rows:
+                    _bump(conn)
             conn.commit()
         except Exception:
             conn.rollback()

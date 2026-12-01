@@ -41,7 +41,7 @@ def save_questions(questions):
     return []
 
 def classify(*args):
-    return dict(subject='机械振动与机械波', knowledge_points='波速公式，波形图', physics_methods='图像分析法', tags='易错题', difficulty='3')
+    return dict(subject='三角函数', knowledge_points='周期，函数图像', physics_methods='图像分析法', tags='易错题', difficulty='3')
 
 def assess(question, *, force=False, source_dir=None):
     from dataclasses import replace
@@ -49,9 +49,9 @@ def assess(question, *, force=False, source_dir=None):
     meta, body = app.parse_meta_data(question.content)
     if question.number == st.session_state.get('test_fail_assess'):
         raise ValueError('当前题证据响应无效')
-    subject = '机械振动与机械波'
+    subject = '三角函数'
     body = app.replace_problem_header(body, question.year, question.paper_type, question.paper, question.number, subject)
-    meta.setdefault('知识点', '波速公式，波形图')
+    meta.setdefault('知识点', '周期，函数图像')
     meta.setdefault('难度星级', '3.0')
     meta['测试评级依据'] = '已更新' if '新解析' in body else '首轮'
     return replace(question, content=app.inject_meta_data(body, meta), subject=subject)
@@ -77,7 +77,7 @@ class TexImportUITests(unittest.TestCase):
         self.assertFalse(app.exception)
 
     def test_upload_keeps_source_and_separate_drafts(self):
-        source = r'\begin{problem}{2025}{M}{试卷}{9}{电场}题干\end{problem}\begin{solutions}[法二]解析\end{solutions}'
+        source = r'\begin{problem}{2025}{M}{试卷}{9}{数列}题干\end{problem}\begin{solutions}[法二]解析\end{solutions}'
         app = self.app(source)
         app.session_state['entry_content'] = 'AI独立草稿'
         app.button(key='tex_workspace_load').click().run()
@@ -108,8 +108,8 @@ class TexImportUITests(unittest.TestCase):
     def test_batch_ai_export_merge_preserves_existing_tex_question(self):
         app = self.app()
         app.radio(key='tex_workspace_mode').set_value('批量试题录入').run()
-        self.edit(app, r'\begin{problem}{2026}{M}{卷}{1}{电场}原TeX题\end{problem}')
-        app.session_state['batch_content'] = '---2026-M-卷-2-电场.tex---\n' + r'\begin{problem}{2026}{M}{卷}{2}{电场}AI新题\end{problem}'
+        self.edit(app, r'\begin{problem}{2026}{M}{卷}{1}{数列}原TeX题\end{problem}')
+        app.session_state['batch_content'] = '---2026-M-卷-2-数列.tex---\n' + r'\begin{problem}{2026}{M}{卷}{2}{数列}AI新题\end{problem}'
         app.button(key='tex_workspace_merge_ai').click().run()
         app.button(key='tex_workspace_detect').click().run()
         app.button(key='tex_workspace_save').click().run()
@@ -156,7 +156,7 @@ class TexImportUITests(unittest.TestCase):
     def test_same_paper_overrides_uniform_fields_and_keeps_numbers(self):
         app = self.app()
         app.radio(key='tex_workspace_mode').set_value('同卷试题录入').run()
-        self.edit(app, r'\begin{problem}{2025}{M}{旧卷}{7}{电场}一\end{problem}\begin{problem}{2025}{M}{旧卷}{9}{电场}二\end{problem}')
+        self.edit(app, r'\begin{problem}{2025}{M}{旧卷}{7}{数列}一\end{problem}\begin{problem}{2025}{M}{旧卷}{9}{数列}二\end{problem}')
         app.text_input(key='tex_workspace_paper').set_value('统一试卷').run()
         app.button(key='tex_workspace_detect').click().run()
         app.button(key='tex_workspace_save').click().run()
@@ -197,7 +197,7 @@ class TexImportUITests(unittest.TestCase):
         self.assertFalse(app.exception)
         questions = app.session_state['tex_workspace_documents'][0]['review_questions']
         self.assertEqual([q.number for q in questions], ['8', '9', '10'])
-        self.assertTrue(all(q.subject == '机械振动与机械波' for q in questions))
+        self.assertTrue(all(q.subject == '三角函数' for q in questions))
         app.text_input(key='tex_review_0_1_0_points').set_value('手动修改知识点').run()
         app.button(key='tex_workspace_save').click().run()
         self.assertFalse(app.exception)
@@ -222,7 +222,7 @@ class TexImportUITests(unittest.TestCase):
         app.button(key='tex_workspace_save').click().run()
         self.assertFalse(app.exception)
         self.assertEqual(app.session_state['test_assess_calls'], [('1', False), ('2', False)])
-        self.assertTrue(all('% 题型: 计算题' in q[3] for q in app.session_state['test_saved']))
+        self.assertTrue(all('% 题型: 解答题' in q[3] for q in app.session_state['test_saved']))
         app.text_input(key='tex_review_0_1_0_points').set_value('教师知识点').run()
         body = app.text_area(key='tex_review_0_1_0_content')
         body.set_value(body.value + r'\begin{solutions}新解析\end{solutions}').run()

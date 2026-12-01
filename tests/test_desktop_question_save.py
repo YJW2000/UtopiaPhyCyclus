@@ -107,6 +107,21 @@ def test_changed_original_and_stale_draft_are_preserved(question_bank):
     assert workspace.open({'id': edited['id']})['source'] == edited['source']
 
 
+def test_source_edit_with_legacy_kind_saves_canonical_type_to_bank_and_draft(question_bank):
+    from utils.latex_ops import inject_meta_data, parse_meta_data
+
+    workspace, _library, path, _, params, index = question_bank
+    opened = workspace.create(params)
+    meta, body = parse_meta_data(opened['source'])
+    body = body.replace('电荷受力如图。', r'随机试验中事件发生的概率为\underline{\quad}。')
+    edited = workspace.save({'id': opened['id'], 'revision': opened['revision'],
+                             'source': inject_meta_data(body, {**meta, '题型': '实验题'})})
+    saved = workspace.save_question({'id': edited['id'], 'revision': edited['revision']})
+    assert parse_meta_data(saved['source'])[0]['题型'] == '填空题'
+    assert parse_meta_data(path.read_text(encoding='utf-8'))[0]['题型'] == '填空题'
+    assert question_index.get_row(params['questionPath'], csv_path=index)['题型'] == '填空题'
+
+
 def test_index_failure_restores_original_and_allows_retry(question_bank, monkeypatch):
     workspace, _library, path, original, params, index = question_bank
     edited = _filled_draft(workspace, params)

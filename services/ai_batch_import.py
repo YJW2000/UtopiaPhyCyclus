@@ -3,6 +3,7 @@ from dataclasses import replace
 import re
 
 from services.tex_import_service import _header, parse_tex_questions, repair_problem_headers
+from utils.subject_catalog import SUBJECTS, normalize_subjects
 from utils.latex_ops import inject_meta_data, parse_meta_data
 
 
@@ -16,7 +17,7 @@ def draft_question(item, defaults, *, filename_edited=False, paper_override=None
     filename = item["filename"].strip()
     if re.search(r'[/\\\n\r]', filename):
         raise ValueError("文件名中不能含有路径或换行。")
-    questions = parse_tex_questions(content, filename, defaults)
+    questions = parse_tex_questions(content, filename, defaults, allowed_subjects=SUBJECTS)
     if len(questions) != 1:
         raise ValueError("此草稿包含多道题，请重新检测分题。")
     question = questions[0]
@@ -25,7 +26,7 @@ def draft_question(item, defaults, *, filename_edited=False, paper_override=None
         if len(parts) < 5 or not parts[0].isdigit() or not all(parts):
             raise ValueError("文件名需包含年份、类别、卷名、题号和板块。")
         question = replace(question, year=parts[0], paper_type=parts[1], paper="-".join(parts[2:-2]),
-                           number=parts[-2], subject=parts[-1])
+                           number=parts[-2], subject=normalize_subjects(parts[-1], strict=True))
     if paper_override:
         question = replace(question, year=paper_override[0], paper_type=paper_override[1], paper=paper_override[2])
 

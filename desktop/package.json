@@ -1,7 +1,7 @@
 {
-  "name": "utopia-phycyclus-desktop",
+  "name": "utopia-math-desktop",
   "version": "1.2.0-desktop.17",
-  "description": "乌托邦高中物理题库助手桌面预览版",
+  "description": "乌托邦高中数学题库助手桌面预览版",
   "author": "YJW2000",
   "license": "AGPL-3.0-or-later",
   "private": true,

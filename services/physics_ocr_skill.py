@@ -2,6 +2,8 @@
 from functools import lru_cache
 from pathlib import Path
 
+from utils.subject_catalog import SUBJECTS, SUBJECT_GUIDANCE
+
 
 _NAME = 'physics-image-to-latex'
 _SKILL_FILE = Path(__file__).with_name('agent_skills') / 'plugins' / _NAME / 'SKILL.md'
@@ -27,6 +29,7 @@ def build_ocr_prompt(task: str, source_prompt: str = '') -> str:
             '文件路径及裁图标记优先。忽略下文中的整题外壳、文件名、整稿输出方式及不同坐标制。\n'
             + source_prompt.strip()
         )
+    parts.append('涉及知识板块时只用以下数学候选：' + '，'.join(SUBJECTS) + '。' + SUBJECT_GUIDANCE)
     return '\n\n'.join(parts)
 
 

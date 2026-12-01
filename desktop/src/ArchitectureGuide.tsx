@@ -117,7 +117,7 @@ export default function ArchitectureGuide({
           <li>检索组卷</li>
         </ol>
         <div className="guide-actions">
-          <button className="primary" onClick={demo}>打开「力与运动」演示题</button>
+          <button className="primary" onClick={demo}>打开「二次函数」演示题</button>
           <button onClick={() => jumpTo('agent')}>配置本地 Agent</button>
         </div>
         <dl className="guide-structure">

@@ -11,23 +11,23 @@ import utopia_phycyclus_app as app
 from utils.latex_ops import inject_meta_data, parse_meta_data
 
 
-def draft(number, text="求带电粒子的速度"):
+def draft(number, text="求等比数列的前 n 项和"):
     source = (
         rf"\begin{{problem}}{{2026}}{{M}}{{测试卷}}{{{number}}}{{未分类}}{text}。\end{{problem}}"
-        + "\n" + r"\begin{solutions}由电场力做功及动能定理求解。\end{solutions}"
+        + "\n" + r"\begin{solutions}由等比数列求和及函数单调性求解。\end{solutions}"
     )
-    source = inject_meta_data(source, {"题型": "实验题", "备注": "教师备注"})
+    source = inject_meta_data(source, {"题型": "填空题", "备注": "教师备注"})
     return f"---2026-M-测试卷-{number}-未分类.tex---\n{source}"
 
 
 def evidence():
     route = {
-        "core_subject": "电场", "points": [{"name": "电场力做功", "subject": "电场"},
-                                        {"name": "动能定理", "subject": "功与能量"}],
-        "steps": [{"id": "a", "conclusion": "电场力做功使动能增加", "depends_on": []}],
-        "coupling": 1, "novelty": 0, "inferred": False, "physics_methods": [], "reason": "从电场力做功得到动能变化。",
+        "core_subject": "数列", "points": [{"name": "等比数列求和", "subject": "数列"},
+                                        {"name": "函数单调性", "subject": "函数"}],
+        "steps": [{"id": "a", "conclusion": "用等比数列求和公式得到前 n 项和", "depends_on": []}],
+        "coupling": 1, "novelty": 0, "inferred": False, "physics_methods": [], "reason": "把前 n 项和看成 n 的函数，再判断它的单调性。",
     }
-    return {"parts": [{"label": "全题", "required": True, "routes": [route]}], "tags": ["带电粒子"]}
+    return {"parts": [{"label": "全题", "required": True, "routes": [route]}], "tags": ["前 n 项和"]}
 
 
 class BatchAssessmentUITests(unittest.TestCase):
@@ -58,10 +58,10 @@ class BatchAssessmentUITests(unittest.TestCase):
             with self.subTest(mode=mode):
                 view, request, writes = self.prepare(mode, [draft(1)], lambda *_a, **_kw: evidence())
                 self.assertEqual(request.call_count, 1)
-                self.assertTrue(any('主板块：电场' in m.value for m in view.markdown))
+                self.assertTrue(any('主板块：数列' in m.value for m in view.markdown))
                 self.assertTrue(any('查看各小问评分' in m.value for m in view.markdown))
                 view.text_input(key="batch_label_0_难度星级").set_value("3.5").run()
-                view.multiselect(key="batch_label_0_知识板块").set_value(["功与能量", "电场"]).run()
+                view.multiselect(key="batch_label_0_知识板块").set_value(["函数", "数列"]).run()
                 view.text_input(key="batch_knowledge_points").set_value("综合测试").run()
                 if mode == "同卷试题录入":
                     view.text_input(key="u_batch_paper").set_value("另一套卷").run()
@@ -70,14 +70,14 @@ class BatchAssessmentUITests(unittest.TestCase):
                 self.assertEqual(request.call_count, 1)
                 self.assertEqual(len(writes), 1)
                 path, year, category, paper, number, subject = writes[0]
-                self.assertEqual(subject, "功与能量，电场")
+                self.assertEqual(subject, "函数，数列")
                 self.assertEqual(paper, "另一套卷" if mode == "同卷试题录入" else "测试卷")
                 self.assertEqual(path.name, f"{year}-{category}-{paper}-{number}-{subject}.tex")
-                self.assertEqual(path.parent.parent.name, "功与能量")
+                self.assertEqual(path.parent.parent.name, "函数")
                 meta, body = parse_meta_data(path.read_text(encoding="utf-8"))
                 self.assertEqual(app.extract_problem_header_fields(body)["subject_str"], subject)
-                self.assertEqual((meta["难度星级"], meta["题型"], meta["备注"]), ("3.5", "实验题", "教师备注"))
-                self.assertEqual(set(meta["知识点"].split("，")), {"电场力做功", "动能定理", "综合测试"})
+                self.assertEqual((meta["难度星级"], meta["题型"], meta["备注"]), ("3.5", "填空题", "教师备注"))
+                self.assertEqual(set(meta["知识点"].split("，")), {"等比数列求和", "函数单调性", "综合测试"})
                 self.assertIn("评分明细", meta)
                 self.assertIn("难度星级", meta["评分人工字段"])
                 view.button(key=save_key).click().run()
@@ -107,7 +107,7 @@ class BatchAssessmentUITests(unittest.TestCase):
 
     def test_paste_and_direct_save_auto_splits_and_scores(self):
         view, request, writes = self.prepare("批量试题录入", [], lambda *_a, **_kw: evidence())
-        view.text_area(key="batch_content_fallback").set_value(draft(4) + "\n" + draft(5, "求电场强度")).run()
+        view.text_area(key="batch_content_fallback").set_value(draft(4) + "\n" + draft(5, "求第十项")).run()
         view.button(key="batch_save_btn").click().run()
         self.assertFalse(view.exception)
         self.assertEqual(request.call_count, 2)
@@ -118,7 +118,7 @@ class BatchAssessmentUITests(unittest.TestCase):
         with TemporaryDirectory() as directory:
             path = Path(directory) / 'diagram.png'
             Image.new('RGB', (4, 4), 'white').save(path)
-            source = draft(1, r'由图求加速度\includegraphics{' + path.as_posix() + '}')
+            source = draft(1, r'由图求数列的通项\includegraphics{' + path.as_posix() + '}')
             view, api, _ = self.prepare('批量试题录入', [source], [ValueError('图像服务暂不可用'), evidence()])
             self.assertEqual(api.call_count, 1)
             view.run()

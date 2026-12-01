@@ -34,6 +34,7 @@ from services.question_service import (
     question_fingerprint,
     scan_duplicate_pairs,
 )
+from utils.subject_catalog import normalize_subjects, subjects_in_text
 from services.tex_import_service import (
     decode_tex, detect_tex_questions, join_tex_questions, parse_tex_questions, read_tex, repair_problem_headers,
 )
@@ -41,7 +42,7 @@ from services.tex_compile_service import cleanup_preview_cache, compile_tex_prev
 from services.question_image_ui import apply_pending_diagram_update, queue_diagram_update, render_question_image_upload
 from utils.image_assets import copy_graphics, graphics_fingerprint
 from services.question_import_ai_service import classify_question, split_question_with_ai
-from services.question_type_service import QUESTION_TYPES, infer_question_type, require_question_type
+from services.question_type_service import QUESTION_TYPES, infer_question_type, normalize_legacy_type, require_question_type
 from services.fuzzy_search_service import (
     SORT_OPTIONS as FUZZY_SORT_OPTIONS,
     build_documents as build_fuzzy_documents,
@@ -755,7 +756,7 @@ _LOCAL_AGENT_CONNECTION = {
 }
 
 _DEFAULT_OCR_PROMPT = (
-    "请识别图片中的高中物理题，并严格按照 LaTeX 格式输出。"
+    "请识别图片中的高中数学题，并严格按照 LaTeX 格式输出。"
     "如果图片中有多道独立题目，必须逐题输出独立的文件名分隔符和完整 problem、answer、solutions 环境，"
     r"禁止把多道题合并进同一个 problem 环境。每题内容中禁止出现 \newpage、\clearpage、\pagebreak 等分页命令。"
 )
@@ -832,7 +833,7 @@ def page_ui_settings():
     st.button("打开题库工具箱", key="open_library_tools", on_click=_set_library_tools_open, args=(True,))
 
     with st.expander("图片识别提示词"):
-        st.caption("补充要求会与物理识图规则一同发送给识别模型。")
+        st.caption("补充要求会与数学识图规则一同发送给识别模型。")
         with st.form("ocr_prompt_settings"):
             prompt = st.text_area("识别提示词", value=_read_ocr_prompt(), height=220)
             if st.form_submit_button("保存识别提示词"):
@@ -941,7 +942,9 @@ def apply_meta_rename_and_update(old_path: str, new_year: str, new_type: str, ne
     if len(parts) < 5:
         raise ValueError("invalid filename format")
 
-    primary_subj = (new_subject_str or "").split("，")[0].strip() if new_subject_str else ""
+    if new_subject_str != parts[4]:
+        new_subject_str = normalize_subjects(new_subject_str, strict=True)
+    primary_subj = new_subject_str.split("，", 1)[0]
     target_dir = os.path.join(CHAPTERS_DIR, primary_subj, str(new_year))
     ensure_dir(target_dir)
 
@@ -957,7 +960,7 @@ def apply_meta_rename_and_update(old_path: str, new_year: str, new_type: str, ne
     else:
         edited_content = extract_and_replace_tikz(edited_content, new_filename, target_dir,
                                                   source_dir=os.path.dirname(old_path))
-    new_content = replace_problem_header(edited_content, str(new_year), new_type, new_name, new_num, new_subject_str)
+    new_content = replace_problem_header(normalize_legacy_type(edited_content), str(new_year), new_type, new_name, new_num, new_subject_str)
 
     backup_path = ""
     if same_path:
@@ -1630,7 +1633,7 @@ def zoom_image(img):
     """
     components.html(html_code, height=800, scrolling=True)
 
-@st.dialog("乌托邦高中物理题库助手 · UtopiaPhyCyclus", width="large")
+@st.dialog("乌托邦高中数学题库助手 · UtopiaMath", width="large")
 def show_utopiaphycyclus_intro():
     page_system_intro(section_key="intro_dialog_section")
 
@@ -1689,6 +1692,7 @@ def save_modified_tex_file(file_path, new_content):
     filename = os.path.basename(file_path)
 
     from services.question_metadata import normalize_question_metadata
+    new_content = normalize_legacy_type(new_content)
     metadata, _ = parse_meta_data(new_content)
     if normalize_question_metadata(metadata) != metadata:
         new_content = inject_meta_data(new_content, metadata)
@@ -2361,7 +2365,7 @@ def render_delete_question_item(fpath: str, q_label: str = None, content: str = 
             confirm_delete_question_dialog(fpath, q_label, key_hash)
 
 def ocr_image_to_latex(images=None, max_image_size: int = 1600, spinner_text: str = "🤖 AI 正在识别中，请稍候..."):
-    """让本机 Agent 将一张或多张物理题图片转写为 LaTeX。"""
+    """让本机 Agent 将一张或多张数学题图片转写为 LaTeX。"""
     prompt = (
         "你是 OCR 转写助手。你只需要把图片中的内容逐字逐符号转写成 LaTeX 源码。\n"
         "禁止解题、禁止推理、禁止补全缺失步骤、禁止生成答案与解析。\n"
@@ -2436,9 +2440,9 @@ def ocr_solution_images_to_answer_solutions(images=None) -> dict:
         return {"error": "没有提供图片"}
 
     prompt = (
-        "你是高中物理 OCR 转写助手。请把图片中的“答案/解答/解析”逐字逐符号转写为 LaTeX。\n"
+        "你是高中数学 OCR 转写助手。请把图片中的“答案/解答/解析”逐字逐符号转写为 LaTeX。\n"
         "禁止解题、禁止推理、禁止补全缺失步骤、禁止凭空生成内容。\n\n"
-        "忠实保留物理量、矢量、上下标、正负号、有效数字、单位、方向以及原图已有的受力图或电路图；"
+        "忠实保留集合与区间、向量、上下标、正负号、函数表达式以及原图已有的几何图或函数图；"
         "单位用 \\mathrm{} 排版，清晰的简图用 tikzpicture 转写，禁止输出宏包或完整文档前导。\n\n"
         "严格输出 JSON，且只包含两个字段：answer_tex 与 solutions_tex。\n"
         "answer_tex：必须是完整的 \\begin{answer}...\\end{answer} 环境；如果图片里没有明确答案，则输出空字符串。\n"
@@ -3532,7 +3536,7 @@ def render_ai_solution_panel(fpath: str, q_label: str, key_prefix: str):
 
 def call_ai_for_polish(intent_text: str) -> str:
     """调用 AI 润色用户的组卷意图"""
-    prompt = f"""你是一个资深的高中物理教研专家。请帮我润色以下组卷意图，使其更加专业、明确、富有条理。
+    prompt = f"""你是一个资深的高中数学教研专家。请帮我润色以下组卷意图，使其更加专业、明确、富有条理。
 润色后的文本将用于指导后续的 AI 抽题算法。
 要求：
 1. 保持原意不变，但语言更精准。
@@ -3627,11 +3631,9 @@ def process_ocr_result(ocr_result, mode):
                 st.session_state["entry_number"] = num
 
                 # 解析 AI 提取的板块 (支持多板块)
-                extracted_subjects = [subj.strip() for subj in s.split("，")]
-                valid_subjects = [subj for subj in extracted_subjects if subj in SUBJECTS]
-                if valid_subjects:
-                    st.session_state["entry_subject_multi"] = valid_subjects
-                    st.session_state["entry_subject_user_locked"] = True
+                s = normalize_subjects(s)
+                st.session_state["entry_subject_multi"] = s.split("，")
+                st.session_state["entry_subject_user_locked"] = True
 
                 # 标记这次内容更新来源于 AI 识别，避免在后续渲染时被本地启发式逻辑覆盖
                 st.session_state["_ai_override_subjects"] = True
@@ -3810,7 +3812,7 @@ def process_batch_ocr_result(ocr_result, mode):
                     paper_type=st.session_state.get('u_batch_type', st.session_state.get('entry_p_type', 'G')),
                     paper=st.session_state.get('u_batch_paper', st.session_state.get('entry_paper_name', '待填写')),
                     number=st.session_state.get('entry_number', '1') or '1', subject='未分类')
-    ocr_result = join_tex_questions(detect_tex_questions(ocr_result, 'AI识别.tex', defaults))
+    ocr_result = join_tex_questions(detect_tex_questions(ocr_result, 'AI识别.tex', defaults, allowed_subjects=SUBJECTS))
 
     # 以 problem 环境而非 AI 输出的文件分隔符作为唯一切分依据。模型可能只为第一题
     # 输出分隔符，而每个 problem 都是完整题目的可靠边界。
@@ -3919,16 +3921,16 @@ def update_batch_form_from_ocr(info):
         print(f"更新表单信息时出错: {e}")
 
 # ================= 页面：新题录入 =================
-TEX_ENTRY_EXAMPLE = r"""\begin{problem}{2026}{M}{物理模拟卷}{1}{牛顿运动定律}
-质量为 $m$ 的物体受到合力 $F$，求加速度。
+TEX_ENTRY_EXAMPLE = r"""\begin{problem}{2026}{M}{二次函数}{1}{函数}
+已知 $f(x)=x^2-4x+5$。求函数的最小值，并写出取得最小值时 $x$ 的值。
 \end{problem}
 
 \begin{answer}
-$a=F/m$
+最小值为 $1$，此时 $x=2$。
 \end{answer}
 
 \begin{solutions}[解析]
-由牛顿第二定律 $F=ma$ 可得。
+配方得 $f(x)=(x-2)^2+1$。因为 $(x-2)^2\geq 0$，当且仅当 $x=2$ 时等号成立，所以最小值为 $1$。
 \end{solutions}
 """
 
@@ -3985,13 +3987,13 @@ def _tex_merge_ai_draft():
     current = st.session_state.get("tex_workspace_source", "").rstrip()
     defaults = dict(year=st.session_state.get("tex_workspace_year", "2026"),
                     paper_type=st.session_state.get("tex_workspace_type", "G"),
-                    paper=st.session_state.get("tex_workspace_paper", "物理模拟卷"),
+                    paper=st.session_state.get("tex_workspace_paper", "数学模拟卷"),
                     number=str(st.session_state.get("tex_workspace_number", 1)),
                     subject=st.session_state.get("tex_workspace_subject", "未分类"))
     try:
         # Drop export markers only after parsing both drafts independently, so
         # an AI file delimiter cannot hide the preceding TeX draft on import.
-        ai_questions = parse_tex_questions(draft, "AI草稿.tex", defaults)
+        ai_questions = parse_tex_questions(draft, "AI草稿.tex", defaults, allowed_subjects=SUBJECTS)
         draft = "\n\n".join(q.content for q in ai_questions)
         if current and r"\end{document}" not in current:
             existing = parse_tex_questions(current, st.session_state["tex_workspace_documents"][index]["name"], defaults)
@@ -4026,7 +4028,7 @@ def _tex_workspace_questions(source, filename, defaults, mode):
             except (OSError, ValueError):
                 continue
             source = source[:ref['path_start']] + path.as_posix() + source[ref['path_end']:]
-    questions = detect_tex_questions(source, filename, defaults)
+    questions = detect_tex_questions(source, filename, defaults, allowed_subjects=SUBJECTS)
     if mode == "单题录入" and len(questions) != 1:
         raise ValueError(f"当前文件包含 {len(questions)} 道题，请选择批量或同卷模式。")
     if mode == "同卷试题录入":
@@ -4250,7 +4252,7 @@ def _render_tex_question_review(doc, selected, signature, mode, resource_dir):
 
 
 def _save_pdf_questions(source, defaults, resource_dir):
-    questions = parse_tex_questions(source, 'PDF录入.tex', defaults)
+    questions = parse_tex_questions(source, 'PDF录入.tex', defaults, allowed_subjects=SUBJECTS)
     for question in questions:
         meta, body = parse_meta_data(question.content)
         meta['题型'] = infer_question_type(question.content, question.subject)
@@ -4263,7 +4265,12 @@ def _save_tex_workspace_questions(questions, *, resource_dir=None):
     from utils.csv_ops import get_next_id
     # Validate the whole selection before writing its first file.
     for question in questions:
-        require_question_type(parse_meta_data(question.content)[0].get("题型"))
+        question.subject = normalize_subjects(question.subject)
+        meta, body = parse_meta_data(question.content)
+        if meta.get("题型") and meta["题型"] not in QUESTION_TYPES:
+            meta["题型"] = infer_question_type(question.content, question.subject)
+            question.content = inject_meta_data(body, meta)
+        require_question_type(meta.get("题型"))
     for question in questions:
         try:
             filename = question.filename
@@ -4344,7 +4351,7 @@ def page_tex_entry():
         cols = st.columns([1, 1.2, 2, 1, 2])
         year = cols[0].text_input("年份", value="2026", key="tex_workspace_year")
         paper_type = cols[1].selectbox("试卷类别", _editable_paper_type_options(), key="tex_workspace_type")
-        paper = cols[2].text_input("试卷名称", value="物理模拟卷", key="tex_workspace_paper")
+        paper = cols[2].text_input("试卷名称", value="数学模拟卷", key="tex_workspace_paper")
         number = cols[3].number_input("题号" if mode == "单题录入" else "起始题号", min_value=1, value=1, key="tex_workspace_number")
         subject = cols[4].selectbox("缺省知识板块", SUBJECTS, index=SUBJECTS.index("未分类"), key="tex_workspace_subject")
         end_number = st.text_input('终止题号', placeholder='可选，例如 10；填写后按题号范围校验题数', key='tex_workspace_end_number') if mode != '单题录入' else ''
@@ -5365,10 +5372,9 @@ def page_entry(force_single_mode: bool = False, cloze_mode: bool = False):
                     st.session_state["_ai_override_subjects"] = False
                     st.session_state["_last_inferred_content"] = current_content
                 elif (not st.session_state.get("entry_subject_user_locked", False)) and current_content != last_inferred_content and current_content.strip() != "":
-                    inferred_subjects = []
-                    for s in SUBJECTS:
-                        if len(s) > 1 and s in current_content:
-                            inferred_subjects.append(s)
+                    header = extract_problem_header_fields(current_content) or {}
+                    subject_names = normalize_subjects(header.get("subject_str"))
+                    inferred_subjects = subject_names.split("，") if subject_names != "未分类" else subjects_in_text(current_content)
                     if inferred_subjects:
                         st.session_state["entry_subject_multi"] = inferred_subjects
                     st.session_state["_last_inferred_content"] = current_content
@@ -5473,7 +5479,7 @@ def page_entry(force_single_mode: bool = False, cloze_mode: bool = False):
                 st.markdown('<span class="mc-entry-attribute-row-anchor"></span>', unsafe_allow_html=True)
                 s_knowledge_points = st.text_input(
                     "知识点",
-                    placeholder="例如：牛顿第二定律，动能定理",
+                    placeholder="例如：函数单调性，等比数列求和",
                     key="entry_knowledge_points",
                     help="多个知识点用中文逗号“，”分隔。",
                 )
@@ -5589,10 +5595,8 @@ def page_entry(force_single_mode: bool = False, cloze_mode: bool = False):
                         st.session_state["entry_paper_name"] = sp
                     if sn:
                         st.session_state["entry_number"] = sn
-                    extracted_subjs = [s.strip() for s in (ss or "").split("，") if s.strip()]
-                    valid_subjs = [s for s in extracted_subjs if s in SUBJECTS]
-                    if valid_subjs:
-                        st.session_state["entry_subject_multi"] = valid_subjs
+                    if ss.strip() and ss.strip() != "?":
+                        st.session_state["entry_subject_multi"] = normalize_subjects(ss).split("，")
                         st.session_state["entry_subject_user_locked"] = True
             
             render_question_image_upload('entry_content', 'entry_single', APP_ROOT)
@@ -5737,7 +5741,7 @@ def page_entry(force_single_mode: bool = False, cloze_mode: bool = False):
                 result = []
                 for item in items:
                     try:
-                        questions = detect_tex_questions(item["content"], item["filename"], _batch_defaults())
+                        questions = detect_tex_questions(item["content"], item["filename"], _batch_defaults(), allowed_subjects=SUBJECTS)
                         # Retain the original editable label block for already split drafts.
                         drafts = [_as_item(q) for q in questions] if len(questions) > 1 else [item]
                         result.extend(_assess_item(draft, force=force) for draft in drafts)
@@ -6039,7 +6043,7 @@ def page_entry(force_single_mode: bool = False, cloze_mode: bool = False):
             with batch_point_col:
                 st.text_input(
                     "知识点",
-                    placeholder="例如：牛顿第二定律，动能定理",
+                    placeholder="例如：函数单调性，等比数列求和",
                     key="batch_knowledge_points",
                 )
             with batch_method_col:
@@ -6218,8 +6222,7 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                         question = draft_question(item, _batch_defaults(), paper_override=override)
                         current[index] = _as_item(question)
                         meta, _ = _parse_question_meta(question.content)
-                        meta["题型"] = require_question_type(
-                            meta.get("题型") or infer_question_type(question.content, question.subject))
+                        meta["题型"] = infer_question_type(question.content, question.subject)
                         batch_overrides = []
                         for field, key in (("标签", "batch_custom_tags"), ("知识点", "batch_knowledge_points"),
                                            ("物理方法", "batch_physics_methods")):
@@ -6341,7 +6344,7 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                     s_num = (fields.get("number") if fields else "") or st.session_state.get("entry_number", "")
                     s_subj_from_state = "，".join(st.session_state.get("entry_subject_multi", []) or []).strip()
                     s_subj_str = ((fields.get("subject_str") if fields else "") or s_subj_from_state).strip()
-                    s_subj = s_subj_str if s_subj_str else "未分类"
+                    s_subj = normalize_subjects(s_subj_str)
                     s_diff_raw = st.session_state.get("entry_difficulty", 0.0)
                     s_diff = "" if s_diff_raw == 0.0 else str(s_diff_raw)
                     s_tag = _merge_tag_texts(st.session_state.get("entry_custom_tags", ""))
@@ -6791,7 +6794,7 @@ def _render_browse_metadata_fields(fpath, key_prefix, fhash, content, prepared_a
     cur_paper = parts[2] if len(parts) >= 5 else ""
     cur_num = parts[3] if len(parts) >= 5 else ""
     cur_subjects = (parts[4] if len(parts) >= 5 else "").split("，")
-    valid_tags = [t for t in cur_subjects if t in SUBJECTS] or [SUBJECTS[0]]
+    valid_tags = [t for t in cur_subjects if t in SUBJECTS] or ["未分类"]
     current_label_meta = prepared_assets.get("meta") or _cached_question_meta(content)
     type_opts = _editable_paper_type_options(paper_type_scope)
     st.text_input("年份", value=str(cur_year), key=f"{key_prefix}_meta_year_{fhash}")
@@ -7098,17 +7101,6 @@ def _render_browse_question_editor_card_body(q_label, content, fpath, key_prefix
     _restore_question_scroll_after_render(fpath, fhash)
 
 
-NORTHEAST_PHYSICS_CHOICE_SECTION = (
-    "选择题：本题共 10 小题，共 46 分。在每小题给出的四个选项中，第 1～7 题只有一项符合题目要求，"
-    "每小题 4 分；第 8～10 题有多项符合题目要求，每小题 6 分，全部选对得 6 分，选对但不全得 3 分，"
-    "有选错得 0 分。"
-)
-NORTHEAST_PHYSICS_NON_CHOICE_SECTION = (
-    "非选择题：本题共 5 小题，共 54 分。第 11～12 题为实验题，第 13～15 题为计算题。"
-    "解答应写出必要的文字说明、方程式和重要演算步骤。"
-)
-
-
 def sync_exam_blocks_to_selected_order(selected_paths):
     """Keep final typesetting order aligned with the floating basket order."""
     selected_paths = list(selected_paths or [])
@@ -7123,34 +7115,14 @@ def sync_exam_blocks_to_selected_order(selected_paths):
         for path in selected_paths
     ]
 
-    # 试卷模板默认直接套用东北黑吉辽蒙物理卷的两个题区，不再要求用户手动插入。
-    if "试卷类" in st.session_state.get("exam_theme", "") and not any(
-        block.get("type") == "section" for block in blocks
-    ):
-        st.session_state["exam_blocks"] = [
-            {"id": str(uuid.uuid4()), "type": "section", "title": NORTHEAST_PHYSICS_CHOICE_SECTION},
-            *ordered_questions[:10],
-            {"id": str(uuid.uuid4()), "type": "section", "title": NORTHEAST_PHYSICS_NON_CHOICE_SECTION,
-             "auto_exam_boundary": True},
-            *ordered_questions[10:],
-        ]
-        return
-
     ordered_iter = iter(ordered_questions)
     synced_blocks = []
-    placed_questions = 0
     for block in blocks:
         if block.get("type") == "question":
             next_block = next(ordered_iter, None)
             if next_block is not None:
                 synced_blocks.append(next_block)
-                placed_questions += 1
         elif block.get("type") in ("chapter", "section", "subsection"):
-            if block.get("auto_exam_boundary") and "试卷类" in st.session_state.get("exam_theme", ""):
-                from itertools import islice
-                extra_choices = list(islice(ordered_iter, max(0, 10 - placed_questions)))
-                synced_blocks.extend(extra_choices)
-                placed_questions += len(extra_choices)
             synced_blocks.append(block)
     synced_blocks.extend(list(ordered_iter))
     st.session_state["exam_blocks"] = synced_blocks
@@ -9030,7 +9002,7 @@ def page_exam_paper_generation():
         st.session_state["exam_theme"] = st.session_state["exam_theme_select"]
         
     if "exam_q_count_input" not in st.session_state:
-        st.session_state["exam_q_count_input"] = 15 if "试卷类" in st.session_state["exam_theme_select"] else 10
+        st.session_state["exam_q_count_input"] = 10
         
     if "exam_selected_qs" not in st.session_state:
         st.session_state["exam_selected_qs"] = []
@@ -9055,13 +9027,6 @@ def page_exam_paper_generation():
     if "exam_theme_select" in st.session_state:
         if st.session_state.get("exam_theme_select") != st.session_state.get("exam_theme"):
             st.session_state["exam_theme"] = st.session_state["exam_theme_select"]
-            # Only change the default value if the user hasn't actively modified the count
-            if "试卷类" in st.session_state["exam_theme"]:
-                st.session_state["exam_q_count_input"] = 15
-            else:
-                st.session_state["exam_q_count_input"] = 10
-            st.session_state["_count_widget"] = st.session_state["exam_q_count_input"]
-
     selected_count = len(st.session_state.get("exam_selected_qs", []))
     if selected_count > st.session_state.get("exam_q_count_input", 10):
         st.session_state["exam_q_count_input"] = selected_count
@@ -9113,7 +9078,7 @@ def page_exam_paper_generation():
             st.markdown("##### 2. 组卷意图与附加要求")
             c_intent_lbl, c_intent_btn = st.columns([4, 1], vertical_alignment="bottom")
             with c_intent_lbl:
-                intent_text = st.text_area("请填写您的组卷想法（例如：侧重考查牛顿运动定律与能量守恒，最后一道综合题包含电磁感应，整体难度适中）", key="ai_exam_intent", height=100)
+                intent_text = st.text_area("请填写您的组卷想法（例如：侧重函数与数列，最后一道考查等比数列，整体难度适中）", key="ai_exam_intent", height=100)
             with c_intent_btn:
                 def do_polish():
                     txt = st.session_state.get("ai_exam_intent", "").strip()
@@ -9128,16 +9093,10 @@ def page_exam_paper_generation():
                         st.toast("润色成功！", icon="✨")
                 st.button("✨ AI 润色想法", on_click=do_polish, use_container_width=True)
             
-            # 3. 题目数量与题型（根据主题推断，如果是试卷类则固定结构）
-            st.markdown("##### 3. 试卷结构约束")
-            is_paper = "试卷" in theme
-            if is_paper:
-                st.info("💡 当前为“试卷类模板”，系统将按东北黑吉辽蒙物理卷结构（单选7+多选3+实验2+计算3=15题）抽取。")
-                ai_q_count = 15
-            else:
-                ai_q_count = st.session_state.get("exam_q_count_input", 10)
-                st.info(f"💡 当前为非试卷类模板，系统将按照您的预设，随机抽取 **{ai_q_count}** 道题目。")
-            
+            st.markdown("##### 3. 组卷题数")
+            ai_q_count = st.session_state.get("exam_q_count_input", 10)
+            st.caption(f"按选定的知识板块和难度抽取 {ai_q_count} 道题。")
+
             # 4. 执行生成按钮
             if st.button("🚀 开始智能抽题 (基于本地题库标签)", type="primary", use_container_width=True):
                 if not ai_subjects_raw:
@@ -9165,7 +9124,7 @@ def page_exam_paper_generation():
                             for row in csv_data:
                                 row_subj = row.get("知识板块", "")
                                 # 只要该题的任何一个标签在用户选择的板块中，即可入选
-                                if any(s in row_subj for s in actual_subjects):
+                                if actual_subjects.intersection(normalize_subjects(row_subj).split("，")):
                                     candidates.append(row)
                             
                             # 获取当前目标难度
@@ -9205,85 +9164,19 @@ def page_exam_paper_generation():
                                 used_rel_paths.update(row_rel_path(q) for q in picked)
                                 return picked
                             
-                            # 辅助函数：根据难度范围过滤并随机抽取指定数量
-                            def sample_questions(pool, target_count, q_type=None, diff_range=None, prefer_multi=None, prefer_subjects=None):
-                                filtered = list(pool)
-                                if q_type:
-                                    filtered = [q for q in filtered if q_type in q.get("题型", "")]
-                                if diff_range:
-                                    # 如果没有星级，默认视为基础题 (1.0)
-                                    filtered = [q for q in filtered if diff_range[0] <= row_diff(q) <= diff_range[1]]
-                                if prefer_subjects:
-                                    subject_filtered = [q for q in filtered if any(s in q.get("知识板块", "") for s in prefer_subjects)]
-                                    if subject_filtered:
-                                        filtered = subject_filtered
-                                if prefer_multi is True:
-                                    multi_filtered = [q for q in filtered if _row_looks_multi_choice(q)]
-                                    if multi_filtered:
-                                        filtered = multi_filtered
-                                elif prefer_multi is False:
-                                    single_filtered = [q for q in filtered if not _row_looks_multi_choice(q)]
-                                    if single_filtered:
-                                        filtered = single_filtered
-                                
-                                picked = pick_rows(filtered, target_count)
-                                needed = target_count - len(picked)
-                                if needed <= 0:
-                                    return picked
-
-                                # 如果指定难度或多选特征不够，放宽这些软限制补齐，但仍保持题型和去重。
-                                backup = list(pool)
-                                if q_type:
-                                    backup = [q for q in backup if q_type in q.get("题型", "")]
-                                picked += pick_rows(backup, needed)
-                                return picked
-
+                            base_count = int(ai_q_count * 0.2)
+                            hard_count = int(ai_q_count * 0.2)
+                            mid_count = ai_q_count - base_count - hard_count
                             selected_rows = []
-                            if is_paper:
-                                # 东北黑吉辽蒙高考物理卷：7 单选 + 3 多选 + 2 实验 + 3 计算。
-                                # 单选 7 题 (基础3 + 中档3 + 难题1)
-                                sq_base = sample_questions(candidates, 3, q_type="选择题", diff_range=(0.0, 2.5), prefer_multi=False)
-                                sq_mid = sample_questions(candidates, 3, q_type="选择题", diff_range=(3.0, 4.0), prefer_multi=False)
-                                sq_hard = sample_questions(candidates, 1, q_type="选择题", diff_range=(4.5, 6.0), prefer_multi=False)
-                                
-                                # 多选 3 题 (基础1 + 中档1 + 难题1)
-                                mq_base = sample_questions(candidates, 1, q_type="选择题", diff_range=(0.0, 2.5), prefer_multi=True)
-                                mq_mid = sample_questions(candidates, 1, q_type="选择题", diff_range=(3.0, 4.0), prefer_multi=True)
-                                mq_hard = sample_questions(candidates, 1, q_type="选择题", diff_range=(4.5, 6.0), prefer_multi=True)
-                                
-                                # 实验 2 题：优先从力学实验、电学实验板块抽取。
-                                experiment_rows = sample_questions(
-                                    candidates,
-                                    2,
-                                    q_type="实验题",
-                                    diff_range=(1.5, 4.5),
-                                    prefer_subjects=("力学试验", "电学实验"),
-                                )
+                            for count, low, high in (
+                                (base_count, 0.0, max(0.0, current_diff - 1.5)),
+                                (mid_count, max(0.0, current_diff - 1.0), min(6.0, current_diff + 1.0)),
+                                (hard_count, min(6.0, current_diff + 1.5), 6.0),
+                            ):
+                                matching = [row for row in candidates if low <= row_diff(row) <= high]
+                                selected_rows.extend(pick_rows(matching, count))
+                            selected_rows.extend(pick_rows(candidates, ai_q_count - len(selected_rows)))
 
-                                # 计算 3 题 (基础1 + 中档1 + 难题1)
-                                aq_base = sample_questions(candidates, 1, q_type="计算题", diff_range=(0.0, 2.5))
-                                aq_mid = sample_questions(candidates, 1, q_type="计算题", diff_range=(3.0, 4.0))
-                                aq_hard = sample_questions(candidates, 1, q_type="计算题", diff_range=(4.5, 6.0), prefer_subjects=intent_profile.get("final_subjects"))
-
-                                selected_rows = sq_base + sq_mid + sq_hard + mq_base + mq_mid + mq_hard + experiment_rows + aq_base + aq_mid + aq_hard
-                            else:
-                                # 非试卷类：根据目标难度和总数进行大乱炖抽样
-                                # 按照正态分布近似：60% 中档，20% 基础，20% 难题 (围绕目标难度上下浮动)
-                                base_count = int(ai_q_count * 0.2)
-                                hard_count = int(ai_q_count * 0.2)
-                                mid_count = ai_q_count - base_count - hard_count
-                                
-                                # 根据用户设定的 current_diff 动态平移区间
-                                mid_range = (max(0.0, current_diff - 1.0), min(6.0, current_diff + 1.0))
-                                base_range = (0.0, max(0.0, current_diff - 1.5))
-                                hard_range = (min(6.0, current_diff + 1.5), 6.0)
-                                
-                                r_base = sample_questions(candidates, base_count, diff_range=base_range)
-                                r_mid = sample_questions(candidates, mid_count, diff_range=mid_range)
-                                r_hard = sample_questions(candidates, hard_count, diff_range=hard_range)
-                                
-                                selected_rows = r_base + r_mid + r_hard
-                            
                             # 最终检查并转换为路径
                             final_paths = []
                             for r in selected_rows:
@@ -9301,7 +9194,6 @@ def page_exam_paper_generation():
                                 
                             # 强制覆盖当前购物车
                             st.session_state["exam_selected_qs"] = final_paths
-                            st.session_state["exam_q_count_input"] = len(final_paths)
                             st.session_state["ai_exam_modified"] = False
                             time.sleep(1)
                             st.rerun()
@@ -9343,7 +9235,7 @@ def _clean_exam_export_filename(export_filename: str) -> str:
     """统一移除输出名称中的“模板”字样，避免出现在文件名和文档标题中。"""
     cleaned = re.sub(r"模板", "", str(export_filename or ""))
     cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
-    return cleaned or "物理组卷"
+    return cleaned or "数学组卷"
 
 
 def _exam_output_tex_path(export_filename: str, export_dir: str, variant: str = "题目（含答案）") -> str:
@@ -9546,7 +9438,7 @@ def _build_exam_intent_profile(intent_text: str) -> dict:
     if not text:
         return {"active": False, "text": "", "subjects": [], "tokens": [], "final_subjects": [], "difficulty": ""}
 
-    subjects = [s for s in SUBJECTS if s and s in text]
+    subjects = subjects_in_text(text)
     final_subjects = [
         s for s in subjects
         if re.search(rf"(最后|压轴|最后一题|最后一道).{{0,12}}{re.escape(s)}|{re.escape(s)}.{{0,12}}(最后|压轴|最后一题|最后一道)", text)
@@ -9561,7 +9453,7 @@ def _build_exam_intent_profile(intent_text: str) -> dict:
     stop_words = {
         "本次", "组卷", "试卷", "题目", "考察", "侧重", "希望", "需要", "可以", "必须",
         "不要", "最后", "一道", "最后一道", "最后一题", "比较", "适合", "学生", "高中",
-        "物理", "训练", "练习", "讲义", "模拟", "高考", "范围", "题型", "难度",
+        "数学", "训练", "练习", "讲义", "模拟", "高考", "范围", "题型", "难度",
     }
     chunks = re.split(r"[\s，。；、,.!?！？：:（）()\[\]【】\"'“”‘’]+", text)
     tokens = set(subjects)
@@ -9596,8 +9488,9 @@ def _exam_intent_score(row: dict, profile: dict) -> float:
         for field in ("文件名称", "试卷名称", "知识板块", "标签", "知识点", "物理方法", "备注", "题干", "答案", "解析")
     )
     score = 0.0
+    row_subjects = normalize_subjects(row.get("知识板块")).split("，")
     for subject in profile.get("subjects", []):
-        if subject in str(row.get("知识板块", "")):
+        if subject in row_subjects:
             score += 12
         elif subject in haystack:
             score += 6
@@ -9616,14 +9509,6 @@ def _exam_intent_score(row: dict, profile: dict) -> float:
         score += max(0.0, 6.0 - diff)
 
     return score
-
-def _row_looks_multi_choice(row: dict) -> bool:
-    if row.get("题型") in QUESTION_TYPES:
-        return row["题型"] == "多项选择题"
-    text = "".join(str(row.get(field, "")) for field in ("标签", "知识点", "物理方法", "备注", "题干", "答案", "解析"))
-    answer = str(row.get("答案", ""))
-    answer_letters = re.findall(r"(?<![A-Za-z])([A-Da-d])(?![A-Za-z])", answer)
-    return "多选" in text or len(set(letter.upper() for letter in answer_letters)) >= 2
 
 def _replace_choices_with_items(text: str) -> str:
     idx = 0
@@ -9707,74 +9592,12 @@ def _exam_document_parts(export_filename, blocks, theme_name):
                 question_sources.append(q_content)
                 if theme_name == "讲义类模板":
                     body_lines.append("\\begin{lanbox}\n" + q_content + "\n\\end{lanbox}")
+                elif theme_name == "试卷类模板":
+                    from services.tex_import_service import format_exam_zh_question
+                    body_lines.append(_replace_choices_with_items(format_exam_zh_question(q_content)))
                 else:
                     body_lines.append(q_content)
                         
-    # 如果是试卷类模板，需要对题目格式和分数进行二次加工
-    if theme_name == "试卷类模板":
-        import re
-        q_index = 0
-        current_section = 0
-        new_body_lines = []
-        for line in body_lines:
-            if line.startswith(r"\section{"):
-                current_section += 1
-                new_body_lines.append(line)
-            elif r"\begin{problem}" in line:
-                q_index += 1
-                
-                # 第一步：增加题目序号注释 %*
-                line = f"% {q_index}.\n" + line
-                
-                if current_section >= 2 or q_index >= 11:
-                    # 东北物理卷第二大题（第 11--15 题）统一使用非选择题格式。
-                    # 1. 替换为 \begin{problem} 并带上对应分数
-                    # 2. 删除后面紧跟的5个参数括号 {...}
-                    if q_index in (11, 12):
-                        points = 8
-                    elif q_index == 13:
-                        points = 10
-                    elif q_index == 14:
-                        points = 12
-                    elif q_index == 15:
-                        points = 16
-                    else:
-                        points = 10 # fallback
-                        
-                    # 替换 \begin{problem}{...}{...}{...}{...}{...} -> \begin{problem}[points = xx]
-                    # 容错：有些参数可能换行了或者有空格，用 \s* 和 dotall 处理
-                    line = re.sub(r'\\begin\{problem\}\s*\{.*?\}\s*\{.*?\}\s*\{.*?\}\s*\{.*?\}\s*\{.*?\}', f'\\\\begin{{problem}}[points = {points}]', line, flags=re.DOTALL)
-                else:
-                    # 对于前三个 section (选择填空) 的题目
-                    # 1. 替换为 \begin{question}
-                    # 2. 删除后面紧跟的5个参数括号 {...}
-                    # 3. 将对应的 \end{problem} 替换为 \end{question}
-                    line = re.sub(r'\\begin\{problem\}\s*\{.*?\}\s*\{.*?\}\s*\{.*?\}\s*\{.*?\}\s*\{.*?\}', r'\\begin{question}', line, flags=re.DOTALL)
-                    line = line.replace(r'\end{problem}', r'\end{question}')
-                    
-                # 【新增修复】：将 \begin{choices} 替换为没有方括号的形式（比如去除 \begin{choices}[2] 等，恢复为 exam-zh 默认选项）
-                # 题库里带参数的 \begin{choices}[2] 可能会在试卷模板里报错或者不兼容
-                # 用户要求类似原来模板的纯净 \begin{choices}
-                # 但是实际上用户刚才提到的是 choices，而模板里使用的是 \begin{choices} \item ...
-                # 题库中用的是 \choice{{...}}，模板中似乎需要 \item
-                # 我们在这里将 \choice{{...}} 转换为 \item ... 
-                # 同时将带参数的 \begin{choices}[2] 去除参数
-                line = re.sub(r'\\begin\{choices\}\[.*?\]', r'\\begin{choices}', line)
-                
-                line = _replace_choices_with_items(line)
-                    
-                new_body_lines.append(line)
-            else:
-                # 处理可能散落在别的行的 \end{problem} 和 \choice 等
-                if current_section < 2 and q_index < 11 and r'\end{problem}' in line:
-                    line = line.replace(r'\end{problem}', r'\end{question}')
-                    
-                line = re.sub(r'\\begin\{choices\}\[.*?\]', r'\\begin{choices}', line)
-                line = _replace_choices_with_items(line)
-                
-                new_body_lines.append(line)
-        body_lines = new_body_lines
-
     generated_body = "\n\n".join(body_lines)
     
     # 替换标题（如果有的话）
@@ -10168,47 +9991,6 @@ def render_typesetting_workspace():
                     st.session_state["subsec_title_input"] = ""
             st.button("确认插入", key="subsec_submit", on_click=on_subsec_submit, use_container_width=True)
             
-    elif theme_name == "试卷类模板":
-        # 东北黑吉辽蒙物理卷分为选择题、非选择题两个固定部分。
-        st.markdown("<div style='color: var(--mc-muted); font-size: 0.9em; margin-bottom: 10px;'>💡 提示：系统已按东北黑吉辽蒙高考物理卷自动插入两个题型模块；下方按钮可用于缺失时补充。</div>", unsafe_allow_html=True)
-        
-        # 预设的两个大题区
-        exam_presets = [
-            {
-                "label": "插入选择题部分",
-                "default_title": NORTHEAST_PHYSICS_CHOICE_SECTION,
-                "default_pos_index": 0 # 第1题前
-            },
-            {
-                "label": "插入非选择题部分",
-                "default_title": NORTHEAST_PHYSICS_NON_CHOICE_SECTION,
-                "default_pos_index": min(10, len(insert_positions)-1) # 第11题前
-            }
-        ]
-        
-        for i, preset in enumerate(exam_presets):
-            c_label, c_input, c_pos, c_submit = st.columns([1.5, 3.5, 1.5, 1.5])
-            with c_label:
-                st.markdown(f"<div style='padding-top:8px;'><b>🗂️ {preset['label']}</b></div>", unsafe_allow_html=True)
-            with c_input:
-                # 试卷模板的标题通常比较长，直接放入 content 中，把真正的 title 留空，或者将这段话当作 title
-                # 按照用户的代码，这些其实是放在 \section{...} 里面的，所以还是算作 title
-                sec_title = st.text_area("文本内容", value=preset["default_title"], height=68, label_visibility="collapsed", key=f"exam_sec_title_{i}")
-            with c_pos:
-                sec_pos = st.selectbox("插入位置", insert_positions, index=preset["default_pos_index"], label_visibility="collapsed", key=f"exam_sec_pos_{i}")
-            with c_submit:
-                def make_submit_callback(i_val):
-                    def callback():
-                        t = st.session_state.get(f"exam_sec_title_{i_val}", "")
-                        p = st.session_state.get(f"exam_sec_pos_{i_val}", insert_positions[0])
-                        if t:
-                            _insert_block("section", t, p)
-                    return callback
-                
-                # 垂直居中对齐
-                st.markdown("<div style='padding-top:12px;'></div>", unsafe_allow_html=True)
-                st.button("确认插入", key=f"exam_sec_submit_{i}", on_click=make_submit_callback(i), use_container_width=True)
-
     else:
         # 练习类及其他模板，仅保留 章节 和 小节
         c_label_1, c_input_1, c_pos_1, c_submit_1 = st.columns([1.5, 3.5, 1.5, 1.5])
@@ -10309,14 +10091,10 @@ def render_typesetting_workspace():
             c_up, c_down, c_del = st.columns(3)
             with c_up:
                 if st.button("⬆️", key=f"blk_up_{blk['id']}", disabled=(i==0), help="上移", use_container_width=True):
-                    blocks[i].pop("auto_exam_boundary", None)
-                    blocks[i-1].pop("auto_exam_boundary", None)
                     blocks[i], blocks[i-1] = blocks[i-1], blocks[i]
                     st.rerun()
             with c_down:
                 if st.button("⬇️", key=f"blk_down_{blk['id']}", disabled=(i==len(blocks)-1), help="下移", use_container_width=True):
-                    blocks[i].pop("auto_exam_boundary", None)
-                    blocks[i+1].pop("auto_exam_boundary", None)
                     blocks[i], blocks[i+1] = blocks[i+1], blocks[i]
                     st.rerun()
             with c_del:
@@ -10715,7 +10493,7 @@ def page_tools():
         st.markdown("""
         <div class="tool-card">
             <div class="tool-title">🔎 8. 搜索模式说明</div>
-            <div class="tool-desc">精确查找按关键词和指定字段筛选。模糊查找支持部分词语、近似词和常见物理关联词。</div>
+            <div class="tool-desc">精确查找按关键词和指定字段筛选。模糊查找支持部分词语、近似词和常见数学关联词。</div>
         </div>
         """, unsafe_allow_html=True)
 
@@ -11298,10 +11076,10 @@ def page_tag_edit():
                 current_subjects = current_meta.get("subject", "").split("，")
                 valid_current_subjects = [s for s in current_subjects if s in SUBJECTS]
                 if not valid_current_subjects:
-                    valid_current_subjects = [SUBJECTS[0]] if SUBJECTS else []
+                    valid_current_subjects = ["未分类"]
                 
                 new_subjects = st.multiselect("知识板块 (首个为主)", options=SUBJECTS, default=valid_current_subjects)
-                new_subject_str = "，".join(new_subjects) if new_subjects else (SUBJECTS[0] if SUBJECTS else "")
+                new_subject_str = "，".join(new_subjects) if new_subjects else "未分类"
                 new_question_type = st.selectbox("题型（必选）", QUESTION_TYPES,
                                                 index=QUESTION_TYPES.index(infer_question_type(content, current_meta.get("subject", ""))))
                 
@@ -11355,7 +11133,7 @@ def update_question_meta_fields(fpath, updates):
         fc = f.read()
     fm, _ = parse_meta_data(fc)
     fm.update(updates)
-    new_fc = inject_meta_data(fc, fm)
+    new_fc = normalize_legacy_type(inject_meta_data(fc, fm))
     atomic_write_text(fpath, new_fc, backup=True)
     record_operation(
         "update_question_meta",
@@ -11626,7 +11404,9 @@ def render_question_header(q_label, content, fpath, extra_html_label="", compact
     st.markdown(f"### {q_label} {extra_html_label}", unsafe_allow_html=True)
     
     meta = prepared_meta if prepared_meta is not None else _cached_question_meta(content)
-    question_type = meta.get("题型") or infer_question_type(content)
+    question_type = meta.get("题型")
+    if question_type not in QUESTION_TYPES:
+        question_type = infer_question_type(content)
     assessment_status = meta.get('评分状态', '')
     st.caption(f"题型：{question_type}" + (f"　评分：{assessment_status}" if assessment_status else ""))
     diff = meta.get("难度星级", "").strip()
@@ -12362,12 +12142,12 @@ def page_manual():
 
     所有题目的 `.tex` 文件必须严格按照以下 **“五段式”** 结构命名，各部分之间使用英文连字符 `-` 连接，格式为：
     `<font color="red">**年份-试卷类别-试卷名称-题号-知识板块.tex**</font>`
-    *示例：`2024-G-新高考I卷-12-牛顿运动定律，功与能量.tex`*
+    *示例：`2024-G-新高考I卷-12-函数，导数.tex`*
     - **年份**：四位纯数字（如 `2024`）；
     - **试卷类别**：必须是系统预设的缩写代码，仅限 `G`(高考题)、`M`(模拟题)、`W`(外国题)、`XK`(学考题)、`XS`(线上联考)；
     - **试卷名称**：明确试卷全称，如 `新课标I卷`、`浙江学考` 等，尽量避免包含特殊符号；
     - **题号**：纯数字（如 `12`）；
-    - **知识板块**：如涉及多个板块，必须用**中文全角逗号 `，`** 分隔，且将**最核心的主板块放在最前**（如 `牛顿运动定律，功与能量`）。
+    - **知识板块**：如涉及多个板块，必须用**中文全角逗号 `，`** 分隔，且将**最核心的主板块放在最前**（如 `函数，导数`）。
 
     **📝 二、 LaTeX 源码书写格式**
 
@@ -12437,10 +12217,10 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
     st.subheader("常用功能教程")
     with st.expander("图片识别 · 录一张截图或同一套卷"):
         st.markdown("""
-**示例**　把一张包含电路图与四个选项的试题截图存入「电路」板块。
+**示例**　把一道带图选择题的截图存入「函数」板块。
 
 1. 打开「图片识别」，选择「单题录入」。用 Ctrl+V 粘贴截图，或用「上传图片或 PDF」选择文件，确认图片已出现在页面上。
-2. 点「识别所有图片」。逐一核对题干、选项、图上的数值和单位，尤其是上下标、正负号与电表示数。
+2. 点「识别所有图片」。逐一核对题干、选项、图上的数值和单位，尤其是上下标、正负号与图中标注。
 3. 填写试卷年份、类别、名称、题号与知识板块，确认题型并检查预览。用「保存题目」入库。出现查重提示时，先打开提示中的相似题再决定是否保留当前题。
 4. 多张截图来自同一套卷时，可切换「同卷试题录入」，先对齐卷名和题号，再核对每道拆分后的题目，最后点「同卷提取并保存」。在「本次录入的题目」查看保存结果。
 """)
@@ -12457,10 +12237,10 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
 
     with st.expander("PDF 录入 · 从原卷重建并框选修改"):
         st.markdown("""
-**示例**　只录入原卷第 3 页的一道实验题，再修正一处单位。
+**示例**　只录入原卷第 3 页的一道填空题，再修正一个指数。
 
 1. 在「PDF 录入」用「上传试题 PDF」打开原卷，起始页和结束页都选 3。在「题库信息」填写试卷名称与起始题号，再点「识别所选页并生成草稿」。
-2. 切到「原 PDF 对照」核对原题与插图。切到「PDF 框选修改」，拖框选中待修正的公式区域，输入「电流单位误识别成 A，请与原卷一致改回 mA。保留数值、上下标和其他文字」。
+2. 切到「原 PDF 对照」核对原题与插图。切到「PDF 框选修改」，拖框选中待修正的公式区域，输入「请对照原卷，将函数式中 x 的指数从 2 改为 3」。
 3. 点「生成修改预览」，用「修改后」和「修改前」检查影响范围，再点「采用修改」或「放弃这次修改」。也可以在「LaTeX 源码」手动修正，随后点「编译当前草稿」。
 4. 确认 PDF 对应最新草稿，已处理所有待确认修改，再点「保存到题库」。看到保存成功后，到「全局浏览」核对这道题和随题保存的插图。
 """)
@@ -12470,18 +12250,18 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
 **示例**　找碰撞题，补上「动量守恒」和「易错」标签。
 
 1. 「全局浏览」顶部可切换三种方式。「按知识板块浏览」适合找专题，「按试卷浏览」适合在同一套题里找原题，「按录入顺序浏览」适合检查刚入库的题目。
-2. 记得年份、试卷类别或板块时，用「题目查找 → 精确查找」组合筛选。只记得题意时，用「模糊查找」，输入「碰撞 动量守恒」，点「开始查找」。
+2. 记得年份、试卷类别或板块时，用「题目查找 → 精确查找」组合筛选。只记得题意时，用「模糊查找」，输入「等差数列 公差」，点「开始查找」。
 3. 打开题目卡片，进入编辑或标签面板。补上标签后保存。如果修改了年份、试卷名、题号或主知识板块，文件可能改名或移动，索引会随保存更新。
 4. 用保存后的新条件重新查找，确认题目预览、答案和标签一致。
 """)
 
     with st.expander("组卷排版 · 选题、调整顺序并导出"):
         st.markdown("""
-**示例**　选三道电路小题，导出学生练习和教师解析。
+**示例**　选三道函数小题，导出学生练习和教师解析。
 
 1. 打开「组卷排版 → 试卷排版工作台」，选组卷主题，填写本次题量。找到目标题，逐道点「加入组卷」，核对选题篮里的题数。
 2. 在选题篮中点「选题完成，进入排版工作台」，排列题目顺序。讲义需要分章分节时，再插入相应标题。
-3. 填写「输出文件名」，例如「电路测量练习」，点「确认生成试卷」。检查导出目录中的题目、答案、题目（含答案）三个版本和所需插图。
+3. 填写「输出文件名」，例如「函数练习」，点「确认生成试卷」。检查导出目录中的题目、答案、题目（含答案）三个版本和所需插图。
 4. 查看成品 PDF 的换页、图示与题号。如果只生成了 TeX，查看编译提示并确认 XeLaTeX 可用。以往的导出可在「历史组卷浏览」查找。
 """)
 
@@ -12494,7 +12274,7 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
         st.markdown("""
 **目录结构**　题目按「知识板块 / 年份」存放在 chapters 中，每题对应一个 .tex 文件。题目引用的插图随题保存在对应的「相关图」目录。
 
-**文件名**　使用「年份-试卷类别-试卷名称-题号-知识板块.tex」，例如「2024-G-全国I卷-12-电磁感应，电路.tex」。多个板块用中文逗号分隔，第一个决定归档目录。
+**文件名**　使用「年份-试卷类别-试卷名称-题号-知识板块.tex」，例如「2024-G-全国I卷-12-函数，导数.tex」。多个板块用中文逗号分隔，第一个决定归档目录。
 
 **题目内容**　每题使用一个 problem 环境，五个参数与文件名对应。选择题用 choices 和 choice。答案与解析分别保存在 answer 和 solutions 环境。具体结构和命令示例见本页「规范指南」或「TeX 录入」里的示例文件。
 
@@ -12510,7 +12290,7 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
 
 物理版由 YJW2000 维护，基于 JinLingxi（槿灵兮）开发的 MathCyclus 改造。项目代码采用 MIT，包含 PyMuPDF/MuPDF 的完整发行版遵循其 AGPL-3.0 许可要求。完整许可、依赖源码入口与构建脚本见项目仓库。
 
-[物理版 GitHub 仓库](https://github.com/YJW2000/UtopiaPhyCyclus) · [原 MathCyclus 数学题库助手](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant) · [原作者创作感想](https://www.zhihu.com/question/2052717294719956381/answer/2053305696041677288)
+[数学版 GitHub 仓库](https://github.com/YJW2000/UtopiaMath) · [原 MathCyclus 数学题库助手](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant) · [原作者创作感想](https://www.zhihu.com/question/2052717294719956381/answer/2053305696041677288)
 """)
 
         user_group_img_path = os.path.join(BASE_DIR, "fig", "用户群.png")
@@ -13128,7 +12908,7 @@ def _fuzzy_search_results_cached(csv_token, query):
 
 def page_fuzzy_search():
     st.header("🔍 模糊查找")
-    st.caption("同时查找题目正文、标签、知识点、物理方法、答案解析及来源信息，支持部分词、近似词与常见物理关联词。多个关键词可用空格分隔。")
+    st.caption("同时查找题目正文、标签、知识点、物理方法、答案解析及来源信息，支持部分词、近似词与常见数学关联词。多个关键词可用空格分隔。")
 
     def reset_page():
         st.session_state["fuzzy_results_page"] = 1
@@ -13142,13 +12922,13 @@ def page_fuzzy_search():
         st.session_state["fuzzy_query"] = st.session_state.get("fuzzy_query_saved", "")
     query_column, button_column = st.columns([5, 1], gap="small")
     with query_column:
-        st.text_input("模糊关键词", placeholder="例如：碰撞 动量守恒、牛二、传送带 能量转化", key="fuzzy_query", on_change=submit_query)
+        st.text_input("模糊关键词", placeholder="例如：等差数列 公差、韦达定理、圆锥曲线 焦点", key="fuzzy_query", on_change=submit_query)
     with button_column:
         st.markdown("<div style='height:28px'></div>", unsafe_allow_html=True)
         st.button("开始查找", key="fuzzy_search_submit", type="primary", use_container_width=True, on_click=submit_query)
     query = st.session_state.get("fuzzy_query_saved", "")
     if not query:
-        st.info("输入相关词后按回车或点击「开始查找」。例如「牛二」可关联「牛顿第二定律」。")
+        st.info("输入相关词后按回车或点击「开始查找」。例如「韦达公式」可关联「韦达定理」。")
         return
 
     sort_label_column, sort_options_column = st.columns([0.65, 8], gap="small", vertical_alignment="center")
@@ -13168,7 +12948,7 @@ def page_fuzzy_search():
         return
     st.subheader(f"查找结果 · {len(results)} 题")
     if not results:
-        st.info("没有找到相关题目，可缩短关键词或换用相关的物理术语。")
+        st.info("没有找到相关题目，可缩短关键词或换用相关的数学术语。")
         return
     size_column, page_column = st.columns(2)
     with size_column:
@@ -13516,7 +13296,7 @@ _MC_BOOT_MARKUP = """
       </div>
       <div class="mc-boot-dust"></div>
     </div>
-    <div class="mc-boot-title">乌托邦高中物理题库</div>
+    <div class="mc-boot-title">乌托邦高中数学题库</div>
     <div class="mc-boot-sub">西西弗斯推石 · 力与功的永恒循环</div>
     <div class="mc-boot-bar"><div class="mc-boot-fill"></div></div>
     <div class="mc-boot-hint">正在装配题库引擎<span class="mc-boot-dots"></span></div>
@@ -13550,7 +13330,7 @@ def main():
         except Exception:
             page_icon = None
     st.set_page_config(
-        page_title="乌托邦高中物理题库助手",
+        page_title="乌托邦高中数学题库助手",
         page_icon=page_icon,
         layout="wide",
         initial_sidebar_state="expanded",
@@ -13733,8 +13513,8 @@ def main():
             <div class="mc-sidebar-brand-box" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 0.5rem 0 1rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(214, 202, 185, 0.65); text-align: center;">
                 {avatar_html}
                 <div class="mc-brand-line1">乌托邦</div>
-                <div class="mc-brand-line2">高中物理题库</div>
-                <div class="mc-brand-line3">物理命题与</div>
+                <div class="mc-brand-line2">高中数学题库</div>
+                <div class="mc-brand-line3">数学命题与</div>
                 <div class="mc-brand-line4">教研工作台</div>
             </div>
         """, unsafe_allow_html=True)

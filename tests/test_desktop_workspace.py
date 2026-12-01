@@ -355,7 +355,7 @@ def test_image_draft_persists_and_recognizes_editable_source(workspace, monkeypa
     def agent(prompt, schema, images, *, timeout):
         calls.append(images)
         assert len(images) == 1 and images[0].startswith(b'\x89PNG\r\n\x1a\n')
-        assert 'physics-image-to-latex' in prompt and '磁场向里用 \\times、向外用 \\bullet' in prompt
+        assert 'physics-image-to-latex' in prompt and '圆锥曲线' in prompt and 'subjects' in prompt
         assert len(prompt) < 1500
         assert timeout == budget and selected_provider() == provider and selected_model() == model
         with Image.open(BytesIO(images[0])) as submitted:
@@ -482,7 +482,7 @@ def test_rpc_adds_only_to_connected_bank(tmp_path):
             header = r'\begin{problem}{2024}{M}{原卷}{3}{磁场运动}'
             source = header + '\n' + r'一物体满足 $F=ma$，求加速度。\end{problem}'
             document = call('workspace.create', {'title': '隔离题库样题', 'source': source})
-            queued = call('workspace.export', {'id': document['id'], 'chapter': '牛顿运动定律',
+            queued = call('workspace.export', {'id': document['id'], 'chapter': '导数',
                                                'title': '测试卷', 'year': '2026', 'tags': ['桌面测试']})
             result = wait_task(lambda params: call('task.get', params), queued)
             assert result['status'] == 'succeeded', result
@@ -491,7 +491,7 @@ def test_rpc_adds_only_to_connected_bank(tmp_path):
             path = Path(saved['path'])
             written = path.read_text(encoding='utf-8')
             assert path.is_relative_to(bank / 'chapters') and '桌面测试' in written
-            assert r'\begin{problem}{2026}{M}{测试卷}{3}{牛顿运动定律}' in written
+            assert r'\begin{problem}{2026}{M}{测试卷}{3}{导数}' in written
             assert call('library.summary')['total'] == 1
             assert call('workspace.resume')['source'] == source
             original = Path(document['sourcePath'])

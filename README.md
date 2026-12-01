@@ -1,21 +1,16 @@
-# 📚 乌托邦高中物理题库助手
+# 乌托邦高中数学题库助手
 
-UtopiaPhyCyclus（乌托邦高中物理题库助手）面向高中物理教师和教研团队，支持 LaTeX 题目录入、检索、编校和组卷。Windows 桌面版在当前文稿内集成 PDF 校订，也可通过 Streamlit 在浏览器中使用经典界面。
+UtopiaMath 面向高中数学教师，提供题目归档、检索和 LaTeX 组卷。采用 19 个数学知识板块和“未分类”，支持单项选择题、多项选择题、填空题和解答题。板块按[JinLingxi 数学版分类](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant/blob/ea520622fa28dbd7e9dc8df14f1d9e08b6c6a7a1/utils/core_config.py#L28-L32)的顺序排列。
 
-本项目基于 **JinLingxi（槿灵兮）** 的 [MathCyclus 数学题库助手](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant) 改造，物理版由 [YJW2000](https://github.com/YJW2000) 维护。原作 MIT 许可及署名见 [LICENSE](LICENSE) 和 [NOTICE.md](NOTICE.md)。
+**从源码启动**　在 Windows 上安装 64 位 Python 3.10–3.12 后，双击 `启动乌托邦高中数学题库助手.bat` 打开经典工作台。桌面界面需先安装 Python 依赖，再到 `desktop` 目录执行 `npm ci`、`npm run build` 和 `npm start`。编译 PDF 需要 XeLaTeX。
 
-- **Windows x64 桌面预览版** [下载 v1.2.0-desktop.17 安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-desktop.17/UtopiaPhyCyclus-Desktop-Preview-1.2.0-desktop.17-windows-x64.exe) · [发行说明与校验值](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/v1.2.0-desktop.17)
-- **Windows x64 经典便携版** [下载 v1.2.0 ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0/UtopiaPhyCyclus-1.2.0-windows-x64.zip)，完整解压后双击 `UtopiaPhyCyclus.exe`。
+经典版默认把题目保存在本项目的 `chapters` 目录。桌面版首次启动使用独立空库，可以在设置中连接已有数学库。两个界面要读写同一套题时，在桌面版中选择经典版所在的项目目录。
 
-桌面版安装后，在「设置 → 本地题库」中选择原来包含 `chapters` 的目录即可继续使用已有题库。「架构介绍」提供截图教程和「规范指南」，「TeX 录入」可打开演示题。更多说明见[安装与重新构建](docs/发行与安装.md)和[更新记录](CHANGELOG.md)。
-
-**空题库发行：** 仓库和所有发行包仅提供软件、空白组卷模板及文档，不包含内部题目、图片、答案、索引、密钥或导出文件。请自行导入有权使用的题目。构建时使用显式白名单，独立仓库不携带旧题库的 Git 历史。
-
-**v1.2.0 Windows x64 完整版**内置 Python、项目所需 TeX Live 宏包及中文字体、Node、CPU Whisper 和 small 多语言模型。完整解压后运行 exe，即可使用题库和排版功能。AI 功能通过已登录的本机 Agent 使用。预装宏包范围、x32 限制与测试边界见 [Windows兼容性与测试](docs/Windows兼容性与测试.md)。下面的环境安装步骤适用于源码/wheel 用户。
+本项目基于 [UtopiaPhyCyclus 物理版](https://github.com/YJW2000/UtopiaPhyCyclus) 和 [JinLingxi 的 MathCyclus](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant)。署名及许可证见 [NOTICE](NOTICE.md) 和 [LICENSE](LICENSE)。
 
 ## ☕ 请我喝咖啡
 
-如果这个项目帮到了你，欢迎请我喝杯咖啡，支持物理版的后续维护。感谢你的支持！
+如果这个项目帮到了你，欢迎请我喝杯咖啡，支持项目的后续维护。感谢你的支持！
 
 <img src="fig/buy-me-a-coffee.png" width="263" alt="请我喝咖啡：微信赞赏二维码">
 
@@ -23,7 +18,7 @@ UtopiaPhyCyclus（乌托邦高中物理题库助手）面向高中物理教师�
 
 ![UtopiaPhyCyclus Question Bank Assistant workflow](fig/utopia_phycyclus_workflow.png)
 
-从按章节/年份组织的 LaTeX 题目源文件出发，系统构建 SQLite 元数据与中文全文检索索引，在工作台中完成检索、编辑、预览与智能组卷。本机 Agent 协助识图、打标签和生成解答，TikZ 用于物理示意图排版。组卷后可导出 LaTeX 源文件与 PDF 讲义。
+从按章节/年份组织的 LaTeX 题目源文件出发，系统构建 SQLite 元数据与中文全文检索索引，在工作台中完成检索、编辑、预览与智能组卷。本机 Agent 协助识图、打标签和生成解答，TikZ 用于试题插图排版。组卷后可导出 LaTeX 源文件与 PDF 讲义。
 
 ## ✨ 核心功能
 
@@ -48,7 +43,7 @@ UtopiaPhyCyclus（乌托邦高中物理题库助手）面向高中物理教师�
 从题库中按条件筛选、抽样并生成试卷。
 
 - 支持题型、年份、板块、标签、难度与全文检索。
-- 侧边栏“题目查找”提供本地精确查找和模糊查找。模糊查找匹配正文、标签、知识点、物理方法、答案解析及来源信息，支持常见物理关联词、多关键词和近似词，可按相关度、首次录入时间或难度排序，并显示命中字段与分页结果。
+- 侧边栏“题目查找”提供本地精确查找和模糊查找。模糊查找匹配正文、标签、知识点、方法、答案解析及来源信息，支持多关键词和近似词，可按相关度、首次录入时间或难度排序，并显示命中字段与分页结果。
 - 支持按知识板块、题量与目标难度分布进行抽样。
 - 支持自然语言组卷需求润色，辅助形成命题意图。
 
@@ -70,9 +65,9 @@ UtopiaPhyCyclus（乌托邦高中物理题库助手）面向高中物理教师�
 
 在「全局浏览」打开「批量补充答案与解析」，可跨页勾选题目，再让 Agent 逐题补齐缺失的内容。生成完成后可逐题核对并保存，已有答案和解析会保留。
 
-### 📐 TikZ 物理示意图预览
+### 📐 TikZ 示意图预览
 
-将物理示意图、光路图、电路图和几何辅助图代码直接嵌入题目编辑与预览链路。
+将题目示意图及坐标图代码直接嵌入题目编辑与预览链路。
 
 - 通过 `xelatex` 编译 TikZ 图形。
 - 使用 `PyMuPDF` 将编译结果转为 PNG 预览。
@@ -114,7 +109,7 @@ Harness v2 在「LLM 生成 + 编译重试」之上补齐了**确定性校验与
 
 1. Windows 一键启动支持 **64 位 CPython 3.10 - 3.12**，推荐 Python 3.12。安装 Python 时建议勾选 **Python Launcher** 和 **Add python.exe to PATH**；若本机只有 Python 3.13 或更高版本，可并行安装 Python 3.12，无需卸载新版。
 
-   `启动乌托邦高中物理题库助手.bat` 会优先通过 Python Launcher 选择 3.12、3.11 或 3.10；Launcher 不可用时会尝试 `PATH` 中的 `python`。首次运行会自动创建 `.venv` 并安装依赖。Windows 便携版内置 Python，无需此步骤。
+   `启动乌托邦高中数学题库助手.bat` 会优先通过 Python Launcher 选择 3.12、3.11 或 3.10；Launcher 不可用时会尝试 `PATH` 中的 `python`。首次运行会自动创建 `.venv` 并安装依赖。
 
 2. 如需手动创建虚拟环境并安装依赖，可执行：
 
@@ -130,10 +125,10 @@ Harness v2 在「LLM 生成 + 编译重试」之上补齐了**确定性校验与
    ```bash
    python utils/init_sqlite_index.py
    ```
-6. 双击运行 `启动乌托邦高中物理题库助手.bat`，或者在终端执行：
+6. 双击运行 `启动乌托邦高中数学题库助手.bat`，或者在终端执行：
 
    ```bash
-   python 启动乌托邦高中物理题库助手.py
+   python 启动乌托邦高中数学题库助手.py
    ```
 
    即可自动在浏览器中打开工作台。
@@ -162,8 +157,8 @@ streamlit run utopia_phycyclus_app.py
 ├── ocr_prompt.txt         # AI OCR 与排版约束的系统提示词（热重载）
 ├── UtopiaPhyCyclus_book.cls    # LaTeX 自定义文档类
 ├── utopia_phycyclus_app.py   # 独立运行的经典 Streamlit 版入口
-├── 启动乌托邦高中物理题库助手.py             # 守护进程与服务启动脚本
-├── 启动乌托邦高中物理题库助手.bat            # Windows 一键启动脚本
+├── 启动乌托邦高中数学题库助手.py             # 守护进程与服务启动脚本
+├── 启动乌托邦高中数学题库助手.bat            # Windows 一键启动脚本
 ├── requirements.txt       # Python 依赖清单
 └── env.example            # 环境变量配置模板
 ```
@@ -184,4 +179,4 @@ PDF 依赖 PyMuPDF/MuPDF 使用 AGPL-3.0 / Artifex 商业双许可；本项目�
 
 ## 👥 用户群
 
-问题与建议请提交到 [Issues](https://github.com/YJW2000/UtopiaPhyCyclus/issues)。原作者的社群及历史文章属于原 MathCyclus 项目。
+问题与建议请提交到 [Issues](https://github.com/YJW2000/UtopiaMath/issues)。原作者的社群及历史文章属于原 MathCyclus 项目。

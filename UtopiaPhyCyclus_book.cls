@@ -375,7 +375,7 @@ shapes.callouts,decorations.pathreplacing}
 \fancyhead[L]{\color{structure}{\bfseries \leftmark}} % 左上角：小节标题
 \fancyhead[R]{\color{guihongse}{\bfseries 第 \thepage 页}}  % 右上角：页码
 \fancyfoot{}
-\fancyfoot[L]{\jc{\bfseries 乌托邦高中物理题库助手：槿灵兮}} % 左下角：乌托邦高中物理题库助手
+\fancyfoot[L]{\jc{\bfseries 乌托邦高中数学题库助手：槿灵兮}} % 左下角：乌托邦高中数学题库助手
 \fancyfoot[R]{\jc{\chaptertitlecontent}} % 右下角：章节名称
   \renewcommand{\headrulewidth}{0.4pt}
   \renewcommand{\footrulewidth}{0.4pt}
@@ -388,7 +388,7 @@ shapes.callouts,decorations.pathreplacing}
   \renewcommand{\headrulewidth}{0pt} % 去页眉线
   \fancyhead[L]{\color{structure}{\bfseries \textbf{\leftmark}}}
   \fancyhead[R]{\color{guihongse}{\bfseries 第 \thepage 页}}
-  \fancyfoot[L]{\jc{\bfseries 乌托邦高中物理题库助手：槿灵兮}}
+  \fancyfoot[L]{\jc{\bfseries 乌托邦高中数学题库助手：槿灵兮}}
   \fancyfoot[R]{\jc{\chaptertitlecontent}}
   \renewcommand{\headrulewidth}{0.4pt}
   \renewcommand{\footrulewidth}{0.4pt}
@@ -400,7 +400,7 @@ shapes.callouts,decorations.pathreplacing}
   \renewcommand{\headrulewidth}{0pt} % 去页眉线
   \fancyhead[L]{\color{structure}{\bfseries \textbf{\leftmark}}}
   \fancyhead[R]{\color{guihongse}{\bfseries 第 \thepage 页}}
-  \fancyfoot[L]{\jc{\bfseries 乌托邦高中物理题库助手}}
+  \fancyfoot[L]{\jc{\bfseries 乌托邦高中数学题库助手}}
   \fancyfoot[R]{\jc{\chaptertitlecontent}}
   \renewcommand{\headrulewidth}{0.4pt}
   \renewcommand{\footrulewidth}{0.4pt}

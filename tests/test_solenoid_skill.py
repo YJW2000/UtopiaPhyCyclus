@@ -57,12 +57,12 @@ class TestSolenoidTikzSkill(unittest.TestCase):
         self.assertIn("不添加背面虚线", actions)
         self.assertIn("长极板为正极", actions)
 
-    def test_ocr_prompt_contains_the_same_solenoid_contract(self):
+    def test_physics_skill_stays_available_without_becoming_the_math_ocr_default(self):
         prompt = (ROOT / "ocr_prompt.txt").read_text(encoding="utf-8")
-        self.assertIn("【螺线管、线圈与绕组原图转写专项规则】", prompt)
-        self.assertIn("$N$ 个顶部小弧、$N$ 根正面斜线、$N-1$ 个底部小弧", prompt)
-        self.assertIn("长极板为正极、短极板为负极", prompt)
-        self.assertIn("任何一项不确定时优先裁取原图", prompt)
+        self.assertIn("高中数学", prompt)
+        self.assertIn("函数图像", prompt)
+        self.assertNotIn("螺线管", prompt)
+        self.assertIn("长极板 = 正极", self.skill.get_system_instructions())
 
     def test_release_allowlist_keeps_installed_skill_resources(self):
         from tools.release import selected_files

@@ -12,6 +12,7 @@ from services.ai_service import resolve_llm_timeouts
 from services.batch_assessment import EVIDENCE_INSTRUCTION, RUBRIC_VERSION, score_evidence
 from services.question_import_ai_service import _request_json
 from services.tex_import_service import _header, _mask_comments
+from utils.subject_catalog import normalize_subjects
 from utils.image_assets import PROJECT_ROOT, graphics_references, model_image_png, resolve_image
 from utils.latex_ops import inject_meta_data, parse_meta_data
 
@@ -60,11 +61,7 @@ def manual_difficulty(value):
 
 
 def selected_subjects(value, subjects):
-    names = [s.strip() for s in re.split('[,，]', value) if s.strip() and s.strip() != '未分类']
-    for name in names:
-        if name not in subjects:
-            raise ValueError(f'“{name}”不属于题库知识板块，请从候选板块中选择。')
-    return '，'.join(dict.fromkeys(names)) or '未分类'
+    return normalize_subjects(value, subjects, strict=True)
 
 
 def _image_message(data, name, page):
@@ -162,7 +159,7 @@ def _extract_and_score(config, source, images, subjects, has_solution):
             if attempt:
                 raise
             instruction += ('\n请根据题面重新核对上次输出中的证据。程序校验发现：' + str(exc)
-                            + '。只使用实际参与的物理规律；同一知识点内部的推导和纯几何关系不构成跨知识点耦合。')
+                            + '。只使用实际参与的数学知识；同一知识点内部的推导不构成跨知识点耦合。')
 
 
 def assess_batch_question(question, subjects, config, *, cache=None, force=False,

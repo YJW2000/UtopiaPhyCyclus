@@ -71,7 +71,7 @@ interface ChatRun { controller: AbortController; id?: string; message: EditorMes
 interface CompareState { id: string; before?: string; after?: string; loading: boolean; error?: string }
 interface BankExport { files: { file: string; status: 'success' | 'skip' | 'error'; message: string }[] }
 
-const questionKinds = ['单项选择题', '多项选择题', '实验题', '计算题']
+const questionKinds = ['单项选择题', '多项选择题', '填空题', '解答题']
 const pdfTools = [
   ['select', '选取文字', 'select'], ['hand', '抓手拖动', 'hand'], ['crop', '框选 PDF', 'region'],
   ['magic', '魔法笔', 'magic'], ['mark', '高亮标记', 'mark'], ['note', 'PDF 批注', 'note'],
@@ -1131,7 +1131,7 @@ function Workbench({
       <form className="wb-form" onSubmit={event => void submitSheet(event)}>
         {sheet === 'library' ? <>
           <label>题目标题<input name="title" defaultValue={draft.title} required /></label>
-          <label>知识板块<select name="chapter" required defaultValue={record.chapter ?? ''}><option value="" disabled>{chapters.length ? '请选择题库小节' : '正在读取题库…'}</option>{chapters.map(chapter => <option key={chapter}>{chapter}</option>)}</select></label>
+          <label>知识板块<select name="chapter" defaultValue=""><option value="">按每道题的知识板块归档</option>{chapters.map(chapter => <option key={chapter}>{chapter}</option>)}</select></label>
           <label>题型<select name="kind" required defaultValue=""><option value="" disabled>请选择题型</option>{questionKinds.map(kind => <option key={kind}>{kind}</option>)}</select></label>
           <label>标签<input name="tags" placeholder="用逗号分隔，可留空" /></label>
         </> : <div className="wb-page-range">
