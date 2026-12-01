@@ -12,6 +12,9 @@ def codebuddy_acp_command(executable, directory, env):
         folder = Path(executable).parent
         modules = folder.parent if folder.name == '.bin' else folder / 'node_modules'
         entry = modules / '@tencent-ai/codebuddy-code/bin/codebuddy'
+        if folder.name == 'launchers' and not entry.is_file():
+            # Papilot's managed launcher uses the sibling headless installation.
+            entry = folder.parent / 'codebuddy/node_modules/@tencent-ai/codebuddy-code/dist/codebuddy-headless.js'
         local_node = folder / 'node.exe'
         node = str(local_node) if local_node.is_file() else shutil.which('node', path=env['PATH'])
         if not node or not entry.is_file():

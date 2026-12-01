@@ -54,11 +54,14 @@ def main(argv=None):
 
     from services.desktop_library import create_library_handlers
     from services.desktop_model import selected_provider
+    from services.desktop_model_catalog import DesktopModelCatalog
     from services.desktop_workspace import DesktopWorkspace
     from services.tex_environment_check import check_latex_environment
 
     workspace = DesktopWorkspace(library, state)
     handlers = {**create_library_handlers(library, state, bank_lock=workspace.bank_lock), **workspace.handlers}
+    models = DesktopModelCatalog()
+    handlers['ui.models'] = models.snapshot
     handlers.update({'workspace.fileInfo': workspace.file_info, 'workspace.saveFileInfo': workspace.save_file_info})
 
     def check_latex(_params):
@@ -98,6 +101,7 @@ def main(argv=None):
     try:
         serve(handlers, sys.stdin, sys.stdout)
     finally:
+        models.close()
         workspace.jobs.close()
 
 

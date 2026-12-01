@@ -176,7 +176,7 @@ def _opencode_config(executable, directory, env, timeout):
     env['OPENCODE_CONFIG_CONTENT'] = json.dumps(config)
 
 
-def _acp(provider, executable, directory, prompt, schema, images, env, timeout, model=None):
+def _acp_command(provider, executable, directory, env, timeout):
     if provider == 'opencode':
         _opencode_config(executable, directory, env, timeout)
         command = [executable, 'acp']
@@ -219,20 +219,30 @@ def _acp(provider, executable, directory, prompt, schema, images, env, timeout, 
     else:
         from services.local_agent_papilot_acp import papilot_acp_command
         command = papilot_acp_command(provider, executable, directory, env)
+    return command
+
+
+def _acp_worker(provider, command, directory, env, timeout, **payload):
+    worker = str(Path(__file__).with_name('local_agent_acp.py'))
+    result = _invoke([sys.executable, '-B', '-X', 'utf8', worker], directory,
+                     json.dumps(dict(provider=provider, command=command, **payload), ensure_ascii=False).encode(),
+                     env, timeout)
+    if result.returncode:
+        raise AgentResponseError(result.stderr)
+    return result.stdout.decode('utf-8')
+
+
+def _acp(provider, executable, directory, prompt, schema, images, env, timeout, model=None):
+    command = _acp_command(provider, executable, directory, env, timeout)
     task = _structured_prompt(prompt, schema)
     if images:
         task += '\n\n本次任务包含图片，若当前模型无法读取图片，请只返回 {"utopia_error":"image_unsupported"}。'
-    payload = {'provider': provider, 'command': command, 'prompt': _message_blocks(task, images)}
+    payload = {'prompt': _message_blocks(task, images)}
     if model:
         payload['model'] = model
     if images and provider in {'workbuddy', 'agy'}:
         payload['startupTimeout'] = min(20, timeout)
-    worker = str(Path(__file__).with_name('local_agent_acp.py'))
-    result = _invoke([sys.executable, '-B', '-X', 'utf8', worker], directory,
-                     json.dumps(payload, ensure_ascii=False).encode(), env, timeout)
-    if result.returncode:
-        raise AgentResponseError(result.stderr)
-    return result.stdout.decode('utf-8')
+    return _acp_worker(provider, command, directory, env, timeout, **payload)
 
 
 class AgentResponseError(Exception):

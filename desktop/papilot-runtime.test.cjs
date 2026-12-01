@@ -84,6 +84,9 @@ test('backend identity failure is rejected and does not leave a current workspac
 
 test('the native catalog exposes selectable model names and IDs only', async t => {
   const { runtime } = await fixture(t);
+  assert.deepEqual(await runtime.models(), {});
+  assert.equal(runtime.current(), null);
+  await runtime.start();
   assert.deepEqual(await runtime.models(), {
     codex: [{ id: 'known-model', name: 'Known model' }],
     agy: [{ id: 'gemini/example:variant', name: 'gemini/example:variant' }],

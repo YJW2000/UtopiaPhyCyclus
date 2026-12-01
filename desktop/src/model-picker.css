@@ -24,6 +24,8 @@
   box-shadow: 0 9px 28px #0003;
 }
 .model-picker-popover :is(button, input) { color: inherit; font: inherit; }
+.model-picker-search { display: flex; align-items: center; gap: 4px; }
+.model-picker-search button { flex: none; }
 .model-picker-popover input {
   box-sizing: border-box;
   width: 100%;
@@ -47,6 +49,7 @@
   cursor: pointer;
 }
 .model-picker-list button { display: block; width: 100%; overflow-wrap: anywhere; }
+.model-picker-list small { display: block; color: var(--mc-muted, #756e63); font-size: 11px; }
 .model-picker-popover button:enabled:hover,
 .model-picker-popover button[aria-pressed='true'] { background: color-mix(in srgb, var(--mc-accent, #b66448) 13%, transparent); }
 .model-picker-popover :is(button, input):focus-visible { outline: 2px solid var(--mc-accent, #b66448); outline-offset: -2px; }

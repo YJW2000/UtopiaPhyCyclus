@@ -12,7 +12,7 @@ import re
 
 _job_provider = ContextVar('desktop_agent_provider', default=None)
 _job_model = ContextVar('desktop_agent_model', default=None)
-_MODEL_ID = re.compile(r'[a-zA-Z0-9][a-zA-Z0-9._:/@+-]{0,199}')
+_MODEL_ID = re.compile(r'[a-zA-Z0-9][a-zA-Z0-9._:/@+\[\]-]{0,199}')
 
 
 def read_settings(state=None):
@@ -43,6 +43,15 @@ def requested_model(value, provider=None):
     value = value.strip()
     if not value:
         return None
+    # DeepSeek Harness uses a serialized [provider, model] pair as an opaque ACP ID.
+    if provider == 'deepseek' and value.startswith('[') and len(value) <= 200:
+        try:
+            pair = json.loads(value)
+        except ValueError:
+            pair = None
+        if isinstance(pair, list) and len(pair) == 2 and all(
+                isinstance(part, str) and _MODEL_ID.fullmatch(part) for part in pair):
+            return value
     if not _MODEL_ID.fullmatch(value):
         raise ValueError('模型 ID 无效。请选择可用模型或输入 CLI 使用的模型 ID。')
     if provider == 'pi':

@@ -15,6 +15,19 @@ const DESKTOP_PROVIDERS = [
   'agy', 'workbuddy', 'pi', 'grok', 'kimi', 'glm', 'deepseek', 'qwen',
 ];
 
+const modelIdPattern = /^[a-zA-Z0-9][a-zA-Z0-9._:/@+\[\]\-]{0,199}$/;
+
+function selectableId(provider, id) {
+  if (typeof id !== 'string' || id.length > 200) return false;
+  if (provider === 'deepseek' && id.startsWith('[')) {
+    try {
+      const parts = JSON.parse(id);
+      return Array.isArray(parts) && parts.length === 2 && parts.every(part => typeof part === 'string' && modelIdPattern.test(part));
+    } catch { return false; }
+  }
+  return modelIdPattern.test(id);
+}
+
 function modelCatalog(state) {
   const runtimes = state.runtimes ?? { codex: state.runtime };
   const catalog = {};
@@ -24,7 +37,7 @@ function modelCatalog(state) {
     const hidden = new Set(Array.isArray(runtime.hiddenModels) ? runtime.hiddenModels : []);
     const listed = new Map();
     for (const model of runtime.models) {
-      if (typeof model?.id !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._:/@+\-]{0,199}$/.test(model.id) || hidden.has(model.id)) continue;
+      if (!selectableId(provider, model?.id) || hidden.has(model.id)) continue;
       const name = typeof model.name === 'string' ? model.name.trim().slice(0, 200) : '';
       listed.set(model.id, { id: model.id, name: name || model.id });
     }
@@ -405,9 +418,8 @@ function createPapilotRuntime({ resources, profile, resolveEnvironment = async (
   async function models() {
     // Native one-shot requests use Windows credentials and tools. WSL may
     // list models from a different account or entirely different CLIs.
-    if ((await getEnvironment()).kind !== 'native') return {};
-    const started = await start();
-    if (started.environment.kind !== 'native') return {};
+    const started = running?.stopping ? null : running?.info;
+    if (started?.environment.kind !== 'native') return {};
     const response = await fetch(new URL('/api/state', started.origin), {
       redirect: 'error', signal: AbortSignal.timeout(5000),
     });

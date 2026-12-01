@@ -24,7 +24,13 @@ export interface ModelChoice {
   modelName?: string
 }
 
-export type ModelCatalog = Partial<Record<ProviderId, { id: string; name: string; images?: boolean }[]>>
+export interface AgentModel {
+  id: string
+  name: string
+  images?: boolean
+}
+
+export type ModelCatalog = Partial<Record<ProviderId, AgentModel[]>>
 
 export interface EnvironmentTool {
   id: EnvironmentToolId

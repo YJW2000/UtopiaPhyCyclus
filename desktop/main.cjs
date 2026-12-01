@@ -31,7 +31,7 @@ const METHODS = new Set([
   'system.ping', 'library.demo', 'library.summary', 'library.statistics', 'library.search', 'library.assemble', 'library.imageInput',
   'system.check_latex',
   'workspace.fileInfo', 'workspace.saveFileInfo',
-  'library.check', 'library.maintenanceStatus', 'context.chat', 'ui.load', 'ui.save', 'ui.providers',
+  'library.check', 'library.maintenanceStatus', 'context.chat', 'ui.load', 'ui.save', 'ui.providers', 'ui.models',
   'library.deleteQuestions',
   'workspace.list', 'workspace.open', 'workspace.resume', 'workspace.create',
   'workspace.save', 'workspace.import_pdf', 'workspace.reconstruct', 'workspace.compile', 'workspace.locate', 'workspace.chat',

@@ -69,6 +69,10 @@ class CodexFixture {
             Console.WriteLine("codex-cli 0.0.0");
             return 0;
         }
+        if (args.Length == 2 && args[0] == "debug" && args[1] == "models") {
+            Console.WriteLine(@"{""models"":[{""slug"":""fixture-vision-v2"",""display_name"":""Fixture Vision"",""input_modalities"":[""image"",""text""]}]}");
+            return 0;
+        }
         var image = Array.IndexOf(args, "--image");
         var output = Array.IndexOf(args, "-o");
         if (image < 0 || image + 1 >= args.Length || output < 0 || output + 1 >= args.Length ||
@@ -424,12 +428,9 @@ async def run(args, root):
                 print('PASS the image model picker offers Antigravity Orchestrator and stores its exact model ID', flush=True)
             if args.model:
                 await page.js("document.querySelector('button[aria-label=选择图片识别模型]').click()")
-                await page.until("Boolean(document.querySelector('.model-picker-popover [role=group][aria-label=Codex]'))")
-                await page.click('输入模型 ID…')
-                await page.js("document.querySelector('input[placeholder=\"输入模型 ID\"]').focus()")
-                await page.command('Input.insertText', {'text': EXPLICIT_MODEL})
-                await page.click('使用模型')
-                await page.until(f"document.querySelector('button[aria-label=选择图片识别模型]')?.textContent.includes({json.dumps(EXPLICIT_MODEL)})")
+                await page.until("Boolean(document.querySelector('.model-picker-group[aria-label=Codex] button[title=fixture-vision-v2]'))")
+                await page.click('Fixture Vision')
+                await page.until("document.querySelector('button[aria-label=选择图片识别模型]')?.textContent.includes('Fixture Vision')")
                 print('PASS choosing an exact OCR model from the image intake UI', flush=True)
             clean_screen = await page.command('Page.captureScreenshot', {'format': 'png'}) if args.screenshot else None
             baseline = sequence()

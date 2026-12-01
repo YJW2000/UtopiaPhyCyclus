@@ -57,13 +57,53 @@ def _set_restricted_mode(request, session, mode):
     return False
 
 
+def _model_option(session):
+    return next((entry for entry in session.get('configOptions') or []
+                 if entry.get('category') == 'model' or entry.get('id') == 'model'), None)
+
+
+def _config_models(option):
+    for group in option.get('options') or []:
+        if isinstance(group, dict):
+            yield from (choice for choice in group.get('options', [group]) if isinstance(choice, dict))
+
+
+def _model_catalog(session):
+    listed = {}
+    legacy = session.get('models') or {}
+    option = _model_option(session) or {}
+
+    def add(model_id, name=None, model=None):
+        if isinstance(model_id, str) and model_id:
+            choice = listed.setdefault(model_id, {'id': model_id, 'name': model_id})
+            if isinstance(name, str) and name.strip():
+                choice['name'] = name.strip()
+            if model:
+                meta = model.get('_meta') or {}
+                images = model.get('supportsImages', meta.get('supportsImages') if isinstance(meta, dict) else None)
+                if isinstance(images, bool):
+                    choice['images'] = images
+
+    for model in legacy.get('availableModels') or []:
+        if isinstance(model, dict):
+            add(model.get('modelId'), model.get('name'), model)
+    for choice in _config_models(option):
+        add(choice.get('value'), choice.get('name'), choice)
+    add(legacy.get('currentModelId'))
+    add(option.get('currentValue'))
+    return list(listed.values())
+
+
 def _select_model(request, session, provider, model):
-    option = next((entry for entry in session.get('configOptions') or []
-                   if entry.get('category') == 'model' or entry.get('id') == 'model'), None)
+    option = _model_option(session)
+    legacy = session.get('models') or {}
     params = {'sessionId': session['sessionId']}
     try:
-        if option is None:
-            if (session.get('models') or {}).get('currentModelId') != model:
+        legacy_only = (any(entry.get('modelId') == model for entry in legacy.get('availableModels') or [])
+                       and option is not None and option.get('currentValue') != model
+                       and not any(choice.get('value') == model for choice in _config_models(option)))
+        if option is None or legacy_only:
+            if legacy.get('currentModelId') != model:
                 result = request(7, 'session/set_model', {**params, 'modelId': model})
                 current = (result or {}).get('currentModelId')
                 if current is not None and current != model:
@@ -85,7 +125,7 @@ def _select_model(request, session, provider, model):
     raise RuntimeError(f'Could not select requested model {model}')
 
 
-def _conversation(process, prompt, provider, model=None, startup_timeout=None):
+def _conversation(process, prompt, provider, model=None, startup_timeout=None, list_models=False):
     chunks = []
     session_id = None
     queued = _read_lines(process.stdout) if startup_timeout is not None or provider == 'grok' else None
@@ -179,6 +219,12 @@ def _conversation(process, prompt, provider, model=None, startup_timeout=None):
         params['_meta'] = {'yoloMode': False, 'autoMode': False}
     session = request(2, 'session/new', params)
     session_id = session['sessionId']
+    if list_models:
+        catalog = _model_catalog(session)
+        if not capabilities.get('image'):
+            for choice in catalog:
+                choice['images'] = False
+        return json.dumps(catalog, ensure_ascii=False)
     if provider == 'copilot':
         modes = session.get('modes', {})
         agent_mode = 'https://agentclientprotocol.com/protocol/session-modes#agent'
@@ -228,8 +274,8 @@ def main():
             sys.stderr.write(f'ACP launcher could not start: {error}\n')
             return 1
         try:
-            reply = _conversation(process, payload['prompt'], provider, payload.get('model'),
-                                  payload.get('startupTimeout'))
+            reply = _conversation(process, payload.get('prompt', []), provider, payload.get('model'),
+                                  payload.get('startupTimeout'), list_models=payload.get('listModels', False))
         except (OSError, KeyError, TypeError, RuntimeError, ValueError) as error:
             sys.stderr.write(str(error) + '\n')
             diagnostics.seek(max(0, os.fstat(diagnostics.fileno()).st_size - 4000))
@@ -245,7 +291,10 @@ def main():
             try:
                 process.wait(timeout=2)
             except subprocess.TimeoutExpired:
-                process.kill()
+                if payload.get('listModels') and os.name == 'nt':
+                    kill_process_tree(process)
+                else:
+                    process.kill()
                 process.wait()
             process.stdout.close()
         sys.stdout.buffer.write(reply.encode('utf-8'))

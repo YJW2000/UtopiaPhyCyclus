@@ -2,19 +2,28 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryFile
 
 
-def pi_request(executable, directory, prompt, schema, images, env, timeout, model=None):
-    from services.local_agent import AgentResponseError, _image_blocks, _invoke, _structured_prompt
-
+def pi_worker(executable, directory, env, timeout, **payload):
+    from services.local_agent import AgentResponseError, _invoke
     command = [executable, '--mode', 'rpc', '--no-session', '--no-tools', '--no-mcp',
                '--no-extensions', '--no-skills', '--no-prompt-templates', '--no-context-files', '--no-approve']
+    worker = str(Path(__file__).resolve())
+    result = _invoke([sys.executable, '-B', '-X', 'utf8', worker], directory,
+                     json.dumps(dict(command=command, **payload), ensure_ascii=False).encode(), env, timeout)
+    if result.returncode:
+        raise AgentResponseError(result.stderr[-4000:])
+    return result.stdout.decode('utf-8')
+
+
+def pi_request(executable, directory, prompt, schema, images, env, timeout, model=None):
+    from services.local_agent import _image_blocks, _structured_prompt
     payload = {
-        'command': command,
         'prompt': {
             'id': 'prompt', 'type': 'prompt', 'message': _structured_prompt(prompt, schema),
             'images': [{'type': 'image', 'mimeType': 'image/png', 'data': image} for image in _image_blocks(images)],
@@ -22,12 +31,7 @@ def pi_request(executable, directory, prompt, schema, images, env, timeout, mode
     }
     if model:
         payload['model'] = model
-    worker = str(Path(__file__).resolve())
-    result = _invoke([sys.executable, '-B', '-X', 'utf8', worker], directory,
-                     json.dumps(payload, ensure_ascii=False).encode('utf-8'), env, timeout)
-    if result.returncode:
-        raise AgentResponseError(result.stderr[-4000:])
-    return result.stdout.decode('utf-8')
+    return pi_worker(executable, directory, env, timeout, **payload)
 
 
 def _send(process, request):
@@ -90,6 +94,23 @@ def _reply(process, prompt, model_id=None):
     return answer
 
 
+def _list_models(process):
+    _send(process, {'id': 'catalog', 'type': 'get_available_models'})
+    response = next(event for event in _read(process)
+                    if event.get('type') == 'response' and event.get('id') == 'catalog')
+    if not response.get('success'):
+        raise RuntimeError('Could not read Pi model catalog')
+    models = []
+    for model in response['data']['models']:
+        if not model.get('provider') or not model.get('id'):
+            continue
+        choice = {'id': f"{model['provider']}/{model['id']}", 'name': model.get('name') or model['id']}
+        if isinstance(model.get('input'), list):
+            choice['images'] = 'image' in model['input']
+        models.append(choice)
+    return json.dumps(models, ensure_ascii=False)
+
+
 def main():
     payload = json.load(sys.stdin)
     with TemporaryFile() as diagnostics:
@@ -97,14 +118,22 @@ def main():
             with subprocess.Popen(payload['command'], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                   stderr=diagnostics, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)) as process:
                 try:
-                    reply = _reply(process, payload['prompt'], payload.get('model'))
+                    reply = (_list_models(process) if payload.get('listModels') else
+                             _reply(process, payload['prompt'], payload.get('model')))
                 finally:
                     process.stdin.close()
                     process.stdout.close()
                     try:
                         process.wait(timeout=3)
                     except subprocess.TimeoutExpired:
-                        process.kill()
+                        if payload.get('listModels') and os.name == 'nt':
+                            try:
+                                from services.local_process import kill_process_tree
+                            except ModuleNotFoundError:
+                                from local_process import kill_process_tree
+                            kill_process_tree(process)
+                        else:
+                            process.kill()
         except (OSError, KeyError, TypeError, RuntimeError, ValueError) as error:
             sys.stderr.write(str(error) + '\n')
             diagnostics.seek(0, 2)
