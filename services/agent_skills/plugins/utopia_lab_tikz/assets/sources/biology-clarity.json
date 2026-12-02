@@ -1,0 +1,754 @@
+{
+  "version": "0.3.1",
+  "interpretation": "各轮对同一来源采用同一配准办法。容差内的轮廓吻合度允许线宽、灰度与字形变化。精确像素验收另按 compare.py 对原图及关键局部执行。不可从模糊原片恢复的细节只作记录。",
+  "reviews": [
+    {
+      "id": "js24-human-cell",
+      "figure_ids": [
+        "js24-q2-cell"
+      ],
+      "source_crop_sha256": [
+        "ae234a1b0728f75d08f7299d41671b09948d6eff557af10cbdfbf306bde6427f"
+      ],
+      "method": "原裁图与矢量渲染在固定原生像素网格对准，灰度小于145为前景，分别计算1、2原像素欧氏距离内的双向墨迹F1。",
+      "rounds": [
+        {
+          "panel": "secretory",
+          "f1_1px": 0.926,
+          "f1_2px": 0.9773,
+          "regions_1px": {
+            "mitochondrion": 0.9798,
+            "nuclear-envelope-er": 0.9795,
+            "golgi": 0.9747,
+            "label-lysosome": 0.7526,
+            "circled-one": 0.9558,
+            "circled-two": 0.9542,
+            "circled-three": 0.9504,
+            "circled-four": 0.9365
+          }
+        },
+        {
+          "panel": "secretory",
+          "f1_1px": 0.943,
+          "f1_2px": 0.9838,
+          "regions_1px": {
+            "mitochondrion": 0.9884,
+            "nuclear-envelope-er": 0.981,
+            "golgi": 0.983,
+            "label-lysosome": 0.9171,
+            "circled-one": 1.0,
+            "circled-two": 0.9873,
+            "circled-three": 0.9863,
+            "circled-four": 0.9531
+          }
+        },
+        {
+          "panel": "secretory",
+          "f1_1px": 0.948,
+          "f1_2px": 0.9845,
+          "regions_1px": {
+            "mitochondrion": 0.9884,
+            "nuclear-envelope-er": 0.981,
+            "golgi": 0.983,
+            "label-lysosome": 0.9831,
+            "circled-one": 1.0,
+            "circled-two": 0.9873,
+            "circled-three": 0.9863,
+            "circled-four": 0.9531
+          }
+        }
+      ],
+      "review": "从第一版图、细标字调整到最终矢量图，复查七个小泡与五条独立引线。编号、膜间隙和溶酶体字样在卷面大小和放大图各检查一次。"
+    },
+    {
+      "id": "js14-frog-division",
+      "figure_ids": [
+        "js14-q28-division"
+      ],
+      "source_crop_sha256": [
+        "cc61db798010ab49bc90591ed321afead6cc036832443d6cc1cb574d6033e366"
+      ],
+      "method": "原裁图与矢量渲染在固定原生像素网格对准，灰度小于145为前景，分别计算1、2原像素欧氏距离内的双向墨迹F1。",
+      "rounds": [
+        [
+          {
+            "panel": "jia",
+            "f1_1px": 0.8576,
+            "f1_2px": 0.941
+          },
+          {
+            "panel": "yi",
+            "f1_1px": 0.6614,
+            "f1_2px": 0.8292
+          },
+          {
+            "panel": "bing",
+            "f1_1px": 0.6366,
+            "f1_2px": 0.8095
+          },
+          {
+            "panel": "ding",
+            "f1_1px": 0.6414,
+            "f1_2px": 0.7509
+          }
+        ],
+        [
+          {
+            "panel": "jia",
+            "f1_1px": 0.9257,
+            "f1_2px": 0.9758
+          },
+          {
+            "panel": "yi",
+            "f1_1px": 0.8547,
+            "f1_2px": 0.945
+          },
+          {
+            "panel": "bing",
+            "f1_1px": 0.9057,
+            "f1_2px": 0.9655
+          },
+          {
+            "panel": "ding",
+            "f1_1px": 0.887,
+            "f1_2px": 0.9305
+          }
+        ],
+        [
+          {
+            "panel": "jia",
+            "f1_1px": 0.9268,
+            "f1_2px": 0.9754
+          },
+          {
+            "panel": "yi",
+            "f1_1px": 0.8561,
+            "f1_2px": 0.9432
+          },
+          {
+            "panel": "bing",
+            "f1_1px": 0.9062,
+            "f1_2px": 0.9631
+          },
+          {
+            "panel": "ding",
+            "f1_1px": 0.8837,
+            "f1_2px": 0.9262
+          }
+        ]
+      ],
+      "review": "甲乙丙丁分别取固定细胞和标字窗口，保留原图遮住墨迹的水印参与统计。末轮以笔画连续和缩印清楚为准，局部容差分数较中间一轮略低。",
+      "coordinates": "409×108原生像素；依次使用细胞轴 x=47.5、157.5、265、366.4；各窗核对对应细胞及其下方标号。"
+    },
+    {
+      "id": "js24-q6-mitochondrion",
+      "figure_ids": [
+        "js24-q6-mitochondrion"
+      ],
+      "source_crop_sha256": [
+        "411b4d5256f89b40b0d70155082dbc4c84210f95eaed1877b7107618bea9fa63"
+      ],
+      "method": "ink_F1_2px is bilateral matching of pixels darker than 160 within 2 canvas pixels, summarized by the harmonic mean; tonal_error averages |source−render| on the union of pixels below 237. Native distance uses 1 original pixel. Numbers are not literal pixel equality.",
+      "reference_pixel_rect": [
+        0,
+        0,
+        196,
+        164
+      ],
+      "measured_crop_sha256": "411b4d5256f89b40b0d70155082dbc4c84210f95eaed1877b7107618bea9fa63",
+      "registration": {
+        "target_size": [
+          207,
+          173
+        ],
+        "origin": [
+          -5,
+          -4
+        ]
+      },
+      "rounds": [
+        {
+          "pass_name": "baseline",
+          "native": {
+            "pixels": [
+              196,
+              164
+            ],
+            "ink_F1_1px": 0.7699,
+            "tonal_error_0_255": 76.92,
+            "exact_foreground_matches_fraction": 0.0028
+          },
+          "review_canvas": {
+            "ink_F1_2px": 0.7561,
+            "tonal_error_0_255": 79.35
+          }
+        },
+        {
+          "pass_name": "round1",
+          "native": {
+            "pixels": [
+              196,
+              164
+            ],
+            "ink_F1_1px": 0.8646,
+            "tonal_error_0_255": 66.61,
+            "exact_foreground_matches_fraction": 0.011
+          },
+          "review_canvas": {
+            "ink_F1_2px": 0.8569,
+            "tonal_error_0_255": 68.83
+          }
+        },
+        {
+          "pass_name": "round2",
+          "native": {
+            "pixels": [
+              196,
+              164
+            ],
+            "ink_F1_1px": 0.9382,
+            "tonal_error_0_255": 57.08,
+            "exact_foreground_matches_fraction": 0.0141
+          },
+          "review_canvas": {
+            "ink_F1_2px": 0.9277,
+            "tonal_error_0_255": 59.01
+          }
+        },
+        {
+          "pass_name": "round3",
+          "native": {
+            "pixels": [
+              196,
+              164
+            ],
+            "ink_F1_1px": 0.9693,
+            "tonal_error_0_255": 52.11,
+            "exact_foreground_matches_fraction": 0.017
+          },
+          "review_canvas": {
+            "ink_F1_2px": 0.9596,
+            "tonal_error_0_255": 54.26
+          }
+        }
+      ],
+      "review": "竖直肾形外膜、向右收腰处内膜、下方长嵴形态与开口、①②③引线和两条向左气体箭头已对照。",
+      "limitations": "原题由扫描线稿构成，基质的网点与纸面纹理在重绘中使用平滑灰度替代。"
+    },
+    {
+      "id": "hn21-q18-a",
+      "figure_ids": [
+        "hn21-q18-a"
+      ],
+      "source_crop_sha256": [
+        "a3cf6443ae0f883ac788893dd8d88a52ef0727eafbfe9e5ba34450289713599e"
+      ],
+      "method": "ink_F1_2px is bilateral matching of pixels darker than 160 within 2 canvas pixels, summarized by the harmonic mean; tonal_error averages |source−render| on the union of pixels below 237. Native distance uses 1 original pixel. Numbers are not literal pixel equality.",
+      "reference_pixel_rect": [
+        0,
+        19,
+        183,
+        141
+      ],
+      "measured_crop_sha256": "a3cf6443ae0f883ac788893dd8d88a52ef0727eafbfe9e5ba34450289713599e",
+      "registration": {
+        "target_size": [
+          183,
+          122
+        ],
+        "origin": [
+          0,
+          19
+        ]
+      },
+      "rounds": [
+        {
+          "pass_name": "baseline",
+          "native": {
+            "pixels": [
+              183,
+              122
+            ],
+            "ink_F1_1px": 0.826,
+            "tonal_error_0_255": 88.29,
+            "exact_foreground_matches_fraction": 0.0029
+          },
+          "review_canvas": {
+            "ink_F1_2px": 0.7429,
+            "tonal_error_0_255": 98.88
+          }
+        },
+        {
+          "pass_name": "round1",
+          "native": {
+            "pixels": [
+              183,
+              122
+            ],
+            "ink_F1_1px": 0.8887,
+            "tonal_error_0_255": 86.19,
+            "exact_foreground_matches_fraction": 0.0039
+          },
+          "review_canvas": {
+            "ink_F1_2px": 0.8512,
+            "tonal_error_0_255": 92.54
+          }
+        },
+        {
+          "pass_name": "round2",
+          "native": {
+            "pixels": [
+              183,
+              122
+            ],
+            "ink_F1_1px": 0.9398,
+            "tonal_error_0_255": 62.97,
+            "exact_foreground_matches_fraction": 0.016
+          },
+          "review_canvas": {
+            "ink_F1_2px": 0.8954,
+            "tonal_error_0_255": 71.12
+          }
+        },
+        {
+          "pass_name": "round3",
+          "native": {
+            "pixels": [
+              183,
+              122
+            ],
+            "ink_F1_1px": 0.9442,
+            "tonal_error_0_255": 55.92,
+            "exact_foreground_matches_fraction": 0.0164
+          },
+          "review_canvas": {
+            "ink_F1_2px": 0.9016,
+            "tonal_error_0_255": 62.37
+          }
+        }
+      ],
+      "review": "切面开口保持位于前下方。核对壳体左右明暗、靠前较亮的高基粒、后排堆叠的遮挡关系及基粒、类囊体膜、内膜、外膜4条原卷引线。",
+      "limitations": "参考卷彩图为低分辨率灰阶透视切面。部分层叠膜相互遮挡，逐层数目和细部纹理不能从源图唯一确定。题图所置 a 分图序号由题面外层排版，未置入图元。"
+    },
+    {
+      "id": "js24-neuron",
+      "figure_ids": [
+        "js24-q10-neuron"
+      ],
+      "source_crop_sha256": [
+        "53e54ea516cb41ee19ef6a2da1c436dad33979e7b549c035c9a544c2c18fd42b"
+      ],
+      "method": "固定 239×156 原生像素网格，灰度小于160的墨迹比对，距离容差1原像素。",
+      "rounds": [
+        {
+          "pass_name": "neuron-neuron0",
+          "ink_F1_1px": 0.9169,
+          "tonal_error_0_255": 50.31
+        },
+        {
+          "pass_name": "neuron-neuron1",
+          "ink_F1_1px": 0.9624,
+          "tonal_error_0_255": 43.48
+        },
+        {
+          "pass_name": "neuron-neuron2",
+          "ink_F1_1px": 0.9671,
+          "tonal_error_0_255": 38.76
+        },
+        {
+          "pass_name": "neuron-neuron3",
+          "ink_F1_1px": 0.9686,
+          "tonal_error_0_255": 37.7
+        }
+      ],
+      "final_regions": {
+        "all": {
+          "ink_F1_1px": 0.9686,
+          "tonal_error_0_255": 37.7
+        },
+        "soma and nucleus": {
+          "ink_F1_1px": 0.9686,
+          "tonal_error_0_255": 26.03
+        },
+        "rightward axon and I": {
+          "ink_F1_1px": 0.9989,
+          "tonal_error_0_255": 37.19
+        },
+        "upper contact a": {
+          "ink_F1_1px": 0.9487,
+          "tonal_error_0_255": 46.75
+        },
+        "unlettered contact": {
+          "ink_F1_1px": 0.9369,
+          "tonal_error_0_255": 47.71
+        },
+        "lower contact b": {
+          "ink_F1_1px": 0.9846,
+          "tonal_error_0_255": 41.48
+        },
+        "lower dendritic fork": {
+          "ink_F1_1px": 0.9737,
+          "tonal_error_0_255": 47.42
+        }
+      },
+      "review": [
+        "上方输入末梢标a、下方输入末梢标b、中部左输入未编号。右向延伸的轴突上方标I。",
+        "保留细胞体亮区偏上、细胞核左上偏亮及核的深色右下缘。按参考截面校正胞体与近端树突的轮廓。",
+        "三个输入均保留完整外缘，右轴突终于题面所示断面。逐一核对a、b、I的原字体位置与粗细。"
+      ],
+      "limitations": "印刷网点、原字体和逐像素灰阶存在差异；右侧截断的是原图所示的轴突长度。"
+    },
+    {
+      "id": "zj23-jun-q17-cell-division",
+      "figure_ids": [
+        "zj23-jun-q17-cell-division"
+      ],
+      "source_crop_sha256": [
+        "0589fa4f0f10a7cbe26c035a604c8edf44059f2d6e3b8546398e8981c5ba5a34"
+      ],
+      "method": "Compiled vector centromeres registered to reviewed source positions. Ink threshold max(R,G,B)<145, Euclidean bidirectional F1 within 2 crop pixels, including printed panel labels. Zhejiang horizontal scan line at rows 338–343 excluded.",
+      "rounds": [
+        {
+          "panel": "zj-甲",
+          "centromeres": 4,
+          "baseline_f1_2px": 0.8975,
+          "round1_f1_2px": 0.9148,
+          "round2_f1_2px": 0.9728,
+          "final_f1_2px": 0.9703
+        },
+        {
+          "panel": "zj-乙",
+          "centromeres": 4,
+          "baseline_f1_2px": 0.9169,
+          "round1_f1_2px": 0.9391,
+          "round2_f1_2px": 0.9792,
+          "final_f1_2px": 0.9769
+        }
+      ],
+      "review": "按每幅的着丝粒数、染色体黑白臂与基因标签复核。各面板的像素位置以该试卷的 crop_box 左上角为原点，x 向右、y 向下。浙江按5像素/point，顺义按3像素/point。手动定位点取整。"
+    },
+    {
+      "id": "bj-shunyi19-q10-division",
+      "figure_ids": [
+        "bj-shunyi19-q10-division"
+      ],
+      "source_crop_sha256": [
+        "12cb31c78281fdaa125ce5763fa0d6ac4e2bdeba3974db39b46d69c78c01f55b"
+      ],
+      "method": "Compiled vector centromeres registered to reviewed source positions. Ink threshold max(R,G,B)<145, Euclidean bidirectional F1 within 2 crop pixels, including printed panel labels. Zhejiang horizontal scan line at rows 338–343 excluded.",
+      "rounds": [
+        {
+          "panel": "sy-甲",
+          "centromeres": 4,
+          "baseline_f1_2px": 0.8347,
+          "round1_f1_2px": 0.9569,
+          "round2_f1_2px": 0.9749,
+          "final_f1_2px": 0.9852
+        },
+        {
+          "panel": "sy-乙",
+          "centromeres": 8,
+          "baseline_f1_2px": 0.865,
+          "round1_f1_2px": 0.9499,
+          "round2_f1_2px": 0.9659,
+          "final_f1_2px": 0.9835
+        },
+        {
+          "panel": "sy-丙",
+          "centromeres": 4,
+          "baseline_f1_2px": 0.853,
+          "round1_f1_2px": 0.953,
+          "round2_f1_2px": 0.9882,
+          "final_f1_2px": 0.9914
+        }
+      ],
+      "review": "按每幅的着丝粒数、染色体黑白臂与基因标签复核。各面板的像素位置以该试卷的 crop_box 左上角为原点，x 向右、y 向下。浙江按5像素/point，顺义按3像素/point。手动定位点取整。"
+    },
+    {
+      "id": "miyun-a",
+      "figure_ids": [
+        "bj-my20-q5-a"
+      ],
+      "source_crop_sha256": [
+        "16459a8d4786509e8c3b82e9371ad40675e9ca1d687f39d0bd28a93c4cd1bc64"
+      ],
+      "method": "灰度阈值源142、重绘145；按可见前景外接矩形平移并独立匹配水平/垂直尺度，用欧氏距离分别计算双向墨迹覆盖。保留所有标号与引线。误差会受字体、线宽和扫描噪声影响。",
+      "reference": "原卷 PDF 嵌入扫描图的原生114×182裁剪",
+      "ink_bounds_size_px": [
+        106,
+        173
+      ],
+      "tolerance_px": 2,
+      "rounds": [
+        {
+          "source": 0.9698,
+          "redraw": 0.985,
+          "exact_iou": 0.4315
+        },
+        {
+          "source": 0.9788,
+          "redraw": 0.9864,
+          "exact_iou": 0.5076
+        },
+        {
+          "source": 0.9934,
+          "redraw": 0.9969,
+          "exact_iou": 0.5814
+        },
+        {
+          "source": 0.9948,
+          "redraw": 0.9969,
+          "exact_iou": 0.5801
+        }
+      ],
+      "review": "source、redraw 分别为原图墨迹至重绘墨迹和反向覆盖率。exact_iou 为二值前景在同一位置的交并比。",
+      "print_check": {
+        "combined_width_mm": 62,
+        "character_height_baseline_pt": 5.12,
+        "character_height_final_pt": 6.21
+      }
+    },
+    {
+      "id": "miyun-b",
+      "figure_ids": [
+        "bj-my20-q5-b"
+      ],
+      "source_crop_sha256": [
+        "3f86f5ba9b91e4fb6175d2e8a15b11f7263e2ec0e67eac335c0180dc1a4b0531"
+      ],
+      "method": "灰度阈值源142、重绘145；按可见前景外接矩形平移并独立匹配水平/垂直尺度，用欧氏距离分别计算双向墨迹覆盖。保留所有标号与引线。误差会受字体、线宽和扫描噪声影响。",
+      "reference": "原卷 PDF 嵌入扫描图的原生120×182裁剪",
+      "ink_bounds_size_px": [
+        105,
+        173
+      ],
+      "tolerance_px": 2,
+      "rounds": [
+        {
+          "source": 0.944,
+          "redraw": 0.9773,
+          "exact_iou": 0.4062
+        },
+        {
+          "source": 0.951,
+          "redraw": 0.9831,
+          "exact_iou": 0.4891
+        },
+        {
+          "source": 0.997,
+          "redraw": 0.9959,
+          "exact_iou": 0.6769
+        },
+        {
+          "source": 0.9965,
+          "redraw": 0.9954,
+          "exact_iou": 0.6766
+        }
+      ],
+      "review": "source、redraw 分别为原图墨迹至重绘墨迹和反向覆盖率。exact_iou 为二值前景在同一位置的交并比。",
+      "print_check": {
+        "combined_width_mm": 62,
+        "character_height_baseline_pt": 5.12,
+        "character_height_final_pt": 6.21
+      }
+    },
+    {
+      "id": "hainan",
+      "figure_ids": [
+        "hn21-q7-i",
+        "hn21-q7-ii",
+        "hn21-q7-iii"
+      ],
+      "source_crop_sha256": [
+        "1efc74d2936f8f874f6ac431094fce1b4bc947228b260cdada3e1e6d12b3da60",
+        "dd9bacd3cecba708510642c2b744a63c88b67f351988eaaf79d1b99895a655b4",
+        "adb621e9da08274e3c8f0891fa77ec7bd00fc9c401e95705dcddd333a29c67a9"
+      ],
+      "method": "灰度阈值源142、重绘145；按可见前景外接矩形平移并独立匹配水平/垂直尺度，用欧氏距离分别计算双向墨迹覆盖。保留所有标号与引线。误差会受字体、线宽和扫描噪声影响。",
+      "reference": "独立纸本重印图，印刷第15页，PDF第17页。原卷转载页上有水印，原卷用于逐项目检。",
+      "ink_bounds_size_px": [
+        429,
+        364
+      ],
+      "tolerance_px": 3,
+      "rounds": [
+        {
+          "source": 0.9755,
+          "redraw": 0.9942,
+          "exact_iou": 0.5408
+        },
+        {
+          "source": 0.9756,
+          "redraw": 0.9942,
+          "exact_iou": 0.5471
+        },
+        {
+          "source": 0.9968,
+          "redraw": 1.0,
+          "exact_iou": 0.7749
+        },
+        {
+          "source": 0.9972,
+          "redraw": 1.0,
+          "exact_iou": 0.7702
+        }
+      ],
+      "review": "source、redraw 分别为原图墨迹至重绘墨迹和反向覆盖率。exact_iou 为二值前景在同一位置的交并比。",
+      "original_page_comparison": {
+        "page_crop": [
+          417,
+          559,
+          576,
+          715
+        ],
+        "units": "原卷第2页JPEG像素，左上角原点。独立核对未被水印遮挡的Ⅲ期核体，剔除邻近箭头端，不计右侧罗马编号。每张图独立按核体墨迹外接框配准；三像素容差。原卷与重印版罗马数字字距不同。",
+        "rounds": {
+          "baseline": {
+            "original_to_redraw": 1.0,
+            "redraw_to_original": 0.983
+          },
+          "final": {
+            "original_to_redraw": 1.0,
+            "redraw_to_original": 0.9882
+          }
+        }
+      }
+    },
+    {
+      "id": "liaoning",
+      "figure_ids": [
+        "ln23-q11-1",
+        "ln23-q11-2",
+        "ln23-q11-3",
+        "ln23-q11-4",
+        "ln23-q11-5"
+      ],
+      "source_crop_sha256": [
+        "8f9532b77563692bbf487a3d2630dfd62ef093c57d712b2bbc2159edbf73ba90",
+        "666077c99e67f4dd52157ec3bc76e43f8b74f1c47b4ff05ec8738d82fc20b025",
+        "0e038ad851c1b783660fa88a57fdc8fab8b9ed9fdb611c18df18e783c02d9e3d",
+        "a0e78900feb7ac18149eff90cb839974683628663bda58c6d65cf905d151eb3a",
+        "a83947ab1363f54344cf0a3d121516bb10a87a7b93f1053fda5c8380294fd1e1"
+      ],
+      "method": "灰度阈值源142、重绘145；按可见前景外接矩形平移并独立匹配水平/垂直尺度，用欧氏距离分别计算双向墨迹覆盖。保留所有标号与引线。误差会受字体、线宽和扫描噪声影响。",
+      "reference": "原卷 PNG 整组裁剪后以1/2采样",
+      "ink_bounds_size_px": [
+        911,
+        188
+      ],
+      "tolerance_px": 3,
+      "rounds": [
+        {
+          "source": 0.906,
+          "redraw": 0.9612,
+          "exact_iou": 0.3637
+        },
+        {
+          "source": 0.9947,
+          "redraw": 0.9965,
+          "exact_iou": 0.6
+        },
+        {
+          "source": 0.9959,
+          "redraw": 0.9979,
+          "exact_iou": 0.684
+        },
+        {
+          "source": 0.9958,
+          "redraw": 0.9988,
+          "exact_iou": 0.6791
+        }
+      ],
+      "review": "source、redraw 分别为原图墨迹至重绘墨迹和反向覆盖率。exact_iou 为二值前景在同一位置的交并比。",
+      "print_check": {
+        "combined_width_mm": 82,
+        "chinese_text_baseline_pt": 5.66,
+        "chinese_text_final_pt": 6.17
+      }
+    }
+  ],
+  "reading_copies": {
+    "method": "原始裁图均保留。阅读副本在亮度通道做有限的对比度调整与受限锐化，再按比例放大。相邻像素亮度差是对比度指标，不能证明能分辨更多染色体。",
+    "images": [
+      {
+        "source": "dongcheng",
+        "original_sha256": "aa05871fcfc05d1c14a312119b9085d32fe12c06b62d5f3d7edc778ef67703ba",
+        "source_size": [
+          279,
+          86
+        ],
+        "enhanced_size": [
+          837,
+          258
+        ],
+        "mean_native_neighbor_difference": [
+          10.758,
+          15.45
+        ],
+        "figure_ids": [
+          "bj-dc24-q3-a",
+          "bj-dc24-q3-b",
+          "bj-dc24-q3-c",
+          "bj-dc24-q3-d"
+        ]
+      },
+      {
+        "source": "zhejiang",
+        "original_sha256": "12bdd2c340aabbc72400ec0878b6f3b50f00c06b1cad9b52d3de60c3367b9620",
+        "source_size": [
+          657,
+          417
+        ],
+        "enhanced_size": [
+          1971,
+          1251
+        ],
+        "mean_native_neighbor_difference": [
+          17.749,
+          18.13
+        ],
+        "figure_ids": [
+          "zj24jan-q4-field"
+        ]
+      },
+      {
+        "source": "jiangsu",
+        "original_sha256": "cc61db798010ab49bc90591ed321afead6cc036832443d6cc1cb574d6033e366",
+        "source_size": [
+          409,
+          108
+        ],
+        "enhanced_size": [
+          1227,
+          324
+        ],
+        "mean_native_neighbor_difference": [
+          13.953,
+          18.389
+        ],
+        "figure_ids": [
+          "js14-q28-division"
+        ]
+      },
+      {
+        "source": "zj22-field",
+        "original_sha256": "ea5d2e118df88c44e9d10c68355f7961c0e30175167a1eb4135cca95cb3bda16",
+        "source_size": [
+          671,
+          180
+        ],
+        "enhanced_size": [
+          2013,
+          540
+        ],
+        "mean_native_neighbor_difference": [
+          9.571,
+          11.162
+        ],
+        "figure_ids": [
+          "zj22-q11-field"
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "utopia-lab-tikz",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "ocr_subject": "physics",
   "entry": "skill.py",
   "class": "LabTikzSkill",

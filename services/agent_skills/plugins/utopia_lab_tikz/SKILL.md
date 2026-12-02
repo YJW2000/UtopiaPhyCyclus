@@ -11,6 +11,8 @@ description: 在高中数理化生题中用原生 TikZ 快速绘制可编辑的�
 
 识别生物分裂图时，先在 assets/sources/biology-paper-selection.json 按地区、卷别和年份定位，再查 assets/sources/biology-figures.json 的对应题号及子图。按着丝粒分别记录全细胞、每极或每个子核的染色体数，核对复制状态、同源配对、交换片段、黑白顺序和基因大小写。原卷只画一对染色体时，记录图中可见数；原卷留空的位置也要保留。箭头、引线、甲乙等面板号以原裁框为准。新编题可选 `plant-mitosis` 或 `meiosis-cycle` 并指定时期。成套装置按题图比对各器口连通关系、液滴、液面、隔板和对照组。
 
+原卷模糊时先保存原分辨率裁图。用可编辑曲线重建能辨认的轮廓，单独排标字、圈号和引线。第一轮同框叠图检查数目、形态、比例、方向与引线末端，第二轮以实际卷面尺寸检查细线、膜间隙和小字，再放大复查歧义局部。两轮意见有分歧时回到原图，注明失印或重叠的位置。已有细胞图的分轮记录见 assets/sources/biology-clarity.json。题库后台发现照片模糊时用 [[INSTRUMENT:photo-blurred]]，无法复刻且模糊的仪器图用 [[INSTRUMENT:unreproducible-blurred]]，按原裁图协议定位并用 [[/INSTRUMENT]] 结束。录题时自动保存清晰化副本。独立使用时，照片可用 python assets/tools/clarify_crop.py 原图.png 清晰图.png --kind photo --scale 2 单独生成清晰化阅读副本；线稿辅助观察可选 --kind linework。增强前后保持取景一致，原图用作像素和生物结构验收依据。
+
 在导言区加载 utopialabtikz，在题干、选项、答案或解析的原位置插入 tikzpicture。用具名 pic 调用仪器并连接其公开锚点。单独修改读数、量程、方位、接线或液面时保留其余器件。原题带错误操作时按原样绘制。垂直纸面向里用无圈叉号，向外用无圈实心点。
 
 化学题先从 assets/catalog/chem-assemblies.json 选操作装置及其完整 example，按题图给每件仪器命名，连接到实际器口锚点。洗气瓶的进出管、冷凝管的水嘴和蒸气口分别处理；用不同线型注明水、气流向。更换器件时保留相邻器口的限定关系和夹持点。可用 assets/tools/assemble.py 的 --spec 读取器件、相对锚点、方向与导管拐点，生成原生 TikZ。自动布管按实际渲染后的器件边界绕行；指定 via 可重现原图路径。对错误选项保留原题的长短管、倒接、倾斜、热源与液面关系。

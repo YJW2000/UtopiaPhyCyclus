@@ -4866,5 +4866,32 @@
     "example": "\\pic[/utopia lab/exam markings=on] (cell) {lab/chromosome-genes-js2024};",
     "category": "biology",
     "usage": "四个锚点分别落在图中两长两短染色体的着丝粒上。图只示部分染色体，无法由4条推断整个细胞的核型。"
+  },
+  {
+    "id": "secretory-cell-js2024",
+    "name": "人体细胞的膜性结构（江苏2024第2题）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "江苏2024第2题",
+      "溶酶体",
+      "核膜与内质网",
+      "人体细胞的不同结构"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "center",
+      "mitochondrion",
+      "envelope",
+      "golgi",
+      "vesicle",
+      "lysosome"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/secretory-cell-js2024};",
+    "category": "biology",
+    "usage": "按原图保留核膜开口、内质网、线粒体嵴、高尔基体片层与小泡的位置。exam markings=off 隐去四个圈号、溶酶体文字和五条引线。"
   }
 ]

@@ -1,6 +1,7 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{utopialabtikz}[2026/12/02 v0.3.0 Utopia high-school laboratory instruments and cell models]
-\RequirePackage{tikz}
+\ProvidesPackage{utopialabtikz}[2026/12/02 v0.3.1 Utopia high-school laboratory instruments and cell models]
+\RequirePackage{tikz,iftex}
+\ifPDFTeX\IfFileExists{CJKutf8.sty}{\RequirePackage{CJKutf8}}{}\fi
 \usetikzlibrary{calc,arrows.meta,patterns,decorations.pathmorphing}
 \input{utopia-core.tex}
 \input{utopia-measure.tex}
@@ -11,6 +12,7 @@
 \input{utopia-cell-models.tex}
 \input{utopia-osmosis.tex}
 \input{utopia-chromosome-js2024.tex}
+\input{utopia-secretory-cell.tex}
 \input{utopia-meiosis.tex}
 \input{utopia-mitosis-exams.tex}
 \input{utopia-bio-apparatus.tex}

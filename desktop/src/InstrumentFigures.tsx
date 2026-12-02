@@ -3,13 +3,82 @@ import { editorCall, errorMessage, pollEditorTask } from './editorContract'
 
 type Mode = 'inherit' | 'original' | 'tikz'
 type ProjectMode = 'auto' | Exclude<Mode, 'inherit'>
-type Figure = { id: string; kind?: string; mode: Mode; status: string; original: string; tikz: string }
+type Figure = { id: string; kind?: string; previewOnly?: boolean; readingSha256?: string; mode: Mode; status: string; original: string; tikz: string }
 const labels: Record<Mode, string> = { inherit: '跟随项目', original: '原图', tikz: '重绘图' }
 
 type Measurement = {
   passed: boolean; message: string; dimensions?: number[]
   originalPreview?: string; candidatePreview?: string; overlayPreview?: string
 }
+type Reading = { preview: string; width: number; height: number; name: string }
+function ReadingPreview({ source, figure, documentId, initiallyEnhanced }: {
+  source: string; figure: string; documentId: string; initiallyEnhanced: boolean
+}) {
+  const [open, setOpen] = useState(false)
+  const [enhanced, setEnhanced] = useState(initiallyEnhanced)
+  const [data, setData] = useState<Reading>()
+  const [error, setError] = useState('')
+  const [saving, setSaving] = useState(false)
+  const lifetime = useRef<AbortController | null>(null)
+  useEffect(() => {
+    const controller = new AbortController()
+    lifetime.current = controller
+    return () => controller.abort()
+  }, [source, figure, documentId])
+  useEffect(() => {
+    setData(undefined)
+    setError('')
+    if (!open) return
+    const controller = new AbortController()
+    let taskId: string | undefined
+    async function load() {
+      try {
+        const task = await editorCall<{ taskId: string }>('figures.preview', { source, figure, id: documentId, enhanced })
+        taskId = task.taskId
+        if (controller.signal.aborted) {
+          await editorCall('task.cancel', { id: taskId })
+          return
+        }
+        const result = await pollEditorTask<Reading>(taskId, controller.signal)
+        if (controller.signal.aborted) return
+        if (!result.result || result.status !== 'succeeded') throw new Error(result.error || '无法预览题图。')
+        setData(result.result)
+      } catch (e) { if (!controller.signal.aborted) setError(errorMessage(e)) }
+    }
+    void load()
+    return () => {
+      controller.abort()
+      if (taskId) void editorCall('task.cancel', { id: taskId }).catch(() => {})
+    }
+  }, [open, enhanced, source, figure, documentId])
+  async function save() {
+    const signal = lifetime.current?.signal
+    if (!signal || !data || saving) return
+    setSaving(true)
+    setError('')
+    try {
+      const path = await window.utopia.saveFile('png', data.name)
+      if (!path || signal.aborted) return
+      const { taskId } = await editorCall<{ taskId: string }>('figures.export_png', { source, figure, id: documentId, path })
+      const result = await pollEditorTask(taskId, signal)
+      if (!signal.aborted && result.status !== 'succeeded') throw new Error(result.error || 'PNG 导出失败。')
+    } catch (e) { if (!signal.aborted) setError(errorMessage(e)) }
+    finally { setSaving(false) }
+  }
+  return <details className="lab-review lab-reading" onToggle={e => setOpen(e.currentTarget.open)}>
+    <summary>题图预览</summary>
+    <div role="group" aria-label="显示题图">
+      <button type="button" className="wb-btn" aria-pressed={!enhanced} onClick={() => setEnhanced(false)}>原图</button>
+      <button type="button" className="wb-btn" aria-pressed={enhanced} onClick={() => setEnhanced(true)}>清晰化预览</button>
+      {enhanced && data && <button type="button" className="wb-btn" disabled={saving} onClick={() => void save()}>
+        {saving ? '正在导出…' : '下载清晰化 PNG'}</button>}
+    </div>
+    {open && (data ? <figure><img src={data.preview} alt={enhanced ? '清晰化预览' : '原图'} />
+      <figcaption>{data.width} × {data.height}</figcaption></figure> : !error && <p role="status">正在读取题图…</p>)}
+    {error && <span role="alert">{error}</span>}
+  </details>
+}
+
 function Review({ source, figure, documentId, onSource }: {
   source: string; figure: string; documentId: string
   onSource: (value: string, previous: string) => void
@@ -113,7 +182,7 @@ export function InstrumentFigures({ source, documentId, onSource }: {
   latest.current = source
   useEffect(() => {
     let active = true
-    if (!source.includes('%<utopia-instrument ')) { setFigures([]); setError(''); return }
+    if (!source.includes('\\includegraphics') && !source.includes('%<utopia-instrument ')) { setFigures([]); setError(''); return }
     const timer = window.setTimeout(() => {
       editorCall<Figure[]>('figures.list', { source, id: documentId })
         .then(items => { if (active) { setFigures(items); setError('') } })
@@ -129,11 +198,11 @@ export function InstrumentFigures({ source, documentId, onSource }: {
       if (source === latest.current) onSource(result.source, source)
     } catch (e) { setError(errorMessage(e)) } finally { setBusy(false) }
   }
-  if (!source.includes('%<utopia-instrument ') || (!figures.length && !error)) return null
+  if ((!source.includes('\\includegraphics') && !source.includes('%<utopia-instrument ')) || (!figures.length && !error)) return null
   return <div className="lab-figure-controls" aria-label="仪器图版本">
     {figures.map((item, i) => <div className="lab-figure-row" key={item.id}>
-      <strong>仪器图 {i + 1}</strong>
-      <div role="group" aria-label={'仪器图 ' + (i + 1) + ' 版本'}>
+      <strong>{item.previewOnly ? '题图' : '仪器图'} {i + 1}</strong>
+      {item.previewOnly || <><div role="group" aria-label={'仪器图 ' + (i + 1) + ' 版本'}>
         {(['inherit', 'original', 'tikz'] as const).map(value => <button type="button" key={value}
           className="wb-btn" aria-pressed={value === item.mode} disabled={busy || (value === 'tikz' && !item.tikz)}
           onClick={() => void select(item.id, { mode: value })}>{labels[value]}</button>)}
@@ -144,7 +213,9 @@ export function InstrumentFigures({ source, documentId, onSource }: {
         <option value="diagram">可复刻线稿</option><option value="photo">实物图</option>
         <option value="unreproducible">无法可靠复刻</option>
       </select>}
-      {item.tikz && <Review source={source} figure={item.id} documentId={documentId} onSource={onSource} />}
+      {item.tikz && <Review source={source} figure={item.id} documentId={documentId} onSource={onSource} />}</>}
+      <ReadingPreview key={item.readingSha256 || item.id} source={source} figure={item.id}
+        documentId={documentId} initiallyEnhanced={Boolean(item.readingSha256)} />
     </div>)}
     {error && <span role="alert">{error}</span>}
   </div>

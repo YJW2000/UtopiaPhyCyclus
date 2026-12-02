@@ -31,7 +31,7 @@ const METHODS = new Set([
   'system.ping', 'library.demo', 'library.summary', 'library.statistics', 'library.search', 'library.assemble', 'library.imageInput',
   'system.check_latex',
   'workspace.fileInfo', 'workspace.saveFileInfo',
-  'figures.settings', 'figures.list', 'figures.select', 'figures.compare', 'figures.verify',
+  'figures.settings', 'figures.list', 'figures.select', 'figures.compare', 'figures.verify', 'figures.preview', 'figures.export_png',
   'library.check', 'library.maintenanceStatus', 'context.chat', 'ui.load', 'ui.save', 'ui.providers', 'ui.models',
   'library.deleteQuestions',
   'workspace.list', 'workspace.open', 'workspace.resume', 'workspace.create',
@@ -293,6 +293,7 @@ async function chooseLibrary() {
 
 function fileOptions(kind) {
   if (kind === 'tex') return { name: 'LaTeX 源文件', extensions: ['tex'] };
+  if (kind === 'png') return { name: 'PNG 图片', extensions: ['png'] };
   if (kind === 'pdf') return { name: 'PDF 文档', extensions: ['pdf'] };
   throw new Error('文件类型无效。');
 }
@@ -339,10 +340,10 @@ async function normalizeCall(method, params) {
     if (params.pdfPath) result.pdfPath = await allowRead(params.pdfPath, ['.pdf']);
     if (params.previewPath) result.previewPath = await allowRead(params.previewPath, ['.pdf'], ['demo']);
   }
-  if (method === 'workspace.export_tex' || method === 'workspace.export_pdf') {
+  if (['workspace.export_tex', 'workspace.export_pdf', 'figures.export_png'].includes(method)) {
     result.path = await savePath(params.path);
     const grant = [...writers].find(file => samePath(file, result.path));
-    const extension = method === 'workspace.export_pdf' ? '.pdf' : '.tex';
+    const extension = { 'workspace.export_pdf': '.pdf', 'workspace.export_tex': '.tex', 'figures.export_png': '.png' }[method];
     if (!grant || path.extname(result.path).toLowerCase() !== extension) throw new Error('请先选择导出文件的保存位置。');
     writers.delete(grant);
   }
