@@ -1,0 +1,65 @@
+
+
+% 中央零点检流计
+\tikzset{pics/lab/galvanometer/.style={code={
+\UtopiaLabScale
+\pgfmathsetmacro{\f}{max(-1,min(1,\UtopiaLabValue{reading}/\labM))}
+\pgfmathtruncatemacro{\maj}{2*max(1,round(\UtopiaLabValue{major intervals}/2))}
+\draw[lab solid,rounded corners=.8mm] (-1.35,-.08) rectangle (1.35,1.46);
+\draw[lab white,rounded corners=.8mm] (-1.24,.19) rectangle (1.24,1.36);
+\begin{scope}[shift={(0,.16)}]
+\draw[lab fine] (35:1.06) arc[start angle=35,end angle=145,radius=1.06];
+\foreach \i in {0,...,\labN}{\pgfmathsetmacro{\a}{145-110*(\i/\labN)}
+  \pgfmathsetmacro{\r}{mod(\i,max(1,round(\labN/\maj)))==0?.94:1.005}
+  \draw[lab fine] (\a:\r)--(\a:1.06);\coordinate (-tick-\i) at (\a:1.06);}
+\foreach \i in {0,...,\maj}{\pgfmathsetmacro{\v}{\labM*(2*(\i/\maj)-1)}
+  \node[lab small] at ({145-110*(\i/\maj)}:.845){\UtopiaLabNum{\v}};}
+\node[lab small] at (.65,.23){\UtopiaLabValue{unit}};
+\draw[lab line] (0,0)--({90-55*\f}:1.05);\draw[lab solid] (0,0) circle(.044);
+\coordinate (-pivot) at (0,0);\coordinate (-pointer) at ({90-55*\f}:1.05);
+\end{scope}
+\foreach \x/\lab in {-.88/{\(-\)},.88/{\(+\)}}{\draw[lab white] (\x,.053) circle(.073);\node[lab small] at (\x+.18,.05){\lab};}
+\coordinate (-minus) at (-.88,.053);\coordinate (-plus) at (.88,.053);
+}}}
+
+
+% 四盘电阻箱
+\tikzset{pics/lab/resistance-box/.style={code={
+\pgfmathtruncatemacro{\n}{max(0,min(9999,round(\UtopiaLabValue{reading})))}
+\draw[lab solid,rounded corners=1mm] (-1.38,0) rectangle (1.38,1.18);
+\foreach \xx/\f in {-1.02/1000,-.34/100,.34/10,1.02/1}{
+\pgfmathtruncatemacro{\v}{mod(floor(\n/\f),10)}
+\begin{scope}[shift={(\xx,.70)}]
+\draw[lab white] (0,0) circle(.26);\foreach \i in {0,...,9}{\draw[lab fine] ({150-30*\i}:.18)--({150-30*\i}:.24);}
+\draw[lab line] (0,0)--({150-30*\v}:.17);\node[lab small] at (0,-.34){\v};
+\node[lab small] at (0,.35){\(\times\f\)};\end{scope}}
+\foreach \x in {-1.13,1.13}{\draw[lab white] (\x,.15) circle (.075);}
+\node[lab small] at (0,.15){\(\Omega\)};\coordinate (-left) at (-1.13,.15);\coordinate (-right) at (1.13,.15);
+}}}
+
+% 电子天平
+\tikzset{pics/lab/electronic-balance/.style={code={
+\draw[lab solid,rounded corners=.7mm] (-.84,0) rectangle (.84,.47);
+\draw[lab solid] (-.84,.47)--(-.55,.74)--(.96,.74)--(.84,.47)--cycle;
+\draw[lab white] (.05,.665) ellipse[x radius=.52,y radius=.11];
+\draw[lab fine] (.05,.686) ellipse[x radius=.47,y radius=.072];
+\draw[lab white] (-.66,.11) rectangle (.14,.36);
+\node[lab small] at (-.26,.235){\UtopiaLabValue{reading}\,\UtopiaLabValue{unit}};
+\draw[lab white] (.49,.23) circle(.072);
+\coordinate (-pan) at (.05,.69);\coordinate (-display) at (-.26,.235);
+}}}
+
+% 玻璃液柱温度计
+\tikzset{pics/lab/thermometer/.style={code={
+\UtopiaLabScale
+\draw[lab white,rounded corners=.8mm] (-.21,.19) rectangle (.21,2.70);
+\draw[lab white] (0,.13) ellipse[x radius=.16,y radius=.19];
+\draw[lab fine] (-.038,.26)--(-.038,2.54) (.038,.26)--(.038,2.54);
+\pgfmathsetmacro{\yy}{.37+2.08*\labF}
+\fill[\UtopiaLabValue{ink}] (0,.14) ellipse[x radius=.12,y radius=.15];
+\fill[\UtopiaLabValue{ink}] (-.023,.20) rectangle (.023,\yy);
+\foreach \i in {0,...,\labN}{\draw[lab fine] (.092,{.37+2.08*\i/\labN})--(.19,{.37+2.08*\i/\labN});}
+\foreach \i in {0,.25,.5,.75,1}{\pgfmathsetmacro{\v}{\labM*\i}\node[lab small,anchor=west] at (.21,{.37+2.08*\i}){\UtopiaLabNum{\v}};}
+\node[lab small] at (.40,2.65){\({}^{\circ}\mathrm C\)};
+\coordinate (-bulb) at (0,.13);\coordinate (-stem) at (0,2.70);\coordinate (-meniscus) at (0,\yy);
+}}}

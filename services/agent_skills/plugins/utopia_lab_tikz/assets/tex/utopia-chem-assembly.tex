@@ -1,0 +1,54 @@
+% Named ports and open-bore connections. The two walls are separate paths:
+% their bore remains transparent on coloured paper or over a liquid level.
+% Both port angles point OUT of their own vessel. Dimensions are centimetres.
+\pgfkeys{/utopia lab/.cd,
+ depart/.initial=0,arrive/.initial=180,
+ depart length/.initial=.34,arrive length/.initial=.34,
+ tube radius/.initial=.036,support height/.initial=2.6,
+ clamp height/.initial=1.9,arm reach/.initial=1.05,grip half width/.initial=.13}
+
+% Each cubic joins the offset ends with tangents parallel to the port axes.
+% For a route around a vessel, join successive named waypoints with matching
+% endpoint normals. No white stroke is painted through intervening glass.
+\tikzset{lab port curve/.style={to path={
+ ($(\tikztostart)+({\UtopiaLabValue{depart}+90}:\UtopiaLabValue{tube radius})$)
+ .. controls
+ ($(\tikztostart)+({\UtopiaLabValue{depart}+90}:\UtopiaLabValue{tube radius})+(\UtopiaLabValue{depart}:\UtopiaLabValue{depart length})$)
+ and
+ ($(\tikztotarget)+({\UtopiaLabValue{arrive}-90}:\UtopiaLabValue{tube radius})+(\UtopiaLabValue{arrive}:\UtopiaLabValue{arrive length})$)
+ .. ($(\tikztotarget)+({\UtopiaLabValue{arrive}-90}:\UtopiaLabValue{tube radius})$)
+ ($(\tikztostart)+({\UtopiaLabValue{depart}-90}:\UtopiaLabValue{tube radius})$)
+ .. controls
+ ($(\tikztostart)+({\UtopiaLabValue{depart}-90}:\UtopiaLabValue{tube radius})+(\UtopiaLabValue{depart}:\UtopiaLabValue{depart length})$)
+ and
+ ($(\tikztotarget)+({\UtopiaLabValue{arrive}+90}:\UtopiaLabValue{tube radius})+(\UtopiaLabValue{arrive}:\UtopiaLabValue{arrive length})$)
+ .. ($(\tikztotarget)+({\UtopiaLabValue{arrive}+90}:\UtopiaLabValue{tube radius})$)
+ (\tikztotarget) \tikztonodes}},
+ lab glass link/.style={lab fine,line cap=butt,lab port curve},
+ lab hose link/.style={lab line,line cap=butt,/utopia lab/tube radius=.053,lab port curve},
+ lab flow/.style={lab fine,-{Stealth[length=2mm,width=1.2mm]}},
+ lab water flow/.style={lab flow,dashed}}
+
+% A short rubber sleeve at a pair of mating glass ends; the bore stays open.
+\tikzset{pics/lab/joint/.style={code={
+ \draw[lab solid] (-.10,.046)--(-.075,.073)--(.075,.073)--(.10,.046)--cycle;
+ \draw[lab solid] (-.10,-.046)--(-.075,-.073)--(.075,-.073)--(.10,-.046)--cycle;
+ \coordinate (-left) at (-.10,0);\coordinate (-right) at (.10,0);
+ \coordinate (-center) at (0,0);
+}}}
+% Place the origin on the bench. The grip center equals (arm reach,clamp height).
+% A change in vessel diameter needs only a local grip half width override.
+\tikzset{pics/lab/apparatus-support/.style={code={
+ \pgfmathsetmacro{\postH}{\UtopiaLabValue{support height}}
+ \pgfmathsetmacro{\armH}{\UtopiaLabValue{clamp height}}
+ \pgfmathsetmacro{\reach}{\UtopiaLabValue{arm reach}}
+ \pgfmathsetmacro{\jaw}{\UtopiaLabValue{grip half width}}
+ \draw[lab solid,rounded corners=.25mm] (-.28,0) rectangle ({max(.5,.65*\reach)},.095);
+ \draw[lab solid] (-.035,.095) rectangle (.035,\postH);
+ \draw[lab solid,rounded corners=.2mm] (-.095,{\armH-.07}) rectangle (.095,{\armH+.07});
+ \draw[lab line] (.095,\armH)--({\reach-\jaw-.06},\armH);
+ \draw[lab fine] ({\reach-\jaw-.06},\armH)..controls ({\reach-\jaw*.8},{\armH+.09}) and ({\reach+\jaw*.55},{\armH+.09})..({\reach+\jaw},{\armH+.025});
+ \draw[lab line] ({\reach-\jaw-.06},\armH)..controls ({\reach-\jaw*.8},{\armH-.09}) and ({\reach+\jaw*.55},{\armH-.09})..({\reach+\jaw},{\armH-.025});
+ \coordinate (-base) at (0,0);\coordinate (-grip) at (\reach,\armH);
+ \coordinate (-post) at (0,\postH);\coordinate (-collar) at (0,\armH);
+}}}

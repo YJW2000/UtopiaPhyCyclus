@@ -1,0 +1,143 @@
+% Readable instrument faces. All exposed drawing coordinates are local to the named pic.
+\pgfkeys{/utopia lab/.cd,secondary maximum/.initial=3,active range/.initial=primary,
+  mode/.initial=DCV,multiplier/.initial=1,ohm center/.initial=20,overrange/.initial=false,
+  tertiary maximum/.initial=1.5,tertiary intervals/.initial=3,minimum/.initial=0,secondary minimum/.initial=0,major intervals/.initial=5,secondary intervals/.initial=5,shared face/.initial=false,
+  current marking/.initial=none,low AC/.initial=false, dial labels/.initial={},secondary labels/.initial={}}
+\providecommand{\UtopiaLabGauge}[2]{%
+  % #1 is the printed unit. #2 selects the number of scales (one or two).
+  \UtopiaLabScale\pgfmathsetmacro{\secondary}{max(.0001,\UtopiaLabValue{secondary maximum})}
+  \pgfmathtruncatemacro{\maj}{max(1,round(\UtopiaLabValue{major intervals}))}
+  \pgfmathtruncatemacro{\minorMaj}{max(1,round(\UtopiaLabValue{secondary intervals}))}
+  \edef\primaryText{\UtopiaLabValue{dial labels}}\edef\secondaryText{\UtopiaLabValue{secondary labels}}
+  \pgfmathsetmacro{\primaryMin}{\UtopiaLabValue{minimum}}
+  \pgfmathsetmacro{\secondaryMin}{\UtopiaLabValue{secondary minimum}}
+  \UtopiaLabFraction{(\UtopiaLabValue{reading}-\primaryMin)/(\labM-\primaryMin)}
+  \edef\selected{\UtopiaLabValue{active range}}\def\secondaryname{secondary}
+  \ifx\selected\secondaryname\UtopiaLabFraction{(\UtopiaLabValue{reading}-\secondaryMin)/(\secondary-\secondaryMin)}\fi
+  \pgfmathsetmacro{\thirdMax}{\UtopiaLabValue{tertiary maximum}}\def\thirdName{tertiary}
+  \ifx\selected\thirdName\UtopiaLabFraction{\UtopiaLabValue{reading}/\thirdMax}\fi
+  \draw[lab solid,rounded corners=1mm] (-1.58,-.34) rectangle (1.58,1.55);
+  \draw[lab white,rounded corners=.75mm] (-1.44,.06) rectangle (1.44,1.44);
+  \draw[lab fine] (34:1.28) arc[start angle=34,end angle=146,radius=1.28];
+  \foreach \i in {0,...,\labN}{\pgfmathsetmacro{\a}{146-112*(\i/\labN)}
+    \pgfmathtruncatemacro{\step}{max(1,round(\labN/\maj))}
+    \pgfmathsetmacro{\r}{mod(\i,\step)==0?1.14:1.21}\draw[lab fine] (\a:\r)--(\a:1.28);\coordinate (-tick-\i) at (\a:1.28);}
+  \foreach \i in {0,...,\maj}{\pgfmathsetmacro{\a}{146-112*(\i/\maj)}\pgfmathsetmacro{\v}{\primaryMin+(\labM-\primaryMin)*(\i/\maj)}
+    \ifx\primaryText\empty\node[lab small] at (\a:1.075){\UtopiaLabNum{\v}};\else
+      \foreach \printed [count=\pos from 0] in \primaryText{\ifnum\pos=\i\node[lab small] at (\a:1.075){\printed};\fi}\fi}
+  \ifnum#2>1
+    \draw[lab fine] (34:.945) arc[start angle=34,end angle=146,radius=.945];
+    \foreach \i in {0,...,\labN}{\pgfmathsetmacro{\a}{146-112*(\i/\labN)}
+      \pgfmathsetmacro{\ri}{mod(\i,max(1,round(\labN/\minorMaj)))==0?.85:.90}\draw[lab fine] (\a:\ri)--(\a:.945);\coordinate (-secondary-tick-\i) at (\a:.945);}
+    \foreach \i in {0,...,\minorMaj}{\pgfmathsetmacro{\a}{146-112*(\i/\minorMaj)}\pgfmathsetmacro{\v}{\secondaryMin+(\secondary-\secondaryMin)*(\i/\minorMaj)}
+      \ifx\secondaryText\empty\node[lab small] at (\a:.765){\UtopiaLabNum{\v}};\else
+      \foreach \printed [count=\pos from 0] in \secondaryText{\ifnum\pos=\i\node[lab small] at (\a:.765){\printed};\fi}\fi}
+  \fi
+  \ifnum#2=3
+    \draw[lab fine] (34:.67) arc[start angle=34,end angle=146,radius=.67];
+    \foreach \i in {0,...,\labN}{\pgfmathsetmacro{\a}{146-112*(\i/\labN)}
+      \draw[lab fine] (\a:.63)--(\a:.67);\coordinate (-tertiary-tick-\i) at (\a:.67);}
+    \pgfmathtruncatemacro{\jThird}{\UtopiaLabValue{tertiary intervals}}
+    \foreach \i in {0,...,\jThird}{\pgfmathsetmacro{\v}{\thirdMax*(\i/\jThird)}
+      \node[lab small] at ({146-112*(\i/\jThird)}:.548){\UtopiaLabNum{\v}};}
+  \fi
+  \pgfkeysgetvalue{/utopia lab/unit}{\meterUnit}\ifx\meterUnit\empty\def\meterUnit{#1}\fi
+  \node[lab text] at (.68,.26){\meterUnit};
+  \edef\currentMark{\UtopiaLabValue{current marking}}\def\bothMark{ac-dc}
+  \ifx\currentMark\bothMark
+    \draw[lab fine] (-1.26,.43)--(-1.08,.43);
+    \draw[lab fine] (-1.26,.375)..controls (-1.20,.45) and (-1.15,.30)..(-1.08,.375);
+  \fi
+  \draw[lab line] (0,0)--({146-112*\labF}:1.27);\draw[lab solid] (0,0) circle(.055);
+  \ifnum#2=3
+    \foreach \x/\lab in {-1.2/{\(-\)},-.4/{\UtopiaLabNum{\secondary}},.4/{\UtopiaLabNum{\thirdMax}},1.2/{\UtopiaLabNum{\labM}}}{
+      \draw[lab white] (\x,-.12) circle(.073);\node[lab small] at (\x,-.25){\lab};}
+    \coordinate (-minus) at (-1.2,-.12);\coordinate (-secondary) at (-.4,-.12);
+    \coordinate (-tertiary) at (.4,-.12);\coordinate (-primary) at (1.2,-.12);
+  \else\ifnum#2=2
+    \foreach \x/\lab in {-1.12/{\(-\)},0/{\UtopiaLabNum{\secondary}},1.12/{\UtopiaLabNum{\labM}}}{
+       \draw[lab white] (\x,-.12) circle(.078);\node[lab small] at (\x,-.25){\lab};}
+    \coordinate (-minus) at (-1.12,-.12);\coordinate (-primary) at (1.12,-.12);
+    \coordinate (-secondary) at (0,-.12);
+  \else
+    \foreach \x/\lab in {-.95/{\(-\)},.95/{\(+\)}}{\draw[lab white] (\x,-.115) circle(.082);
+      \node[lab small] at (\x,-.25){\lab};}
+    \coordinate (-minus) at (-.95,-.115);\coordinate (-plus) at (.95,-.115);
+  \fi
+  \fi\coordinate (-pivot) at (0,0);\coordinate (-pointer) at ({146-112*\labF}:1.27);}
+\tikzset{pics/lab/ammeter/.style={code={\UtopiaLabGauge{A}{1}}},
+pics/lab/voltmeter/.style={code={\UtopiaLabGauge{V}{1}}},
+pics/lab/millivoltmeter/.style={code={\UtopiaLabGauge{mV}{1}}},
+pics/lab/milliammeter/.style={code={\UtopiaLabGauge{mA}{1}}},
+pics/lab/microammeter/.style={code={\UtopiaLabGauge{\(\mu\mathrm A\)}{1}}},
+pics/lab/dual-ammeter/.style={code={\UtopiaLabGauge{A}{2}}},
+pics/lab/triple-ammeter/.style={code={\UtopiaLabGauge{A}{3}}},
+pics/lab/triple-voltmeter/.style={code={\UtopiaLabGauge{V}{3}}},
+pics/lab/dual-milliammeter/.style={code={\UtopiaLabGauge{mA}{2}}},
+pics/lab/dual-voltmeter/.style={code={\UtopiaLabGauge{V}{2}}}}
+% The resistance scale is inversely nonlinear. Both the labels and pointer use
+% the same half-deflection resistance and the selected decade multiplier.
+\tikzset{pics/lab/multimeter/.style={code={
+  \UtopiaLabScale
+  \pgfmathsetmacro{\halfR}{max(.001,\UtopiaLabValue{ohm center})}
+  \pgfmathsetmacro{\factorR}{max(.001,\UtopiaLabValue{multiplier})}
+  \edef\modeName{\UtopiaLabValue{mode}}\def\resName{OHM}\def\acName{ACV}\def\ampName{DCA}\def\acaName{ACA}
+  \edef\sharedFace{\UtopiaLabValue{shared face}}\def\trueName{true}
+  \edef\lowAC{\UtopiaLabValue{low AC}}
+  \def\knobAngle{135}
+  \ifx\modeName\resName
+    \UtopiaLabFraction{1/(1+max(0,\UtopiaLabValue{reading})/\factorR/\halfR)}
+    \edef\overFlag{\UtopiaLabValue{overrange}}\def\trueFlag{true}\ifx\overFlag\trueFlag\def\labF{0}\fi
+    \def\knobAngle{45}
+  \else\ifx\modeName\acName\def\knobAngle{-45}\else\ifx\modeName\ampName\def\knobAngle{-135}\else\ifx\modeName\acaName\def\knobAngle{-90}\fi\fi\fi\fi
+  \ifx\lowAC\trueName\ifx\modeName\acName
+    \pgfmathsetmacro{\labF}{.7*\labF+.3*\labF*\labF}\fi\fi
+  \draw[lab solid,rounded corners=1.2mm] (-1.72,-1.39) rectangle (1.72,1.78);
+  \draw[lab white,rounded corners=.7mm] (-1.58,.05) rectangle (1.58,1.66);
+  \begin{scope}[shift={(0,-.08)}]
+  \draw[lab fine] (34:1.52) arc[start angle=34,end angle=146,radius=1.52];
+  \foreach \val in {0,1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,70,100,150,200,500}{
+    \pgfmathsetmacro{\ang}{146-112/(1+\val/\halfR)}\draw[lab fine] (\ang:1.45)--(\ang:1.52);\coordinate (-ohm-\val) at (\ang:1.52);}
+  \foreach \val in {0,5,10,20,50,200}{\pgfmathsetmacro{\ang}{146-112/(1+\val/\halfR)}
+    \node[lab small] at (\ang:1.61){\val};}
+  \draw[lab fine] (146:1.43)--(146:1.52);\coordinate (-ohm-inf) at (146:1.52);\node[lab small] at (146:1.615){\(\infty\)};
+  \draw[lab fine] (34:1.27) arc[start angle=34,end angle=146,radius=1.27];
+  \foreach \i in {0,...,\labN}{\pgfmathsetmacro{\ang}{146-112*(\i/\labN)}
+    \pgfmathsetmacro{\len}{mod(\i,max(1,round(\labN/5)))==0?1.14:1.20}
+    \draw[lab fine] (\ang:\len)--(\ang:1.27);\coordinate (-tick-\i) at (\ang:1.27);}
+  \ifx\sharedFace\trueName
+    \foreach \i in {0,...,5}{\pgfmathsetmacro{\ang}{146-22.4*\i}
+      \foreach \row/\scaleMax in {1.16/250,1.035/50,.91/10}{
+        \pgfmathtruncatemacro{\vv}{\scaleMax*\i/5}
+        \node[lab small,font=\fontsize{4.2}{4.3}\selectfont] at (\ang:\row){\vv};}}
+    % Separate, rectifier-type low-voltage AC example. Calibration is illustrative.
+    \draw[lab fine] (34:.79) arc[start angle=34,end angle=146,radius=.79];
+    \foreach \i in {0,...,25}{\pgfmathsetmacro{\u}{\i/25}
+      \pgfmathsetmacro{\ang}{146-112*(.7*\u+.3*\u*\u)}
+      \pgfmathsetmacro{\r}{mod(\i,5)==0?.71:.75}\draw[lab fine] (\ang:\r)--(\ang:.79);\coordinate (-ac-tick-\i) at (\ang:.79);
+      \ifnum\numexpr\i-5*(\i/5)\relax=0
+        \pgfmathsetmacro{\vv}{\i/10}\node[lab small,font=\fontsize{4}{4.1}\selectfont] at (\ang:.66){\UtopiaLabNum{\vv}};\fi}
+  \else
+    \foreach \i in {0,...,5}{\pgfmathsetmacro{\ang}{146-22.4*\i}
+      \pgfmathsetmacro{\vv}{\labM*(\i/5)}\node[lab small] at (\ang:1.06){\UtopiaLabNum{\vv}};}
+  \fi
+  \node[lab small] at (-1.22,.50){\(\Omega\)};\node[lab small] at (1.16,.44){V/mA};
+  \draw[lab line] (0,0)--({146-112*\labF}:1.51);\draw[lab solid] (0,0) circle(.065);
+  \coordinate (-pivot) at (0,0);\coordinate (-pointer) at ({146-112*\labF}:1.51);
+  \end{scope}
+  \begin{scope}[shift={(0,-.65)}]
+  \draw[lab white] (0,0) circle(.34);
+  \foreach \ang/\cap in {135/{DCV},45/{\(\Omega\)},-45/{ACV},-135/{DCA}}{
+    \draw[lab fine] (\ang:.34)--(\ang:.42);\node[lab small] at (\ang:.55){\cap};}
+  \ifx\modeName\acaName\draw[lab fine] (-90:.34)--(-90:.42);
+    \node[lab small] at (-90:.55){ACA};\fi
+  \begin{scope}[rotate=\knobAngle]\draw[lab solid] (-.20,-.063)--(.12,-.063)--(.28,0)--(.12,.063)--(-.20,.063)--cycle;\end{scope}
+  \end{scope}
+  \ifx\modeName\resName\node[lab small] at (.95,-.46){\(\times\)\UtopiaLabNum{\factorR}};
+  \else\node[lab small] at (.96,-.46){\UtopiaLabNum{\labM} \pgfkeysgetvalue{/utopia lab/unit}{\displayUnit}\ifx\displayUnit\empty\ifx\modeName\ampName mA\else V\fi\else\displayUnit\fi};\fi
+  \foreach \x/\lab in {-1.16/{COM},1.16/{+}}{\draw[lab white] (\x,-1.01) circle(.126);
+    \draw[lab fine] (\x,-1.01) circle(.067);\node[lab small] at (\x,-1.25){\lab};}
+  \coordinate (-common) at (-1.16,-1.01);\coordinate (-positive) at (1.16,-1.01);
+  \coordinate (-selector) at (0,-.65);
+  \coordinate (-selector-tip) at ($(0,-.65)+(\knobAngle:.28)$);
+}}}

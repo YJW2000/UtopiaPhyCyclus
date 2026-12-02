@@ -71,6 +71,7 @@ from utils.latex_ops import parse_meta_data as _parse_question_meta, inject_meta
 from utils.diagram_palette import as_tex_definitions as _diagram_color_definitions
 from utils.csv_ops import add_to_csv_index, read_csv_index, update_csv_index_for_edit
 from utils import question_index
+from services.instrument_figure_ui import web_project_settings, web_figure_controls
 from utils.theme_system import (
     normalize_skin_id,
     generate_theme_css,
@@ -829,6 +830,7 @@ def page_ui_settings():
     from services.theme_settings_ui import render_theme_settings
     render_theme_settings(_get_current_theme_skin(),_get_current_theme_mode(),
         _set_current_theme_skin,_set_current_theme_mode)
+    web_project_settings(BASE_DIR)
     st.subheader("题库管理")
     st.button("打开题库工具箱", key="open_library_tools", on_click=_set_library_tools_open, args=(True,))
 
@@ -2661,6 +2663,9 @@ def generate_question_png_from_latex(content: str, filename_hint: str = "挖空�
     tex_path = os.path.join(compile_dir, tex_name)
     pdf_path = os.path.join(compile_dir, f"{unique_id}.pdf")
     tex_content = _build_question_image_tex(content)
+    from utils.instrument_figures import PREFIX, get_project_mode, render_figures
+    if PREFIX in tex_content or 'lab/' in tex_content:
+        tex_content = render_figures(tex_content, get_project_mode(BASE_DIR), portable=True, project_dir=BASE_DIR)
     last_output = ""
 
     try:
@@ -4433,6 +4438,7 @@ def page_tex_entry():
     pdf_tab, source_tab, save_tab = st.tabs(["PDF 框选修改", "LaTeX 源码", "逐题核对与保存"])
     with source_tab:
         st.markdown("<style>[data-testid='stTextArea'] textarea[aria-label='TeX 源码'] {font-family: Consolas, 'Cascadia Code', monospace; font-size:14px; line-height:1.55; tab-size:2;}</style>", unsafe_allow_html=True)
+        web_figure_controls('tex_workspace_source', f'tex_workspace_{selected}', _tex_editor_changed, resource_dir)
         render_question_image_upload('tex_workspace_source', 'tex_workspace', APP_ROOT, on_change=_tex_editor_changed)
         source = st.text_area("TeX 源码", key="tex_workspace_source", height=600, on_change=_tex_editor_changed,
                               placeholder=TEX_ENTRY_EXAMPLE, label_visibility="collapsed")
@@ -5599,6 +5605,7 @@ def page_entry(force_single_mode: bool = False, cloze_mode: bool = False):
                         st.session_state["entry_subject_multi"] = normalize_subjects(ss).split("，")
                         st.session_state["entry_subject_user_locked"] = True
             
+            web_figure_controls('entry_content', 'entry_single', source_dir=BASE_DIR)
             render_question_image_upload('entry_content', 'entry_single', APP_ROOT)
             entry_source = st.session_state.get('entry_content', '')
             if st.button(FILL_SOLUTION_LABEL, key='entry_fill_solution', disabled=not entry_source.strip()):
@@ -7003,6 +7010,7 @@ def _render_browse_question_editor_card_body(q_label, content, fpath, key_prefix
         est_height = est_height or _cached_editor_height(current_content)
         with c_src:
             if is_tex_editing:
+                web_figure_controls(text_area_key, f'{key_prefix}_{fhash}', remember_source, os.path.dirname(fpath))
                 render_question_image_upload(text_area_key, f'{key_prefix}_{fhash}', APP_ROOT, on_change=remember_source)
                 current_content = st.text_area("源码", height=est_height, key=text_area_key, on_change=remember_source)
             else:
@@ -9316,6 +9324,9 @@ def _write_exam_bundle(export_filename, export_dir, pre_content, generated_body,
         elif variant == "题目（含答案）":
             variant_content = edited_source
         from pathlib import Path
+        from utils.instrument_figures import PREFIX, get_project_mode, render_figures
+        if PREFIX in variant_content or 'lab/' in variant_content:
+            variant_content = render_figures(variant_content, get_project_mode(APP_ROOT), portable=True, project_dir=APP_ROOT)
         variant_content = copy_graphics(variant_content, Path(final_export_dir) / 'images', APP_ROOT)
         output_file = _exam_output_tex_path(export_filename, export_dir, variant)
         atomic_write_text(output_file, variant_content, backup=os.path.exists(output_file))

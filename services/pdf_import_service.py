@@ -17,6 +17,7 @@ from services.local_process import check_cancelled
 from services.pdf_import_images import crop_pdf_region
 from services.physics_ocr_skill import build_ocr_prompt, read_ocr_prompt
 from services.tex_import_service import parse_tex_questions
+from utils.instrument_figures import PAIR_INSTRUCTIONS, read_pair_requests, safe_ocr_body, substitute_crop
 from utils.subject_catalog import SUBJECTS, SUBJECT_GUIDANCE, normalize_subjects
 
 
@@ -111,7 +112,7 @@ def _prompt(questions, last_fragment, native_text, page_number, source_prompt):
         '公式、普通文本和可辨识数据表转写成 LaTeX；不把整道题截图。不要自行写文件名、链接命令或图片命令。'
         '请核对本页每题、每图、单位及上下标后返回。'
     )
-    return build_ocr_prompt(task, source_prompt) + '\n\n【页面辅助材料】\n' + context
+    return build_ocr_prompt(task + '\n' + PAIR_INSTRUCTIONS, source_prompt) + '\n\n【页面辅助材料】\n' + context
 
 
 def _image_prompt(source_prompt):
@@ -128,6 +129,7 @@ def _image_prompt(source_prompt):
         ' rect=[左,上,右,下]，坐标为相对整图的 0 到 1 比例，框住完整插图和图注。'
         '不要输出图片路径或整题裁剪框。重要内容无法辨认用 unreadable，整张无题用 no_questions，其余用 ok。'
     )
+    prompt += '\n' + PAIR_INSTRUCTIONS
     if source_prompt and source_prompt.strip() != read_ocr_prompt().strip():
         prompt += '\n\n【自定义识别要求】\n沿用上述 JSON、片段字段和插图协议。\n' + source_prompt.strip()
     return prompt + '\n数学候选板块：' + '，'.join(SUBJECTS) + '。' + SUBJECT_GUIDANCE
@@ -177,6 +179,7 @@ def _page_fragments(result):
                 or _BAD_HEADER.search(entry['number']) or entry['kind'] not in ('stem', 'answer', 'solutions')):
             raise ValueError('题号或题目片段类型无效。')
         body = entry['latex']
+        body = safe_ocr_body(body, _FIGURE, read_pair_requests(body, _FIGURE))
         if (not body.strip() or '```' in body or '\x00' in body
                 or _EXTERNAL.intersection(re.findall(r'\\([a-zA-Z@]+)', body))
                 or re.search(r'\\(?:begin|end)\s*\{(?:document|problem|answer|solutions|filecontents\*?)\}', body)):
@@ -339,7 +342,9 @@ def import_pdf(pdf: bytes, *, resource_dir, defaults=None, first_page=1, last_pa
                         labels = fragment.get('subjects')
                         if kind == 'stem' and isinstance(labels, list):
                             question.subjects.extend(s for s in labels if isinstance(s, str) and s in SUBJECTS)
-                        body = _FIGURE.sub(lambda m: graphics[m[1]], fragment['latex'].strip())
+                        raw = fragment['latex'].strip()
+                        body = substitute_crop(raw, _FIGURE, read_pair_requests(raw, _FIGURE),
+                                               lambda match: graphics[match[1]], resource_dir=stage)
                         getattr(question, kind).append(body)
                         previous = {'id': ident, 'number': question.number, 'kind': kind, 'end': body[-400:]}
                 except (ValueError, RuntimeError, OSError) as error:

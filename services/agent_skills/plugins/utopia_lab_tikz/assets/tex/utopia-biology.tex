@@ -1,0 +1,136 @@
+% 学生单目显微镜
+\tikzset{pics/lab/microscope/.style={code={
+\draw[lab solid] (-.94,0)..controls (-1,.16) and (-.71,.22)..(-.39,.23)--(.47,.23)..controls (.69,.23) and (.81,.12)..(.85,0)--cycle;
+\draw[lab solid] (-.42,.20)..controls (-.24,.43) and (.57,.72)..(.49,1.42)..controls (.47,1.77) and (.24,1.97)..(-.01,2.10)--(.16,2.32)..controls (.65,2.15) and (.85,1.78)..(.79,1.34)..controls (.77,.84) and (.52,.50)..(.46,.21)--cycle;
+\draw[lab white] (.43,1.59) circle(.19);\draw[lab fine] (.43,1.59) circle(.115);
+\draw[lab solid] (-.78,.85) rectangle (.29,.94);
+\draw[lab fine] (-.62,.97)--(-.12,.97) (-.52,.99)--(-.44,1.025);
+\draw[lab solid] (-.13,.83)--(.02,.75)--(-.02,.70)--(-.23,.75)--cycle;
+\draw[lab line] (-.26,.23)--(-.26,.42);
+\draw[lab white,rotate around={-24:(-.26,.46)}] (-.26,.46) ellipse[x radius=.22,y radius=.051];
+\draw[lab solid] (-.49,1.55)--(-.69,1.64)--(-.17,2.59)--(.02,2.49)--cycle;
+\draw[lab solid] (-.22,2.55)--(-.11,2.79)--(.08,2.69)--(-.04,2.44)--cycle;
+\draw[lab solid] (-.15,2.78)--(-.11,2.85)--(.13,2.73)--(.09,2.65)--cycle;
+\draw[lab solid] (-.72,1.57)--(-.58,1.72)--(-.35,1.60)--(-.43,1.48)--cycle;
+\draw[lab white] (-.61,1.55)--(-.48,1.53)--(-.52,1.22)--(-.63,1.23)--cycle;
+\draw[lab white] (-.68,1.57)--(-.79,1.52)--(-.91,1.39)--(-.85,1.33)--(-.69,1.43)--cycle;
+\coordinate (-eyepiece) at (.01,2.79);\coordinate (-objective) at (-.575,1.23);
+\coordinate (-stage) at (-.56,.94);\coordinate (-base) at (0,0);
+}}}
+
+% 显微镜物镜与载玻片
+\tikzset{pics/lab/objective/.style={code={
+\pgfmathsetmacro{\gap}{max(.01,\UtopiaLabValue{gap})}
+\pgfmathsetmacro{\shift}{.043+\gap-.58}
+\begin{scope}[yshift={\shift cm}]
+\draw[lab solid] (-.22,1.42) rectangle (.22,1.58);
+\foreach \x in {-.18,-.12,...,.18}{\draw[lab fine] (\x,1.43)--++(.035,.12);}
+\draw[lab solid] (-.25,1.29) rectangle (.25,1.42);
+\draw[lab white] (-.22,1.29)--(-.193,.66)--(-.15,.58)--(.15,.58)--(.193,.66)--(.22,1.29)--cycle;
+\draw[lab fine] (-.19,.68)--(.19,.68);
+\coordinate (-lens) at (0,.58);\end{scope}
+\draw[lab white] (-.75,0) rectangle (.75,.043);
+\draw[lab fine,|<->|] (.38,.043)--(.38,{.043+\gap}) node[lab small,midway,right]{\UtopiaLabValue{label}};
+\coordinate (-slide) at (0,.043);
+}}}
+
+% 显微镜目镜
+\tikzset{pics/lab/eyepiece/.style={code={
+\draw[lab solid] (-.22,1.13) rectangle (.22,1.26);
+\draw[lab white] (-.18,1.13)--(-.15,.20)--(-.12,.13)--(.12,.13)--(.15,.20)--(.18,1.13)--cycle;
+\draw[lab fine] (-.16,.29)--(.16,.29);\node[lab small,rotate=90] at (0,.70){\UtopiaLabValue{label}};
+\coordinate (-eye) at (0,1.26);\coordinate (-barrel) at (0,.13);
+}}}
+
+% 载玻片与盖玻片
+\tikzset{pics/lab/slide/.style={code={
+\draw[lab white] (-.95,0)--(.70,0)--(1,.48)--(-.65,.48)--cycle;
+\draw[lab fine] (-.95,0)--(-.95,-.048)--(.70,-.048)--(1,.43)--(1,.48) (.70,0)--(.70,-.048);
+\draw[lab fine] (-.29,.10)--(.23,.10)--(.40,.39)--(-.12,.39)--cycle;
+\coordinate (-center) at (.055,.245);\coordinate (-edge) at (1,.48);
+}}}
+
+% 培养皿
+\tikzset{pics/lab/petri-dish/.style={code={
+\draw[lab white] (-.83,.26)--(-.83,.075) arc[start angle=180,end angle=360,x radius=.83,y radius=.14]--(.83,.26);
+\draw[lab white] (0,.26) ellipse[x radius=.83,y radius=.15];
+\draw[lab fine] (0,.255) ellipse[x radius=.76,y radius=.10];
+\coordinate (-center) at (0,.26);\coordinate (-base) at (0,-.065);\coordinate (-rim) at (.83,.26);
+}}}
+
+% 比色杯
+\tikzset{pics/lab/cuvette/.style={code={
+\draw[lab white] (-.31,0)--(.27,0)--(.49,.17)--(.49,1.55)--(-.09,1.55)--(-.31,1.38)--cycle;
+\draw[lab fine] (-.31,1.38)--(.27,1.38)--(.49,1.55) (.27,0)--(.27,1.38);
+\draw[lab fine] (-.23,1.39)--(-.065,1.51)--(.39,1.51)--(.225,1.39)--cycle;
+\begin{scope}\clip (.27,.02)--(.49,.19)--(.49,1.53)--(.27,1.36)--cycle;
+\foreach \y in {-.3,-.22,...,1.65}{\draw[lab fine] (.26,\y)--++(.27,.33);}\end{scope}
+\coordinate (-inlet) at (-.02,.7);\coordinate (-outlet) at (.20,.87);\coordinate (-base) at (0,0);
+}}}
+
+% 可调移液器
+\tikzset{pics/lab/micropipette/.style={code={
+\draw[lab solid] (-.075,1.45) rectangle (.075,1.83);
+\draw[lab solid] (-.14,1.78) rectangle (.14,1.88);
+\draw[lab solid,rounded corners=.65mm] (-.16,.70)--(-.16,1.42)--(-.18,1.52)--(.14,1.52)--(.25,1.31)--(.17,1.22)--(.16,.70)--cycle;
+\draw[lab white] (-.10,1) rectangle (.09,1.22);\draw[lab fine] (-.06,1.07)--(.06,1.07) (-.06,1.14)--(.06,1.14);
+\draw[lab white] (-.080,.70)--(-.055,.30)--(.055,.30)--(.080,.70)--cycle;
+\draw[lab white] (-.076,.33)--(-.018,0)--(.018,0)--(.076,.33)--cycle;
+\coordinate (-tip) at (0,0);\coordinate (-plunger) at (0,1.88);
+}}}
+
+% 血细胞计数板
+\tikzset{pics/lab/counting-slide/.style={code={
+\draw[lab white] (-1.04,0) rectangle (1.04,.61);
+\draw[lab fine] (-.52,0)--(-.52,.61) (.52,0)--(.52,.61);
+\foreach \x in {-.19,.19}{\draw[lab fine] ({\x-.13},.17) rectangle ({\x+.13},.43);
+\foreach \i in {1,2}{\draw[lab fine] ({\x-.13+.0867*\i},.17)--++(0,.26) ({\x-.13},{.17+.0867*\i})--++(.26,0);}}
+\coordinate (-center) at (0,.305);\coordinate (-grid) at (-.19,.30);
+}}}
+
+% 恒温培养箱
+\tikzset{pics/lab/incubator/.style={code={
+\draw[lab solid,rounded corners=.7mm] (-.77,0) rectangle (.77,1.53);
+\draw[lab white] (-.66,.18) rectangle (.33,1.40);\draw[lab fine] (-.53,.36) rectangle (.20,1.23);
+\foreach \y in {.56,.78,.99}{\draw[lab fine] (-.52,\y)--(.19,\y);}
+\draw[lab white] (.40,.97) rectangle (.69,1.18);\node[lab small] at (.545,1.075){\UtopiaLabValue{label}};
+\draw[lab fine] (.52,.73) circle(.062);
+\coordinate (-shelf) at (-.16,.78);\coordinate (-display) at (.545,1.075);
+}}}
+
+% 台式离心机
+\tikzset{pics/lab/centrifuge/.style={code={
+\draw[lab solid,rounded corners=.8mm] (-.74,0)--(.68,0)--(.79,.13)--(.64,.67)--(-.60,.67)--(-.78,.13)--cycle;
+\draw[lab white] (0,.63) ellipse[x radius=.57,y radius=.16];
+\foreach \x/\y in {-.31/.62,-.09/.71,.20/.70,.34/.61,.0/.55}{\draw[lab fine] (\x,\y) ellipse[x radius=.060,y radius=.025];}
+\draw[lab solid] (-.59,.69)--(-.45,1.40)..controls (-.18,1.61) and (.27,1.57)..(.55,1.38)--(.60,.69)--cycle;
+\draw[lab fine] (-.45,.78)--(-.33,1.30)..controls (-.10,1.45) and (.20,1.43)..(.43,1.28)--(.47,.78)--cycle;
+\draw[lab white] (-.54,.16) rectangle (-.02,.32);
+\coordinate (-lid) at (0,1.43);\coordinate (-rotor) at (0,.62);
+}}}
+
+% 恒温水浴锅
+\tikzset{pics/lab/water-bath/.style={code={
+\UtopiaLabFluid
+\draw[lab solid,rounded corners=.5mm] (-.9,0) rectangle (.95,1.01);
+\draw[lab white] (-.77,.41) rectangle (.50,.95);
+\fill[lab liquid] (-.75,.43) rectangle (.49,{.46+.45*\labU});
+\draw[lab fine] (-.75,{.46+.45*\labU})--(.49,{.46+.45*\labU});
+\draw[lab line] (.71,1.04)--(.71,1.44)--(.29,1.44)--(.29,.57);
+\draw[lab white] (-.72,.10) rectangle (.03,.31);\node[lab small] at (-.345,.205){\UtopiaLabValue{label}};
+\draw[lab white] (.53,.2) circle(.11);\draw[lab fine] (.53,.2)--(.58,.26);
+\coordinate (-bath) at (-.13,.94);\coordinate (-probe) at (.29,.57);\coordinate (-base) at (0,0);
+}}}
+
+% 刻度注射器
+\tikzset{pics/lab/syringe/.style={code={
+\UtopiaLabScale
+\draw[lab white] (-.23,-.045)--(0,-.10)--(0,-.22)--(1.9,-.22)--(1.9,.22)--(0,.22)--(0,.10)--(-.23,.045)--cycle;
+\pgfmathsetmacro{\labEnd}{.10+1.7*\labF}
+\draw[lab solid] (\labEnd,-.19) rectangle ({\labEnd+.10},.19);
+\draw[lab solid] ({\labEnd+.10},-.065) rectangle ({\labEnd+2.05},.065);
+\draw[lab solid] ({\labEnd+2.04},-.22) rectangle ({\labEnd+2.12},.22);
+\draw[lab line] (1.90,-.31)--(1.90,.31);
+\foreach \i in {0,...,\labN}{\draw[lab fine] ({.1+1.7*\i/\labN},.22)--++(0,-.07);}
+\coordinate (-tip) at (-.23,0);\coordinate (-plunger) at ({\labEnd+2.12},0);
+}}}

@@ -522,6 +522,9 @@ def _normalize_preview_math_environments(content):
 
 def latex_to_markdown(content, show_title=True, source_dir=None):
     """简单的 LaTeX 转 Markdown 用于预览"""
+    from .instrument_figures import PREFIX, get_project_mode, render_figures
+    if PREFIX in content:
+        content = render_figures(content, get_project_mode(BASE_DIR), project_dir=BASE_DIR, source_dir=source_dir)
     content = repair_problem_headers(content)
     # Compile untouched diagrams only after all prose conversions. Otherwise
     # textbf/hspace/choices rewrite TikZ labels, and later regexes process the

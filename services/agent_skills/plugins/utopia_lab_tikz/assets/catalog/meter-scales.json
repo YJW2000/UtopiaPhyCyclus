@@ -1,0 +1,7956 @@
+[
+  {
+    "id": "a-0p5-50",
+    "instrument": "ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 0.5,
+    "divisions": 50,
+    "division_value": 0.01,
+    "label_values": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "label_text": [
+      "0",
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 0.3,
+    "preset_key": "/utopia lab/preset=a-0p5-50",
+    "example": "\\pic[/utopia lab/preset=a-0p5-50] (device) {lab/ammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "a-0p6-30",
+    "instrument": "ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 0.6,
+    "divisions": 30,
+    "division_value": 0.02,
+    "label_values": [
+      0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 0.36,
+    "preset_key": "/utopia lab/preset=a-0p6-30",
+    "example": "\\pic[/utopia lab/preset=a-0p6-30] (device) {lab/ammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "a-0p6-60",
+    "instrument": "ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 0.6,
+    "divisions": 60,
+    "division_value": 0.01,
+    "label_values": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6
+    ],
+    "label_text": [
+      "0",
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6"
+    ],
+    "major_intervals": 6,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 0.36,
+    "preset_key": "/utopia lab/preset=a-0p6-60",
+    "example": "\\pic[/utopia lab/preset=a-0p6-60] (device) {lab/ammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "a-1-50",
+    "instrument": "ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 1,
+    "divisions": 50,
+    "division_value": 0.02,
+    "label_values": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 0.6,
+    "preset_key": "/utopia lab/preset=a-1-50",
+    "example": "\\pic[/utopia lab/preset=a-1-50] (device) {lab/ammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "a-2p5-50",
+    "instrument": "ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 2.5,
+    "divisions": 50,
+    "division_value": 0.05,
+    "label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ],
+    "label_text": [
+      "0",
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 1.5,
+    "preset_key": "/utopia lab/preset=a-2p5-50",
+    "example": "\\pic[/utopia lab/preset=a-2p5-50] (device) {lab/ammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "a-3-15",
+    "instrument": "ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 15,
+    "division_value": 0.2,
+    "label_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=a-3-15",
+    "example": "\\pic[/utopia lab/preset=a-3-15] (device) {lab/ammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "a-3-30",
+    "instrument": "ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 30,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=a-3-30",
+    "example": "\\pic[/utopia lab/preset=a-3-30] (device) {lab/ammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "a-3-60",
+    "instrument": "ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 60,
+    "division_value": 0.05,
+    "label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "label_text": [
+      "0",
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "major_intervals": 6,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=a-3-60",
+    "example": "\\pic[/utopia lab/preset=a-3-60] (device) {lab/ammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "a-5-50",
+    "instrument": "ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 5,
+    "divisions": 50,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 3,
+    "preset_key": "/utopia lab/preset=a-5-50",
+    "example": "\\pic[/utopia lab/preset=a-5-50] (device) {lab/ammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-1-50",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 1,
+    "divisions": 50,
+    "division_value": 0.02,
+    "label_values": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 0.6,
+    "preset_key": "/utopia lab/preset=v-1-50",
+    "example": "\\pic[/utopia lab/preset=v-1-50] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-2p5-50",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 2.5,
+    "divisions": 50,
+    "division_value": 0.05,
+    "label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ],
+    "label_text": [
+      "0",
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 1.5,
+    "preset_key": "/utopia lab/preset=v-2p5-50",
+    "example": "\\pic[/utopia lab/preset=v-2p5-50] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-3-15",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 15,
+    "division_value": 0.2,
+    "label_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=v-3-15",
+    "example": "\\pic[/utopia lab/preset=v-3-15] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-3-30",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 30,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "exam-verified-grid",
+    "sources": [
+      {
+        "title": "2022 年全国乙卷物理 23(3)，图 (b)、(c)",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2022-c7865bb3b21a",
+        "pdf_page": 2,
+        "question": "23",
+        "figure": "ammeter-voltmeter"
+      }
+    ],
+    "default_reading": 2.3,
+    "preset_key": "/utopia lab/preset=v-3-30",
+    "example": "\\pic[/utopia lab/preset=v-3-30] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-3-60",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 60,
+    "division_value": 0.05,
+    "label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "label_text": [
+      "0",
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "major_intervals": 6,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=v-3-60",
+    "example": "\\pic[/utopia lab/preset=v-3-60] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-5-50",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 5,
+    "divisions": 50,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 3,
+    "preset_key": "/utopia lab/preset=v-5-50",
+    "example": "\\pic[/utopia lab/preset=v-5-50] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-10-50",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 10,
+    "divisions": 50,
+    "division_value": 0.2,
+    "label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "label_text": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 6,
+    "preset_key": "/utopia lab/preset=v-10-50",
+    "example": "\\pic[/utopia lab/preset=v-10-50] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-15-30",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 15,
+    "divisions": 30,
+    "division_value": 0.5,
+    "label_values": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "15"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 9,
+    "preset_key": "/utopia lab/preset=v-15-30",
+    "example": "\\pic[/utopia lab/preset=v-15-30] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-15-75",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 15,
+    "divisions": 75,
+    "division_value": 0.2,
+    "label_values": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "15"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 9,
+    "preset_key": "/utopia lab/preset=v-15-75",
+    "example": "\\pic[/utopia lab/preset=v-15-75] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-25-50",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 25,
+    "divisions": 50,
+    "division_value": 0.5,
+    "label_values": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 15,
+    "preset_key": "/utopia lab/preset=v-25-50",
+    "example": "\\pic[/utopia lab/preset=v-25-50] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-50-50",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 50,
+    "divisions": 50,
+    "division_value": 1,
+    "label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 30,
+    "preset_key": "/utopia lab/preset=v-50-50",
+    "example": "\\pic[/utopia lab/preset=v-50-50] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-100-50",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 100,
+    "divisions": 50,
+    "division_value": 2,
+    "label_values": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "label_text": [
+      "0",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 60,
+    "preset_key": "/utopia lab/preset=v-100-50",
+    "example": "\\pic[/utopia lab/preset=v-100-50] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-150-30",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 150,
+    "divisions": 30,
+    "division_value": 5,
+    "label_values": [
+      0,
+      50,
+      100,
+      150
+    ],
+    "label_text": [
+      "0",
+      "50",
+      "100",
+      "150"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 90,
+    "preset_key": "/utopia lab/preset=v-150-30",
+    "example": "\\pic[/utopia lab/preset=v-150-30] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "v-250-50",
+    "instrument": "voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 250,
+    "divisions": 50,
+    "division_value": 5,
+    "label_values": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "label_text": [
+      "0",
+      "50",
+      "100",
+      "150",
+      "200",
+      "250"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 150,
+    "preset_key": "/utopia lab/preset=v-250-50",
+    "example": "\\pic[/utopia lab/preset=v-250-50] (device) {lab/voltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-1-50",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 1,
+    "divisions": 50,
+    "division_value": 0.02,
+    "label_values": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1.0"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "exam-verified-grid",
+    "sources": [
+      {
+        "title": "2022 年全国乙卷物理 23(3)，图 (b)、(c)",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2022-c7865bb3b21a",
+        "pdf_page": 2,
+        "question": "23",
+        "figure": "ammeter-voltmeter"
+      }
+    ],
+    "default_reading": 0.8,
+    "preset_key": "/utopia lab/preset=ma-1-50",
+    "example": "\\pic[/utopia lab/preset=ma-1-50] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-3-30",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 30,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=ma-3-30",
+    "example": "\\pic[/utopia lab/preset=ma-3-30] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-5-50",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 5,
+    "divisions": 50,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "exam-verified-grid",
+    "sources": [
+      {
+        "title": "2022 年北京模拟物理 Q10 图乙",
+        "url": "https://www.gaokzx.com/c/202203/59406.html",
+        "paper": "mock-2022-bd7be5c201b1",
+        "pdf_page": 3,
+        "question": "10",
+        "figure": "milliammeter-5ma"
+      }
+    ],
+    "default_reading": 3,
+    "preset_key": "/utopia lab/preset=ma-5-50",
+    "example": "\\pic[/utopia lab/preset=ma-5-50] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-10-50",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 10,
+    "divisions": 50,
+    "division_value": 0.2,
+    "label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "label_text": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 6,
+    "preset_key": "/utopia lab/preset=ma-10-50",
+    "example": "\\pic[/utopia lab/preset=ma-10-50] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-15-30",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 15,
+    "divisions": 30,
+    "division_value": 0.5,
+    "label_values": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "15"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 9,
+    "preset_key": "/utopia lab/preset=ma-15-30",
+    "example": "\\pic[/utopia lab/preset=ma-15-30] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-30-30",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 30,
+    "divisions": 30,
+    "division_value": 1,
+    "label_values": [
+      0,
+      10,
+      20,
+      30
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "exam-verified-grid",
+    "sources": [
+      {
+        "title": "2025 年福建卷物理 Q13(2) 图 c",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/FJ/%E7%89%A9%E7%90%86/2025%E7%A6%8F%E5%BB%BA.pdf",
+        "paper": "exam-2025-b8202b1d0bc1",
+        "pdf_page": 9,
+        "question": "13 (2)",
+        "figure": "milliammeter-30"
+      }
+    ],
+    "default_reading": 16,
+    "preset_key": "/utopia lab/preset=ma-30-30",
+    "example": "\\pic[/utopia lab/preset=ma-30-30] (device) {lab/milliammeter};",
+    "default_reading_evidence": "原题红色指针。"
+  },
+  {
+    "id": "ma-50-25",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 50,
+    "divisions": 25,
+    "division_value": 2,
+    "label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 30,
+    "preset_key": "/utopia lab/preset=ma-50-25",
+    "example": "\\pic[/utopia lab/preset=ma-50-25] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-50-50",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 50,
+    "divisions": 50,
+    "division_value": 1,
+    "label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 30,
+    "preset_key": "/utopia lab/preset=ma-50-50",
+    "example": "\\pic[/utopia lab/preset=ma-50-50] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-100-50",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 100,
+    "divisions": 50,
+    "division_value": 2,
+    "label_values": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "label_text": [
+      "0",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 60,
+    "preset_key": "/utopia lab/preset=ma-100-50",
+    "example": "\\pic[/utopia lab/preset=ma-100-50] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-300-30",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 300,
+    "divisions": 30,
+    "division_value": 10,
+    "label_values": [
+      0,
+      100,
+      200,
+      300
+    ],
+    "label_text": [
+      "0",
+      "100",
+      "200",
+      "300"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 180,
+    "preset_key": "/utopia lab/preset=ma-300-30",
+    "example": "\\pic[/utopia lab/preset=ma-300-30] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ma-500-50",
+    "instrument": "milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 500,
+    "divisions": 50,
+    "division_value": 10,
+    "label_values": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "label_text": [
+      "0",
+      "100",
+      "200",
+      "300",
+      "400",
+      "500"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 300,
+    "preset_key": "/utopia lab/preset=ma-500-50",
+    "example": "\\pic[/utopia lab/preset=ma-500-50] (device) {lab/milliammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ua-50-50",
+    "instrument": "microammeter",
+    "mode": "DCA",
+    "unit": "µA",
+    "minimum": 0,
+    "maximum": 50,
+    "divisions": 50,
+    "division_value": 1,
+    "label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 30,
+    "preset_key": "/utopia lab/preset=ua-50-50",
+    "example": "\\pic[/utopia lab/preset=ua-50-50] (device) {lab/microammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ua-100-50",
+    "instrument": "microammeter",
+    "mode": "DCA",
+    "unit": "µA",
+    "minimum": 0,
+    "maximum": 100,
+    "divisions": 50,
+    "division_value": 2,
+    "label_values": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "label_text": [
+      "0",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 60,
+    "preset_key": "/utopia lab/preset=ua-100-50",
+    "example": "\\pic[/utopia lab/preset=ua-100-50] (device) {lab/microammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ua-200-40",
+    "instrument": "microammeter",
+    "mode": "DCA",
+    "unit": "µA",
+    "minimum": 0,
+    "maximum": 200,
+    "divisions": 40,
+    "division_value": 5,
+    "label_values": [
+      0,
+      50,
+      100,
+      150,
+      200
+    ],
+    "label_text": [
+      "0",
+      "50",
+      "100",
+      "150",
+      "200"
+    ],
+    "major_intervals": 4,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 120,
+    "preset_key": "/utopia lab/preset=ua-200-40",
+    "example": "\\pic[/utopia lab/preset=ua-200-40] (device) {lab/microammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ua-200-50",
+    "instrument": "microammeter",
+    "mode": "DCA",
+    "unit": "µA",
+    "minimum": 0,
+    "maximum": 200,
+    "divisions": 50,
+    "division_value": 4,
+    "label_values": [
+      0,
+      40,
+      80,
+      120,
+      160,
+      200
+    ],
+    "label_text": [
+      "0",
+      "40",
+      "80",
+      "120",
+      "160",
+      "200"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 120,
+    "preset_key": "/utopia lab/preset=ua-200-50",
+    "example": "\\pic[/utopia lab/preset=ua-200-50] (device) {lab/microammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ua-300-30",
+    "instrument": "microammeter",
+    "mode": "DCA",
+    "unit": "µA",
+    "minimum": 0,
+    "maximum": 300,
+    "divisions": 30,
+    "division_value": 10,
+    "label_values": [
+      0,
+      100,
+      200,
+      300
+    ],
+    "label_text": [
+      "0",
+      "100",
+      "200",
+      "300"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 180,
+    "preset_key": "/utopia lab/preset=ua-300-30",
+    "example": "\\pic[/utopia lab/preset=ua-300-30] (device) {lab/microammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "ua-500-50",
+    "instrument": "microammeter",
+    "mode": "DCA",
+    "unit": "µA",
+    "minimum": 0,
+    "maximum": 500,
+    "divisions": 50,
+    "division_value": 10,
+    "label_values": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "label_text": [
+      "0",
+      "100",
+      "200",
+      "300",
+      "400",
+      "500"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 300,
+    "preset_key": "/utopia lab/preset=ua-500-50",
+    "example": "\\pic[/utopia lab/preset=ua-500-50] (device) {lab/microammeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "mv-50-50",
+    "instrument": "millivoltmeter",
+    "mode": "DCV",
+    "unit": "mV",
+    "minimum": 0,
+    "maximum": 50,
+    "divisions": 50,
+    "division_value": 1,
+    "label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 30,
+    "preset_key": "/utopia lab/preset=mv-50-50",
+    "example": "\\pic[/utopia lab/preset=mv-50-50] (device) {lab/millivoltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "mv-100-50",
+    "instrument": "millivoltmeter",
+    "mode": "DCV",
+    "unit": "mV",
+    "minimum": 0,
+    "maximum": 100,
+    "divisions": 50,
+    "division_value": 2,
+    "label_values": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "label_text": [
+      "0",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "exam-verified-grid",
+    "sources": [
+      {
+        "title": "2026 年湖南卷物理 12(2)，图 3",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2026/HN/%E7%89%A9%E7%90%86/2026%E6%B9%96%E5%8D%97.pdf",
+        "paper": "exam-2026-b343bcbdf4b8",
+        "pdf_page": 8,
+        "question": "12 (2)",
+        "figure": "millivoltmeter-scale"
+      }
+    ],
+    "default_reading": 50,
+    "preset_key": "/utopia lab/preset=mv-100-50",
+    "example": "\\pic[/utopia lab/preset=mv-100-50] (device) {lab/millivoltmeter};",
+    "default_reading_evidence": "原题读数 50 mV。"
+  },
+  {
+    "id": "mv-150-30",
+    "instrument": "millivoltmeter",
+    "mode": "DCV",
+    "unit": "mV",
+    "minimum": 0,
+    "maximum": 150,
+    "divisions": 30,
+    "division_value": 5,
+    "label_values": [
+      0,
+      50,
+      100,
+      150
+    ],
+    "label_text": [
+      "0",
+      "50",
+      "100",
+      "150"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 90,
+    "preset_key": "/utopia lab/preset=mv-150-30",
+    "example": "\\pic[/utopia lab/preset=mv-150-30] (device) {lab/millivoltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "mv-300-30",
+    "instrument": "millivoltmeter",
+    "mode": "DCV",
+    "unit": "mV",
+    "minimum": 0,
+    "maximum": 300,
+    "divisions": 30,
+    "division_value": 10,
+    "label_values": [
+      0,
+      100,
+      200,
+      300
+    ],
+    "label_text": [
+      "0",
+      "100",
+      "200",
+      "300"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 180,
+    "preset_key": "/utopia lab/preset=mv-300-30",
+    "example": "\\pic[/utopia lab/preset=mv-300-30] (device) {lab/millivoltmeter};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "g-pm50-20",
+    "instrument": "galvanometer",
+    "mode": "G",
+    "unit": "µA",
+    "minimum": -50,
+    "maximum": 50,
+    "divisions": 20,
+    "division_value": 5,
+    "label_values": [
+      -50,
+      0,
+      50
+    ],
+    "label_text": [
+      "-50",
+      "0",
+      "50"
+    ],
+    "major_intervals": 2,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "illustrative-grid",
+    "sources": [],
+    "default_reading": 10,
+    "preset_key": "/utopia lab/preset=g-pm50-20",
+    "example": "\\pic[/utopia lab/preset=g-pm50-20] (device) {lab/galvanometer};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "g-pm100-40",
+    "instrument": "galvanometer",
+    "mode": "G",
+    "unit": "µA",
+    "minimum": -100,
+    "maximum": 100,
+    "divisions": 40,
+    "division_value": 5,
+    "label_values": [
+      -100,
+      -50,
+      0,
+      50,
+      100
+    ],
+    "label_text": [
+      "-100",
+      "-50",
+      "0",
+      "50",
+      "100"
+    ],
+    "major_intervals": 4,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      }
+    ],
+    "default_reading": 20,
+    "preset_key": "/utopia lab/preset=g-pm100-40",
+    "example": "\\pic[/utopia lab/preset=g-pm100-40] (device) {lab/galvanometer};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "g-pm300-60",
+    "instrument": "galvanometer",
+    "mode": "G",
+    "unit": "µA",
+    "minimum": -300,
+    "maximum": 300,
+    "divisions": 60,
+    "division_value": 10,
+    "label_values": [
+      -300,
+      -200,
+      -100,
+      0,
+      100,
+      200,
+      300
+    ],
+    "label_text": [
+      "-300",
+      "-200",
+      "-100",
+      "0",
+      "100",
+      "200",
+      "300"
+    ],
+    "major_intervals": 6,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 60,
+    "preset_key": "/utopia lab/preset=g-pm300-60",
+    "example": "\\pic[/utopia lab/preset=g-pm300-60] (device) {lab/galvanometer};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "g-pm300-30",
+    "instrument": "galvanometer",
+    "mode": "G",
+    "unit": "µA",
+    "minimum": -300,
+    "maximum": 300,
+    "divisions": 30,
+    "division_value": 20,
+    "label_values": [
+      -300,
+      -200,
+      -100,
+      0,
+      100,
+      200,
+      300
+    ],
+    "label_text": [
+      "-300",
+      "-200",
+      "-100",
+      "0",
+      "100",
+      "200",
+      "300"
+    ],
+    "major_intervals": 6,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 60,
+    "preset_key": "/utopia lab/preset=g-pm300-30",
+    "example": "\\pic[/utopia lab/preset=g-pm300-30] (device) {lab/galvanometer};",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-a-3-30",
+    "instrument": "dual-ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 30,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "0.6 A",
+      "3 A"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 0.6,
+        "divisions": 30,
+        "division_value": 0.02,
+        "label_values": [
+          0,
+          0.2,
+          0.4,
+          0.6
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=dual-a-3-30",
+    "example": "\\pic[/utopia lab/preset=dual-a-3-30] (device) {lab/dual-ammeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-a-0p6-30",
+    "instrument": "dual-ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 0.6,
+    "divisions": 30,
+    "division_value": 0.02,
+    "label_values": [
+      0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "0.6 A",
+      "3 A"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 0.6,
+        "divisions": 30,
+        "division_value": 0.02,
+        "label_values": [
+          0,
+          0.2,
+          0.4,
+          0.6
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 0.36,
+    "preset_key": "/utopia lab/preset=dual-a-0p6-30",
+    "example": "\\pic[/utopia lab/preset=dual-a-0p6-30] (device) {lab/dual-ammeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-a-3-60",
+    "instrument": "dual-ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 60,
+    "division_value": 0.05,
+    "label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "label_text": [
+      "0",
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "major_intervals": 6,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "0.6 A",
+      "3 A"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 60,
+        "division_value": 0.05,
+        "label_values": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 0.6,
+        "divisions": 60,
+        "division_value": 0.01,
+        "label_values": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=dual-a-3-60",
+    "example": "\\pic[/utopia lab/preset=dual-a-3-60] (device) {lab/dual-ammeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-a-0p6-60",
+    "instrument": "dual-ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 0.6,
+    "divisions": 60,
+    "division_value": 0.01,
+    "label_values": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6
+    ],
+    "label_text": [
+      "0",
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6"
+    ],
+    "major_intervals": 6,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "0.6 A",
+      "3 A"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 60,
+        "division_value": 0.05,
+        "label_values": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 0.6,
+        "divisions": 60,
+        "division_value": 0.01,
+        "label_values": [
+          0,
+          0.1,
+          0.2,
+          0.3,
+          0.4,
+          0.5,
+          0.6
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 0.36,
+    "preset_key": "/utopia lab/preset=dual-a-0p6-60",
+    "example": "\\pic[/utopia lab/preset=dual-a-0p6-60] (device) {lab/dual-ammeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-a-3-40-reverse",
+    "instrument": "dual-ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": -1,
+    "maximum": 3,
+    "divisions": 40,
+    "division_value": 0.1,
+    "label_values": [
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "label_text": [
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 4,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "0.6 A",
+      "3 A"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": -1,
+        "maximum": 3,
+        "divisions": 40,
+        "division_value": 0.1,
+        "label_values": [
+          -1,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "minimum": -0.2,
+        "maximum": 0.6,
+        "divisions": 40,
+        "division_value": 0.02,
+        "label_values": [
+          -0.2,
+          0,
+          0.2,
+          0.4,
+          0.6
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 1.4,
+    "preset_key": "/utopia lab/preset=dual-a-3-40-reverse",
+    "example": "\\pic[/utopia lab/preset=dual-a-3-40-reverse] (device) {lab/dual-ammeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-a-0p6-40-reverse",
+    "instrument": "dual-ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": -0.2,
+    "maximum": 0.6,
+    "divisions": 40,
+    "division_value": 0.02,
+    "label_values": [
+      -0.2,
+      0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "label_text": [
+      "-0.2",
+      "0",
+      "0.2",
+      "0.4",
+      "0.6"
+    ],
+    "major_intervals": 4,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "0.6 A",
+      "3 A"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": -1,
+        "maximum": 3,
+        "divisions": 40,
+        "division_value": 0.1,
+        "label_values": [
+          -1,
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "minimum": -0.2,
+        "maximum": 0.6,
+        "divisions": 40,
+        "division_value": 0.02,
+        "label_values": [
+          -0.2,
+          0,
+          0.2,
+          0.4,
+          0.6
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 0.28,
+    "preset_key": "/utopia lab/preset=dual-a-0p6-40-reverse",
+    "example": "\\pic[/utopia lab/preset=dual-a-0p6-40-reverse] (device) {lab/dual-ammeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-v-15-30",
+    "instrument": "dual-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 15,
+    "divisions": 30,
+    "division_value": 0.5,
+    "label_values": [
+      0,
+      5,
+      10,
+      15
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "15"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "15 V"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 15,
+        "divisions": 30,
+        "division_value": 0.5,
+        "label_values": [
+          0,
+          5,
+          10,
+          15
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 9,
+    "preset_key": "/utopia lab/preset=dual-v-15-30",
+    "example": "\\pic[/utopia lab/preset=dual-v-15-30] (device) {lab/dual-voltmeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-v-3-30",
+    "instrument": "dual-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 30,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "15 V"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 15,
+        "divisions": 30,
+        "division_value": 0.5,
+        "label_values": [
+          0,
+          5,
+          10,
+          15
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=dual-v-3-30",
+    "example": "\\pic[/utopia lab/preset=dual-v-3-30] (device) {lab/dual-voltmeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-v-15-60",
+    "instrument": "dual-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 15,
+    "divisions": 60,
+    "division_value": 0.25,
+    "label_values": [
+      0,
+      2.5,
+      5,
+      7.5,
+      10,
+      12.5,
+      15
+    ],
+    "label_text": [
+      "0",
+      "2.5",
+      "5",
+      "7.5",
+      "10",
+      "12.5",
+      "15"
+    ],
+    "major_intervals": 6,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "15 V"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 15,
+        "divisions": 60,
+        "division_value": 0.25,
+        "label_values": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 60,
+        "division_value": 0.05,
+        "label_values": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 9,
+    "preset_key": "/utopia lab/preset=dual-v-15-60",
+    "example": "\\pic[/utopia lab/preset=dual-v-15-60] (device) {lab/dual-voltmeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-v-3-60",
+    "instrument": "dual-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 60,
+    "division_value": 0.05,
+    "label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "label_text": [
+      "0",
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5",
+      "3"
+    ],
+    "major_intervals": 6,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "15 V"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 15,
+        "divisions": 60,
+        "division_value": 0.25,
+        "label_values": [
+          0,
+          2.5,
+          5,
+          7.5,
+          10,
+          12.5,
+          15
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 60,
+        "division_value": 0.05,
+        "label_values": [
+          0,
+          0.5,
+          1,
+          1.5,
+          2,
+          2.5,
+          3
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 1.8,
+    "preset_key": "/utopia lab/preset=dual-v-3-60",
+    "example": "\\pic[/utopia lab/preset=dual-v-3-60] (device) {lab/dual-voltmeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-v-15-40-reverse",
+    "instrument": "dual-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": -5,
+    "maximum": 15,
+    "divisions": 40,
+    "division_value": 0.5,
+    "label_values": [
+      -5,
+      0,
+      5,
+      10,
+      15
+    ],
+    "label_text": [
+      "-5",
+      "0",
+      "5",
+      "10",
+      "15"
+    ],
+    "major_intervals": 4,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "15 V"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": -5,
+        "maximum": 15,
+        "divisions": 40,
+        "division_value": 0.5,
+        "label_values": [
+          -5,
+          0,
+          5,
+          10,
+          15
+        ]
+      },
+      {
+        "minimum": -1,
+        "maximum": 3,
+        "divisions": 40,
+        "division_value": 0.1,
+        "label_values": [
+          -1,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 7,
+    "preset_key": "/utopia lab/preset=dual-v-15-40-reverse",
+    "example": "\\pic[/utopia lab/preset=dual-v-15-40-reverse] (device) {lab/dual-voltmeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "dual-v-3-40-reverse",
+    "instrument": "dual-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": -1,
+    "maximum": 3,
+    "divisions": 40,
+    "division_value": 0.1,
+    "label_values": [
+      -1,
+      0,
+      1,
+      2,
+      3
+    ],
+    "label_text": [
+      "-1",
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 4,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "15 V"
+    ],
+    "terminals_evidence": "采购附件 15008、15009 明列三种端子。绘图按从左到右为负、小量程、大量程。",
+    "shared_scales": [
+      {
+        "minimum": -5,
+        "maximum": 15,
+        "divisions": 40,
+        "division_value": 0.5,
+        "label_values": [
+          -5,
+          0,
+          5,
+          10,
+          15
+        ]
+      },
+      {
+        "minimum": -1,
+        "maximum": 3,
+        "divisions": 40,
+        "division_value": 0.1,
+        "label_values": [
+          -1,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "北京理工伟业 J0407、J0408、J0409 中学教学电表量程",
+        "url": "https://www.bjlg.com/product/fl6/52/1064.html"
+      }
+    ],
+    "default_reading": 1.4,
+    "preset_key": "/utopia lab/preset=dual-v-3-40-reverse",
+    "example": "\\pic[/utopia lab/preset=dual-v-3-40-reverse] (device) {lab/dual-voltmeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "mm-dcv-0p5-v",
+    "instrument": "multimeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 0.5,
+    "divisions": 50,
+    "division_value": 0.01,
+    "label_values": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "label_text": [
+      "0",
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "exam-verified-grid",
+    "sources": [
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 0.377,
+    "preset_key": "/utopia lab/preset=mm-dcv-0p5-v",
+    "example": "\\pic[/utopia lab/preset=mm-dcv-0p5-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "同卷随附解析列 0.377 V。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dcv-1-v",
+    "instrument": "multimeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 1,
+    "divisions": 50,
+    "division_value": 0.02,
+    "label_values": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 0.6,
+    "preset_key": "/utopia lab/preset=mm-dcv-1-v",
+    "example": "\\pic[/utopia lab/preset=mm-dcv-1-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 10,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dcv-2p5-v",
+    "instrument": "multimeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 2.5,
+    "divisions": 50,
+    "division_value": 0.05,
+    "label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ],
+    "label_text": [
+      "0",
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 1.5,
+    "preset_key": "/utopia lab/preset=mm-dcv-2p5-v",
+    "example": "\\pic[/utopia lab/preset=mm-dcv-2p5-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 250,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dcv-10-v",
+    "instrument": "multimeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 10,
+    "divisions": 50,
+    "division_value": 0.2,
+    "label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "label_text": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 6,
+    "preset_key": "/utopia lab/preset=mm-dcv-10-v",
+    "example": "\\pic[/utopia lab/preset=mm-dcv-10-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 10,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dcv-50-v",
+    "instrument": "multimeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 50,
+    "divisions": 50,
+    "division_value": 1,
+    "label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 30,
+    "preset_key": "/utopia lab/preset=mm-dcv-50-v",
+    "example": "\\pic[/utopia lab/preset=mm-dcv-50-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dcv-250-v",
+    "instrument": "multimeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 250,
+    "divisions": 50,
+    "division_value": 5,
+    "label_values": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "label_text": [
+      "0",
+      "50",
+      "100",
+      "150",
+      "200",
+      "250"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 150,
+    "preset_key": "/utopia lab/preset=mm-dcv-250-v",
+    "example": "\\pic[/utopia lab/preset=mm-dcv-250-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 250,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dcv-500-v",
+    "instrument": "multimeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 500,
+    "divisions": 50,
+    "division_value": 10,
+    "label_values": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "label_text": [
+      "0",
+      "100",
+      "200",
+      "300",
+      "400",
+      "500"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 300,
+    "preset_key": "/utopia lab/preset=mm-dcv-500-v",
+    "example": "\\pic[/utopia lab/preset=mm-dcv-500-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dcv-2500-v",
+    "instrument": "multimeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 2500,
+    "divisions": 50,
+    "division_value": 50,
+    "label_values": [
+      0,
+      500,
+      1000,
+      1500,
+      2000,
+      2500
+    ],
+    "label_text": [
+      "0",
+      "500",
+      "1000",
+      "1500",
+      "2000",
+      "2500"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 1500,
+    "preset_key": "/utopia lab/preset=mm-dcv-2500-v",
+    "example": "\\pic[/utopia lab/preset=mm-dcv-2500-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 250,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-acv-1-v",
+    "instrument": "multimeter",
+    "mode": "ACV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 1,
+    "divisions": 25,
+    "division_value": 0.04,
+    "label_values": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1"
+    ],
+    "major_intervals": 5,
+    "geometry": "nonuniform-ac-example",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 0.6,
+    "preset_key": "/utopia lab/preset=mm-acv-1-v",
+    "example": "\\pic[/utopia lab/preset=mm-acv-1-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 2.5,
+    "low_ac": true,
+    "scale_note": "独立低交流电压弧。模型用 f=0.7u+0.3u² 画标线与指针，u 为当前读数占量程的比值；不适用于外推实物校准。",
+    "dial_label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ],
+    "division_value_kind": "相邻示例记号代表的电压差；弧间距不等。",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "mm-acv-2p5-v",
+    "instrument": "multimeter",
+    "mode": "ACV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 2.5,
+    "divisions": 25,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ],
+    "label_text": [
+      "0",
+      "0.5",
+      "1",
+      "1.5",
+      "2",
+      "2.5"
+    ],
+    "major_intervals": 5,
+    "geometry": "nonuniform-ac-example",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 1.5,
+    "preset_key": "/utopia lab/preset=mm-acv-2p5-v",
+    "example": "\\pic[/utopia lab/preset=mm-acv-2p5-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 2.5,
+    "low_ac": true,
+    "scale_note": "独立低交流电压弧。模型用 f=0.7u+0.3u² 画标线与指针，u 为当前读数占量程的比值；不适用于外推实物校准。",
+    "dial_label_values": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5
+    ],
+    "division_value_kind": "相邻示例记号代表的电压差；弧间距不等。",
+    "default_reading_evidence": "绘图示例读数。",
+    "observed_features": "黑吉辽蒙 2025 年第 11(2) 图 (c) 印刷低压 AC 弧的 0、0.5、1、1.5、2、2.5 非均匀分布；25 格与曲线函数仍为教学示意。"
+  },
+  {
+    "id": "mm-acv-10-v",
+    "instrument": "multimeter",
+    "mode": "ACV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 10,
+    "divisions": 50,
+    "division_value": 0.2,
+    "label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "label_text": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 6,
+    "preset_key": "/utopia lab/preset=mm-acv-10-v",
+    "example": "\\pic[/utopia lab/preset=mm-acv-10-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 10,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-acv-50-v",
+    "instrument": "multimeter",
+    "mode": "ACV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 50,
+    "divisions": 50,
+    "division_value": 1,
+    "label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 30,
+    "preset_key": "/utopia lab/preset=mm-acv-50-v",
+    "example": "\\pic[/utopia lab/preset=mm-acv-50-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-acv-250-v",
+    "instrument": "multimeter",
+    "mode": "ACV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 250,
+    "divisions": 50,
+    "division_value": 5,
+    "label_values": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "label_text": [
+      "0",
+      "50",
+      "100",
+      "150",
+      "200",
+      "250"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 150,
+    "preset_key": "/utopia lab/preset=mm-acv-250-v",
+    "example": "\\pic[/utopia lab/preset=mm-acv-250-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 250,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-acv-500-v",
+    "instrument": "multimeter",
+    "mode": "ACV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 500,
+    "divisions": 50,
+    "division_value": 10,
+    "label_values": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "label_text": [
+      "0",
+      "100",
+      "200",
+      "300",
+      "400",
+      "500"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 300,
+    "preset_key": "/utopia lab/preset=mm-acv-500-v",
+    "example": "\\pic[/utopia lab/preset=mm-acv-500-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-acv-2500-v",
+    "instrument": "multimeter",
+    "mode": "ACV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 2500,
+    "divisions": 50,
+    "division_value": 50,
+    "label_values": [
+      0,
+      500,
+      1000,
+      1500,
+      2000,
+      2500
+    ],
+    "label_text": [
+      "0",
+      "500",
+      "1000",
+      "1500",
+      "2000",
+      "2500"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 1500,
+    "preset_key": "/utopia lab/preset=mm-acv-2500-v",
+    "example": "\\pic[/utopia lab/preset=mm-acv-2500-v] (device) {lab/multimeter};",
+    "display_scale_maximum": 250,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dca-50-ua",
+    "instrument": "multimeter",
+    "mode": "DCA",
+    "unit": "µA",
+    "minimum": 0,
+    "maximum": 50,
+    "divisions": 50,
+    "division_value": 1,
+    "label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 30,
+    "preset_key": "/utopia lab/preset=mm-dca-50-ua",
+    "example": "\\pic[/utopia lab/preset=mm-dca-50-ua] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dca-1-ma",
+    "instrument": "multimeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 1,
+    "divisions": 50,
+    "division_value": 0.02,
+    "label_values": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 0.6,
+    "preset_key": "/utopia lab/preset=mm-dca-1-ma",
+    "example": "\\pic[/utopia lab/preset=mm-dca-1-ma] (device) {lab/multimeter};",
+    "display_scale_maximum": 10,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dca-10-ma",
+    "instrument": "multimeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 10,
+    "divisions": 50,
+    "division_value": 0.2,
+    "label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "label_text": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 6,
+    "preset_key": "/utopia lab/preset=mm-dca-10-ma",
+    "example": "\\pic[/utopia lab/preset=mm-dca-10-ma] (device) {lab/multimeter};",
+    "display_scale_maximum": 10,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dca-100-ma",
+    "instrument": "multimeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 100,
+    "divisions": 50,
+    "division_value": 2,
+    "label_values": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "label_text": [
+      "0",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 60,
+    "preset_key": "/utopia lab/preset=mm-dca-100-ma",
+    "example": "\\pic[/utopia lab/preset=mm-dca-100-ma] (device) {lab/multimeter};",
+    "display_scale_maximum": 10,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dca-500-ma",
+    "instrument": "multimeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 500,
+    "divisions": 50,
+    "division_value": 10,
+    "label_values": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "label_text": [
+      "0",
+      "100",
+      "200",
+      "300",
+      "400",
+      "500"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 300,
+    "preset_key": "/utopia lab/preset=mm-dca-500-ma",
+    "example": "\\pic[/utopia lab/preset=mm-dca-500-ma] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-dca-5-a",
+    "instrument": "multimeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 5,
+    "divisions": 50,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 3,
+    "preset_key": "/utopia lab/preset=mm-dca-5-a",
+    "example": "\\pic[/utopia lab/preset=mm-dca-5-a] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-aca-1-ma",
+    "instrument": "multimeter",
+    "mode": "ACA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 1,
+    "divisions": 50,
+    "division_value": 0.02,
+    "label_values": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 0.6,
+    "preset_key": "/utopia lab/preset=mm-aca-1-ma",
+    "example": "\\pic[/utopia lab/preset=mm-aca-1-ma] (device) {lab/multimeter};",
+    "display_scale_maximum": 10,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-aca-10-ma",
+    "instrument": "multimeter",
+    "mode": "ACA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 10,
+    "divisions": 50,
+    "division_value": 0.2,
+    "label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "label_text": [
+      "0",
+      "2",
+      "4",
+      "6",
+      "8",
+      "10"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 6,
+    "preset_key": "/utopia lab/preset=mm-aca-10-ma",
+    "example": "\\pic[/utopia lab/preset=mm-aca-10-ma] (device) {lab/multimeter};",
+    "display_scale_maximum": 10,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-aca-100-ma",
+    "instrument": "multimeter",
+    "mode": "ACA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 100,
+    "divisions": 50,
+    "division_value": 2,
+    "label_values": [
+      0,
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "label_text": [
+      "0",
+      "20",
+      "40",
+      "60",
+      "80",
+      "100"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 60,
+    "preset_key": "/utopia lab/preset=mm-aca-100-ma",
+    "example": "\\pic[/utopia lab/preset=mm-aca-100-ma] (device) {lab/multimeter};",
+    "display_scale_maximum": 10,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-aca-500-ma",
+    "instrument": "multimeter",
+    "mode": "ACA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 500,
+    "divisions": 50,
+    "division_value": 10,
+    "label_values": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500
+    ],
+    "label_text": [
+      "0",
+      "100",
+      "200",
+      "300",
+      "400",
+      "500"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 300,
+    "preset_key": "/utopia lab/preset=mm-aca-500-ma",
+    "example": "\\pic[/utopia lab/preset=mm-aca-500-ma] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-aca-5-a",
+    "instrument": "multimeter",
+    "mode": "ACA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 5,
+    "divisions": 50,
+    "division_value": 0.1,
+    "label_values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 3,
+    "preset_key": "/utopia lab/preset=mm-aca-5-a",
+    "example": "\\pic[/utopia lab/preset=mm-aca-5-a] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "绘图示例读数。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "mm-ohm-x1",
+    "instrument": "multimeter",
+    "mode": "OHM",
+    "unit": "Ω",
+    "minimum": 0,
+    "maximum": null,
+    "divisions": null,
+    "division_value": null,
+    "label_values": [
+      0,
+      5,
+      10,
+      20,
+      50,
+      200,
+      "∞"
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "20",
+      "50",
+      "200",
+      "∞"
+    ],
+    "major_intervals": null,
+    "geometry": "inverse-ohm",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": 1,
+    "ohm_center": 20,
+    "resistance_ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      70,
+      100,
+      150,
+      200,
+      500,
+      "∞"
+    ],
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 20,
+    "preset_key": "/utopia lab/preset=mm-ohm-x1",
+    "example": "\\pic[/utopia lab/preset=mm-ohm-x1] (device) {lab/multimeter};",
+    "scale_note": "外圈从左到右为 ∞ 至 0。面板数字乘倍率得 Ω；reading 使用实际 Ω。反向表针按 f=1/(1+R/(倍率×20Ω))。",
+    "default_reading_evidence": "绘图示例读数。",
+    "observed_features": "天津 2023 年第 9(2) 题指定 ×1，并由表面证实左∞、右0。面板中值与中间细格采用教学示意。"
+  },
+  {
+    "id": "mm-ohm-x10",
+    "instrument": "multimeter",
+    "mode": "OHM",
+    "unit": "Ω",
+    "minimum": 0,
+    "maximum": null,
+    "divisions": null,
+    "division_value": null,
+    "label_values": [
+      0,
+      5,
+      10,
+      20,
+      50,
+      200,
+      "∞"
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "20",
+      "50",
+      "200",
+      "∞"
+    ],
+    "major_intervals": null,
+    "geometry": "inverse-ohm",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": 10,
+    "ohm_center": 20,
+    "resistance_ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      70,
+      100,
+      150,
+      200,
+      500,
+      "∞"
+    ],
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 200,
+    "preset_key": "/utopia lab/preset=mm-ohm-x10",
+    "example": "\\pic[/utopia lab/preset=mm-ohm-x10] (device) {lab/multimeter};",
+    "scale_note": "外圈从左到右为 ∞ 至 0。面板数字乘倍率得 Ω；reading 使用实际 Ω。反向表针按 f=1/(1+R/(倍率×20Ω))。",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "mm-ohm-x100",
+    "instrument": "multimeter",
+    "mode": "OHM",
+    "unit": "Ω",
+    "minimum": 0,
+    "maximum": null,
+    "divisions": null,
+    "division_value": null,
+    "label_values": [
+      0,
+      5,
+      10,
+      20,
+      50,
+      200,
+      "∞"
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "20",
+      "50",
+      "200",
+      "∞"
+    ],
+    "major_intervals": null,
+    "geometry": "inverse-ohm",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": 100,
+    "ohm_center": 20,
+    "resistance_ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      70,
+      100,
+      150,
+      200,
+      500,
+      "∞"
+    ],
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 2000,
+    "preset_key": "/utopia lab/preset=mm-ohm-x100",
+    "example": "\\pic[/utopia lab/preset=mm-ohm-x100] (device) {lab/multimeter};",
+    "scale_note": "外圈从左到右为 ∞ 至 0。面板数字乘倍率得 Ω；reading 使用实际 Ω。反向表针按 f=1/(1+R/(倍率×20Ω))。",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "mm-ohm-x1000",
+    "instrument": "multimeter",
+    "mode": "OHM",
+    "unit": "Ω",
+    "minimum": 0,
+    "maximum": null,
+    "divisions": null,
+    "division_value": null,
+    "label_values": [
+      0,
+      5,
+      10,
+      20,
+      50,
+      200,
+      "∞"
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "20",
+      "50",
+      "200",
+      "∞"
+    ],
+    "major_intervals": null,
+    "geometry": "inverse-ohm",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": 1000,
+    "ohm_center": 20,
+    "resistance_ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      70,
+      100,
+      150,
+      200,
+      500,
+      "∞"
+    ],
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 20000,
+    "preset_key": "/utopia lab/preset=mm-ohm-x1000",
+    "example": "\\pic[/utopia lab/preset=mm-ohm-x1000] (device) {lab/multimeter};",
+    "scale_note": "外圈从左到右为 ∞ 至 0。面板数字乘倍率得 Ω；reading 使用实际 Ω。反向表针按 f=1/(1+R/(倍率×20Ω))。",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "mm-ohm-x10000",
+    "instrument": "multimeter",
+    "mode": "OHM",
+    "unit": "Ω",
+    "minimum": 0,
+    "maximum": null,
+    "divisions": null,
+    "division_value": null,
+    "label_values": [
+      0,
+      5,
+      10,
+      20,
+      50,
+      200,
+      "∞"
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "20",
+      "50",
+      "200",
+      "∞"
+    ],
+    "major_intervals": null,
+    "geometry": "inverse-ohm",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": 10000,
+    "ohm_center": 20,
+    "resistance_ticks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      70,
+      100,
+      150,
+      200,
+      500,
+      "∞"
+    ],
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "焦作市政府采购教学仪器技术参数，PDF 第 30 页，15008–15017",
+        "url": "https://xinyang.zfcg.henan.gov.cn/cmsweb81e27e/nas/webfile2024/jiaozuo/rootfiles/2024/07/09/a68b8b5e23a6420d9d8eff453b9d4c53.pdf#page=30",
+        "pdf_page": 30
+      },
+      {
+        "title": "2023 年天津卷物理 9(2)，共用三排线性标数、反向 Ω 刻度、独立低压交流刻度",
+        "url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+        "paper": "exam-2023-98727fdd3bf0",
+        "pdf_page": 2,
+        "question": "9 (2)",
+        "figure": "multimeter-reading"
+      },
+      {
+        "title": "2025 年黑吉辽蒙物理 11(2)，图 (c)；直流 0.5 V 档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+        "paper": "exam-2025-267d7a85a224",
+        "pdf_page": 6,
+        "question": "11 (2)",
+        "figure": "multimeter-dc-reading"
+      }
+    ],
+    "default_reading": 200000,
+    "preset_key": "/utopia lab/preset=mm-ohm-x10000",
+    "example": "\\pic[/utopia lab/preset=mm-ohm-x10000] (device) {lab/multimeter};",
+    "scale_note": "外圈从左到右为 ∞ 至 0。面板数字乘倍率得 Ω；reading 使用实际 Ω。反向表针按 f=1/(1+R/(倍率×20Ω))。",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "triple-a-3-30",
+    "instrument": "triple-ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 30,
+    "division_value": 0.1,
+    "label_values": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "0.6 A",
+      "1.5 A",
+      "3 A"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 0.6,
+        "divisions": 30,
+        "division_value": 0.02,
+        "label_values": [
+          0.0,
+          0.2,
+          0.4,
+          0.6
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 1.5,
+        "divisions": 30,
+        "division_value": 0.05,
+        "label_values": [
+          0.0,
+          0.5,
+          1.0,
+          1.5
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "教育部 JY/T 0654—2025 中小学科学教育基本实验装备标准，表2（电表量程）",
+        "url": "https://jyj.fuzhou.gov.cn/zfxxgkzl/gkml/gzdt/202507/P020250721636776433218.pdf#page=119",
+        "pdf_page": 119
+      }
+    ],
+    "default_reading": 1.7999999999999998,
+    "preset_key": "/utopia lab/preset=triple-a-3-30",
+    "example": "\\pic[/utopia lab/preset=triple-a-3-30] (device) {lab/triple-ammeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "triple-a-0p6-30",
+    "instrument": "triple-ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 0.6,
+    "divisions": 30,
+    "division_value": 0.02,
+    "label_values": [
+      0.0,
+      0.2,
+      0.4,
+      0.6
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "0.6 A",
+      "1.5 A",
+      "3 A"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 0.6,
+        "divisions": 30,
+        "division_value": 0.02,
+        "label_values": [
+          0.0,
+          0.2,
+          0.4,
+          0.6
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 1.5,
+        "divisions": 30,
+        "division_value": 0.05,
+        "label_values": [
+          0.0,
+          0.5,
+          1.0,
+          1.5
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "教育部 JY/T 0654—2025 中小学科学教育基本实验装备标准，表2（电表量程）",
+        "url": "https://jyj.fuzhou.gov.cn/zfxxgkzl/gkml/gzdt/202507/P020250721636776433218.pdf#page=119",
+        "pdf_page": 119
+      }
+    ],
+    "default_reading": 0.36,
+    "preset_key": "/utopia lab/preset=triple-a-0p6-30",
+    "example": "\\pic[/utopia lab/preset=triple-a-0p6-30] (device) {lab/triple-ammeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "triple-a-1p5-30",
+    "instrument": "triple-ammeter",
+    "mode": "DCA",
+    "unit": "A",
+    "minimum": 0,
+    "maximum": 1.5,
+    "divisions": 30,
+    "division_value": 0.05,
+    "label_values": [
+      0.0,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "label_text": [
+      "0",
+      "0.5",
+      "1",
+      "1.5"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "0.6 A",
+      "1.5 A",
+      "3 A"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 0.6,
+        "divisions": 30,
+        "division_value": 0.02,
+        "label_values": [
+          0.0,
+          0.2,
+          0.4,
+          0.6
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 1.5,
+        "divisions": 30,
+        "division_value": 0.05,
+        "label_values": [
+          0.0,
+          0.5,
+          1.0,
+          1.5
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "教育部 JY/T 0654—2025 中小学科学教育基本实验装备标准，表2（电表量程）",
+        "url": "https://jyj.fuzhou.gov.cn/zfxxgkzl/gkml/gzdt/202507/P020250721636776433218.pdf#page=119",
+        "pdf_page": 119
+      }
+    ],
+    "default_reading": 0.8999999999999999,
+    "preset_key": "/utopia lab/preset=triple-a-1p5-30",
+    "example": "\\pic[/utopia lab/preset=triple-a-1p5-30] (device) {lab/triple-ammeter};",
+    "active_range": "tertiary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "triple-v-15-30",
+    "instrument": "triple-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 15,
+    "divisions": 30,
+    "division_value": 0.5,
+    "label_values": [
+      0.0,
+      5.0,
+      10.0,
+      15.0
+    ],
+    "label_text": [
+      "0",
+      "5",
+      "10",
+      "15"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "6 V",
+      "15 V"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 15,
+        "divisions": 30,
+        "division_value": 0.5,
+        "label_values": [
+          0.0,
+          5.0,
+          10.0,
+          15.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 6,
+        "divisions": 30,
+        "division_value": 0.2,
+        "label_values": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "教育部 JY/T 0654—2025 中小学科学教育基本实验装备标准，表2（电表量程）",
+        "url": "https://jyj.fuzhou.gov.cn/zfxxgkzl/gkml/gzdt/202507/P020250721636776433218.pdf#page=118",
+        "pdf_page": 118
+      }
+    ],
+    "default_reading": 9.0,
+    "preset_key": "/utopia lab/preset=triple-v-15-30",
+    "example": "\\pic[/utopia lab/preset=triple-v-15-30] (device) {lab/triple-voltmeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "triple-v-3-30",
+    "instrument": "triple-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 30,
+    "division_value": 0.1,
+    "label_values": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "label_text": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "6 V",
+      "15 V"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 15,
+        "divisions": 30,
+        "division_value": 0.5,
+        "label_values": [
+          0.0,
+          5.0,
+          10.0,
+          15.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 6,
+        "divisions": 30,
+        "division_value": 0.2,
+        "label_values": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "教育部 JY/T 0654—2025 中小学科学教育基本实验装备标准，表2（电表量程）",
+        "url": "https://jyj.fuzhou.gov.cn/zfxxgkzl/gkml/gzdt/202507/P020250721636776433218.pdf#page=118",
+        "pdf_page": 118
+      }
+    ],
+    "default_reading": 1.7999999999999998,
+    "preset_key": "/utopia lab/preset=triple-v-3-30",
+    "example": "\\pic[/utopia lab/preset=triple-v-3-30] (device) {lab/triple-voltmeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "triple-v-6-30",
+    "instrument": "triple-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 6,
+    "divisions": 30,
+    "division_value": 0.2,
+    "label_values": [
+      0.0,
+      2.0,
+      4.0,
+      6.0
+    ],
+    "label_text": [
+      "0",
+      "2",
+      "4",
+      "6"
+    ],
+    "major_intervals": 3,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "6 V",
+      "15 V"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 15,
+        "divisions": 30,
+        "division_value": 0.5,
+        "label_values": [
+          0.0,
+          5.0,
+          10.0,
+          15.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 30,
+        "division_value": 0.1,
+        "label_values": [
+          0.0,
+          1.0,
+          2.0,
+          3.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 6,
+        "divisions": 30,
+        "division_value": 0.2,
+        "label_values": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "range-documented-grid-illustrative",
+    "sources": [
+      {
+        "title": "教育部 JY/T 0654—2025 中小学科学教育基本实验装备标准，表2（电表量程）",
+        "url": "https://jyj.fuzhou.gov.cn/zfxxgkzl/gkml/gzdt/202507/P020250721636776433218.pdf#page=118",
+        "pdf_page": 118
+      }
+    ],
+    "default_reading": 3.5999999999999996,
+    "preset_key": "/utopia lab/preset=triple-v-6-30",
+    "example": "\\pic[/utopia lab/preset=triple-v-6-30] (device) {lab/triple-voltmeter};",
+    "active_range": "tertiary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "c65-ma-2-100",
+    "instrument": "dual-milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 2,
+    "divisions": 100,
+    "division_value": 0.02,
+    "label_values": [
+      0.0,
+      0.4,
+      0.8,
+      1.2,
+      1.6,
+      2.0
+    ],
+    "label_text": [
+      "0",
+      "0.4",
+      "0.8",
+      "1.2",
+      "1.6",
+      "2"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "1 mA",
+      "2 mA"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 2,
+        "divisions": 100,
+        "division_value": 0.02,
+        "label_values": [
+          0.0,
+          0.4,
+          0.8,
+          1.2,
+          1.6,
+          2.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 1,
+        "divisions": 100,
+        "division_value": 0.01,
+        "label_values": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "manufacturer-verified-grid",
+    "sources": [
+      {
+        "title": "哈尔滨电表仪器厂（集团）有限公司，C65 多量限直流表产品说明（1.0 级多量限，100 格）",
+        "url": "https://m.hi1718.com/product/2014418105155359.html"
+      }
+    ],
+    "default_reading": 1.2,
+    "preset_key": "/utopia lab/preset=c65-ma-2-100",
+    "example": "\\pic[/utopia lab/preset=c65-ma-2-100] (device) {lab/dual-milliammeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "c65-ma-1-100",
+    "instrument": "dual-milliammeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 1,
+    "divisions": 100,
+    "division_value": 0.01,
+    "label_values": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "label_text": [
+      "0",
+      "0.2",
+      "0.4",
+      "0.6",
+      "0.8",
+      "1"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "1 mA",
+      "2 mA"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 2,
+        "divisions": 100,
+        "division_value": 0.02,
+        "label_values": [
+          0.0,
+          0.4,
+          0.8,
+          1.2,
+          1.6,
+          2.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 1,
+        "divisions": 100,
+        "division_value": 0.01,
+        "label_values": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "manufacturer-verified-grid",
+    "sources": [
+      {
+        "title": "哈尔滨电表仪器厂（集团）有限公司，C65 多量限直流表产品说明（1.0 级多量限，100 格）",
+        "url": "https://m.hi1718.com/product/2014418105155359.html"
+      }
+    ],
+    "default_reading": 0.6,
+    "preset_key": "/utopia lab/preset=c65-ma-1-100",
+    "example": "\\pic[/utopia lab/preset=c65-ma-1-100] (device) {lab/dual-milliammeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "c65-v-6-100",
+    "instrument": "dual-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 6,
+    "divisions": 100,
+    "division_value": 0.06,
+    "label_values": [
+      0.0,
+      1.2,
+      2.4,
+      3.6,
+      4.8,
+      6.0
+    ],
+    "label_text": [
+      "0",
+      "1.2",
+      "2.4",
+      "3.6",
+      "4.8",
+      "6"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "6 V"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 6,
+        "divisions": 100,
+        "division_value": 0.06,
+        "label_values": [
+          0.0,
+          1.2,
+          2.4,
+          3.6,
+          4.8,
+          6.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 100,
+        "division_value": 0.03,
+        "label_values": [
+          0.0,
+          0.6,
+          1.2,
+          1.8,
+          2.4,
+          3.0
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "manufacturer-verified-grid",
+    "sources": [
+      {
+        "title": "哈尔滨电表仪器厂（集团）有限公司，C65 多量限直流表产品说明（1.0 级多量限，100 格）",
+        "url": "https://m.hi1718.com/product/2014418105155359.html"
+      }
+    ],
+    "default_reading": 3.5999999999999996,
+    "preset_key": "/utopia lab/preset=c65-v-6-100",
+    "example": "\\pic[/utopia lab/preset=c65-v-6-100] (device) {lab/dual-voltmeter};",
+    "active_range": "primary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "c65-v-3-100",
+    "instrument": "dual-voltmeter",
+    "mode": "DCV",
+    "unit": "V",
+    "minimum": 0,
+    "maximum": 3,
+    "divisions": 100,
+    "division_value": 0.03,
+    "label_values": [
+      0.0,
+      0.6,
+      1.2,
+      1.8,
+      2.4,
+      3.0
+    ],
+    "label_text": [
+      "0",
+      "0.6",
+      "1.2",
+      "1.8",
+      "2.4",
+      "3"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "3 V",
+      "6 V"
+    ],
+    "terminals_evidence": "图示端子与位置为教学示意，来源证实量程。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 6,
+        "divisions": 100,
+        "division_value": 0.06,
+        "label_values": [
+          0.0,
+          1.2,
+          2.4,
+          3.6,
+          4.8,
+          6.0
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 3,
+        "divisions": 100,
+        "division_value": 0.03,
+        "label_values": [
+          0.0,
+          0.6,
+          1.2,
+          1.8,
+          2.4,
+          3.0
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "manufacturer-verified-grid",
+    "sources": [
+      {
+        "title": "哈尔滨电表仪器厂（集团）有限公司，C65 多量限直流表产品说明（1.0 级多量限，100 格）",
+        "url": "https://m.hi1718.com/product/2014418105155359.html"
+      }
+    ],
+    "default_reading": 1.7999999999999998,
+    "preset_key": "/utopia lab/preset=c65-v-3-100",
+    "example": "\\pic[/utopia lab/preset=c65-v-3-100] (device) {lab/dual-voltmeter};",
+    "active_range": "secondary",
+    "default_reading_evidence": "绘图示例读数。"
+  },
+  {
+    "id": "mm-dca-50-ma",
+    "instrument": "multimeter",
+    "mode": "DCA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 50,
+    "divisions": 50,
+    "division_value": 1,
+    "label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "label_text": [
+      "0",
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+    ],
+    "major_intervals": 5,
+    "geometry": "shared-linear",
+    "terminals": [
+      "COM",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [
+      {
+        "minimum": 0,
+        "maximum": 250,
+        "divisions": 50,
+        "division_value": 5,
+        "label_values": [
+          0,
+          50,
+          100,
+          150,
+          200,
+          250
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 50,
+        "divisions": 50,
+        "division_value": 1,
+        "label_values": [
+          0,
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "minimum": 0,
+        "maximum": 10,
+        "divisions": 50,
+        "division_value": 0.2,
+        "label_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ]
+      }
+    ],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "exam-verified-grid",
+    "sources": [
+      {
+        "title": "2024 年浙江 6 月卷物理 Q16-II(2) 图 B",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2024/ZJ/%E7%89%A9%E7%90%86/2024%E6%B5%99%E6%B1%9F6%E6%9C%88.pdf",
+        "paper": "exam-2024-239b72d2f2eb",
+        "pdf_page": 9,
+        "question": "16-II (2)",
+        "figure": "dc-multimeter-50ma"
+      }
+    ],
+    "default_reading": 45,
+    "preset_key": "/utopia lab/preset=mm-dca-50-ma",
+    "example": "\\pic[/utopia lab/preset=mm-dca-50-ma] (device) {lab/multimeter};",
+    "display_scale_maximum": 50,
+    "low_ac": false,
+    "scale_note": "三行标号对应满刻度 250、50、10。由所选档位量程换算实际读数。",
+    "dial_label_values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_reading_evidence": "题卷附解析 45.0 mA。",
+    "grid_evidence": "共用线性弧50小格由 2025 年黑吉辽蒙卷图 (c) 核对；未在该图出现的实物档位属于组合示例。"
+  },
+  {
+    "id": "ma-ac-250-50",
+    "instrument": "milliammeter",
+    "mode": "ACA",
+    "unit": "mA",
+    "minimum": 0,
+    "maximum": 250,
+    "divisions": 50,
+    "division_value": 5,
+    "label_values": [
+      0,
+      50,
+      100,
+      150,
+      200,
+      250
+    ],
+    "label_text": [
+      "0",
+      "50",
+      "100",
+      "150",
+      "200",
+      "250"
+    ],
+    "major_intervals": 5,
+    "geometry": "linear",
+    "terminals": [
+      "−",
+      "+"
+    ],
+    "terminals_evidence": "示意位置；题图仅有表盘时不推断题图端子。",
+    "shared_scales": [],
+    "multiplier": null,
+    "ohm_center": null,
+    "resistance_ticks": null,
+    "evidence": "exam-verified-grid",
+    "sources": [
+      {
+        "title": "2025 年物理 Q14(1) 图乙，题干指定交流档",
+        "url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/SD/%E7%89%A9%E7%90%86/2025%E5%B1%B1%E4%B8%9C.pdf",
+        "paper": "exam-2025-83384f8a7825",
+        "pdf_page": 10,
+        "question": "14 (1)",
+        "figure": "ac-milliammeter-250"
+      }
+    ],
+    "default_reading": 200,
+    "preset_key": "/utopia lab/preset=ma-ac-250-50",
+    "example": "\\pic[/utopia lab/preset=ma-ac-250-50] (device) {lab/milliammeter};",
+    "default_reading_evidence": "原题交流读数 200 mA。",
+    "current_marking": "ac-dc"
+  }
+]

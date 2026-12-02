@@ -12,6 +12,7 @@ from PIL import Image, ImageOps
 
 from services.physics_ocr_skill import build_ocr_prompt
 from utils.image_assets import PROJECT_ROOT, graphics_references, resolve_image, save_uploaded_image
+from utils.instrument_figures import PAIR_INSTRUCTIONS, read_pair_requests, safe_ocr_body, substitute_crop
 
 
 OCR_CROP_INSTRUCTIONS = r"""
@@ -55,7 +56,7 @@ def prepare_ocr_images(images, prompt: str, max_image_size: int = 1600):
     if max_image_size < 1:
         raise ValueError('识别图片尺寸必须大于零')
     originals = []
-    task = prompt + '\n\n' + OCR_CROP_INSTRUCTIONS
+    task = prompt + '\n\n' + OCR_CROP_INSTRUCTIONS + '\n' + PAIR_INSTRUCTIONS
     parts = [{'type': 'text', 'text': build_ocr_prompt(task)}]
     for index, image in enumerate(images, 1):
         oriented = ImageOps.exif_transpose(image)
@@ -128,13 +129,17 @@ def _crop_specifications(latex: str, images, padding_ratio: float):
 def materialize_ocr_crops(latex: str, images, project_dir=PROJECT_ROOT, padding_ratio: float = 0.002) -> OcrCropResult:
     """Validate every box before saving; replace only the matching inline markers."""
     latex = str(latex or '')
+    try:
+        pairs = read_pair_requests(latex, _CROP_RE)
+    except ValueError as exc:
+        raise OcrCropError(str(exc)) from exc
     specs = _crop_specifications(latex, images, padding_ratio)
-    for ref in graphics_references(latex):
+    for ref in graphics_references(safe_ocr_body(latex, _CROP_RE, pairs)):
         try:
             resolve_image(ref['path'], project_dir)
         except (OSError, ValueError):
             raise OcrCropError(f"插图 {ref['path']} 没有对应文件，请改用原图编号和裁剪坐标。") from None
-    crops, replacements, saved_regions = [], [], {}
+    crops, replacements, saved_regions = [], {}, {}
     for match, index, box, pixels, width in specs:
         region = (index, pixels)
         path = saved_regions.get(region)
@@ -152,9 +157,8 @@ def materialize_ocr_crops(latex: str, images, project_dir=PROJECT_ROOT, padding_
             crops.append(dict(path=path, image_index=index, normalized_box=box,
                               pixel_box=list(pixels), size=list(crop.size)))
         reference = r'\includegraphics[width=%.2f\linewidth]{%s}' % (width, path)
-        replacements.append((match, reference))
-    for match, reference in reversed(replacements):
-        latex = latex[:match.start()] + reference + latex[match.end():]
+        replacements[match.start()] = reference
+    latex = substitute_crop(latex, _CROP_RE, pairs, lambda match: replacements[match.start()], resource_dir=project_dir)
     return OcrCropResult(latex=latex, crops=crops)
 
 

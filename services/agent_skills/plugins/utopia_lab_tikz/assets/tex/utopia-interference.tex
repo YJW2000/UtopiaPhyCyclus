@@ -1,0 +1,53 @@
+% 单缝片
+\tikzset{pics/lab/single-slit/.style={code={
+\draw[lab solid] (-.05,0) rectangle (.05,.40);
+\draw[lab solid] (-.30,0) rectangle (.30,.07);
+\draw[lab line,fill=\UtopiaLabValue{ink}] (-.38,.34) rectangle (.38,1.07);
+\draw[white,line width=.95pt] (0,.47)--(0,.95);
+\coordinate (-center) at (0,.71);\coordinate (-base) at (0,0);
+}}}
+
+% 双缝片
+\tikzset{pics/lab/double-slit/.style={code={
+\draw[lab solid] (-.05,0) rectangle (.05,.40);
+\draw[lab solid] (-.30,0) rectangle (.30,.07);
+\draw[lab line,fill=\UtopiaLabValue{ink}] (-.38,.34) rectangle (.38,1.07);
+\foreach \x in {-.046,.046}{\draw[white,line width=.95pt] (\x,.47)--(\x,.95);}
+\coordinate (-center) at (0,.71);\coordinate (-base) at (0,0);
+}}}
+
+% 双缝干涉仪整机
+\tikzset{pics/lab/interference-bench/.style={code={
+% Rail length and position parameters are in local cm. All optic centres share y=.71.
+\edef\lampX{\UtopiaLabValue{lamp position}}\edef\filterX{\UtopiaLabValue{filter position}}\edef\singleX{\UtopiaLabValue{single position}}\edef\doubleX{\UtopiaLabValue{double position}}\edef\endX{\UtopiaLabValue{receiver position}}
+\pgfmathsetmacro{\railMin}{min(\lampX,\filterX,\singleX,\doubleX,\endX)-.32}
+\pgfmathsetmacro{\railMax}{max(\lampX,\filterX,\singleX,\doubleX,\endX)+.48}
+\draw[lab solid] (\railMin,-.06) rectangle (\railMax,.06);
+\draw[lab fine,densely dashed] (\lampX,.71)--(\endX,.71);
+\foreach \x in {\lampX,\filterX,\singleX,\doubleX,\endX}{\draw[lab solid] ({\x-.12},.06) rectangle ({\x+.12},.14); \draw[lab line] (\x,.14)--(\x,.46);}
+\begin{scope}[shift={(\lampX,.71)}]
+\draw[lab solid] (-.17,-.20) rectangle (.16,-.13);
+\draw[lab white] (-.11,-.13)..controls (-.32,.03) and (-.18,.30)..(0,.31)..controls (.18,.30) and (.32,.03)..(.11,-.13)--cycle;
+\draw[lab fine] (-.045,-.13)--(-.055,.04)--(.06,.04)--(.045,-.13);\end{scope}
+\begin{scope}[shift={(\filterX,.71)}]\draw[lab solid] (-.04,-.25)--(.08,-.19)--(.08,.26)--(-.04,.20)--cycle;\end{scope}
+\foreach \x/\s in {\singleX/1,\doubleX/2}{\begin{scope}[shift={(\x,.71)}]
+\draw[lab line,fill=\UtopiaLabValue{ink}] (-.12,-.25)--(.14,-.17)--(.14,.27)--(-.12,.19)--cycle;
+\ifnum\s=1 \draw[white,line width=.58pt] (0,-.11)--(0,.12);
+\else \draw[white,line width=.52pt] (-.025,-.12)--(-.025,.11) (.035,-.10)--(.035,.13);\fi
+\end{scope}}
+\edef\receiverType{\UtopiaLabValue{receiver}}\def\screenType{screen}\begin{scope}[shift={(\endX,.71)}]
+\ifx\receiverType\screenType \draw[lab white] (-.19,-.29)--(.20,-.20)--(.20,.33)--(-.19,.24)--cycle;
+\else \draw[lab solid] (-.20,-.14) rectangle (.28,.14);\draw[lab white] (.28,-.10) rectangle (.42,.10);
+\draw[lab solid] (-.08,.14) rectangle (.10,.29);\foreach \x in {-.05,0,.05}{\draw[lab fine] (\x,.195)--(\x,.265);}\fi\end{scope}
+\coordinate (-lamp) at (\lampX,.71);\coordinate (-filter) at (\filterX,.71);\coordinate (-single) at (\singleX,.71);\coordinate (-double) at (\doubleX,.71);\coordinate (-receiver) at (\endX,.71);\coordinate (-rail) at (\railMin,0);
+}}}
+
+% 测微目镜视场
+\tikzset{pics/lab/fringe-eyepiece/.style={code={
+\UtopiaLabFluid\pgfmathtruncatemacro{\n}{max(2,min(20,round(\UtopiaLabValue{divisions})))}
+\draw[lab solid] (0,0) circle(.75);\begin{scope}\clip (0,0) circle(.68);\fill[white] (-.69,-.69) rectangle (.69,.69);
+\foreach \i in {0,...,\n}{\pgfmathsetmacro{\xx}{-.68+1.36*\i/\n}
+\fill[black!27] (\xx,-.69) rectangle ({\xx+.50/\n},.69);}
+\pgfmathsetmacro{\xx}{-.60+1.20*\labU}\draw[lab line] (\xx,-.69)--(\xx,.69) (-.69,0)--(.69,0);
+\end{scope}\coordinate (-center) at (0,0);\coordinate (-reticle) at ({-.60+1.20*\labU},0);
+}}}

@@ -7,6 +7,7 @@ import html
 import io
 from pathlib import Path
 import re
+from utils.instrument_figures import PREFIX, get_project_mode, save_vector_copies
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -114,14 +115,18 @@ def save_reference_images(images: list[dict], project_dir=PROJECT_ROOT) -> list[
 def copy_graphics(source: str, destination: Path, project_dir=PROJECT_ROOT, source_dir=None, reference_base=None) -> str:
     """Copy dependencies and rewrite only includegraphics filename arguments."""
     replacements = []
+    original_dirs = set()
     for ref in graphics_references(source):
         original = resolve_image(ref['path'], project_dir, source_dir, source)
+        original_dirs.add(original.parent)
         saved = _named_file(destination, original.name, original.read_bytes())
         replacements.append((ref, saved))
     base = Path(reference_base or destination.parent).resolve()
     for ref, saved in reversed(replacements):
         filename = saved.relative_to(base).as_posix()
         source = source[:ref['path_start']] + filename + source[ref['path_end']:]
+    if PREFIX in source:
+        save_vector_copies(source, destination, project_dir=project_dir, original_dirs=original_dirs)
     return source
 
 
@@ -173,6 +178,8 @@ def image_preview_markdown(path: str, project_dir=PROJECT_ROOT, source_dir=None,
 
 def graphics_fingerprint(source: str, project_dir=PROJECT_ROOT, source_dir=None) -> tuple:
     tokens = []
+    if PREFIX in source:
+        tokens.append(('instrument-figure-mode', get_project_mode(project_dir)))
     for ref in graphics_references(source):
         try:
             image = resolve_image(ref['path'], project_dir, source_dir, source)

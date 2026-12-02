@@ -27,6 +27,7 @@ from services.pdf_import_service import import_pdf, inspect_pdf
 from services.pdf_selection_edit import locate_pdf_selection
 from services.question_solution_service import fill_missing_solution, has_missing_solution
 from services.tex_compile_service import compile_tex_preview
+from utils.instrument_figures import PREFIX as INSTRUMENT_PREFIX, get_project_mode
 from services.tex_import_service import _mask_comments, decode_tex, parse_tex_questions, replace_parsed_problem_header
 from utils.core_config import CHAPTERS_DIR, SUBJECTS
 from utils.subject_catalog import normalize_subjects
@@ -199,13 +200,26 @@ class DesktopWorkspace:
         atomic_write_text(str(directory / 'document.json'), json.dumps(document, ensure_ascii=False, separators=(',', ':')))
         self._write_summary(directory / 'summary.json', self._summary(document))
 
-    @staticmethod
-    def _public(document):
+    def _preview_hash(self, source, mode=None, document=None):
+        if INSTRUMENT_PREFIX in source:
+            directory = self._directory(document['id']) if document else self.library
+            assets = []
+            for ref in graphics_references(source):
+                try:
+                    stat = resolve_image(ref['path'], self.library, directory, source).stat()
+                    assets.append((ref['path'], stat.st_size, stat.st_mtime_ns))
+                except (OSError, ValueError):
+                    assets.append((ref['path'], None, None))
+            return _sha((mode or get_project_mode(self.library)) + '\0' + repr(assets) + '\0' + source)
+        return _sha(source)
+
+    def _public(self, document):
         fields = {key: value for key, value in document.items() if not key.startswith('_')}
         fields['proposals'] = [{key: value for key, value in proposal.items() if not key.startswith('_')}
                                for proposal in document['proposals']]
         preview = document.get('previewPath')
-        fields['previewCurrent'] = bool(preview and document.get('_previewHash') == _sha(document['source']) and Path(preview).is_file())
+        fields['previewCurrent'] = bool(preview and document.get('_previewHash') ==
+                                        self._preview_hash(document['source'], document=document) and Path(preview).is_file())
         applied = document['_undo'][-1] if document['_undo'] else None
         fields['canUndo'] = bool(applied and applied['afterHash'] == _sha(document['source']))
         return fields
@@ -367,6 +381,7 @@ class DesktopWorkspace:
             raise
 
     def _copy_input_graphics(self, source, original_dir, directory):
+        original_dirs = set()
         for ref in reversed(graphics_references(source)):
             path = None
             for root in (self.library, self.runtime):
@@ -377,12 +392,16 @@ class DesktopWorkspace:
                     continue
             if path is None:
                 continue  # Editable import retains unresolved references for repair.
+            original_dirs.add(path.parent)
             fragment = ref['code']
             left = ref['path_start'] - ref['start']
             right = ref['path_end'] - ref['start']
             resolved = fragment[:left] + path.as_posix() + fragment[right:]
             updated = copy_graphics(resolved, directory / 'images', self.runtime, reference_base=directory)
             source = source[:ref['start']] + updated + source[ref['end']:]
+        if INSTRUMENT_PREFIX in source:
+            from utils.instrument_figures import save_vector_copies
+            save_vector_copies(source, directory / 'images', project_dir=self.library, original_dirs=original_dirs)
         return source
 
     @staticmethod
@@ -635,7 +654,8 @@ class DesktopWorkspace:
                     if not staged.is_file() or staged.read_bytes() != payload:
                         _atomic_bytes(staged, payload)
         result = compile_tex_preview(source, str(self.tex_support), self._defaults(document), engine=engine,
-                                     resource_dir=str(work), cache_dir=self.state / 'tex-cache', search_dirs=search)
+                                     resource_dir=str(work), cache_dir=self.state / 'tex-cache', search_dirs=search,
+                                     figure_mode=document.get('_figureMode') or get_project_mode(self.library))
         if not result['ok']:
             raise CompileError(result)
         check_cancelled()
@@ -671,14 +691,16 @@ class DesktopWorkspace:
 
         def compile_job(job):
             job.progress('正在编译 LaTeX 预览')
-            path, log = self._compile_pdf(document, source, params.get('engine', 'xelatex'))
+            mode = get_project_mode(self.library)
+            stamp = self._preview_hash(source, mode, document)
+            path, log = self._compile_pdf(dict(document, _figureMode=mode), source, params.get('engine', 'xelatex'))
 
             def commit():
                 with self.lock:
                     latest = self._read(document['id'])
                     if target == 'preview' and latest['source'] == source:
                         latest['previewPath'] = path
-                        latest['_previewHash'] = _sha(source)
+                        latest['_previewHash'] = stamp
                         self._write(latest, touch=False)
                 return dict(previewPath=path, source=source, revision=document['revision'], log=log)
 
@@ -692,7 +714,7 @@ class DesktopWorkspace:
             self._check_revision(document, params)
             source = document['source']
             preview = document.get('previewPath')
-            if not preview or preview != params.get('previewPath') or document.get('_previewHash') != _sha(source):
+            if not preview or preview != params.get('previewPath') or document.get('_previewHash') != self._preview_hash(source, document=document):
                 raise ValueError('预览与源码版本不一致，请重新编译并框选。')
 
         def locate_job(job):
@@ -718,7 +740,8 @@ class DesktopWorkspace:
                 resources.append(Path(document['_sourceDirectory']))
             result = prepare_question_project(root, document['source'], document['title'], self.runtime,
                                               resources, self._defaults(document),
-                                              synced_hash=document.get('_papilotImportedHash', ''))
+                                              synced_hash=document.get('_papilotImportedHash', ''),
+                                              figure_library=self.library)
             if not document.get('papilotProject') or document.get('_papilotImportedHash') != result['baseline']:
                 document['papilotProject'] = True
                 document['_papilotImportedHash'] = result['baseline']
@@ -750,7 +773,9 @@ class DesktopWorkspace:
         for start, stop, after in reversed(changes):
             updated = updated[:start] + after + updated[stop:]
         progress('正在编译修改前后对照')
-        before_path = document.get('previewPath') if document.get('_previewHash') == _sha(source) else None
+        mode = get_project_mode(self.library)
+        document = dict(document, _figureMode=mode)
+        before_path = document.get('previewPath') if document.get('_previewHash') == self._preview_hash(source, mode, document) else None
         if not before_path and source.strip():
             try:
                 before_path, _log = self._compile_pdf(document, source)
@@ -761,7 +786,7 @@ class DesktopWorkspace:
         start, end, after = difference[0] if difference else (0, 0, '')
         proposal = dict(id=uuid4().hex, scope=scope, before=source[start:end], after=after,
                         baseSource=source, source=updated, createdAt=_now(), status='pending',
-                        afterPath=after_path,
+                        afterPath=after_path, _afterPreviewHash=self._preview_hash(updated, mode, document),
                         _changes=changes,
                         changes=[dict(start=utf16_length(source[:left]), end=utf16_length(source[:right]),
                                       before=source[left:right], after=value) for left, right, value in changes])
@@ -813,7 +838,7 @@ class DesktopWorkspace:
                 if not ranges and not pdf_selections:
                     raise ValueError('请先选中源码或框选预览。')
                 ranges = self._validate_selections(new_source, ranges)
-            if pdf_selections and document.get('_previewHash') != _sha(new_source):
+            if pdf_selections and document.get('_previewHash') != self._preview_hash(new_source, document=document):
                 raise ValueError('源码已修改，请重新编译后在新预览框选。')
             if any(item.get('previewPath', document.get('previewPath')) != document.get('previewPath')
                    for item in pdf_selections):
@@ -1012,7 +1037,7 @@ class DesktopWorkspace:
                                           afterHash=_sha(proposal['source'])))
             self._replace_source(document, proposal['source'], proposal['_changes'])
             document['previewPath'] = proposal['afterPath']
-            document['_previewHash'] = _sha(proposal['source'])
+            document['_previewHash'] = proposal.get('_afterPreviewHash', _sha(proposal['source']))
             proposal['status'] = 'applied'
             self._write(document)
             return self._public(document)
@@ -1136,6 +1161,10 @@ class DesktopWorkspace:
             document = self._read(params.get('id'))
         source = _source(params, document['source'])
         path = self._output(params.get('path'), '.tex')
+        from utils.instrument_figures import PREFIX, get_project_mode, render_figures
+        if PREFIX in source or 'lab/' in source or r'\UtopiaMeter' in source:
+            source = render_figures(source, get_project_mode(self.library), portable=True, project_dir=self.library,
+                                    source_dir=self._directory(document['id']))
         source = copy_graphics(source, path.parent / (path.stem + ' 相关图'), self.library,
                                self._directory(document['id']), reference_base=path.parent)
         atomic_write_text(str(path), source)
@@ -1152,7 +1181,7 @@ class DesktopWorkspace:
         def export_job(job):
             job.progress('正在导出 PDF')
             preview = document.get('previewPath')
-            if not preview or document.get('_previewHash') != _sha(source) or not Path(preview).is_file():
+            if not preview or document.get('_previewHash') != self._preview_hash(source, document=document) or not Path(preview).is_file():
                 preview, _log = self._compile_pdf(document, source)
             content = Path(preview).read_bytes()
 
