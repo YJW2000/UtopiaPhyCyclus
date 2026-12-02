@@ -173,7 +173,7 @@
         "部分同源染色体及其相关基因"
       ],
       "figure_kind": "exam-linework",
-      "observations": "圆形细胞中分成两组长短不同的染色体，同源染色体采用空白、深色区分，字母与着丝粒位置关联。",
+      "observations": "题干明示只画部分同源染色体。四条均为复制状态，上长下短、左深右浅。两对基因位点在长染色体下臂，另一对位点在短染色体下臂。",
       "visual_source": "https://swzx.yctu.edu.cn/_upload/article/files/0d/51/4108941d468aa4208b2f88c4e966/d81f53a3-465d-4942-b6fc-32b27bdecaed.pdf#page=4",
       "visual_source_page_1based": 4,
       "authority_reference": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
@@ -194,8 +194,103 @@
         264
       ],
       "crop_sha256": "7651563bb4bc9e6e2de6198ac8d808df2358cd30b641b5f77a65d55ba0bd9314",
-      "relation": "style-reference",
-      "instruments": []
+      "relation": "source-variant",
+      "instruments": [
+        "chromosome-genes-js2024"
+      ],
+      "panels": [
+        {
+          "label": "图17",
+          "visible_chromosomes": 4,
+          "chromosomes_per_cell": null,
+          "sister_chromatids_visible": 8,
+          "centromeres_crop_px": [
+            [
+              104,
+              76
+            ],
+            [
+              175,
+              75
+            ],
+            [
+              104,
+              186
+            ],
+            [
+              176,
+              186
+            ]
+          ],
+          "all_labels_crop_px": {
+            "M": [
+              [
+                78,
+                102
+              ],
+              [
+                129,
+                102
+              ]
+            ],
+            "m": [
+              [
+                153,
+                103
+              ],
+              [
+                199,
+                103
+              ]
+            ],
+            "N": [
+              [
+                79,
+                127
+              ],
+              [
+                128,
+                127
+              ]
+            ],
+            "n": [
+              [
+                154,
+                129
+              ],
+              [
+                199,
+                129
+              ]
+            ],
+            "T": [
+              [
+                80,
+                217
+              ],
+              [
+                128,
+                217
+              ]
+            ],
+            "t": [
+              [
+                155,
+                218
+              ],
+              [
+                200,
+                218
+              ]
+            ]
+          },
+          "count_basis": "每个共享着丝粒对应一条复制染色体；题干未给全细胞总数或分裂时期。"
+        }
+      ],
+      "comparison": {
+        "method": "原图及重绘分别按前景外框配准到271×264像素，灰度阈值145、双向欧氏距离2像素容差，包含全部基因标签。",
+        "foreground_f1": 0.9911
+      }
     },
     {
       "id": "js14-q15-slide",
@@ -273,6 +368,101 @@
       "relation": "source-variant",
       "instruments": [
         "spermatocyte-js2014"
+      ],
+      "count_scope": "原题画出的代表性染色体。按着丝粒计数，只对这幅示意图有效。像素坐标相对于409×108原裁图左上角。",
+      "panels": [
+        {
+          "label": "甲",
+          "option": "jia",
+          "visible_chromosomes": 2,
+          "visible_per_pole": null,
+          "centromeres_crop_px": [
+            [
+              47,
+              39
+            ],
+            [
+              47,
+              44
+            ]
+          ],
+          "label_crop_px": [
+            47,
+            94
+          ],
+          "morphology": "减Ⅰ中期。黑白同源染色体成对，左侧可见相反填色的末端。"
+        },
+        {
+          "label": "乙",
+          "option": "yi",
+          "visible_chromosomes": 2,
+          "visible_per_pole": 1,
+          "centromeres_crop_px": [
+            [
+              156,
+              22
+            ],
+            [
+              156,
+              66
+            ]
+          ],
+          "label_crop_px": [
+            156,
+            95
+          ],
+          "morphology": "减Ⅱ后期。两个V形单染色体分往上下两极，下方左臂末端留白。"
+        },
+        {
+          "label": "丙",
+          "option": "bing",
+          "visible_chromosomes": 4,
+          "visible_per_pole": 2,
+          "centromeres_crop_px": [
+            [
+              253,
+              24
+            ],
+            [
+              276,
+              24
+            ],
+            [
+              253,
+              66
+            ],
+            [
+              276,
+              66
+            ]
+          ],
+          "label_crop_px": [
+            265,
+            96
+          ],
+          "morphology": "有丝后期。每极一黑一白两个V形，着丝粒朝极；左下局部受水印覆盖。"
+        },
+        {
+          "label": "丁",
+          "option": "ding",
+          "visible_chromosomes": 2,
+          "visible_per_pole": 1,
+          "centromeres_crop_px": [
+            [
+              365,
+              21
+            ],
+            [
+              366,
+              64
+            ]
+          ],
+          "label_crop_px": [
+            362,
+            93
+          ],
+          "morphology": "减Ⅰ后期。各极一条含两条姐妹染色单体的同源染色体，上黑下白，内侧染色单体有反色短段。"
+        }
       ]
     },
     {
@@ -430,7 +620,61 @@
       ],
       "crop_sha256": "12bdd2c340aabbc72400ec0878b6f3b50f00c06b1cad9b52d3de60c3367b9620",
       "relation": "original-micrograph",
-      "instruments": []
+      "instruments": [],
+      "panels": [
+        {
+          "label": "细胞1",
+          "number_center_crop_px": [
+            615,
+            346
+          ],
+          "leader_tip_crop_px": [
+            459,
+            346
+          ],
+          "direct_chromosome_count": null,
+          "observations": "右下深染圆形核区，原卷从右侧水平引入。"
+        },
+        {
+          "label": "细胞2",
+          "number_center_crop_px": [
+            616,
+            215
+          ],
+          "leader_tip_crop_px": [
+            470,
+            216
+          ],
+          "direct_chromosome_count": null,
+          "observations": "右侧中央可见重叠染色体，水平引线从右进入。"
+        },
+        {
+          "label": "细胞3",
+          "number_center_crop_px": [
+            44,
+            189
+          ],
+          "leader_tip_crop_px": [
+            303,
+            246
+          ],
+          "direct_chromosome_count": null,
+          "observations": "左侧引线向右下斜，指向中间柱状细胞中的染色体群。"
+        },
+        {
+          "label": "细胞4",
+          "number_center_crop_px": [
+            43,
+            325
+          ],
+          "leader_tip_crop_px": [
+            170,
+            325
+          ],
+          "direct_chromosome_count": null,
+          "observations": "左下水平引线，指向左列可见上下两个深染区域的细胞。"
+        }
+      ]
     },
     {
       "id": "zj22-q11-field",
@@ -468,6 +712,1799 @@
       "crop_sha256": "ea5d2e118df88c44e9d10c68355f7961c0e30175167a1eb4135cca95cb3bda16",
       "relation": "original-micrograph",
       "instruments": []
+    },
+    {
+      "id": "zj23-jun-q17-cell-division",
+      "exam": "2023年6月浙江省普通高校招生选考科目考试 生物学",
+      "question": 17,
+      "category": "exam",
+      "relation": "source-variant",
+      "instruments": [
+        "zhejiang-2023-q17"
+      ],
+      "figure_kind": "exam-linework",
+      "publisher": "浙江省普通高校招生选考科目考试原卷，自主选拔在线公开存档",
+      "authority_reference": "https://cdn.zizzs.com/zixunzhan/202310/12a1f961-8ad0-484a-a88c-7eb757843903.pdf#page=4",
+      "authority_locator": "印刷第4页（共8页），第17题甲乙。",
+      "visual_source": "https://cdn.zizzs.com/zixunzhan/202310/12a1f961-8ad0-484a-a88c-7eb757843903.pdf#page=4",
+      "visual_source_page_1based": 4,
+      "file_sha256": "c45fea00a60c6273869cb485ea4eadfbc2696ff14198104bd6a0de872ea7199e",
+      "crop_box": [
+        398,
+        464,
+        537,
+        545
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        612,
+        792
+      ],
+      "crop_pixels": [
+        695,
+        405
+      ],
+      "crop_sha256": "0589fa4f0f10a7cbe26c035a604c8edf44059f2d6e3b8546398e8981c5ba5a34",
+      "observations": "甲有4条复制染色体，乙有4条单染色单体构成的子染色体。乙左上及左下各标A，右上标a，右下留空。另一份独立排版的同题扫描也保留这一空位。",
+      "second_render_reference": "https://cdn.zizzs.com/zixunzhan/202310/5a007f7a-a930-4aaf-8b74-1d10325dc942.pdf#page=5",
+      "panels": [
+        {
+          "label": "甲",
+          "stage": "有丝分裂中期",
+          "count_per_cell": 4,
+          "dna_per_cell": 8,
+          "chromatids_per_replicated_chromosome": 2,
+          "outline": "近圆，一整细胞，四个着丝粒横列；无纺锤丝、极点或核膜。",
+          "centromeres_crop_px": [
+            [
+              65,
+              181
+            ],
+            [
+              125,
+              181
+            ],
+            [
+              186,
+              181
+            ],
+            [
+              253,
+              181
+            ]
+          ],
+          "chromosomes_left_to_right": [
+            "第一条上左A、上右A，各有位点短线",
+            "第二条短染色体无字",
+            "第三条上左A、上右a，各有位点短线",
+            "第四条最长，下左B、下右B，各有位点短线"
+          ],
+          "labels_crop_px": {
+            "甲": [
+              162,
+              362
+            ],
+            "A(第一条左)": [
+              46,
+              134
+            ],
+            "A(第一条右)": [
+              106,
+              149
+            ],
+            "A(第三条左)": [
+              169,
+              134
+            ],
+            "a(第三条右)": [
+              231,
+              150
+            ],
+            "B(第四条左)": [
+              203,
+              222
+            ],
+            "B(第四条右)": [
+              271,
+              241
+            ]
+          }
+        },
+        {
+          "label": "乙",
+          "stage": "减数第二次分裂后期",
+          "count_per_cell": 4,
+          "chromosomes_per_pole": 2,
+          "dna_per_cell": 4,
+          "outline": "上、下两团正向两极移动，左右腰部向内凹，尚共用一条细胞膜。无纺锤丝。",
+          "centromeres_crop_px": [
+            [
+              484,
+              81
+            ],
+            [
+              624,
+              87
+            ],
+            [
+              483,
+              275
+            ],
+            [
+              625,
+              278
+            ]
+          ],
+          "chromosomes_reading_order": [
+            "左上∧，左臂有短线，字母A在下",
+            "右上较不等臂∧，左长臂有短线，小写a在下",
+            "左下∨，左臂有短线，字母A在上",
+            "右下不等臂∨，原图无位点短线，无字母"
+          ],
+          "labels_crop_px": {
+            "乙": [
+              565,
+              372
+            ],
+            "左上A": [
+              475,
+              126
+            ],
+            "右上a": [
+              602,
+              159
+            ],
+            "左下A": [
+              474,
+              224
+            ]
+          }
+        }
+      ],
+      "coordinate_system": "各面板的像素位置以该试卷的 crop_box 左上角为原点，x 向右、y 向下。浙江按5像素/point，顺义按3像素/point。手动定位点取整。",
+      "comparison": {
+        "method": "Compiled vector centromeres registered to reviewed source positions. Ink threshold max(R,G,B)<145, Euclidean bidirectional F1 within 2 crop pixels, including printed panel labels. Zhejiang horizontal scan line at rows 338–343 excluded.",
+        "panels": [
+          {
+            "figure": "zj23-jun-q17-cell-division",
+            "panel": "甲",
+            "centromere_count": 4,
+            "box": [
+              9,
+              25,
+              320,
+              402
+            ],
+            "f1_tolerance_2px": 0.8975
+          },
+          {
+            "figure": "zj23-jun-q17-cell-division",
+            "panel": "乙",
+            "centromere_count": 4,
+            "box": [
+              406,
+              14,
+              688,
+              402
+            ],
+            "f1_tolerance_2px": 0.9169
+          }
+        ]
+      }
+    },
+    {
+      "id": "bj-shunyi19-q10-division",
+      "exam": "2019年北京顺义区高三一模 生物",
+      "question": 10,
+      "category": "mock",
+      "source_id": "mock-2019-21a1fb43c658",
+      "relation": "source-variant",
+      "instruments": [
+        "shunyi-2019-division"
+      ],
+      "figure_kind": "mock-linework",
+      "publisher": "顺义区高三年级统一模拟考试试题，北京高考在线公开存档",
+      "authority_reference": "https://www.gaokzx.com/c/201904/34142.html",
+      "authority_locator": "PDF第2页，第10题甲乙丙。",
+      "visual_source": "https://cdn.gaokzx.com/zixunzhan/202403/908ac4bb-ef9e-42a8-8cc4-fa5f98eb4052.pdf#page=2",
+      "visual_source_page_1based": 2,
+      "file_sha256": "193ca5978635f58c21f6c0b923ee835d427ad85dda25040bb32e7c82e94be7dd",
+      "crop_box": [
+        37,
+        490,
+        301,
+        617
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.3,
+        841.9
+      ],
+      "crop_pixels": [
+        792,
+        381
+      ],
+      "crop_sha256": "12cb31c78281fdaa125ce5763fa0d6ac4e2bdeba3974db39b46d69c78c01f55b",
+      "observations": "从左至右分别是同源染色体分离、姐妹染色单体分离、姐妹染色单体分离；每幅有一个缢缩的细胞轮廓和上、下两个纺锤极，甲乙丙标在图下。三图均无基因字母。",
+      "panels": [
+        {
+          "label": "甲",
+          "stage": "减数第一次分裂后期",
+          "count_per_cell": 4,
+          "chromosomes_per_pole": 2,
+          "dna_per_cell": 8,
+          "centromeres_crop_px": [
+            [
+              65,
+              100
+            ],
+            [
+              137,
+              100
+            ],
+            [
+              54,
+              214
+            ],
+            [
+              126,
+              215
+            ]
+          ],
+          "shape_order": "每条仍为4臂、两条姐妹染色单体。上左短实、上右长空，下左短空、下右长实。",
+          "label_crop_px": [
+            91,
+            354
+          ]
+        },
+        {
+          "label": "乙",
+          "stage": "有丝分裂后期",
+          "count_per_cell": 8,
+          "chromosomes_per_pole": 4,
+          "dna_per_cell": 8,
+          "centromeres_crop_px": [
+            [
+              360,
+              60
+            ],
+            [
+              392,
+              62
+            ],
+            [
+              422,
+              68
+            ],
+            [
+              450,
+              67
+            ],
+            [
+              348,
+              232
+            ],
+            [
+              382,
+              228
+            ],
+            [
+              411,
+              226
+            ],
+            [
+              442,
+              229
+            ]
+          ],
+          "shape_order": "上下两排各4条。每排从左至右均为长空、短空、短实、长实，各1条DNA，两臂单V。",
+          "label_crop_px": [
+            391,
+            354
+          ]
+        },
+        {
+          "label": "丙",
+          "stage": "减数第二次分裂后期",
+          "count_per_cell": 4,
+          "chromosomes_per_pole": 2,
+          "dna_per_cell": 4,
+          "centromeres_crop_px": [
+            [
+              667,
+              91
+            ],
+            [
+              721,
+              92
+            ],
+            [
+              661,
+              225
+            ],
+            [
+              717,
+              225
+            ]
+          ],
+          "shape_order": "上下两排各短空在左、长实在右，单V。",
+          "label_crop_px": [
+            702,
+            354
+          ]
+        }
+      ],
+      "coordinate_system": "各面板的像素位置以该试卷的 crop_box 左上角为原点，x 向右、y 向下。浙江按5像素/point，顺义按3像素/point。手动定位点取整。",
+      "comparison": {
+        "method": "Compiled vector centromeres registered to reviewed source positions. Ink threshold max(R,G,B)<145, Euclidean bidirectional F1 within 2 crop pixels, including printed panel labels. Zhejiang horizontal scan line at rows 338–343 excluded.",
+        "panels": [
+          {
+            "figure": "bj-shunyi19-q10-division",
+            "panel": "甲",
+            "centromere_count": 4,
+            "box": [
+              2,
+              5,
+              197,
+              376
+            ],
+            "f1_tolerance_2px": 0.8347
+          },
+          {
+            "figure": "bj-shunyi19-q10-division",
+            "panel": "乙",
+            "centromere_count": 8,
+            "box": [
+              299,
+              2,
+              502,
+              376
+            ],
+            "f1_tolerance_2px": 0.865
+          },
+          {
+            "figure": "bj-shunyi19-q10-division",
+            "panel": "丙",
+            "centromere_count": 4,
+            "box": [
+              603,
+              7,
+              790,
+              376
+            ],
+            "f1_tolerance_2px": 0.853
+          }
+        ]
+      }
+    },
+    {
+      "exam": "2020北京密云高三一模 生物",
+      "year": 2020,
+      "region": "北京密云",
+      "paper_type": "district-mock",
+      "publisher": "新东方公开转载地区一模扫描卷",
+      "index_url": "https://file.xdf.cn/uploads/200424/157_200424165804pqxnUHde4NFXpE7X.pdf",
+      "page_size": [
+        600,
+        848.25
+      ],
+      "visual_source": "https://file.xdf.cn/uploads/200424/157_200424165804pqxnUHde4NFXpE7X.pdf#page=2",
+      "visual_source_page_1based": 2,
+      "question": 5,
+      "id": "bj-my20-q5-a",
+      "subfigure": "甲",
+      "file_sha256": "9ebfd5140c9a17e413d47649bb0fbc7a63e2077dadd2ffd63549494e41ed9e7d",
+      "crop_box": [
+        168.75,
+        32.25,
+        254.25,
+        168.75
+      ],
+      "box_units": "PDF points, top-left origin",
+      "crop_sha256": "16459a8d4786509e8c3b82e9371ad40675e9ca1d687f39d0bd28a93c4cd1bc64",
+      "crop_pixels": [
+        114,
+        182
+      ],
+      "figure_kind": "mock-linework",
+      "observations": "1与4为实心黑，2与3为空心白。较短的1和3与较长的2和4分别匹配，黑白同源对应物分往两极。上下纺锤极各有横、竖两个小椭圆。上方1、2朝向上极，下方3、4朝向下极。",
+      "chromosomes": {
+        "cell": 4,
+        "toward_each_pole": 2,
+        "count_basis": "按着丝粒；减Ⅰ后期，姐妹染色单体未分离",
+        "sister_chromatids_in_cell": 8
+      },
+      "label_positions": "甲居图下，1、2在上排两个着丝粒的下侧；3、4在下排两个着丝粒的上侧。",
+      "object_keywords": [
+        "细胞分裂",
+        "染色体",
+        "染色体标号"
+      ],
+      "replay": {
+        "embedded_xref": 12,
+        "native_pixels": [
+          800,
+          1131
+        ],
+        "bounds_px": [
+          225,
+          43,
+          339,
+          225
+        ]
+      },
+      "authority_reference": "https://file.xdf.cn/uploads/200424/157_200424165804pqxnUHde4NFXpE7X.pdf",
+      "category": "mock",
+      "instruments": [
+        "miyun2020-meiosis"
+      ],
+      "relation": "source-variant",
+      "group_comparison": {
+        "method": "灰度阈值源142、重绘145；按可见前景外接矩形平移并独立匹配水平/垂直尺度，用欧氏距离分别计算双向墨迹覆盖。保留所有标号与引线。误差会受字体、线宽和扫描噪声影响。",
+        "id": "miyun-a",
+        "reference": "原卷 PDF 嵌入扫描图的原生114×182裁剪",
+        "ink_shape_px": [
+          106,
+          173
+        ],
+        "tolerance_px": 2,
+        "source_ink_within_tolerance": 0.9698,
+        "redraw_ink_within_tolerance": 0.985
+      }
+    },
+    {
+      "exam": "2020北京密云高三一模 生物",
+      "year": 2020,
+      "region": "北京密云",
+      "paper_type": "district-mock",
+      "publisher": "新东方公开转载地区一模扫描卷",
+      "index_url": "https://file.xdf.cn/uploads/200424/157_200424165804pqxnUHde4NFXpE7X.pdf",
+      "page_size": [
+        600,
+        848.25
+      ],
+      "visual_source": "https://file.xdf.cn/uploads/200424/157_200424165804pqxnUHde4NFXpE7X.pdf#page=2",
+      "visual_source_page_1based": 2,
+      "question": 5,
+      "id": "bj-my20-q5-b",
+      "subfigure": "乙",
+      "file_sha256": "9ebfd5140c9a17e413d47649bb0fbc7a63e2077dadd2ffd63549494e41ed9e7d",
+      "crop_box": [
+        340.5,
+        32.25,
+        430.5,
+        168.75
+      ],
+      "box_units": "PDF points, top-left origin",
+      "crop_sha256": "3f86f5ba9b91e4fb6175d2e8a15b11f7263e2ec0e67eac335c0180dc1a4b0531",
+      "crop_pixels": [
+        120,
+        182
+      ],
+      "figure_kind": "mock-linework",
+      "observations": "上下各四枚着丝粒，朝向两极。每排由左至右均为长白、短白、短黑、长黑。细胞膜仍连接，中央两侧向内凹陷。",
+      "chromosomes": {
+        "cell": 8,
+        "toward_each_pole": 4,
+        "count_basis": "着丝粒分裂后，每个着丝粒为一个子染色体",
+        "sister_chromatids_in_cell": 0
+      },
+      "label_positions": "乙居图下。上排从左到右A、B、B、a；下排a、B、B、a。上排两枚B在短臂下侧，下排B在短臂上侧。小写a在左下长白臂旁，不能误改为A。",
+      "object_keywords": [
+        "细胞分裂",
+        "染色体",
+        "基因位置"
+      ],
+      "replay": {
+        "embedded_xref": 12,
+        "native_pixels": [
+          800,
+          1131
+        ],
+        "bounds_px": [
+          454,
+          43,
+          574,
+          225
+        ]
+      },
+      "authority_reference": "https://file.xdf.cn/uploads/200424/157_200424165804pqxnUHde4NFXpE7X.pdf",
+      "category": "mock",
+      "instruments": [
+        "miyun2020-mitosis"
+      ],
+      "relation": "source-variant",
+      "group_comparison": {
+        "method": "灰度阈值源142、重绘145；按可见前景外接矩形平移并独立匹配水平/垂直尺度，用欧氏距离分别计算双向墨迹覆盖。保留所有标号与引线。误差会受字体、线宽和扫描噪声影响。",
+        "id": "miyun-b",
+        "reference": "原卷 PDF 嵌入扫描图的原生120×182裁剪",
+        "ink_shape_px": [
+          105,
+          173
+        ],
+        "tolerance_px": 2,
+        "source_ink_within_tolerance": 0.944,
+        "redraw_ink_within_tolerance": 0.9773
+      }
+    },
+    {
+      "exam": "海南省2021年普通高中学业水平选择性考试 生物",
+      "year": 2021,
+      "region": "海南",
+      "paper_type": "provincial-gaokao",
+      "publisher": "高考直通车公开转载页图",
+      "index_url": "https://app.gaokaozhitongche.com/newsexam/pc/Awop5mg4",
+      "page_size": [
+        1985,
+        2806
+      ],
+      "visual_source": "https://img.gaokaozhitongche.com/uploads/img/2023/0531/1685502093935164.jpg",
+      "visual_source_page_1based": 2,
+      "question": 7,
+      "id": "hn21-q7-i",
+      "subfigure": "Ⅰ",
+      "file_sha256": "814633c349ee64bb2371c699b02da2f77a32b5afdd553998c45ac409f0448dca",
+      "crop_box": [
+        552,
+        808,
+        750,
+        987
+      ],
+      "box_units": "page image pixels, top-left origin",
+      "crop_sha256": "1efc74d2936f8f874f6ac431094fce1b4bc947228b260cdada3e1e6d12b3da60",
+      "crop_pixels": [
+        198,
+        179
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "右下方核膜已解体，短膜片与小泡散布在深色结构周围。",
+      "chromosomes": {
+        "direct_count": null,
+        "reason": "局部核膜示意，不给出核型；黑色条带不代表全细胞的可数染色体。"
+      },
+      "label_positions": "Ⅰ在本图右下方；上方有从Ⅲ来的箭头，左侧箭头指向Ⅱ。",
+      "object_keywords": [
+        "有丝分裂",
+        "核膜解体",
+        "核膜重构"
+      ],
+      "whole_figure_box": [
+        200,
+        532,
+        757,
+        1020
+      ],
+      "secondary_control": {
+        "url": "https://www.canpointgz.cn/nas-disk-01/guazaipan/dzs/dzys/pdf/【5374】2026 高考总复习单元测评卷 生物【多选版】（真题分类精练）.pdf#page=17",
+        "pdf_page_1based": 17,
+        "printed_page": 15,
+        "local_file_sha256": "f0b2794e1018c2e1d548559ceb212e165ce08ebcbb324c7fb983e3ba1d25e83c",
+        "figure_box_pt": [
+          117.707,
+          667.237,
+          231.141,
+          760.197
+        ]
+      },
+      "authority_reference": "https://app.gaokaozhitongche.com/newsexam/pc/Awop5mg4",
+      "category": "exam",
+      "instruments": [
+        "mitotic-envelope-hainan2021"
+      ],
+      "relation": "source-variant",
+      "group_comparison": {
+        "method": "灰度阈值源142、重绘145；按可见前景外接矩形平移并独立匹配水平/垂直尺度，用欧氏距离分别计算双向墨迹覆盖。保留所有标号与引线。误差会受字体、线宽和扫描噪声影响。",
+        "id": "hainan",
+        "reference": "独立纸本重印图，印刷第15页，PDF第17页。原卷转载页上有水印，原卷用于逐项目检。",
+        "ink_shape_px": [
+          429,
+          364
+        ],
+        "tolerance_px": 3,
+        "source_ink_within_tolerance": 0.9755,
+        "redraw_ink_within_tolerance": 0.9942
+      }
+    },
+    {
+      "exam": "海南省2021年普通高中学业水平选择性考试 生物",
+      "year": 2021,
+      "region": "海南",
+      "paper_type": "provincial-gaokao",
+      "publisher": "高考直通车公开转载页图",
+      "index_url": "https://app.gaokaozhitongche.com/newsexam/pc/Awop5mg4",
+      "page_size": [
+        1985,
+        2806
+      ],
+      "visual_source": "https://img.gaokaozhitongche.com/uploads/img/2023/0531/1685502093935164.jpg",
+      "visual_source_page_1based": 2,
+      "question": 7,
+      "id": "hn21-q7-ii",
+      "subfigure": "Ⅱ",
+      "file_sha256": "814633c349ee64bb2371c699b02da2f77a32b5afdd553998c45ac409f0448dca",
+      "crop_box": [
+        229,
+        823,
+        419,
+        998
+      ],
+      "box_units": "page image pixels, top-left origin",
+      "crop_sha256": "dd9bacd3cecba708510642c2b744a63c88b67f351988eaaf79d1b99895a655b4",
+      "crop_pixels": [
+        190,
+        175
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "左下方有若干相邻膜片，深色条带与小泡被包围，膜片间仍可见间断。",
+      "chromosomes": {
+        "direct_count": null,
+        "reason": "局部核膜示意，不给出核型；黑色条带不代表全细胞的可数染色体。"
+      },
+      "label_positions": "Ⅱ在本图左下方；Ⅰ→Ⅱ箭头尖在图右侧；左上方有箭头指向Ⅲ。",
+      "object_keywords": [
+        "有丝分裂",
+        "核膜解体",
+        "核膜重构"
+      ],
+      "whole_figure_box": [
+        200,
+        532,
+        757,
+        1020
+      ],
+      "secondary_control": {
+        "url": "https://www.canpointgz.cn/nas-disk-01/guazaipan/dzs/dzys/pdf/【5374】2026 高考总复习单元测评卷 生物【多选版】（真题分类精练）.pdf#page=17",
+        "pdf_page_1based": 17,
+        "printed_page": 15,
+        "local_file_sha256": "f0b2794e1018c2e1d548559ceb212e165ce08ebcbb324c7fb983e3ba1d25e83c",
+        "figure_box_pt": [
+          117.707,
+          667.237,
+          231.141,
+          760.197
+        ]
+      },
+      "authority_reference": "https://app.gaokaozhitongche.com/newsexam/pc/Awop5mg4",
+      "category": "exam",
+      "instruments": [
+        "mitotic-envelope-hainan2021"
+      ],
+      "relation": "source-variant"
+    },
+    {
+      "exam": "海南省2021年普通高中学业水平选择性考试 生物",
+      "year": 2021,
+      "region": "海南",
+      "paper_type": "provincial-gaokao",
+      "publisher": "高考直通车公开转载页图",
+      "index_url": "https://app.gaokaozhitongche.com/newsexam/pc/Awop5mg4",
+      "page_size": [
+        1985,
+        2806
+      ],
+      "visual_source": "https://img.gaokaozhitongche.com/uploads/img/2023/0531/1685502093935164.jpg",
+      "visual_source_page_1based": 2,
+      "question": 7,
+      "id": "hn21-q7-iii",
+      "subfigure": "Ⅲ",
+      "file_sha256": "814633c349ee64bb2371c699b02da2f77a32b5afdd553998c45ac409f0448dca",
+      "crop_box": [
+        418,
+        562,
+        645,
+        711
+      ],
+      "box_units": "page image pixels, top-left origin",
+      "crop_sha256": "adb621e9da08274e3c8f0891fa77ec7bd00fc9c401e95705dcddd333a29c67a9",
+      "crop_pixels": [
+        227,
+        149
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "上方已组装的核膜以中空双线片段表示，圈内有曲折深色条带。",
+      "chromosomes": {
+        "direct_count": null,
+        "reason": "局部核膜示意，不给出核型；黑色条带不代表全细胞的可数染色体。"
+      },
+      "label_positions": "Ⅲ在本图右侧，下方两边分别连入Ⅱ→Ⅲ、Ⅲ→Ⅰ箭头。",
+      "object_keywords": [
+        "有丝分裂",
+        "核膜解体",
+        "核膜重构"
+      ],
+      "whole_figure_box": [
+        200,
+        532,
+        757,
+        1020
+      ],
+      "secondary_control": {
+        "url": "https://www.canpointgz.cn/nas-disk-01/guazaipan/dzs/dzys/pdf/【5374】2026 高考总复习单元测评卷 生物【多选版】（真题分类精练）.pdf#page=17",
+        "pdf_page_1based": 17,
+        "printed_page": 15,
+        "local_file_sha256": "f0b2794e1018c2e1d548559ceb212e165ce08ebcbb324c7fb983e3ba1d25e83c",
+        "figure_box_pt": [
+          117.707,
+          667.237,
+          231.141,
+          760.197
+        ]
+      },
+      "authority_reference": "https://app.gaokaozhitongche.com/newsexam/pc/Awop5mg4",
+      "category": "exam",
+      "instruments": [
+        "mitotic-envelope-hainan2021"
+      ],
+      "relation": "source-variant"
+    },
+    {
+      "exam": "2024北京东城高三一模 生物",
+      "year": 2024,
+      "region": "北京东城",
+      "paper_type": "district-mock",
+      "publisher": "北京高考在线公开转载地区一模试卷",
+      "index_url": "https://www.gaokzx.com/c/202402/91713.html",
+      "page_size": [
+        595.28,
+        841.92
+      ],
+      "visual_source": "https://cdn.gaokzx.com/17128272033072024北京东城高三一模生物试题及答案.pdf#page=1",
+      "visual_source_page_1based": 1,
+      "question": 3,
+      "id": "bj-dc24-q3-a",
+      "subfigure": "a",
+      "file_sha256": "9bbc48971a05062ba65337f4a6de8c809be12f5a98b243926bbed14bf2ee7735",
+      "crop_box": [
+        53.85,
+        485.95996,
+        103.42096774193548,
+        550.95996
+      ],
+      "box_units": "PDF points, top-left origin",
+      "crop_sha256": "eb82479fc13d49814112cc54636b7407697d2f31aea33f9d3ae4c372ca6cdef3",
+      "crop_pixels": [
+        66,
+        86
+      ],
+      "figure_kind": "micrograph",
+      "observations": "前期，中央区域可见收拢的条状深色结构；相邻细胞仅部分入镜。",
+      "object_keywords": [
+        "洋葱根尖",
+        "显微照片",
+        "有丝分裂"
+      ],
+      "label_positions": "照片组由左至右 a、b、c、d，小写 a 位于该照片下方居中，由 PDF 文字单独排版。",
+      "chromosomes": {
+        "direct_count": null,
+        "reason": "原位灰度显微图存在接触、重叠或解聚；无法可靠逐条数清。",
+        "given_somatic_2n": 16,
+        "expected_from_stem": 16,
+        "expected_scope": "每个正常细胞"
+      },
+      "replay": {
+        "embedded_xref_width": 279,
+        "native_image_size": [
+          279,
+          86
+        ],
+        "bounds_px": [
+          0,
+          0,
+          66,
+          86
+        ],
+        "whole_group_with_text_pdf_rect": [
+          51,
+          484,
+          266,
+          571
+        ]
+      },
+      "usage_policy": "keep-original",
+      "authority_reference": "https://www.gaokzx.com/c/202402/91713.html",
+      "category": "mock",
+      "instruments": [],
+      "relation": "original-micrograph"
+    },
+    {
+      "exam": "2024北京东城高三一模 生物",
+      "year": 2024,
+      "region": "北京东城",
+      "paper_type": "district-mock",
+      "publisher": "北京高考在线公开转载地区一模试卷",
+      "index_url": "https://www.gaokzx.com/c/202402/91713.html",
+      "page_size": [
+        595.28,
+        841.92
+      ],
+      "visual_source": "https://cdn.gaokzx.com/17128272033072024北京东城高三一模生物试题及答案.pdf#page=1",
+      "visual_source_page_1based": 1,
+      "question": 3,
+      "id": "bj-dc24-q3-b",
+      "subfigure": "b",
+      "file_sha256": "9bbc48971a05062ba65337f4a6de8c809be12f5a98b243926bbed14bf2ee7735",
+      "crop_box": [
+        106.4252688172043,
+        485.95996,
+        156.747311827957,
+        550.95996
+      ],
+      "box_units": "PDF points, top-left origin",
+      "crop_sha256": "00482a9a555e5678246781ef52b86f863a8bcad24b44bafa382fc77379c745ee",
+      "crop_pixels": [
+        67,
+        86
+      ],
+      "figure_kind": "micrograph",
+      "observations": "中期，深染条状结构集中排列在细胞中央。",
+      "object_keywords": [
+        "洋葱根尖",
+        "显微照片",
+        "有丝分裂"
+      ],
+      "label_positions": "照片组由左至右 a、b、c、d，小写 b 位于该照片下方居中，由 PDF 文字单独排版。",
+      "chromosomes": {
+        "direct_count": null,
+        "reason": "原位灰度显微图存在接触、重叠或解聚；无法可靠逐条数清。",
+        "given_somatic_2n": 16,
+        "expected_from_stem": 16,
+        "expected_scope": "每个正常细胞"
+      },
+      "replay": {
+        "embedded_xref_width": 279,
+        "native_image_size": [
+          279,
+          86
+        ],
+        "bounds_px": [
+          70,
+          0,
+          137,
+          86
+        ],
+        "whole_group_with_text_pdf_rect": [
+          51,
+          484,
+          266,
+          571
+        ]
+      },
+      "usage_policy": "keep-original",
+      "authority_reference": "https://www.gaokzx.com/c/202402/91713.html",
+      "category": "mock",
+      "instruments": [],
+      "relation": "original-micrograph"
+    },
+    {
+      "exam": "2024北京东城高三一模 生物",
+      "year": 2024,
+      "region": "北京东城",
+      "paper_type": "district-mock",
+      "publisher": "北京高考在线公开转载地区一模试卷",
+      "index_url": "https://www.gaokzx.com/c/202402/91713.html",
+      "page_size": [
+        595.28,
+        841.92
+      ],
+      "visual_source": "https://cdn.gaokzx.com/17128272033072024北京东城高三一模生物试题及答案.pdf#page=1",
+      "visual_source_page_1based": 1,
+      "question": 3,
+      "id": "bj-dc24-q3-c",
+      "subfigure": "c",
+      "file_sha256": "9bbc48971a05062ba65337f4a6de8c809be12f5a98b243926bbed14bf2ee7735",
+      "crop_box": [
+        159.7516129032258,
+        485.95996,
+        210.07365591397846,
+        550.95996
+      ],
+      "box_units": "PDF points, top-left origin",
+      "crop_sha256": "bc6c3718800d233065a57a3a90d875e942cc0e910e691355331e5c107b09fef7",
+      "crop_pixels": [
+        67,
+        86
+      ],
+      "figure_kind": "micrograph",
+      "observations": "后期，两个深色染色体群逐渐分开。",
+      "object_keywords": [
+        "洋葱根尖",
+        "显微照片",
+        "有丝分裂"
+      ],
+      "label_positions": "照片组由左至右 a、b、c、d，小写 c 位于该照片下方居中，由 PDF 文字单独排版。",
+      "chromosomes": {
+        "direct_count": null,
+        "reason": "原位灰度显微图存在接触、重叠或解聚；无法可靠逐条数清。",
+        "given_somatic_2n": 16,
+        "expected_from_stem": 32,
+        "expected_scope": "同一尚未分开的细胞"
+      },
+      "replay": {
+        "embedded_xref_width": 279,
+        "native_image_size": [
+          279,
+          86
+        ],
+        "bounds_px": [
+          141,
+          0,
+          208,
+          86
+        ],
+        "whole_group_with_text_pdf_rect": [
+          51,
+          484,
+          266,
+          571
+        ]
+      },
+      "usage_policy": "keep-original",
+      "authority_reference": "https://www.gaokzx.com/c/202402/91713.html",
+      "category": "mock",
+      "instruments": [],
+      "relation": "original-micrograph"
+    },
+    {
+      "exam": "2024北京东城高三一模 生物",
+      "year": 2024,
+      "region": "北京东城",
+      "paper_type": "district-mock",
+      "publisher": "北京高考在线公开转载地区一模试卷",
+      "index_url": "https://www.gaokzx.com/c/202402/91713.html",
+      "page_size": [
+        595.28,
+        841.92
+      ],
+      "visual_source": "https://cdn.gaokzx.com/17128272033072024北京东城高三一模生物试题及答案.pdf#page=1",
+      "visual_source_page_1based": 1,
+      "question": 3,
+      "id": "bj-dc24-q3-d",
+      "subfigure": "d",
+      "file_sha256": "9bbc48971a05062ba65337f4a6de8c809be12f5a98b243926bbed14bf2ee7735",
+      "crop_box": [
+        213.0779569892473,
+        485.95996,
+        263.4,
+        550.95996
+      ],
+      "box_units": "PDF points, top-left origin",
+      "crop_sha256": "ca57341f762d8c7a6f4c6f4b0fdaed1dd12d5e0f34883bd20931d0dad06573d3",
+      "crop_pixels": [
+        67,
+        86
+      ],
+      "figure_kind": "micrograph",
+      "observations": "末期，两团深色子核物质分别位于上下方。",
+      "object_keywords": [
+        "洋葱根尖",
+        "显微照片",
+        "有丝分裂"
+      ],
+      "label_positions": "照片组由左至右 a、b、c、d，小写 d 位于该照片下方居中，由 PDF 文字单独排版。",
+      "chromosomes": {
+        "direct_count": null,
+        "reason": "原位灰度显微图存在接触、重叠或解聚；无法可靠逐条数清。",
+        "given_somatic_2n": 16,
+        "expected_from_stem": 16,
+        "expected_scope": "每个子核"
+      },
+      "replay": {
+        "embedded_xref_width": 279,
+        "native_image_size": [
+          279,
+          86
+        ],
+        "bounds_px": [
+          212,
+          0,
+          279,
+          86
+        ],
+        "whole_group_with_text_pdf_rect": [
+          51,
+          484,
+          266,
+          571
+        ]
+      },
+      "usage_policy": "keep-original",
+      "authority_reference": "https://www.gaokzx.com/c/202402/91713.html",
+      "category": "mock",
+      "instruments": [],
+      "relation": "original-micrograph"
+    },
+    {
+      "exam": "2023年辽宁省普通高等学校招生选择性考试 生物学",
+      "year": 2023,
+      "region": "辽宁",
+      "paper_type": "provincial-gaokao",
+      "publisher": "高考直通车公开转载页图",
+      "index_url": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "page_size": [
+        2663,
+        3766
+      ],
+      "visual_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829992306855.png",
+      "visual_source_page_1based": 4,
+      "question": 11,
+      "id": "ln23-q11-1",
+      "subfigure": "1",
+      "file_sha256": "23388ec7d2a8f6999641f3116a23ab1c7c8b93a3549226fff5dfeff4dd403e88",
+      "crop_box": [
+        240,
+        208,
+        568,
+        606
+      ],
+      "box_units": "page image pixels, top-left origin",
+      "crop_sha256": "8f9532b77563692bbf487a3d2630dfd62ef093c57d712b2bbc2159edbf73ba90",
+      "crop_pixels": [
+        328,
+        398
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "一枚核有完整轮廓，核内为浅色细点，细胞前端伸出鞭毛。",
+      "object_keywords": [
+        "眼虫",
+        "有丝分裂",
+        "核膜",
+        "细胞质纵裂"
+      ],
+      "label_positions": "①居图下。鞭毛引线向右，核膜引线向右下，右箭头上双行标DNA复制。",
+      "whole_figure_box": [
+        242,
+        209,
+        2090,
+        608
+      ],
+      "stem_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829991510484.png",
+      "stem_page_1based": 3,
+      "chromosomes": {
+        "direct_whole_cell_count": null,
+        "reason": "题干明示仅显示部分染色体；前端鞭毛与基部线条不计作核染色体。"
+      },
+      "authority_reference": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "category": "exam",
+      "instruments": [
+        "euglena-liaoning2023"
+      ],
+      "relation": "source-variant",
+      "group_comparison": {
+        "method": "灰度阈值源142、重绘145；按可见前景外接矩形平移并独立匹配水平/垂直尺度，用欧氏距离分别计算双向墨迹覆盖。保留所有标号与引线。误差会受字体、线宽和扫描噪声影响。",
+        "id": "liaoning",
+        "reference": "原卷 PNG 整组裁剪后以1/2采样",
+        "ink_shape_px": [
+          911,
+          188
+        ],
+        "tolerance_px": 3,
+        "source_ink_within_tolerance": 0.906,
+        "redraw_ink_within_tolerance": 0.9612
+      }
+    },
+    {
+      "exam": "2023年辽宁省普通高等学校招生选择性考试 生物学",
+      "year": 2023,
+      "region": "辽宁",
+      "paper_type": "provincial-gaokao",
+      "publisher": "高考直通车公开转载页图",
+      "index_url": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "page_size": [
+        2663,
+        3766
+      ],
+      "visual_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829992306855.png",
+      "visual_source_page_1based": 4,
+      "question": 11,
+      "id": "ln23-q11-2",
+      "subfigure": "2",
+      "file_sha256": "23388ec7d2a8f6999641f3116a23ab1c7c8b93a3549226fff5dfeff4dd403e88",
+      "crop_box": [
+        592,
+        230,
+        884,
+        606
+      ],
+      "box_units": "page image pixels, top-left origin",
+      "crop_sha256": "666077c99e67f4dd52157ec3bc76e43f8b74f1c47b4ff05ec8738d82fc20b025",
+      "crop_pixels": [
+        292,
+        376
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "细胞内有一个保留核膜的细胞核，较深的物质集中在其内部。",
+      "object_keywords": [
+        "眼虫",
+        "有丝分裂",
+        "核膜",
+        "细胞质纵裂"
+      ],
+      "label_positions": "②居图下，核膜引线向右下。",
+      "whole_figure_box": [
+        242,
+        209,
+        2090,
+        608
+      ],
+      "stem_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829991510484.png",
+      "stem_page_1based": 3,
+      "chromosomes": {
+        "direct_whole_cell_count": null,
+        "reason": "题干明示仅显示部分染色体；前端鞭毛与基部线条不计作核染色体。"
+      },
+      "authority_reference": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "category": "exam",
+      "instruments": [
+        "euglena-liaoning2023"
+      ],
+      "relation": "source-variant"
+    },
+    {
+      "exam": "2023年辽宁省普通高等学校招生选择性考试 生物学",
+      "year": 2023,
+      "region": "辽宁",
+      "paper_type": "provincial-gaokao",
+      "publisher": "高考直通车公开转载页图",
+      "index_url": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "page_size": [
+        2663,
+        3766
+      ],
+      "visual_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829992306855.png",
+      "visual_source_page_1based": 4,
+      "question": 11,
+      "id": "ln23-q11-3",
+      "subfigure": "3",
+      "file_sha256": "23388ec7d2a8f6999641f3116a23ab1c7c8b93a3549226fff5dfeff4dd403e88",
+      "crop_box": [
+        974,
+        230,
+        1310,
+        606
+      ],
+      "box_units": "page image pixels, top-left origin",
+      "crop_sha256": "0e038ad851c1b783660fa88a57fdc8fab8b9ed9fdb611c18df18e783c02d9e3d",
+      "crop_pixels": [
+        336,
+        376
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "横向拉长的核膜仍清晰。核内中央有上下排列的两个深色段。",
+      "object_keywords": [
+        "眼虫",
+        "有丝分裂",
+        "核膜",
+        "细胞质纵裂"
+      ],
+      "label_positions": "③居图下，核膜引线向右下，③→④的箭头上方分两行标着丝粒分裂。",
+      "whole_figure_box": [
+        242,
+        209,
+        2090,
+        608
+      ],
+      "stem_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829991510484.png",
+      "stem_page_1based": 3,
+      "chromosomes": {
+        "direct_whole_cell_count": null,
+        "reason": "题干明示仅显示部分染色体；前端鞭毛与基部线条不计作核染色体。"
+      },
+      "authority_reference": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "category": "exam",
+      "instruments": [
+        "euglena-liaoning2023"
+      ],
+      "relation": "source-variant"
+    },
+    {
+      "exam": "2023年辽宁省普通高等学校招生选择性考试 生物学",
+      "year": 2023,
+      "region": "辽宁",
+      "paper_type": "provincial-gaokao",
+      "publisher": "高考直通车公开转载页图",
+      "index_url": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "page_size": [
+        2663,
+        3766
+      ],
+      "visual_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829992306855.png",
+      "visual_source_page_1based": 4,
+      "question": 11,
+      "id": "ln23-q11-4",
+      "subfigure": "4",
+      "file_sha256": "23388ec7d2a8f6999641f3116a23ab1c7c8b93a3549226fff5dfeff4dd403e88",
+      "crop_box": [
+        1352,
+        208,
+        1534,
+        606
+      ],
+      "box_units": "page image pixels, top-left origin",
+      "crop_sha256": "a0e78900feb7ac18149eff90cb839974683628663bda58c6d65cf905d151eb3a",
+      "crop_pixels": [
+        182,
+        398
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "核区中间缢缩成左右相连的两个小室，中央有两侧的深色短段。细胞外轮廓仍完整。",
+      "object_keywords": [
+        "眼虫",
+        "有丝分裂",
+        "核膜",
+        "细胞质纵裂"
+      ],
+      "label_positions": "④居图下，两端箭头均向右，此格无核膜文字引线。",
+      "whole_figure_box": [
+        242,
+        209,
+        2090,
+        608
+      ],
+      "stem_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829991510484.png",
+      "stem_page_1based": 3,
+      "chromosomes": {
+        "direct_whole_cell_count": null,
+        "reason": "题干明示仅显示部分染色体；前端鞭毛与基部线条不计作核染色体。"
+      },
+      "authority_reference": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "category": "exam",
+      "instruments": [
+        "euglena-liaoning2023"
+      ],
+      "relation": "source-variant"
+    },
+    {
+      "exam": "2023年辽宁省普通高等学校招生选择性考试 生物学",
+      "year": 2023,
+      "region": "辽宁",
+      "paper_type": "provincial-gaokao",
+      "publisher": "高考直通车公开转载页图",
+      "index_url": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "page_size": [
+        2663,
+        3766
+      ],
+      "visual_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829992306855.png",
+      "visual_source_page_1based": 4,
+      "question": 11,
+      "id": "ln23-q11-5",
+      "subfigure": "5",
+      "file_sha256": "23388ec7d2a8f6999641f3116a23ab1c7c8b93a3549226fff5dfeff4dd403e88",
+      "crop_box": [
+        1766,
+        254,
+        2082,
+        606
+      ],
+      "box_units": "page image pixels, top-left origin",
+      "crop_sha256": "a83947ab1363f54344cf0a3d121516bb10a87a7b93f1053fda5c8380294fd1e1",
+      "crop_pixels": [
+        316,
+        352
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "纵向分裂出现深沟，后端仍相连；左右各有一枚圆核，两前端分别有鞭毛。",
+      "object_keywords": [
+        "眼虫",
+        "有丝分裂",
+        "核膜",
+        "细胞质纵裂"
+      ],
+      "label_positions": "⑤位于整个双叶图正下方。",
+      "whole_figure_box": [
+        242,
+        209,
+        2090,
+        608
+      ],
+      "stem_source": "https://img.gaokaozhitongche.com/uploads/img/2023/1206/1701829991510484.png",
+      "stem_page_1based": 3,
+      "chromosomes": {
+        "direct_whole_cell_count": null,
+        "reason": "题干明示仅显示部分染色体；前端鞭毛与基部线条不计作核染色体。"
+      },
+      "authority_reference": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "category": "exam",
+      "instruments": [
+        "euglena-liaoning2023"
+      ],
+      "relation": "source-variant"
+    },
+    {
+      "id": "km18-q29-a",
+      "exam": "云南昆明第一中学2018届高三第八次考前适应性训练 理科综合",
+      "publisher": "昆明第一中学命题，高考直通车转载卷面",
+      "paper_type": "mock",
+      "category": "mock",
+      "index_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505050052_PrvIEy.pdf",
+      "question": 29,
+      "subfigure": "甲",
+      "object_keywords": [
+        "叶片a",
+        "适宜的温度",
+        "完全培养液",
+        "昆明一中2018第29题甲"
+      ],
+      "figure_kind": "mock-linework",
+      "observations": "茎在隔板中线贯穿；茎上共有三叶，左上叶被 a 的水平引线指向，右一叶，左下一叶。 左侧隔板引线斜向左上，完全培养液引线在槽左；右方水槽引线指外壁。 隔板下依次是一条实线与两列水平断线，根展开在断线所在水层；图下顺序为适宜的温度、甲。",
+      "checked_features": [
+        "茎在隔板中线贯穿；茎上共有三叶，左上叶被 a 的水平引线指向，右一叶，左下一叶。",
+        "左侧隔板引线斜向左上，完全培养液引线在槽左；右方水槽引线指外壁。",
+        "隔板下依次是一条实线与两列水平断线，根展开在断线所在水层；图下顺序为适宜的温度、甲。"
+      ],
+      "visual_source": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505050052_PrvIEy.pdf#page=12",
+      "visual_source_page_1based": 12,
+      "printed_page": 9,
+      "file_sha256": "379b75e69f829285aa9ba1c2939fe57ac465b31d646332867b816fc4b6ae1cef",
+      "crop_box": [
+        110,
+        70,
+        290,
+        181
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "crop_pixels": [
+        540,
+        333
+      ],
+      "crop_sha256": "83783a22b6700779c0e6587059acb18747d98b2c861d44ac007d8bb91dcf4ef5",
+      "review": "source-and-render visually compared",
+      "limitations": "以卷面线稿核对几何、数量和标注；字体、笔宽与扫描噪声有差异。",
+      "instruments": [
+        "hydroponic-leaf-assay"
+      ],
+      "authority_reference": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505050052_PrvIEy.pdf",
+      "relation": "source-variant"
+    },
+    {
+      "id": "km18-q29-b",
+      "exam": "云南昆明第一中学2018届高三第八次考前适应性训练 理科综合",
+      "publisher": "昆明第一中学命题，高考直通车转载卷面",
+      "paper_type": "mock",
+      "category": "mock",
+      "index_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505050052_PrvIEy.pdf",
+      "question": 29,
+      "subfigure": "乙",
+      "object_keywords": [
+        "透明密闭小室",
+        "二氧化碳缓冲液",
+        "水平毛细管液滴",
+        "昆明一中2018第29题乙"
+      ],
+      "figure_kind": "mock-linework",
+      "observations": "透明密闭小室罩在隔板上，茎和根穿过隔板；小室内部茎右为独立小杯，CO₂缓冲液引线接小杯。 小室顶部有塞。毛细管垂直穿塞，然后向右折，滴位于水平段靠右处，标注在下。 三片叶与甲同构；右侧引线从上到下指小室侧壁、缓冲液、外水槽；下方为适宜的温度、乙。",
+      "checked_features": [
+        "透明密闭小室罩在隔板上，茎和根穿过隔板；小室内部茎右为独立小杯，CO₂缓冲液引线接小杯。",
+        "小室顶部有塞。毛细管垂直穿塞，然后向右折，滴位于水平段靠右处，标注在下。",
+        "三片叶与甲同构；右侧引线从上到下指小室侧壁、缓冲液、外水槽；下方为适宜的温度、乙。"
+      ],
+      "visual_source": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505050052_PrvIEy.pdf#page=12",
+      "visual_source_page_1based": 12,
+      "printed_page": 9,
+      "file_sha256": "379b75e69f829285aa9ba1c2939fe57ac465b31d646332867b816fc4b6ae1cef",
+      "crop_box": [
+        310,
+        45,
+        516,
+        181
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.2755737304688,
+        841.8897705078125
+      ],
+      "crop_pixels": [
+        618,
+        408
+      ],
+      "crop_sha256": "765e0808add2662bef99f0eb3b20040025ad7dbdaae7c7baddc50472897eae52",
+      "review": "source-and-render visually compared",
+      "limitations": "以卷面线稿核对几何、数量和标注；字体、笔宽与扫描噪声有差异。",
+      "instruments": [
+        "belljar-leaf-manometer"
+      ],
+      "authority_reference": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505050052_PrvIEy.pdf",
+      "relation": "source-variant"
+    },
+    {
+      "id": "national-ii-2019-q29",
+      "exam": "2019年普通高等学校招生全国统一考试 理科综合能力测试（全国Ⅱ卷）",
+      "publisher": "教育部考试中心命题，新东方转载题面",
+      "paper_type": "exam",
+      "category": "exam",
+      "index_url": "https://file.xdf.cn/uploads/200705/1499_200705163210IVvXuzQFSsggplgh.pdf",
+      "question": 29,
+      "subfigure": "甲、乙及右侧弯曲角测量",
+      "object_keywords": [
+        "胚芽鞘尖端",
+        "单侧光",
+        "云母片",
+        "琼脂块",
+        "弯曲角α",
+        "2019全国Ⅱ29"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "甲：光从左向右，胚芽鞘顶端竖于单块点纹琼脂上；胚芽鞘和琼脂块标签在右。 乙：同方向光从左入射，云母片沿纵中线延伸至下方琼脂块，左右分区标字在其下，组别乙另起一行。 右图：未弯曲切段上方左置点纹琼脂块；箭头指向右弯后的切段；α位于竖虚线和斜虚线之间。源图未画角度数值于示意图，数值另列在下方表格。",
+      "checked_features": [
+        "甲：光从左向右，胚芽鞘顶端竖于单块点纹琼脂上；胚芽鞘和琼脂块标签在右。",
+        "乙：同方向光从左入射，云母片沿纵中线延伸至下方琼脂块，左右分区标字在其下，组别乙另起一行。",
+        "右图：未弯曲切段上方左置点纹琼脂块；箭头指向右弯后的切段；α位于竖虚线和斜虚线之间。源图未画角度数值于示意图，数值另列在下方表格。"
+      ],
+      "visual_source": "https://file.xdf.cn/uploads/200705/1499_200705163210IVvXuzQFSsggplgh.pdf#page=13",
+      "visual_source_page_1based": 13,
+      "printed_page": null,
+      "file_sha256": "f82dba6759291433611d3b2a4344a09b3588e460cce6c2d6008f9d24a8e7426d",
+      "crop_box": [
+        127.7,
+        145.9,
+        467.5,
+        229.9
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.3200073242188,
+        841.9199829101562
+      ],
+      "crop_pixels": [
+        943,
+        233
+      ],
+      "crop_sha256": "e00fc2a1d32b989224680eb4da97e6379ec5d4845ca5578287ac7bdf00b1b757",
+      "review": "source-and-render visually compared",
+      "limitations": "以卷面线稿核对几何、数量和标注；字体、笔宽与扫描噪声有差异。",
+      "native_image_note": "同一 PDF 内原始灰度线稿，图像对象 xref 116，按页面放置坐标定位。",
+      "instruments": [
+        "coleoptile-auxin-assay"
+      ],
+      "authority_reference": "https://file.xdf.cn/uploads/200705/1499_200705163210IVvXuzQFSsggplgh.pdf",
+      "relation": "source-variant"
+    },
+    {
+      "id": "ta23-q21",
+      "exam": "山东泰安市2023届高三二轮检测 生物 A卷",
+      "publisher": "泰安市高三二模，自主选拔在线转载卷面",
+      "paper_type": "mock",
+      "category": "mock",
+      "index_url": "https://www.zizzs.com/c/202304/96110_13.html",
+      "question": 21,
+      "subfigure": "装置图",
+      "object_keywords": [
+        "泰安二模2023第21题",
+        "光合作用速率",
+        "针筒",
+        "位置X",
+        "水滴",
+        "碳酸氢钠溶液"
+      ],
+      "figure_kind": "mock-linework",
+      "observations": "左接针筒，0.6 mL 的箭头在 0.2 mL 左边。右接毛细管，水滴对齐竖直位置X箭头。两根管都短距穿过有剖面线的塞，未抵液面。 左侧三条水平光箭头均指向瓶。瓶中左为盆栽，右为小烧杯，杯内有水平液面和短横纹，右侧依次标玻璃瓶、小烧杯、碳酸氢钠溶液。 在此扫描版，盆栽枝叶及玻璃器具底部线条局部失印。只复现尚可辨认的轮廓/枝叶短线，不从其他版本推定叶数、瓶底横线或引进额外管道。",
+      "checked_features": [
+        "左接针筒，0.6 mL 的箭头在 0.2 mL 左边。右接毛细管，水滴对齐竖直位置X箭头。两根管都短距穿过有剖面线的塞，未抵液面。",
+        "左侧三条水平光箭头均指向瓶。瓶中左为盆栽，右为小烧杯，杯内有水平液面和短横纹，右侧依次标玻璃瓶、小烧杯、碳酸氢钠溶液。",
+        "在此扫描版，盆栽枝叶及玻璃器具底部线条局部失印。只复现尚可辨认的轮廓/枝叶短线，不从其他版本推定叶数、瓶底横线或引进额外管道。"
+      ],
+      "visual_source": "https://cdn.zizzs.com/zixunzhan/202310/d8bdbf86-157a-45c6-bf63-8b25b9288fec.pdf#page=8",
+      "visual_source_page_1based": 8,
+      "printed_page": 8,
+      "file_sha256": "d93a735fe273985ac6857188e3ae8d92f07c497c0513131259299f16db3fcd44",
+      "crop_box": [
+        530,
+        1298,
+        1350,
+        1830
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        1984.0,
+        2961.0
+      ],
+      "crop_pixels": [
+        820,
+        532
+      ],
+      "crop_sha256": "699ee3ad92f01b7f1e9eb15a5a945bf37b81f5ad860a2ae7faf9d1e202afc913",
+      "review": "source-and-render visually compared",
+      "limitations": "卷面局部失印，盆栽完整轮廓与底部细线无法逐笔核实；可比较标度、管口、液面与引线，若题问植株/底部遮失细节，需使用清晰版。",
+      "instruments": [
+        "syringe-capillary-photosynthometer"
+      ],
+      "authority_reference": "https://www.zizzs.com/c/202304/96110_13.html",
+      "relation": "source-variant"
+    },
+    {
+      "id": "nx09-q32-aspirators",
+      "exam": "2009年普通高等学校招生全国统一考试 理科综合（宁夏卷）",
+      "publisher": "学科网提供试卷，新浪教育于2009年6月9日转载",
+      "paper_type": "exam",
+      "category": "exam",
+      "index_url": "https://edu.sina.com.cn/shiti/2009/0609/1152010676.html",
+      "question": 32,
+      "subfigure": "吸虫器 A/B/C/D",
+      "object_keywords": [
+        "2009宁夏理综32",
+        "跳虫甲螨采集装置",
+        "土壤动物取样",
+        "干湿棉花吸虫器",
+        "水和酒精吸虫器"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "A、B、C、D 左至右四套图。各有两支穿塞导管，左管接外部长斜管，内端伸入试管中部；右管接近塞下即止，内端有纱布，外端向右上标吸气箭头。 A 底层干燥的棉花，B 底层湿润的棉花，两个图面上均为团絮轮廓。C 底层为水，D 为酒精，两者均在管底并以水平液面和短横线示意。四图均在容器右侧分别标吸气、纱布、材料名。 各长管内口均悬于底部材料或液面之上。A/B/C/D 对应物料的引线同在管底；字母随组保留。",
+      "checked_features": [
+        "A、B、C、D 左至右四套图。各有两支穿塞导管，左管接外部长斜管，内端伸入试管中部；右管接近塞下即止，内端有纱布，外端向右上标吸气箭头。",
+        "A 底层干燥的棉花，B 底层湿润的棉花，两个图面上均为团絮轮廓。C 底层为水，D 为酒精，两者均在管底并以水平液面和短横线示意。四图均在容器右侧分别标吸气、纱布、材料名。",
+        "各长管内口均悬于底部材料或液面之上。A/B/C/D 对应物料的引线同在管底；字母随组保留。"
+      ],
+      "visual_source": "https://edu.sina.com.cn/shiti/paper/80/76/27680/images/26-33.jpg",
+      "visual_source_page_1based": 1,
+      "printed_page": null,
+      "page_note": "源站按题段分图，26–33题卷面长图为单幅 JPEG；原纸印刷页码未显现。题号32清晰可见。",
+      "file_sha256": "2f38ded9840ee296aa98606c98cde1d28ac71e6bc1e0ef1acfe2d671a6490751",
+      "crop_box": [
+        12,
+        3364,
+        690,
+        3535
+      ],
+      "box_units": "original JPEG pixels, top-left origin",
+      "page_size": [
+        710,
+        4218
+      ],
+      "crop_pixels": [
+        678,
+        171
+      ],
+      "crop_sha256": "6306b96fe724bddd78b31ac0a766f02f8f2e59dd92228957c4ce3ac3655f2c3b",
+      "review": "Original A/B/C/D and native rendered linework inspected side by side; all four inlet lengths, gauze endpoints, contents, and labels checked.",
+      "limitations": "扫描颗粒、手绘团絮纹理和字型略有差异。",
+      "instruments": [
+        "soil-fauna-aspirators"
+      ],
+      "authority_reference": "https://edu.sina.com.cn/shiti/2009/0609/1152010676.html",
+      "relation": "source-variant"
+    }
+  ],
+  "teaching_models": [
+    {
+      "id": "meiosis-cycle",
+      "relation": "teaching-supplement",
+      "observations": "动物等分胞质模型，起始2n=4。长度区分同源对；每对用一深一空区分两条同源染色体，姐妹染色单体同色。展示一种取向，未另画互换。每个着丝粒代表一条染色体。末期图取胞质分裂完成时的计数，保留简化的凝缩轮廓以追踪去向。",
+      "stages": [
+        {
+          "key": "prophase-i",
+          "visible_cells": 1,
+          "chromosomes_per_cell": 4,
+          "nuclear_dna_per_cell": 8,
+          "replicated": true,
+          "chromosomes_per_segregating_pole": null,
+          "snapshot": "前期Ⅰ，联会形成两组二价体"
+        },
+        {
+          "key": "metaphase-i",
+          "visible_cells": 1,
+          "chromosomes_per_cell": 4,
+          "nuclear_dna_per_cell": 8,
+          "replicated": true,
+          "chromosomes_per_segregating_pole": null,
+          "snapshot": "中期Ⅰ，两个二价体跨赤道面排列"
+        },
+        {
+          "key": "anaphase-i",
+          "visible_cells": 1,
+          "chromosomes_per_cell": 4,
+          "nuclear_dna_per_cell": 8,
+          "replicated": true,
+          "chromosomes_per_segregating_pole": 2,
+          "snapshot": "后期Ⅰ，同源染色体分离，着丝粒未分裂"
+        },
+        {
+          "key": "telophase-i",
+          "visible_cells": 2,
+          "chromosomes_per_cell": 2,
+          "nuclear_dna_per_cell": 4,
+          "replicated": true,
+          "chromosomes_per_segregating_pole": null,
+          "snapshot": "末期Ⅰ，胞质分裂完成，两个子细胞"
+        },
+        {
+          "key": "prophase-ii",
+          "visible_cells": 2,
+          "chromosomes_per_cell": 2,
+          "nuclear_dna_per_cell": 4,
+          "replicated": true,
+          "chromosomes_per_segregating_pole": null,
+          "snapshot": "前期Ⅱ，两个细胞各有两条复制染色体"
+        },
+        {
+          "key": "metaphase-ii",
+          "visible_cells": 2,
+          "chromosomes_per_cell": 2,
+          "nuclear_dna_per_cell": 4,
+          "replicated": true,
+          "chromosomes_per_segregating_pole": null,
+          "snapshot": "中期Ⅱ，各细胞两个着丝粒排列于赤道面"
+        },
+        {
+          "key": "anaphase-ii",
+          "visible_cells": 2,
+          "chromosomes_per_cell": 4,
+          "nuclear_dna_per_cell": 4,
+          "replicated": false,
+          "chromosomes_per_segregating_pole": 2,
+          "snapshot": "后期Ⅱ，每细胞有四条子染色体，每极两条"
+        },
+        {
+          "key": "telophase-ii",
+          "visible_cells": 4,
+          "chromosomes_per_cell": 2,
+          "nuclear_dna_per_cell": 2,
+          "replicated": false,
+          "chromosomes_per_segregating_pole": null,
+          "snapshot": "末期Ⅱ，胞质分裂完成，每个新核两条，共四个细胞"
+        }
+      ],
+      "pre_cytokinesis": "末期Ⅰ若核已形成、胞质尚未分开，则一个母细胞共4条、每核2条；末期Ⅱ此时每个分裂中的次级精母细胞共4条、每核2条。"
+    },
+    {
+      "id": "plant-mitosis",
+      "relation": "teaching-model",
+      "ploidy": "2n=4",
+      "stages": [
+        {
+          "model": "plant-mitosis",
+          "setting": "interphase",
+          "stage": "间期",
+          "chromosome_count": 4,
+          "scope": "one undivided cell",
+          "nuclear_dna": null,
+          "sister_chromatids": null,
+          "drawn_count": null,
+          "note": "图示完整核膜、核仁与松散染色质。此通用图未限定G1、S或G2，核DNA不能写成唯一数。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "interphase"
+        },
+        {
+          "model": "plant-mitosis",
+          "setting": "prophase",
+          "stage": "前期",
+          "chromosome_count": 4,
+          "scope": "one undivided cell",
+          "nuclear_dna": 8,
+          "sister_chromatids": 8,
+          "drawn_count": 4,
+          "note": "4条复制态，各有两个姐妹染色单体；原有画法以相同线宽和长度示意。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "prophase"
+        },
+        {
+          "model": "plant-mitosis",
+          "setting": "metaphase",
+          "stage": "中期",
+          "chromosome_count": 4,
+          "scope": "one undivided cell",
+          "nuclear_dna": 8,
+          "sister_chromatids": 8,
+          "drawn_count": 4,
+          "note": "4个着丝粒沿水平赤道面排列，纺锤方向上下。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "metaphase"
+        },
+        {
+          "model": "plant-mitosis",
+          "setting": "anaphase",
+          "stage": "后期",
+          "chromosome_count": 8,
+          "scope": "one undivided cell",
+          "nuclear_dna": 8,
+          "sister_chromatids": 0,
+          "drawn_count": 8,
+          "note": "同一细胞上方4个与下方4个V形，尖端朝极；以整细胞计。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "anaphase"
+        },
+        {
+          "model": "plant-mitosis",
+          "setting": "telophase",
+          "stage": "末期",
+          "chromosome_count": 8,
+          "scope": "one undivided cell",
+          "nuclear_dna": 8,
+          "sister_chromatids": 0,
+          "drawn_count": null,
+          "note": "胞质尚未分开的一个母细胞内已有两个子核，每子核4条、4个核DNA；中央形成细胞板。松散染色质不逐条数。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "telophase"
+        }
+      ]
+    },
+    {
+      "id": "animal-mitosis",
+      "relation": "teaching-model",
+      "ploidy": "2n=4",
+      "stages": [
+        {
+          "model": "animal-mitosis",
+          "setting": "interphase",
+          "stage": "复制后的间期G2",
+          "chromosome_count": 4,
+          "scope": "one undivided cell",
+          "nuclear_dna": 8,
+          "sister_chromatids": 8,
+          "drawn_count": null,
+          "note": "2n=4且DNA已完成复制，姐妹染色单体存在于复制态染色质中，图内以松散染色质表示。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "interphase"
+        },
+        {
+          "model": "animal-mitosis",
+          "setting": "prophase",
+          "stage": "前期",
+          "chromosome_count": 4,
+          "scope": "one undivided cell",
+          "nuclear_dna": 8,
+          "sister_chromatids": 8,
+          "drawn_count": 4,
+          "note": "核膜以虚线表示解体；长、短各一对，着丝粒4个。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "prophase"
+        },
+        {
+          "model": "animal-mitosis",
+          "setting": "metaphase",
+          "stage": "中期",
+          "chromosome_count": 4,
+          "scope": "one undivided cell",
+          "nuclear_dna": 8,
+          "sister_chromatids": 8,
+          "drawn_count": 4,
+          "note": "4个着丝粒独立排列于纵向赤道面，无四分体。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "metaphase"
+        },
+        {
+          "model": "animal-mitosis",
+          "setting": "anaphase",
+          "stage": "后期",
+          "chromosome_count": 8,
+          "scope": "one undivided cell",
+          "nuclear_dna": 8,
+          "sister_chromatids": 0,
+          "drawn_count": 8,
+          "note": "向左和向右两组各4个，V尖朝极；整细胞8个着丝粒，每极4。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "anaphase"
+        },
+        {
+          "model": "animal-mitosis",
+          "setting": "telophase",
+          "stage": "末期",
+          "chromosome_count": 8,
+          "scope": "one undivided cell",
+          "nuclear_dna": 8,
+          "sister_chromatids": 0,
+          "drawn_count": null,
+          "note": "两子核各4条，母细胞向内缢缩且仍相连；核DNA总数为8。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "telophase"
+        },
+        {
+          "model": "animal-mitosis",
+          "setting": "cytokinesis",
+          "stage": "胞质分裂结束",
+          "chromosome_count": 4,
+          "scope": "per daughter cell",
+          "nuclear_dna": 4,
+          "sister_chromatids": 0,
+          "drawn_count": null,
+          "note": "两个完全分开的子细胞。此行的数均按每个子细胞，不把相邻两个子细胞合计。",
+          "source": "教学模型，2n=4；使用通用图元时须以当前原卷校正。",
+          "key": "cytokinesis"
+        }
+      ]
     }
   ]
 }

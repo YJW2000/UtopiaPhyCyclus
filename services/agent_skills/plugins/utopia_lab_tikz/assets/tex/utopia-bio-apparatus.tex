@@ -1,0 +1,239 @@
+% Complete plant physiology experiments. Each pic uses coordinates measured on the cited paper.
+\pgfkeys{/utopia lab/apparatus labels/.initial=true,
+         /utopia lab/capillary position/.initial=source}
+\providecommand{\UtopiaLabDropPosition}[3]{%
+  \edef\labDropSetting{\UtopiaLabValue{capillary position}}\def\labPaperPosition{source}%
+  \ifx\labDropSetting\labPaperPosition \def\labDropX{#1}%
+  \else \pgfmathsetmacro{\labDropX}{#2+(#3-#2)*max(0,min(1,\labDropSetting))}\fi}
+\providecommand{\UtopiaLabApparatusLabels}[1]{%
+  \edef\labShowLabels{\UtopiaLabValue{apparatus labels}}\def\labLabelsOn{true}%
+  \ifx\labShowLabels\labLabelsOn #1\fi}
+\tikzset{lab apparatus lettering/.style={inner sep=.25pt,outer sep=0pt,
+  text=\UtopiaLabValue{ink},font=\fontsize{6.4}{7.5}\selectfont}}
+
+% Kunming No. 1 High School Q29: the two panels share the same plant and tank.
+% Origin sits at the intersection of stem and partition; y points downward.
+\providecommand{\UtopiaLabHydroponicPlant}{%
+  \draw (-115,2)--(-115,84)--(115,84)--(115,2);
+  \draw (-115,22)--(115,22);
+  \foreach \y in {45,68}{\draw[dash pattern=on 1.4pt off 1.4pt] (-115,\y)--(115,\y);}
+  \draw[line width=.6pt] (0,-110)--(0,32);
+  \draw (-47,-140)..controls(-51,-128)and(-15,-94)..(0,-87)
+    --(0,-105)..controls(-16,-121)and(-34,-132)..cycle;
+  \draw (-45,-138)--(-3,-96) (-32,-128)--(-36,-121)
+    (-23,-115)--(-21,-123) (-16,-110)--(-23,-109);
+  \draw (1,-69)..controls(21,-93)and(50,-111)..(58,-98)
+    ..controls(63,-83)and(30,-67)..cycle;
+  \draw (6,-71)--(52,-95) (22,-80)--(23,-88) (32,-85)--(42,-83);
+  \draw (-49,-83)..controls(-10,-91)and(-13,-47)..(-3,-28)
+    ..controls(-40,-28)and(-36,-59)..cycle;
+  \draw (-45,-81)--(-7,-33) (-33,-62)--(-32,-76) (-21,-47)--(-32,-49);
+  \draw (0,28)..controls(-10,34)and(-31,33)..(-46,47)
+        (0,29)..controls(12,37)and(22,35)..(35,45)
+        (0,36)..controls(-10,45)and(-34,42)..(-39,59)
+        (0,40)..controls(-6,55)and(-28,54)..(-29,67)
+        (0,39)..controls(12,49)and(21,56)..(32,68)
+        (0,48)..controls(2,57)and(0,67)..(-9,69)
+        (0,47)..controls(-2,55)and(3,63)..(9,69);
+  \fill[\UtopiaLabValue{ink}] (-160,-4) rectangle (160,4);
+  \coordinate (-leaf) at (-44,-137);
+  \coordinate (-partition) at (0,0);
+  \coordinate (-solution) at (0,22);
+  \coordinate (-roots) at (0,44);
+  \coordinate (-tank) at (115,55);
+}
+\tikzset{pics/lab/hydroponic-leaf-assay/.style={code={
+  \begin{scope}[x=.011cm,y=-.011cm,lab line,every node/.style={lab apparatus lettering}]
+    \UtopiaLabHydroponicPlant
+    \UtopiaLabApparatusLabels{
+      \draw (-49,-128)--(-101,-128) node[left] {$a$};
+      \draw (-132,-3)--(-157,-35) node[above left] {隔板};
+      \draw (-115,55)--(-165,55) node[left,align=left] {完全培\\养液};
+      \draw (115,54)--(171,54) node[right] {水槽};
+      \node at (0,108) {适宜的温度}; \node at (0,156) {甲};
+    }
+  \end{scope}
+}}}
+\tikzset{pics/lab/belljar-leaf-manometer/.style={code={
+  \begin{scope}[x=.011cm,y=-.011cm,lab line,every node/.style={lab apparatus lettering}]
+    \begin{scope}[xscale=.94,yscale=.94]\UtopiaLabHydroponicPlant\end{scope}
+    \draw (-80,-4)--(-80,-126)..controls(-80,-166)and(-53,-192)..(-22,-199)
+          (20,-199)..controls(53,-193)and(76,-162)..(76,-124)--(76,-4);
+    \draw[fill=white] (-24,-207)--(23,-207)--(15,-187)--(-15,-187)--cycle;
+    \draw (-5,-207)..controls(-5,-218)and(-1,-224)..(9,-224)--(162,-224)
+          (2,-207)..controls(2,-217)and(5,-217)..(12,-217)--(162,-217);
+    \draw (-5,-187)--(-5,-163)--(2,-163)--(2,-187);
+    \UtopiaLabDropPosition{128}{16}{155}
+    \fill[\UtopiaLabValue{ink}] (\labDropX-6,-224) rectangle (\labDropX+5,-217);
+    \draw (24,-34) ellipse [x radius=14,y radius=5];
+    \draw (10,-34)--(10,-9)..controls(13,-5)and(30,-4)..(38,-10)--(38,-34);
+    \draw (11,-20)..controls(18,-17)and(31,-17)..(37,-21);
+    \coordinate (-buffer) at (25,-19);
+    \coordinate (-drop) at (\labDropX,-220);
+    \coordinate (-capillary) at (162,-220);
+    \coordinate (-chamber) at (76,-100);
+    \UtopiaLabApparatusLabels{
+      \draw (-123,-3)--(-147,-34) node[above left] {隔板};
+      \draw (-109,55)--(-157,55) node[left,align=left] {完全培\\养液};
+      \draw (110,54)--(160,54) node[right] {水槽};
+      \draw (76,-102)--(122,-102) node[right] {透明密闭小室};
+      \draw (39,-26)--(154,-26) node[right] {CO$_2$缓冲液};
+      \node[below] at (\labDropX,-216) {液滴};
+      \node at (0,105) {适宜的温度}; \node at (0,150) {乙};
+    }
+  \end{scope}
+}}}
+
+% National paper II (2019) Q29. The two treatments and angle measurement
+% form one question figure; the agar on the left of the straight cut is intentional.
+\tikzset{pics/lab/coleoptile-auxin-assay/.style={code={
+  \begin{scope}[x=.0092cm,y=-.0092cm,lab fine,every node/.style={lab apparatus lettering}]
+    \draw (126,110)--(126,54)..controls(143,29)and(159,28)..(174,54)--(174,110);
+    \draw (117,111) rectangle (183,136);
+    \draw (442,118)--(442,63)..controls(458,35)and(477,35)..(490,63)--(490,118);
+    \draw (433,119) rectangle (499,144);
+    \draw (467,43)--(467,144);
+    \foreach \x in {123,133,143,153,163,173}{\foreach \y in {117,129}{
+      \fill[\UtopiaLabValue{ink}] (\x,\y) circle[radius=1.35];
+      \fill[\UtopiaLabValue{ink}] (\x+316,\y+8) circle[radius=1.35];}}
+    \draw (674,177)--(925,177) (698,177)--(698,40)--(734,40)--(734,177);
+    \draw (684,19) rectangle (718,40);
+    \foreach \x in {687,697,707,716}{\foreach \y in {23,35}{
+      \fill[\UtopiaLabValue{ink}] (\x,\y) circle[radius=1.3];}}
+    \draw (806,177)..controls(809,124)and(832,78)..(868,51)--(892,74)
+      ..controls(862,102)and(841,149)..(842,177);
+    \draw (860,37)--(875,23)--(898,49)--(883,63)--cycle;
+    \foreach \x/\y in {865/38,875/29,871/45,881/36,878/52,888/43,883/58,893/49}
+      \fill[\UtopiaLabValue{ink}] (\x,\y) circle[radius=1.3];
+    \draw[dash pattern=on 1.45pt off 1.15pt] (818,177)--(818,18)
+      (818,118)--(904,43);
+    \draw (818,106)..controls(820,100)and(826,101)..(831,108);
+    \foreach \a/\b/\y in {61/102/42,385/432/67,749/804/112}{
+      \draw (\a,\y)--(\b-8,\y);
+      \fill[\UtopiaLabValue{ink}] (\b-12,\y-4)--(\b,\y)--(\b-12,\y+4)--cycle;}
+    \coordinate (-whole-agar) at (150,123);
+    \coordinate (-mica) at (467,65);
+    \coordinate (-left-agar) at (450,131);
+    \coordinate (-right-agar) at (484,131);
+    \coordinate (-angle) at (823,104);
+    \UtopiaLabApparatusLabels{
+      \node at (46,42) {光}; \node at (369,67) {光};
+      \draw (173,69)--(215,69) node[right] {胚芽鞘};
+      \draw (183,126)--(215,126) node[right] {琼脂块};
+      \draw (490,64)--(529,52) node[right] {云母片};
+      \node at (458,167) {左}; \node at (485,167) {右};
+      \node at (153,208) {甲}; \node at (470,208) {乙};
+      \node at (827,82) {$\alpha$};
+    }
+  \end{scope}
+}}}
+
+% Tai'an 2023 Q21. The source scan loses much of the foliage in the left pot.
+% Preserve only visible strokes, without assigning an unsupported number of leaves.
+\tikzset{pics/lab/syringe-capillary-photosynthometer/.style={code={
+  \begin{scope}[x=.010cm,y=-.010cm,lab line,every node/.style={lab apparatus lettering}]
+    \draw (285,233)--(285,258)..controls(264,264)and(250,279)..(250,307)--(250,485)
+      ..controls(250,503)and(258,518)..(270,524)
+      (412,526)..controls(442,525)and(454,511)..(454,491)--(454,305)
+      ..controls(454,279)and(442,263)..(415,258)--(415,232);
+    \draw (284,183) rectangle (414,233);
+    \draw[fill=white] (280,195)--(416,195)..controls(423,196)and(423,204)..(416,206)
+      --(277,206)..controls(268,206)and(268,198)..(276,195)--cycle;
+    \foreach \top/\bottom in {183/195,207/232}{
+      \begin{scope}\clip (285,\top) rectangle (413,\bottom);
+      \foreach \x in {258,266,...,426}{\draw[line width=.27pt] (\x,\bottom)--++(28,-28);}
+      \end{scope}}
+    \draw (6,123) rectangle (13,184); \draw (13,137) rectangle (40,171);
+    \draw (40,134)--(200,134)--(200,148)--(326,148)--(326,252)--(312,252)
+      --(312,163)--(200,163)--(200,177)--(40,177)--cycle;
+    \draw[dashed] (173,134)--(173,177);
+    \draw (578,148)--(369,148)--(369,251)--(383,251)--(383,160)--(578,160);
+    \UtopiaLabDropPosition{497}{395}{559}
+    \draw[line width=.65pt] (\labDropX-1,148)..controls(\labDropX-2,152)and(\labDropX+1,158)..(\labDropX+2,160);
+    \draw (273,458)--(346,458)--(327,509)--(291,509)--cycle;
+    \draw (282,423)--(278,406) (278,413)..controls(273,410)and(270,410)..(269,408)
+      (282,416)--(289,411) (276,425)--(271,422);
+    \draw (359,516)--(359,450)--(411,450)--(411,513) (359,468)--(411,468);
+    \foreach \y/\start in {455/392,476/394,486/397,496/394,506/397}
+      {\draw (\start,\y)--(410,\y);}
+    \foreach \y in {332,363,394}{
+      \draw (132,\y)--(218,\y);
+      \fill[\UtopiaLabValue{ink}] (204,\y-7)--(226,\y)--(204,\y+7)--(208,\y)--cycle;}
+    \coordinate (-syringe) at (112,155); \coordinate (-left-port) at (319,216);
+    \coordinate (-right-port) at (376,216); \coordinate (-drop) at (\labDropX,154);
+    \coordinate (-reference-x) at (497,148);
+    \coordinate (-plant) at (280,415); \coordinate (-beaker) at (385,485);
+    \coordinate (-capillary) at (578,154);
+    \UtopiaLabApparatusLabels{
+      \foreach \x/\y/\label in {110/42/0.6\,mL,175/91/0.2\,mL,497/85/位置X}{
+        \node[above] at (\x,\y) {\label};
+        \draw (\x,\y)--(\x,126);
+        \fill[\UtopiaLabValue{ink}] (\x-6,113)--(\x,133)--(\x+6,113)--cycle;}
+      \draw (497,134)--(497,147);
+      \draw (90,176)--(90,232) node[below] {针筒};
+      \draw (\labDropX+2,160)--(\labDropX+8,176); \node at (\labDropX+22,242) {水滴};
+      \draw (565,160)--(584,187); \node at (643,242) {毛细管};
+      \node at (87,355) {光};
+      \draw (270,439)--(248,453); \node[anchor=east] at (204,474) {绿色植物};
+      \draw (454,381)--(530,381) node[right] {玻璃瓶};
+      \draw (411,473)--(452,434)--(484,434); \node[right] at (505,432) {小烧杯};
+      \draw (410,495)--(508,495) node[right] {碳酸氢钠溶液};
+    }
+  \end{scope}
+}}}
+% Ningxia 2009 Q32. The collector inlet reaches well below the gauze on
+% the separate suction port. Individual panels retain their original letters.
+\pgfkeys{/utopia lab/aspirator variant/.initial=all}
+\providecommand{\UtopiaLabInsectAspirator}[5]{%
+  \begin{scope}[shift={(#3,#4)}]
+    \draw (65,51)--(65,119)..controls(65,139)and(85,139)..(85,119)--(85,51);
+    \draw[fill=white] (62,35)--(87,35)--(86,43)--(84,51)--(65,51)--cycle;
+    \draw (63,41)--(86,41);
+    \draw (15,109)--(49,13)..controls(50,7)and(56,6)..(59,9)
+          --(74,21)--(74,35)
+          (19,109)--(53,13)..controls(54,10)and(56,11)..(57,12)
+          --(70,23)--(70,35) (15,109)--(19,109);
+    \draw (69,51)--(69,89)--(73,89)--(73,51);
+    \draw (77,35)--(77,28)..controls(77,24)and(80,21)..(84,20)
+          --(114,9)--(115,12)--(85,24)..controls(82,25)and(81,26)..(81,29)--(81,35);
+    \draw (77,51)--(77,57)--(82,57)--(82,51);
+    \draw[line width=.20pt] (77,52)--(81,56) (79,51)--(82,54) (78,55)--(81,52);
+    \draw (102,20)--(112,16);
+    \fill[\UtopiaLabValue{ink}] (108,16)--(115,15)--(111,19)--cycle;
+    \begin{scope}
+      \clip (66,95) rectangle (84,132);
+      \clip (65,95)--(65,118)..controls(65,139)and(85,139)..(85,118)--(85,95)--cycle;
+      \ifnum#5=0
+        \foreach \s/\t in {0/0,-2/6,1/12,-1/18,0/22}{
+          \draw[line width=.26pt] (66+\s,106+\t)..controls(65+\s,101+\t)and(70+\s,100+\t)..(73+\s,103+\t)
+            ..controls(76+\s,98+\t)and(79+\s,102+\t)..(79+\s,103+\t)
+            ..controls(85+\s,101+\t)and(87+\s,108+\t)..(81+\s,109+\t)
+            ..controls(75+\s,111+\t)and(72+\s,108+\t)..(74+\s,106+\t)
+            ..controls(76+\s,104+\t)and(80+\s,107+\t)..(76+\s,108+\t)
+            (69+\s,106+\t)..controls(64+\s,113+\t)and(72+\s,113+\t)..(73+\s,111+\t);}
+      \else
+        \draw (65,104)--(85,104);
+        \foreach \x/\y/\l in {66/108/6,76/109/7,68/113/9,80/114/3,66/118/5,75/119/7,70/124/6,79/125/3,72/129/4}
+          \draw[line width=.25pt] (\x,\y)--++(\l,0);
+      \fi
+    \end{scope}
+    \coordinate (-#1-intake) at (17,109); \coordinate (-#1-suction) at (114,11);
+    \coordinate (-#1-gauze) at (80,55); \coordinate (-#1-chamber) at (75,114);
+    \UtopiaLabApparatusLabels{
+      \node[right] at (117,17) {吸气};
+      \draw (81,57)--(100,57) node[right] {纱布};
+      \draw (83,116)--(100,116) node[right] {#2};
+      \node at (76,157) {吸虫器#1};
+    }
+  \end{scope}}
+\tikzset{pics/lab/soil-fauna-aspirators/.style={code={
+  \begin{scope}[x=.014cm,y=-.014cm,lab fine,every node/.style={lab apparatus lettering,font=\fontsize{4.6}{5.4}\selectfont}]
+    \edef\labChosenAspirator{\UtopiaLabValue{aspirator variant}}\def\labAllAspirators{all}
+    \foreach \letter/\content/\xx/\yy/\liquid in {A/干燥的棉花/0/0/0,B/湿润的棉花/169/1/0,C/水/338/3/1,D/酒精/504/4/1}{
+      \ifx\labChosenAspirator\labAllAspirators
+        \UtopiaLabInsectAspirator{\letter}{\content}{\xx}{\yy}{\liquid}
+      \else\ifx\labChosenAspirator\letter
+        \UtopiaLabInsectAspirator{\letter}{\content}{0}{0}{\liquid}
+      \fi\fi}
+  \end{scope}
+}}}

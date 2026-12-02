@@ -4433,15 +4433,18 @@
       "非洲爪蟾精母细胞"
     ],
     "parameters": [
-      "division panel"
+      "division panel",
+      "division caption"
     ],
     "anchors": [
       "center",
       "upper-pole",
-      "lower-pole"
+      "lower-pole",
+      "caption"
     ],
-    "example": "\\pic[/utopia lab/division panel=ding] (device) {lab/spermatocyte-js2014};",
-    "category": "biology"
+    "example": "\\pic[/utopia lab/division panel=ding,/utopia lab/division caption=true] (device) {lab/spermatocyte-js2014};",
+    "category": "biology",
+    "usage": "甲乙丙丁只表示原图所画的部分染色体。division caption=true 在原图下方显示面板字；默认由题目排版。"
   },
   {
     "id": "funnel-osmometer",
@@ -4471,5 +4474,397 @@
     "example": "\\pic[/utopia lab/bath level=.625,/utopia lab/osmotic head=.605] (device) {lab/funnel-osmometer};",
     "category": "biology",
     "usage": "bath level 以烧杯高度为单位（0.15–0.96）；osmotic head 是内外液面差占烧杯高度的比例，0 表示等高。液柱上端限制在管颈内。osmosis labels=false 可隐去标注。"
+  },
+  {
+    "id": "meiosis-cycle",
+    "name": "动物减数分裂八时期连续模式（2n=4，教学补图）",
+    "aliases": [
+      "四分体",
+      "同源染色体联会",
+      "减数第一次分裂",
+      "减数第二次分裂",
+      "初级精母细胞",
+      "次级精母细胞",
+      "减数分裂末期",
+      "精细胞"
+    ],
+    "parameters": [
+      "meiosis stage"
+    ],
+    "anchors": [
+      "center"
+    ],
+    "anchor_patterns": {
+      "long-a/long-b/short-a/short-b": "减Ⅰ前、中、后期各条复制染色体的着丝粒。同长度的深浅色染色体为同源染色体。",
+      "{a,b}-{long,short}": "减Ⅰ末期及减Ⅱ前、中期两个子细胞内的着丝粒。",
+      "{a,b}-{u,d}-{long,short}": "减Ⅱ后、末期各组子染色体的着丝粒。"
+    },
+    "example": "\\pic[/utopia lab/meiosis stage=anaphase-ii] (device) {lab/meiosis-cycle};",
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology"
+  },
+  {
+    "id": "zhejiang-2023-q17",
+    "name": "浙江2023年6月选考第17题染色体与基因标记（甲、乙）",
+    "aliases": [
+      "染色体组成和基因分布",
+      "浙江选考甲乙",
+      "有丝分裂中期",
+      "减数第二次分裂后期",
+      "基因标注"
+    ],
+    "parameters": [],
+    "anchors": [
+      "left",
+      "right",
+      "left-1",
+      "left-2",
+      "left-3",
+      "left-4",
+      "right-ul",
+      "right-ur",
+      "right-ll",
+      "right-lr"
+    ],
+    "example": "\\pic (device) {lab/zhejiang-2023-q17};",
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology"
+  },
+  {
+    "id": "shunyi-2019-division",
+    "name": "北京顺义2019年高三一模第10题三种分裂后期",
+    "aliases": [
+      "顺义一模",
+      "染色体分离图",
+      "减数第一次分裂后期",
+      "有丝分裂后期",
+      "减数第二次分裂后期",
+      "甲乙丙细胞"
+    ],
+    "parameters": [],
+    "anchors": [
+      "left",
+      "middle",
+      "right"
+    ],
+    "anchor_patterns": {
+      "{left,right}-{ul,ur,ll,lr}": "两侧细胞上左、上右、下左、下右四个着丝粒。",
+      "middle-{ul,uml,umr,ur,ll,lml,lmr,lr}": "中间细胞上、下两排，每排从左至右四个着丝粒。"
+    },
+    "example": "\\pic (device) {lab/shunyi-2019-division};",
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology"
+  },
+  {
+    "id": "miyun2020-meiosis",
+    "name": "减数第一次分裂后期（2020北京密云一模第5题甲）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "同源染色体分离",
+      "密云一模甲图",
+      "染色体1至4"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "upper-pole",
+      "lower-pole",
+      "waist"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/miyun2020-meiosis};",
+    "category": "biology",
+    "usage": "pdf第2页。上方1为短黑、2为长白，下方3为短白、4为长黑。甲在图下。与乙并排使用时两中心相距6.03 cm。 exam markings=off 可隐去题签、编号、基因标记与对应引线。"
+  },
+  {
+    "id": "miyun2020-mitosis",
+    "name": "动物有丝分裂后期（2020北京密云一模第5题乙）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "着丝粒分裂",
+      "染色体向两极移动",
+      "密云一模乙图",
+      "A、a、B染色体标记"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "upper-pole",
+      "lower-pole",
+      "waist"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/miyun2020-mitosis};",
+    "category": "biology",
+    "usage": "pdf第2页。一个细胞共8条子染色体，上下各4条。上排A、B、B、a，下排a、B、B、a；按扫描保留大小写及原位引线。 exam markings=off 可隐去题签、编号、基因标记与对应引线。"
+  },
+  {
+    "id": "mitotic-envelope-hainan2021",
+    "name": "有丝分裂核膜解体与重构（2021海南卷第7题）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "核膜解体",
+      "核膜重构",
+      "染色体周围核膜小泡",
+      "海南卷核膜"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "stage-I",
+      "stage-II",
+      "stage-III"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/mitotic-envelope-hainan2021};",
+    "category": "biology",
+    "usage": "第2页。Ⅰ右下、Ⅱ左下、Ⅲ上方，箭头Ⅰ→Ⅱ→Ⅲ→Ⅰ。图中黑色结构用于说明核膜重构；题干未给出核型。 exam markings=off 可隐去题签、编号、基因标记与对应引线。"
+  },
+  {
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology",
+    "id": "animal-mitosis",
+    "name": "动物有丝分裂各时期（2n=4教学模型）",
+    "aliases": [
+      "动物细胞周期",
+      "分裂沟",
+      "有丝分裂前期",
+      "有丝分裂中期",
+      "有丝分裂后期",
+      "有丝分裂末期",
+      "胞质分裂"
+    ],
+    "parameters": [
+      "animal mitosis phase"
+    ],
+    "anchors": [
+      "equator",
+      "left-pole",
+      "right-pole"
+    ],
+    "example": "\\pic[/utopia lab/animal mitosis phase=anaphase] (device) {lab/animal-mitosis};",
+    "usage": "六状态 interphase（复制后G2）、prophase、metaphase、anaphase、telophase、cytokinesis。前中期4条、8条姐妹染色单体；后期整细胞8条、每极4条，此时无姐妹染色单体。末期每子核4条，胞质分裂结束后每个子细胞4条。间期与末期图中染色质条带不可逐条计数。左右极、赤道为模型几何定位。"
+  },
+  {
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology",
+    "id": "euglena-liaoning2023",
+    "name": "眼虫有丝分裂与纵向分裂（2023辽宁卷第11题）",
+    "aliases": [
+      "眼虫",
+      "闭合式有丝分裂",
+      "鞭毛",
+      "核膜保留",
+      "眼虫纵裂"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "first",
+      "second",
+      "third",
+      "fourth",
+      "fifth"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/euglena-liaoning2023};",
+    "usage": "印刷第3页题干、第4页题图，五格①至⑤。保留三个核膜引线，DNA复制在①→②，着丝粒分裂在③→④。题干只画部分染色体，不能按可见片段推算全细胞数。exam markings=off 隐去原卷文字、编号和文字引线。中文题库用 XeLaTeX；pdfLaTeX 需 CJKutf8 与 gbsn 字体。"
+  },
+  {
+    "id": "hydroponic-leaf-assay",
+    "name": "水培叶片光合作用测定装置（开放式隔板）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "叶片a",
+      "适宜的温度",
+      "完全培养液",
+      "昆明一中2018第29题甲"
+    ],
+    "parameters": [
+      "apparatus labels"
+    ],
+    "anchors": [
+      "leaf",
+      "partition",
+      "solution",
+      "roots",
+      "tank"
+    ],
+    "example": "\\pic (device) {lab/hydroponic-leaf-assay};",
+    "category": "biology",
+    "usage": "开放水槽上方固定隔板，叶片 a 在左上。源卷与乙图并列，正文依题目决定是否调用乙图。 apparatus labels=false 隐去标签和引线。"
+  },
+  {
+    "id": "belljar-leaf-manometer",
+    "name": "水培植物透明密闭小室与水平毛细管",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "透明密闭小室",
+      "二氧化碳缓冲液",
+      "水平毛细管液滴",
+      "昆明一中2018第29题乙"
+    ],
+    "parameters": [
+      "capillary position",
+      "apparatus labels"
+    ],
+    "anchors": [
+      "leaf",
+      "partition",
+      "solution",
+      "roots",
+      "tank",
+      "buffer",
+      "chamber",
+      "drop",
+      "capillary"
+    ],
+    "example": "\\pic (device) {lab/belljar-leaf-manometer};",
+    "category": "biology",
+    "usage": "密闭小室置于隔板，瓶内小杯位于茎右侧。capillary position=source 取卷上液滴的位置，也可用 0–1 设置液滴在水平管段上的位置。 apparatus labels=false 隐去标签和引线。"
+  },
+  {
+    "id": "coleoptile-auxin-assay",
+    "name": "胚芽鞘琼脂块收集与弯曲角测量装置",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "胚芽鞘尖端",
+      "单侧光",
+      "云母片",
+      "琼脂块",
+      "弯曲角α",
+      "2019全国Ⅱ29"
+    ],
+    "parameters": [
+      "apparatus labels"
+    ],
+    "anchors": [
+      "whole-agar",
+      "mica",
+      "left-agar",
+      "right-agar",
+      "angle"
+    ],
+    "example": "\\pic (device) {lab/coleoptile-auxin-assay};",
+    "category": "biology",
+    "usage": "依原卷画甲、乙与右侧弯曲测量图。云母片置于乙组中线并分开下部琼脂；单侧光均从左入射。 apparatus labels=false 隐去标签和引线。"
+  },
+  {
+    "id": "syringe-capillary-photosynthometer",
+    "name": "针筒校准式植物气体交换测量装置",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "泰安二模2023第21题",
+      "光合作用速率",
+      "针筒",
+      "位置X",
+      "水滴",
+      "碳酸氢钠溶液"
+    ],
+    "parameters": [
+      "capillary position",
+      "apparatus labels"
+    ],
+    "anchors": [
+      "syringe",
+      "left-port",
+      "right-port",
+      "drop",
+      "reference-x",
+      "plant",
+      "beaker",
+      "capillary"
+    ],
+    "example": "\\pic (device) {lab/syringe-capillary-photosynthometer};",
+    "category": "biology",
+    "usage": "双孔瓶塞内左侧接针筒、右侧接毛细管，水滴与位置 X 可分离。capillary position=source 取卷上位置，也可用 0–1 设定。泰安卷翻印件内盆栽叶部和底部部分失印；题中考查外形时须对照清晰原卷。 apparatus labels=false 隐去标签和引线。"
+  },
+  {
+    "id": "soil-fauna-aspirators",
+    "name": "土壤小动物吸虫器四组对照",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "2009宁夏理综32",
+      "跳虫甲螨采集装置",
+      "土壤动物取样",
+      "干湿棉花吸虫器",
+      "水和酒精吸虫器"
+    ],
+    "parameters": [
+      "aspirator variant",
+      "apparatus labels"
+    ],
+    "anchors": [
+      "A-intake",
+      "A-suction",
+      "A-gauze",
+      "A-chamber",
+      "B-intake",
+      "B-suction",
+      "B-gauze",
+      "B-chamber",
+      "C-intake",
+      "C-suction",
+      "C-gauze",
+      "C-chamber",
+      "D-intake",
+      "D-suction",
+      "D-gauze",
+      "D-chamber"
+    ],
+    "example": "\\pic (device) {lab/soil-fauna-aspirators};",
+    "category": "biology",
+    "usage": "默认 all 并列四图，aspirator variant=A/B/C/D 可单绘原题对应组别。A、B、C、D 的底部依次为干燥的棉花、湿润的棉花、水、酒精。单图模式只生成该组的锚点，例 B-gauze。apparatus labels=false 隐去文字和引线。"
+  },
+  {
+    "id": "chromosome-genes-js2024",
+    "name": "两对复制染色体及 M、N、T 基因标记（江苏2024第17题）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "基因标注",
+      "部分同源染色体",
+      "江苏2024第17题"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "center",
+      "long-dark",
+      "long-light",
+      "short-dark",
+      "short-light"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (cell) {lab/chromosome-genes-js2024};",
+    "category": "biology",
+    "usage": "四个锚点分别落在图中两长两短染色体的着丝粒上。图只示部分染色体，无法由4条推断整个细胞的核型。"
   }
 ]

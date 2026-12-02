@@ -252,6 +252,7 @@
   division panel/丙/.style={/utopia lab/division panel=bing},
   division panel/丁/.style={/utopia lab/division panel=ding}}
 \providecommand{\UtopiaDivisionPanel}{1}
+\pgfkeys{/utopia lab/division caption/.initial=false}
 
 % Angle, length, transverse curvature, fill and optional contrasting terminal.
 \providecommand{\UtopiaLabFrogArm}[5]{%
@@ -367,4 +368,10 @@
   \coordinate (-center) at (0,0);
   \coordinate (-upper-pole) at (0,\labPoleY);
   \coordinate (-lower-pole) at (0,-\labPoleY);
+  \coordinate (-caption) at (0,-1.37);
+  \edef\labCaptionFlag{\UtopiaLabValue{division caption}}\def\labCaptionOn{true}
+  \ifx\labCaptionFlag\labCaptionOn
+    \node[inner sep=0pt,font=\scriptsize] at (-caption)
+      {\ifcase\UtopiaDivisionPanel\or 甲\or 乙\or 丙\or 丁\fi};
+  \fi
 }}}

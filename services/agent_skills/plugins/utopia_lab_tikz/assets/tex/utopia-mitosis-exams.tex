@@ -1,0 +1,376 @@
+% Printed panels from Beijing Miyun 2020 Q5 and Hainan 2021 Q7.
+% Coordinates in each panel follow the examination figure with positive y down.
+% In the Miyun scan a hollow chromosome has white arms and an outlined centromere.
+\providecommand{\UtopiaMiyunCellOutline}{%
+  \draw[lab line,line width=.85pt] (29,157)
+    .. controls (-12,75) and (35,12) .. (115,12)
+    .. controls (192,9) and (250,88) .. (207,157)
+    .. controls (252,234) and (194,302) .. (118,302)
+    .. controls (43,302) and (-14,238) .. (29,157) -- cycle;
+  \foreach \p/\q/\r in {40/25/1,269/285/-1}{
+    \draw[lab line] (120,\p) ellipse[x radius=7.2,y radius=3.8]
+      (120,\q) ellipse[x radius=3.5,y radius=6.1];
+    \begin{scope}[shift={(120,\p)},yscale=\r]
+      \draw[lab line] (-12,-8) .. controls (-18,-12) and (-28,-12) .. (-34,-11)
+        (9,-14) .. controls (12,-15) and (15,-19) .. (17,-23)
+        (18,-11) .. controls (30,-10) and (42,-4) .. (46,1);
+    \end{scope}}
+}
+% The two arms meet at #2. Each silhouette is independent of spindle and labels.
+\providecommand{\UtopiaMiyunArm}[2]{\path[lab line,fill=#1,line width=.68pt] #2 -- cycle;}
+\providecommand{\UtopiaMiyunCentromere}[3]{%
+  \draw[lab line,fill=white,line width=.60pt] (#1,#2) ellipse[x radius=#3,y radius={.79*#3}];}
+\providecommand{\UtopiaMiyunGene}[3]{\node[text=\UtopiaLabValue{ink},inner sep=0pt,font=\fontsize{8}{8}\selectfont] at (#1,#2) {#3};}
+% Fallback strokes keep the native paper captions printable without CJK fonts.
+\providecommand{\UtopiaMiyunFirstCaption}{%
+  \ifdefined\setCJKmainfont
+    \node[inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (120,342) {甲};
+  \else
+    \draw[lab line,line width=.90pt] (111,332) rectangle (130,348)
+       (111,340)--(130,340) (120,332)--(120,358);
+  \fi}
+\providecommand{\UtopiaMiyunSecondCaption}{%
+  \ifdefined\setCJKmainfont
+    \node[inner sep=0pt,font=\fontsize{10}{11}\selectfont] at (120,342) {乙};
+  \else
+    \draw[lab line,line width=.90pt] (111,332)--(128,332)--(109,351)
+      .. controls (106,357) and (113,357)..(124,357)
+      .. controls (132,357) and (132,353)..(133,350);
+  \fi}
+\tikzset{pics/lab/miyun2020-meiosis/.style={code={
+  \begin{scope}[x=.013cm,y=-.013cm,shift={(-118,-157)}]
+    \UtopiaMiyunCellOutline
+    \draw[lab line] (102,39).. controls (74,55) and (51,77)..(44,95)
+      (109,46)..controls (93,59) and (77,80)..(70,98)
+      (133,47)..controls (144,63) and (156,77)..(161,94)
+      (140,39)..controls (167,59) and (190,83)..(199,95)
+      (44,213)..controls (59,234) and (83,254)..(102,265)
+      (68,209)..controls (80,234) and (93,252)..(106,262)
+      (162,213)..controls (154,232) and (145,245)..(133,263)
+      (199,212)..controls (178,237) and (155,258)..(141,266);
+    % 1 short dark and 2 long hollow toward the upper pole.
+    \UtopiaMiyunArm{\UtopiaLabValue{ink}}{(68,102)..controls (58,98) and (46,110)..(53,113)
+      ..controls (60,116) and (67,109)..(69,104)..controls (73,108) and (88,118)..(97,116)
+      ..controls (109,111) and (90,100)..(73,100)}
+    \UtopiaMiyunArm{white}{(161,95)..controls (147,92) and (122,106)..(107,117)
+      ..controls (105,123) and (118,122)..(122,121)
+      ..controls (141,117) and (156,102)..(162,99)
+      ..controls (165,108) and (180,123)..(185,115)..controls (196,110) and (178,99)..(165,95)}
+    \draw[lab fine] (110,122)..controls(118,135)and(147,111)..(161,100)
+      (165,99)..controls(173,108)and(179,121)..(184,119);
+    % 3 short hollow and 4 long dark toward the lower pole.
+    \UtopiaMiyunArm{white}{(68,208)..controls (57,209) and (47,195)..(54,195)
+      ..controls (60,193) and (66,201)..(69,204)
+      ..controls (75,197) and (92,185)..(99,193)..controls (102,198) and (83,211)..(69,211)}
+    \draw[lab fine] (72,206)..controls(78,207)and(91,197)..(96,193);
+    \UtopiaMiyunArm{\UtopiaLabValue{ink}}{(160,213)..controls(140,215)and(113,202)..(107,192)
+      ..controls(104,185)and(119,181)..(126,185)..controls(143,190)and(152,199)..(162,207)
+      ..controls(166,199)and(169,188)..(179,189)..controls(201,193)and(177,213)..(165,213)}
+    \foreach \x/\y in {69/102,162/96,69/209,162/214}{\UtopiaMiyunCentromere{\x}{\y}{3.7}}
+    \ifnum\UtopiaCellExamMarks=1
+      \UtopiaMiyunGene{72}{129}{1}\UtopiaMiyunGene{161}{129}{2}
+      \UtopiaMiyunGene{74}{179}{3}\UtopiaMiyunGene{156}{180}{4}
+      \UtopiaMiyunFirstCaption
+    \fi
+    \coordinate (-upper-pole) at (120,40); \coordinate (-lower-pole) at (120,269);
+    \coordinate (-waist) at (29,157);
+  \end{scope}
+}}}
+% V-shaped single chromosomes. Signs mirror vertical orientation at the lower pole.
+% #1=centromere x, #2=y, #3=arm profile, #4=vertical orientation, #5=fill.
+\providecommand{\UtopiaMiyunSingle}[5]{%
+  \begin{scope}[shift={(#1,#2)},yscale=#4]
+    \ifcase#3\relax
+      \UtopiaMiyunArm{#5}{(0,0)..controls(-10,4)and(-33,21)..(-29,29)
+        ..controls(-27,34)and(-7,16)..(-2,5)
+        ..controls(-5,23)and(-9,41)..(1,40)..controls(13,39)and(8,12)..(4,2)}
+    \or
+      \UtopiaMiyunArm{#5}{(0,0)..controls(-6,1)and(-22,15)..(-19,20)
+        ..controls(-15,25)and(-3,12)..(0,5)
+        ..controls(-1,11)and(2,22)..(7,19)..controls(11,16)and(7,5)..(3,0)}
+    \or
+      \UtopiaMiyunArm{#5}{(0,0)..controls(-4,4)and(-16,15)..(-15,21)
+        ..controls(-11,26)and(-5,17)..(0,8)..controls(4,14)and(10,20)..(13,17)
+        ..controls(17,12)and(5,4)..(3,0)}
+    \or
+      \UtopiaMiyunArm{#5}{(0,0)..controls(-8,10)and(-12,30)..(-11,38)
+        ..controls(-3,43)and(2,23)..(5,16)
+        ..controls(13,29)and(21,37)..(24,32)..controls(22,24)and(9,1)..(4,0)}
+    \fi
+    \UtopiaMiyunCentromere{0}{0}{4.8}
+  \end{scope}}
+\tikzset{pics/lab/miyun2020-mitosis/.style={code={
+  \begin{scope}[x=.013cm,y=-.013cm,shift={(-118,-157)}]
+    \UtopiaMiyunCellOutline
+    \draw[lab line] (105,38)..controls(91,40)and(78,49)..(68,64)
+      (115,46)..controls(115,53)and(110,59)..(108,66)
+      (134,48)..controls(138,51)and(143,60)..(145,70)
+      (143,39)..controls(156,43)and(169,56)..(174,64)
+      (66,244)..controls(80,251)and(95,259)..(106,265)
+      (105,244)..controls(108,253)and(110,257)..(113,262)
+      (139,235)..controls(138,251)and(133,255)..(128,261)
+      (171,244)..controls(162,253)and(151,261)..(136,266);
+    % Left to right at both poles: long hollow, short hollow, short dark, long dark.
+    \UtopiaMiyunSingle{69}{64}{0}{1}{white}\UtopiaMiyunSingle{109}{67}{1}{1}{white}
+    \UtopiaMiyunSingle{145}{70}{2}{1}{\UtopiaLabValue{ink}}
+    \UtopiaMiyunSingle{173}{66}{3}{1}{\UtopiaLabValue{ink}}
+    \UtopiaMiyunSingle{66}{244}{0}{-1}{white}\UtopiaMiyunSingle{105}{243}{1}{-1}{white}
+    \UtopiaMiyunSingle{139}{236}{2}{-1}{\UtopiaLabValue{ink}}
+    \UtopiaMiyunSingle{171}{244}{3}{-1}{\UtopiaLabValue{ink}}
+    \ifnum\UtopiaCellExamMarks=1
+      \draw[lab fine] (40,73)--(42,82) (102,89)--(107,96) (140,89)--(145,96)
+        (176,98)--(183,107) (48,230)--(37,235) (92,220)--(100,213)
+        (130,216)--(134,213) (171,214)--(179,201);
+      \UtopiaMiyunGene{38}{65}{A}\UtopiaMiyunGene{109}{104}{B}
+      \UtopiaMiyunGene{148}{106}{B}\UtopiaMiyunGene{188}{111}{a}
+      \UtopiaMiyunGene{32}{239}{a}\UtopiaMiyunGene{109}{203}{B}
+      \UtopiaMiyunGene{135}{203}{B}\UtopiaMiyunGene{183}{194}{a}
+      \UtopiaMiyunSecondCaption
+    \fi
+    \coordinate (-upper-pole) at (120,40); \coordinate (-lower-pole) at (120,269);
+    \coordinate (-waist) at (29,157);
+  \end{scope}
+}}}
+
+% 2021 Hainan Q7 shows the nuclear envelope cycle; it does not specify a karyotype.
+% A paired stroke is a membrane fragment with a lumen, not two chromosomes.
+\providecommand{\UtopiaHainanMembrane}[1]{%
+  \draw[lab line,line width=2.65pt] #1;
+  \draw[white,line width=.94pt,line cap=round,line join=round] #1;}
+\providecommand{\UtopiaHainanFiber}[1]{\draw[lab line,line width=2.9pt] #1;}
+\tikzset{pics/lab/mitotic-envelope-hainan2021/.style={code={
+  \begin{scope}[x=.013cm,y=-.013cm,shift={(-231,-200)}]
+    % Arrows follow the printed cycle: lower right I, lower left II, upper III.
+    \draw[lab line,-{Stealth[length=4pt,width=3.4pt]}] (294,330)..controls (248,358) and (209,352)..(170,336);
+    \draw[lab line,-{Stealth[length=4pt,width=3.4pt]}] (109,241)..controls (107,195) and (128,151)..(171,134);
+    \draw[lab line,-{Stealth[length=4pt,width=3.4pt]}] (281,126)..controls (319,145) and (346,185)..(346,229);
+    % I: isolated nuclear membrane fragments, surrounding vesicles and dark material.
+    \UtopiaHainanMembrane{(312,345)..controls(322,356)and(334,365)..(343,367)}
+    \UtopiaHainanMembrane{(415,305)..controls(420,319)and(420,328)..(414,337)}
+    \foreach \x/\y/\r in {338/249/2.2,421/251/2.6,368/257/2.5,334/259/2,410/260/2.7,
+       325/265/2.2,376/265/2.5,388/264/2,439/269/2.5,388/276/2,315/286/2.4,406/288/2.4,
+       433/288/2.4,384/292/2.3,300/299/2.6,396/299/2.3,317/309/2.4,393/315/2.4,
+       325/323/2.4,344/349/2.4,348/360/2.4}{\fill[\UtopiaLabValue{ink}] (\x,\y) circle[radius=\r];}
+    \foreach \x/\y/\a in {369/235/-18,326/238/40,395/242/-30,320/252/44,310/271/60,
+       412/274/60,300/286/55,291/319/55,306/327/1,402/335/-21,384/349/-30,
+       396/349/-20,402/359/-33,387/366/-20,374/368/-19}{
+      \begin{scope}[shift={(\x,\y)},rotate=\a]
+        \draw[lab line,line width=.83pt] (0,0) ellipse[x radius=3.1,y radius=2.2];
+      \end{scope}}
+    \UtopiaHainanFiber{(347,261)..controls(340,266)and(326,279)..(331,301)
+      ..controls(335,313)and(341,319)..(334,340)
+      (346,275)..controls(340,280)and(333,286)..(331,296)
+      (336,309)..controls(342,318)and(351,317)..(346,330)}
+    \UtopiaHainanFiber{(361,291)..controls(372,288)and(379,298)..(374,312)
+      ..controls(368,325)and(363,330)..(363,344)
+      (355,303)..controls(360,299)and(365,293)..(374,300)
+      (374,311)..controls(374,322)and(378,333)..(374,346)}
+    % II: membrane pieces are assembling around the dark material.
+    \UtopiaHainanMembrane{(51,266)..controls(71,244)and(101,234)..(121,248)
+      ..controls(126,252)and(120,263)..(128,267)}
+    \UtopiaHainanMembrane{(139,259)..controls(142,261)and(148,269)..(150,273)}
+    \UtopiaHainanMembrane{(145,287)..controls(163,298)and(164,315)..(149,342)
+      ..controls(144,352)and(138,366)..(131,368)..controls(117,374)and(99,373)..(93,369)}
+    \UtopiaHainanMembrane{(56,349)..controls(60,365)and(72,373)..(98,378)}
+    \UtopiaHainanMembrane{(46,281)..controls(40,291)and(42,308)..(47,318)}
+    \UtopiaHainanFiber{(111,270)..controls(110,254)and(99,253)..(86,256)
+      ..controls(64,260)and(52,284)..(59,303)..controls(64,324)and(74,310)..(88,326)}
+    \UtopiaHainanFiber{(107,308)..controls(107,286)and(135,280)..(141,303)
+      ..controls(147,323)and(135,348)..(126,353)..controls(113,361)and(96,355)..(81,345)}
+    \foreach \x/\y in {50/328,139/278,117/313,131/318,104/322,115/329,104/363,121/359,
+      127/355,133/346,139/338,142/329,144/319,146/311,145/301,140/294,106/251,100/249,63/269}
+      {\fill[\UtopiaLabValue{ink}] (\x,\y) circle[radius=2.3];}
+    % III: the assembled envelope is shown with gaps at the nuclear pores.
+    \UtopiaHainanMembrane{(178,104)..controls(168,73)and(179,48)..(199,36)
+      ..controls(207,30)and(219,23)..(225,22)}
+    \UtopiaHainanMembrane{(240,22)..controls(260,23)and(278,34)..(285,46)
+      ..controls(299,70)and(298,87)..(286,104)}
+    \UtopiaHainanMembrane{(183,117)..controls(192,136)and(221,145)..(250,137)
+      ..controls(265,134)and(274,124)..(280,116)}
+    \UtopiaHainanFiber{(223,39)..controls(205,44)and(189,61)..(188,79)
+      ..controls(186,95)and(205,89)..(202,110)
+      ..controls(198,129)and(209,127)..(211,115)
+      ..controls(214,91)and(230,105)..(238,85)}
+    \UtopiaHainanFiber{(230,60)..controls(239,32)and(261,34)..(259,51)
+      ..controls(257,69)and(268,71)..(278,78)
+      ..controls(291,91)and(265,87)..(258,100)
+      ..controls(248,115)and(245,114)..(232,114)}
+    \foreach \x/\y in {279/45,282/52,285/62,287/71,287/82,286/91,282/97,256/128,251/129}
+      {\fill[\UtopiaLabValue{ink}] (\x,\y) circle[radius=2.25];}
+    \ifnum\UtopiaCellExamMarks=1
+      \node[inner sep=0pt,font=\fontsize{12}{12}\selectfont] at (430,367) {I};
+      \node[inner sep=0pt,font=\fontsize{12}{12}\selectfont] at (24,367) {II};
+      \node[inner sep=0pt,font=\fontsize{12}{12}\selectfont] at (322,95) {III};
+    \fi
+    \coordinate (-stage-I) at (357,302); \coordinate (-stage-II) at (102,311);
+    \coordinate (-stage-III) at (231,81);
+  \end{scope}
+}}}
+
+% 2023 Liaoning Q11. Closed mitosis in Euglena is drawn as in the question:
+% only the indicated part of the nuclear contents is visible.
+\providecommand{\UtopiaEuglenaThroat}[1]{%
+  \draw[lab line,line width=.62pt] (0,0)
+    ..controls(-5,15)and(-12,33)..(-7,42)
+    ..controls(-2,50)and(4,36)..(1,27)..controls(-1,12)and(1,9)..(0,0)
+    (0,2)..controls(6,21)and(15,38)..(9,45);
+  \fill[\UtopiaLabValue{ink}] (-5,47) ellipse[x radius=3.4,y radius=4.8];
+  \fill[\UtopiaLabValue{ink}] (9,46) ellipse[x radius=2.7,y radius=3.7];
+  \draw[lab line,line width=.65pt] (0,1)..controls(-3,-7)and(-11,-10)..(-19,-6)
+    ..controls(-24,-4)and(-18,8)..(-25,17)..controls(-32,24)and(-27,35)..(-31,43)
+    ..controls(-32,49)and(-38,57)..(#1,60);
+}
+% The package's CJK question banks normally load ctex. An unconfigured XeLaTeX
+% document can render these labels with the Fandol font shipped with TeX Live.
+\ifdefined\pdftexversion\IfFileExists{CJKutf8.sty}{\RequirePackage{CJKutf8}}{}\fi
+\providecommand{\UtopiaEuglenaText}[1]{%
+  \ifdefined\pdftexversion\begin{CJK*}{UTF8}{gbsn}#1\end{CJK*}\else
+    \ifdefined\CJKfamily #1\else
+      \ifdefined\XeTeXversion {\font\UtopiaEuglenaCJK="[FandolSong-Regular.otf]" at 6.1pt\UtopiaEuglenaCJK #1}%
+      \else #1\fi
+    \fi
+  \fi}
+\tikzset{pics/lab/euglena-liaoning2023/.style={code={
+  \begin{scope}[x=.0095cm,y=-.0095cm,shift={(-482,-145)}]
+    % I. One nucleus and the flagellum at the anterior end.
+    \draw[lab line,line width=.66pt] (68,68)..controls(48,113)and(27,179)..(63,208)
+      ..controls(80,225)and(81,220)..(84,207)
+      ..controls(90,194)and(100,170)..(97,151)..controls(92,124)and(87,81)..(68,68);
+    \begin{scope}[shift={(68,70)}]\UtopiaEuglenaThroat{-42}\end{scope}
+    \draw[lab line] (68,170) circle[radius=10];
+    \foreach \x/\y in {65/170,68/166,72/172}{\fill[black!55] (\x,\y) circle[radius=1.25];}
+    % II. The dense material is still inside an intact outlined nucleus.
+    \draw[lab line,line width=.66pt] (243,78)..controls(227,94)and(220,123)..(210,148)
+      ..controls(204,177)and(225,198)..(241,209)..controls(250,212)and(267,192)..(270,174)
+      ..controls(278,144)and(267,99)..(253,81)..controls(249,77)and(246,76)..(243,78);
+    \begin{scope}[shift={(243,80)},scale=.96]\UtopiaEuglenaThroat{-40}\end{scope}
+    \draw[lab line] (242,168) circle[radius=10];
+    \fill[\UtopiaLabValue{ink}] (235,168)--(238,163)--(244,162)--(249,169)--(245,174)--(239,174)--cycle;
+    % III. Two dark segments are drawn on the equatorial midline.
+    \draw[lab line,line width=.66pt] (429,80)..controls(412,86)and(399,117)..(398,146)
+      ..controls(394,172)and(409,190)..(427,201)..controls(443,208)and(463,181)..(462,153)
+      ..controls(464,131)and(453,98)..(437,82)..controls(434,79)and(432,80)..(429,80);
+    \begin{scope}[shift={(427,81)},scale=.95]\UtopiaEuglenaThroat{-39}\end{scope}
+    \draw[lab line] (429,162) ellipse[x radius=23,y radius=12];
+    \draw[lab line,line width=1.25pt] (429,153)--(430,160) (430,164)--(430,171);
+    \foreach \x/\y in {415/163,418/159,440/166,445/162}{\fill[black!48] (\x,\y) circle[radius=.85];}
+    % IV. Constricted nucleus, two groups of segments; new flagellum to the right.
+    \draw[lab line,line width=.66pt] (624,73)..controls(604,73)and(589,109)..(588,144)
+      ..controls(583,169)and(601,192)..(620,196)..controls(637,198)and(665,168)..(664,141)
+      ..controls(667,109)and(648,73)..(624,73);
+    \begin{scope}[shift={(623,75)},scale=.90]\UtopiaEuglenaThroat{-43}\end{scope}
+    \draw[lab line] (624,76)..controls(623,56)and(630,68)..(644,58)
+      (625,79)..controls(641,98)and(652,119)..(645,122)..controls(635,124)and(631,106)..(625,92)
+      (611,109)..controls(609,113)and(603,122)..(603,128);
+    \draw[lab line] (621,152)..controls(610,146)and(593,152)..(596,164)
+      ..controls(600,176)and(613,175)..(621,168)
+      ..controls(629,178)and(641,174)..(647,164)..controls(650,152)and(635,146)..(624,152)--cycle;
+    \draw[lab line,line width=.95pt] (618,153)--(620,157) (618,164)--(621,167)
+      (626,153)--(625,157) (626,164)--(625,167);
+    \foreach \x/\y in {603/161,607/163,635/159,640/165}{\fill[black!48] (\x,\y) circle[radius=.85];}
+    % V. Longitudinal division, with connected posterior end and two daughter nuclei.
+    \draw[lab line,line width=.66pt] (828,92)..controls(809,98)and(794,125)..(796,151)
+      ..controls(799,179)and(819,196)..(842,199)..controls(863,201)and(895,183)..(904,157)
+      ..controls(911,138)and(910,113)..(909,97)..controls(901,88)and(889,94)..(879,110)
+      ..controls(869,124)and(856,150)..(858,177)..controls(858,196)and(831,190)..(833,176)
+      ..controls(835,158)and(846,140)..(844,120)..controls(840,101)and(839,87)..(828,92);
+    \begin{scope}[shift={(827,95)},scale=.69]\UtopiaEuglenaThroat{-52}\end{scope}
+    \draw[lab line] (900,96)..controls(898,84)and(901,79)..(913,81)
+      ..controls(918,82)and(915,88)..(923,94)..controls(931,101)and(932,108)..(935,114)
+      (900,95)..controls(886,106)and(874,131)..(881,133)..controls(893,139)and(897,112)..(900,95)
+      (900,95)..controls(900,115)and(903,127)..(895,132);
+    \foreach \x/\y in {881/134,896/132}{\fill[\UtopiaLabValue{ink}] (\x,\y) circle[radius=2.8];}
+    \foreach \x in {818,878}{
+      \draw[lab line] (\x,162) circle[radius=10];
+      \draw[lab fine,line width=.7pt] (\x-2,164)..controls(\x-6,154)and(\x+2,158)..(\x+4,163);}
+    \foreach \x/\z in {104/205,282/384,470/571,668/784}{
+      \draw[lab line,-{Triangle[length=2.4pt,width=2.4pt]}] (\x,154)--(\z,154);}
+    \ifnum\UtopiaCellExamMarks=1
+      \draw[lab fine] (70,67)--(100,67) (75,174)--(116,190)
+        (249,173)--(291,189) (448,169)--(486,186);
+      \foreach \x/\y/\word in {125/68/鞭毛,142/190/核膜,317/190/核膜,509/190/核膜,149/139/复制,518/117/着丝粒,518/139/分裂}{
+        \node[inner sep=0pt,font=\fontsize{6.1}{6.6}\selectfont] at (\x,\y) {\UtopiaEuglenaText{\word}};}
+      \node[inner sep=0pt,font=\fontsize{6.1}{6.6}\selectfont] at (149,116) {DNA};
+      \foreach \x/\n in {73/1,245/2,431/3,623/4,846/5}{
+        \draw[lab fine] (\x,234) circle[radius=10.5];
+        \node[inner sep=0pt,font=\fontsize{5.7}{6}\selectfont] at (\x,234) {\n};}
+    \fi
+    \coordinate (-first) at (68,170); \coordinate (-second) at (242,168); \coordinate (-third) at (429,162);
+    \coordinate (-fourth) at (621,162); \coordinate (-fifth) at (846,168);
+  \end{scope}
+}}}
+
+% General diploid animal cell, 2n=4. This is an editable teaching model.
+\pgfkeys{/utopia lab/.cd,animal mitosis phase/.is choice,
+  animal mitosis phase/interphase/.code={\def\UtopiaAnimalPhase{0}},
+  animal mitosis phase/prophase/.code={\def\UtopiaAnimalPhase{1}},
+  animal mitosis phase/metaphase/.code={\def\UtopiaAnimalPhase{2}},
+  animal mitosis phase/anaphase/.code={\def\UtopiaAnimalPhase{3}},
+  animal mitosis phase/telophase/.code={\def\UtopiaAnimalPhase{4}},
+  animal mitosis phase/cytokinesis/.code={\def\UtopiaAnimalPhase{5}}}
+\providecommand{\UtopiaAnimalPhase}{2}
+\providecommand{\UtopiaAnimalChromatin}{%
+  \draw[lab fine] (-.22,.05)..controls(-.15,.23)and(.12,.16)..(-.01,.05)
+     ..controls(-.12,-.01)and(-.02,-.06)..(.09,.03)
+     (.25,-.03)..controls(.25,-.17)and(.04,-.24)..(.00,-.14);}
+\providecommand{\UtopiaAnimalNucleus}{%
+  \draw[lab line,fill=white] (0,0) ellipse[x radius=.41,y radius=.36];
+  \draw[lab fine] (0,0) ellipse[x radius=.38,y radius=.33];
+  \UtopiaAnimalChromatin \fill[\UtopiaLabValue{ink}] (.13,.11) circle[radius=.043];}
+\providecommand{\UtopiaAnimalPole}[1]{%
+  \begin{scope}[shift={(#1,0)}]
+    \foreach \ang in {20,65,110,150,205,250,300,340}{\draw[lab fine] (\ang:.065)--(\ang:.17);}
+    \draw[lab line,fill=white] (-.036,-.019) rectangle (.030,.018);
+    \draw[lab fine] (.030,.023)--(.052,.066);
+  \end{scope}}
+% Each X has one centromere and two sister chromatids.
+\providecommand{\UtopiaAnimalDyad}[2]{%
+  \begin{scope}[scale=#1]
+    \draw[line cap=round,line width=1.25pt,draw=#2] (-.132,.155)..controls(-.11,.07)and(.10,-.07)..(.12,-.15)
+      (-.118,-.153)..controls(-.09,-.04)and(.08,.07)..(.128,.153);
+    \fill[#2] (0,0) circle[radius=.026];
+  \end{scope}}
+\tikzset{pics/lab/animal-mitosis/.style={code={
+  \ifnum\UtopiaAnimalPhase<4
+    \draw[lab line,fill=white] (0,0) ellipse[x radius=1.49,y radius=1.02];
+  \else\ifnum\UtopiaAnimalPhase=4
+    \draw[lab line,fill=white] (0,.43)..controls(-.35,.45)and(-.36,.96)..(-.79,.96)
+      ..controls(-1.68,.96)and(-1.70,-.97)..(-.79,-.97)
+      ..controls(-.35,-.97)and(-.35,-.43)..(0,-.43)
+      ..controls(.35,-.43)and(.35,-.97)..(.79,-.97)
+      ..controls(1.70,-.97)and(1.68,.96)..(.79,.96)
+      ..controls(.36,.96)and(.35,.43)..(0,.43)--cycle;
+  \else
+    \foreach \x in {-.80,.80}{\draw[lab line,fill=white] (\x,0) ellipse[x radius=.72,y radius=.80];}
+  \fi\fi
+  \ifcase\UtopiaAnimalPhase\relax
+    % Late interphase (G2): nuclear DNA is replicated, chromatin is dispersed.
+    \begin{scope}[scale=1.6]\UtopiaAnimalNucleus\end{scope}
+    \begin{scope}[shift={(-.63,.48)},scale=.6]\UtopiaAnimalPole{0}\end{scope}
+    \begin{scope}[shift={(-.42,.68)},scale=.6]\UtopiaAnimalPole{0}\end{scope}
+  \or
+    \draw[lab fine,dashed] (0,0) ellipse[x radius=.77,y radius=.72];
+    \foreach \x/\y/\r/\s/\c in {-.31/.27/-18/1.17/black,.25/.26/24/1.17/black!56,
+      -.28/-.28/53/.76/black,.30/-.26/-40/.76/black!56}{
+      \begin{scope}[shift={(\x,\y)},rotate=\r]\UtopiaAnimalDyad{\s}{\c}\end{scope}}
+    \UtopiaAnimalPole{-1.13}\UtopiaAnimalPole{1.13}
+  \or
+    \foreach \y/\s/\c in {.59/1.17/black,.16/1.17/black!56,-.23/.76/black,-.57/.76/black!56}{
+      \draw[lab fine] (-1.13,0)..controls(-.80,\y)and(-.25,\y)..(0,\y)
+        ..controls(.25,\y)and(.80,\y)..(1.13,0);
+      \begin{scope}[shift={(0,\y)}]\UtopiaAnimalDyad{\s}{\c}\end{scope}}
+    \UtopiaAnimalPole{-1.13}\UtopiaAnimalPole{1.13}
+  \or
+    \foreach \sign in {-1,1}{\begin{scope}[xscale=\sign]
+      \foreach \y/\ell/\c in {.56/.31/black,.18/.31/black!56,-.21/.20/black,-.52/.20/black!56}{
+        \draw[lab fine] (1.13,0)..controls(1.03,.4*\y)and(.90,\y)..(.73,\y);
+        \draw[draw=\c,line width=1.25pt,line cap=round,line join=round]
+          ({.73-\ell},{\y+.13})--(.73,\y)--({.73-.82*\ell},{\y-.10});}
+    \end{scope}}\UtopiaAnimalPole{-1.13}\UtopiaAnimalPole{1.13}
+  \or
+    \foreach \x in {-.77,.77}{\begin{scope}[shift={(\x,0)}]\UtopiaAnimalNucleus\end{scope}}
+  \or
+    \foreach \x in {-.80,.80}{\begin{scope}[shift={(\x,0)}]\UtopiaAnimalNucleus\end{scope}}
+  \fi
+  \coordinate (-equator) at (0,0); \coordinate (-left-pole) at (-1.13,0); \coordinate (-right-pole) at (1.13,0);
+}}}
