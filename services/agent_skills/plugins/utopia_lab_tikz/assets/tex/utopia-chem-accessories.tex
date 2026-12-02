@@ -1,0 +1,64 @@
+% Accessories referenced in the exam-paper instrument index. Dimensions in cm.
+\tikzset{pics/lab/porcelain-boat/.style={code={
+ \draw[lab white] (-.83,.28)..controls (-.67,.27) and (-.64,.025)..(-.45,.035)--(.49,.035)..controls (.62,.045) and (.68,.25)..(.84,.30)..controls (.37,.39) and (-.37,.39)..(-.83,.28)--cycle;
+ \draw[lab fine] (-.73,.27)..controls (-.27,.21) and (.29,.21)..(.70,.29);
+ \coordinate (-center) at (0,.22);\coordinate (-base) at (0,.035);
+}}}
+\tikzset{pics/lab/capillary/.style={code={
+ \draw[lab fine] (-.028,.04)--(-.028,2.12) (.028,.04)--(.028,2.12);
+ \coordinate (-top) at (0,2.12);\coordinate (-tip) at (0,.04);
+}}}
+\tikzset{pics/lab/iron-ring/.style={code={
+ \draw[lab solid] (-.89,.29) rectangle (-.73,.55);
+ \draw[lab line] (-.73,.42)--(-.38,.42);
+ \draw[lab line] (.03,.42) ellipse[x radius=.43,y radius=.13];
+ \coordinate (-post) at (-.81,.42);\coordinate (-center) at (.03,.42);
+}}}
+% Two short internal tubes leave a headspace for liquid pulled back from downstream.
+\tikzset{pics/lab/safety-bottle/.style={code={
+ \draw[lab line] (-.21,1.35)--(-.21,1.15)..controls (-.40,1.10) and (-.54,1.05)..(-.54,.89)--(-.54,.12)..controls (-.54,.045) and (-.5,.02)..(-.44,.02)--(.44,.02)..controls (.5,.02) and (.54,.045)..(.54,.12)--(.54,.89)..controls (.54,1.05) and (.40,1.10)..(.21,1.15)--(.21,1.35);
+ \draw[lab solid] (-.22,1.35) rectangle (.22,1.48);
+ \foreach \d in {-.026,.026}{\draw[lab fine,rounded corners=.8mm] (-.60,{1.67+\d})--({-.105+\d},{1.67+\d})--({-.105+\d},1.04);
+ \draw[lab fine,rounded corners=.8mm] ({.11+\d},1.04)--({.11+\d},{1.67+\d})--(.60,{1.67+\d});}
+ \coordinate (-inlet) at (-.60,1.67);\coordinate (-outlet) at (.60,1.67);\coordinate (-base) at (0,.02);
+}}}
+\tikzset{pics/lab/sample-vial/.style={code={
+ \draw[lab line,rounded corners=.55mm] (-.26,.03) rectangle (.26,.92);
+ \draw[lab solid] (-.29,.88) rectangle (.29,1.07);
+ \foreach \x in {-.22,-.15,...,.23}{\draw[lab fine] (\x,.93)--(\x,1.035);}
+ \draw[lab white] (-.19,.31) rectangle (.19,.67);
+ \coordinate (-mouth) at (0,.91);\coordinate (-base) at (0,.03);
+}}}
+\tikzset{pics/lab/sintered-funnel/.style={code={
+ \draw[lab line] (-.40,1.28)--(-.40,.66)--(-.075,.39)--(-.052,.06) (.052,.06)--(.075,.39)--(.40,.66)--(.40,1.28);
+ \draw[lab fine] (0,1.28) ellipse[x radius=.41,y radius=.055];
+ \draw[lab solid] (-.395,.69) rectangle (.395,.76);
+ \foreach \x in {-.34,-.24,...,.37}{\fill (\x,.725) circle[radius=.012];}
+ \coordinate (-mouth) at (0,1.28);\coordinate (-filter) at (0,.725);\coordinate (-tip) at (0,.06);
+}}}
+\pgfkeys{/utopia lab/electrode label/.initial={pH}}
+\tikzset{pics/lab/ph-electrode/.style={code={
+ \draw[lab line] (-.11,1.48)--(-.11,.40)..controls (-.11,.32) and (-.06,.28)..(-.06,.22)..controls (-.17,.025) and (.17,.025)..(.06,.22)..controls (.06,.28) and (.11,.32)..(.11,.40)--(.11,1.48);
+ \draw[lab solid] (-.16,1.38) rectangle (.16,1.70);\draw[lab fine] (0,1.70)..controls (0,1.94) and (.30,1.92)..(.33,2.04);
+ \draw[lab fine] (-.05,.44)--(-.05,1.23);\node[lab small,rotate=90] at (.03,.86){\UtopiaLabValue{electrode label}};
+ \coordinate (-tip) at (0,.082);\coordinate (-lead) at (.33,2.04);
+}}}
+\pgfkeys{/utopia lab/.cd,probe label/.initial={},probe head/.initial=metal}
+\tikzset{pics/lab/sensor-probe/.style={code={
+ \draw[lab solid,rounded corners=.6mm] (-.17,1.02) rectangle (.17,1.65);
+ \draw[lab fine] (0,1.65)..controls (0,1.84) and (.36,1.85)..(.36,2.00);
+ \edef\probeType{\UtopiaLabValue{probe head}}\def\gasHead{membrane}
+ \ifx\probeType\gasHead
+  \draw[lab line] (-.117,1.02)--(-.117,.27) arc[start angle=180,end angle=360,x radius=.117,y radius=.06]--(.117,1.02);
+  \draw[lab fine] (-.117,.33)--(.117,.33);\foreach \x in {-.065,0,.065}{\draw[lab fine] (\x,.25)--(\x,.31);}
+ \else\draw[lab line] (-.045,1.02)--(-.045,.23) arc[start angle=180,end angle=360,radius=.045]--(.045,1.02);\fi
+ \node[lab small,anchor=west] at (.22,1.32){\UtopiaLabValue{probe label}};
+ \coordinate (-tip) at (0,.20);\coordinate (-lead) at (.36,2.00);
+}}}
+\tikzset{pics/lab/digital-voltmeter/.style={code={
+ \draw[lab solid,rounded corners=1mm] (-.75,.02) rectangle (.75,1.07);
+ \draw[lab white] (-.58,.55) rectangle (.58,.90);\node[lab text] at (0,.725){\UtopiaLabValue{reading}\ V};
+ \draw[lab line] (-.40,.25) circle[radius=.08] (.40,.25) circle[radius=.08];
+ \node[lab small] at (-.40,.40){$-$};\node[lab small] at (.40,.40){$+$};
+ \coordinate (-minus) at (-.40,.25);\coordinate (-plus) at (.40,.25);\coordinate (-display) at (0,.725);
+}}}
