@@ -11,20 +11,7 @@ from uuid import uuid4
 from services.file_service import atomic_write_text
 
 
-PAIR_INSTRUCTIONS = r"""
-实验仪器图须保留原题刻度、读数、接口及器件相互位置。
-题干、选项、答案和解析中的电学仪表（电流表、电压表、多用电表）、玻璃器皿（容量瓶、烧杯、分液漏斗）、
-长度测量仪器（刻度尺、游标卡尺、螺旋测微器即千分尺）和双缝干涉装置及测量目镜均应定位原图。
-依照图中轮廓、刻度与零位、接线、条纹位置及可辨认的真实读数绘制单个可编辑的原生 tikzpicture。清楚可复刻的仪器线稿默认在原位显示 TikZ，
-格式为 [[INSTRUMENT:diagram]]原协议裁图标记+完整 tikzpicture[[/INSTRUMENT]]；原图可切回。
-实物照片用 [[INSTRUMENT:photo]]，关键信息缺失、无法可靠复刻的线稿用 [[INSTRUMENT:unreproducible]]，
-同样以 [[/INSTRUMENT]] 结束，保留真实裁图。照片默认显示原图。不得把可复刻的印刷示意图归作照片。
-括住完整的那幅图，裁图区仍按原协议提供。用于附带候选的 TikZ 只用基础的 draw/path/node/fill/coordinate
-和写明的数值；匹配实物的可用 \pic (a) {lab/beaker}; 等内置仪器，常用 ID 包括 ammeter、voltmeter、
-volumetric-flask、separatory-funnel、ruler、vernier、micrometer、double-slit、fringe-eyepiece。
-不写宏定义、文件命令、循环或导言。看不清关键刻度、指针、接线或条纹时只保留框内裁图标记，
-让教师稍后补图；不得自行填写核验状态。
-"""
+PAIR_INSTRUCTIONS = r"""实验仪器图在题干、选项、答案和解析原位处理。核对刻度、读数、接线、液面及器件位置。可复刻线稿默认显示重绘图，用 [[INSTRUMENT:diagram]]原协议裁图标记+单一可编辑 tikzpicture[[/INSTRUMENT]]。按本题库图元的真实参数绘制，可补基础 TikZ 路径。实物照片用 [[INSTRUMENT:photo]]，关键细节无法复刻用 [[INSTRUMENT:unreproducible]]，两者均保留原协议裁图标记并用 [[/INSTRUMENT]] 结束。看不清处不得猜画。不要填写核验状态、宏定义、循环、外部文件或导言。"""
 _OPEN = re.compile(r'\[\[INSTRUMENT(?::(diagram|photo|unreproducible))?\]\]')
 _CLOSE = '[[/INSTRUMENT]]'
 PREFIX = '%<utopia-instrument '

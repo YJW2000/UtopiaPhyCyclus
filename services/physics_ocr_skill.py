@@ -1,4 +1,4 @@
-"""Bundle the physics transcription method with each image recognition request."""
+"""Bundle the project transcription method with each image recognition request."""
 from functools import lru_cache
 from pathlib import Path
 
@@ -20,8 +20,9 @@ def _skill_body() -> str:
 
 def build_ocr_prompt(task: str, source_prompt: str = '') -> str:
     parts = [task, f'【内置技能：{_NAME}】\n{_skill_body()}']
-    from utils.lab_tikz import ocr_instrument_hint
-    parts.append(ocr_instrument_hint())
+    from services.ocr_toolkit import dispatch_hint
+    from utils.instrument_figures import PAIR_INSTRUCTIONS
+    parts.extend((PAIR_INSTRUCTIONS, dispatch_hint()))
     if source_prompt.strip():
         parts.append(
             '【原有题库识别提示词】\n'

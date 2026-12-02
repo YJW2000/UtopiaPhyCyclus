@@ -55,11 +55,8 @@ def find_meter_scales(text, instruments):
 
 @lru_cache(maxsize=1)
 def ocr_instrument_hint():
-    pairs = "、".join(f"{item['name']}={item['id']}" for item in catalog())
-    return ("【可编辑仪器】如原图有下列器材，在仪器候选 tikzpicture 中可使用 "
-            + r"\pic (a) {lab/图元ID};。题意相关的读数、视角和端子按原图设置；"
-            + "原题电表须核对量程、格数和每格代表的值；同量程允许有不同分度。不绘制原题未示的端子。"
-            + "标准图元可与手绘路径组合。图元目录：" + pairs)
+    from services.ocr_toolkit import dispatch_hint
+    return dispatch_hint()
 
 
 @lru_cache(maxsize=1)

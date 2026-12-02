@@ -14,6 +14,7 @@ import pymupdf
 
 from services.local_codex import run_local_codex_json
 from services.local_process import check_cancelled
+from services.ocr_toolkit import dispatch_hint, route_page
 from services.pdf_import_images import crop_pdf_region
 from services.physics_ocr_skill import build_ocr_prompt, read_ocr_prompt
 from services.tex_import_service import parse_tex_questions
@@ -100,15 +101,15 @@ def _prompt(questions, last_fragment, native_text, page_number, source_prompt):
         '只写正文片段，每段 TeX 环境闭合，无导言区、problem、answer 或 solutions 外壳。'
         '完整选择题使用 \\begin{choices}\\choice{{...}}...\\end{choices}，跨页分散选项保留原有字母。'
         '磁场向里用 \\times、向外用 \\bullet，不画圈。文字里的%、#、&等按 TeX 语法转义。'
-        '极简几何、力学线段和箭头等物理示意图，能够准确重现全部标注、方向和比例时，'
-        '优先在原位写可编辑的内联 tikzpicture，仅使用基础 draw、node、fill。'
-        '可辨认的仪表刻度和曲线按原图用 TikZ 重绘；实物图及确实无法可靠复刻的仪器图（含选项图和解析图）在对应位置'
+        '所有可辨认的物理示意图默认在原位写可编辑的内联 tikzpicture，包括质谱仪等原理图、轨迹、'
+        '场区、受力图、光路图、电路原理图、坐标图和实验数据曲线；核对全部标注、方向和关键几何关系。'
+        '复杂度和曲线形状不是裁图理由。实物照片和关键刻度、读数、接线确实无法可靠复刻的仪器在对应位置'
         '嵌入形如 [[FIG:f1]] 的标记，并在 figures 中给出同名 id 和紧贴完整插图的 rect=[左,上,右,下]；'
         '坐标为图片宽高的 0 至 1 比例，原点在左上。每个标记恰用一次，每个裁剪区只包含该图和原图图注。'
         '公式、普通文本和可辨识数据表转写成 LaTeX；不把整道题截图。不要自行写文件名、链接命令或图片命令。'
         '请核对本页每题、每图、单位及上下标后返回。'
     )
-    return build_ocr_prompt(task + '\n' + PAIR_INSTRUCTIONS, source_prompt) + '\n\n【页面辅助材料】\n' + context
+    return build_ocr_prompt(task, source_prompt) + '\n\n【页面辅助材料】\n' + context
 
 
 def _image_prompt(source_prompt):
@@ -119,12 +120,13 @@ def _image_prompt(source_prompt):
         '不解题，不补写。独立题依次用 q1、q2…，同题片段沿用 id；number 只填原题号，不重复写进正文。'
         '正文只用闭合的 LaTeX 片段，不写导言区或 problem、answer、solutions 外壳。'
         '完整选择题使用 \\begin{choices}\\choice{{...}}…\\end{choices}。磁场向里用 \\times、向外用 \\bullet，不画圈。'
-        '可辨认的示意图、曲线、仪器及读数在原位使用可编辑 TikZ。实物图和确实无法可靠复刻的仪器图，'
+        '所有可辨认的示意图默认用基础 TikZ 重绘，包括质谱仪等原理图、轨迹、场区、电路、坐标图和曲线；'
+        '实物照片和确实无法可靠复刻读数、接线的仪器图'
         '在所属题干、选项、答案或解析的原位置写 [[FIG:f1]] 等唯一标记，并在 figures 给出对应 id 和'
         ' rect=[左,上,右,下]，坐标为相对整图的 0 到 1 比例，框住完整插图和图注。'
         '不要输出图片路径或整题裁剪框。重要内容无法辨认用 unreadable，整张无题用 no_questions，其余用 ok。'
     )
-    prompt += '\n' + PAIR_INSTRUCTIONS
+    prompt += '\n' + PAIR_INSTRUCTIONS + '\n' + dispatch_hint()
     if source_prompt and source_prompt.strip() != read_ocr_prompt().strip():
         prompt += '\n\n【自定义识别要求】\n沿用上述 JSON、片段字段和插图协议。\n' + source_prompt.strip()
     return prompt
@@ -303,16 +305,18 @@ def import_pdf(pdf: bytes, *, resource_dir, defaults=None, first_page=1, last_pa
                         bitmap = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), colorspace=pymupdf.csRGB, alpha=False)
                         native_text = '' if image_input else page.get_text('text', sort=True)
                         png = bitmap.tobytes('png')
-                    check_cancelled()
-                    if image_input:
-                        if on_stage:
-                            on_stage('正在等待模型转录图片')
-                        result = run_local_codex_json(image_prompt, _PAGE_SCHEMA, [png], timeout=image_timeout)
-                        if on_stage:
-                            on_stage('正在整理 LaTeX 和插图')
-                    else:
-                        prompt = _prompt(questions, previous, native_text, number, source_prompt)
-                        result = run_local_codex_json(prompt, _PAGE_SCHEMA, [png])
+                    prompt = image_prompt if image_input else _prompt(questions, previous, native_text, number, source_prompt)
+                    cli_options = {'timeout': image_timeout} if image_input else {}
+
+                    def recognize(page_prompt):
+                        check_cancelled()
+                        return run_local_codex_json(page_prompt, _PAGE_SCHEMA, [png], **cli_options)
+
+                    if image_input and on_stage:
+                        on_stage('正在等待模型转录图片')
+                    result = route_page(prompt, recognize, native_text=native_text)
+                    if image_input and on_stage:
+                        on_stage('正在整理 LaTeX 和插图')
                     check_cancelled()
                     fragments, rects = _page_fragments(result)
                     graphics = {}

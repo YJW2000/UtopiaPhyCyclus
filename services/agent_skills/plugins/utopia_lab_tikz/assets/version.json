@@ -21,6 +21,7 @@
     "catalog/instruments.json": "9593bbe806af9f1b8746c1864ef8eb7e4366854e7bbc2e5f1dbf27a9bbaff41a",
     "catalog/meter-scales.json": "b7b83233505a210e97048004db7d8e16c005b967bdbc2a95c6d3de988a65fbbe",
     "tools/assemble.py": "7da8f85949976083fe8615b448415e2b8157d2ce13bec15edcd46d8325d10bd0",
-    "LICENSE": "e0654fd81608269bf2b2b1b84db6d3f2e766178aa36ac2a3fbf3138a0817b60c"
+    "LICENSE": "e0654fd81608269bf2b2b1b84db6d3f2e766178aa36ac2a3fbf3138a0817b60c",
+    "catalog/ocr.json": "49a61500be2cdb13fadc5cf49c9bd86b583ffc632bdebd50973f682bdfde42cc"
   }
 }

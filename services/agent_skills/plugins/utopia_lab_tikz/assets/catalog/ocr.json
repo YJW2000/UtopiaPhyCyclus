@@ -1,0 +1,3665 @@
+{
+  "subject": "physics",
+  "instruments": [
+    {
+      "id": "ammeter",
+      "name": "指针电流表",
+      "aliases": [
+        "安培表",
+        "电流计",
+        "电流表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit",
+        "preset",
+        "major intervals"
+      ],
+      "anchors": [
+        "minus",
+        "plus",
+        "pivot",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/maximum=3,/utopia lab/divisions=30,/utopia lab/reading=1.8] (device) {lab/ammeter};"
+    },
+    {
+      "id": "voltmeter",
+      "name": "指针电压表",
+      "aliases": [
+        "伏特表",
+        "电压计",
+        "电压表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit",
+        "preset",
+        "major intervals"
+      ],
+      "anchors": [
+        "minus",
+        "plus",
+        "pivot",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/maximum=15,/utopia lab/divisions=30,/utopia lab/reading=4.5] (device) {lab/voltmeter};"
+    },
+    {
+      "id": "millivoltmeter",
+      "name": "指针毫伏表",
+      "aliases": [
+        "毫伏计",
+        "mV 表",
+        "毫伏表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit",
+        "preset",
+        "major intervals"
+      ],
+      "anchors": [
+        "minus",
+        "plus",
+        "pivot",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/preset=mv-100-50] (device) {lab/millivoltmeter};"
+    },
+    {
+      "id": "galvanometer",
+      "name": "中央零点检流计",
+      "aliases": [
+        "灵敏电流计",
+        "检流计"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "preset",
+        "major intervals"
+      ],
+      "anchors": [
+        "minus",
+        "plus",
+        "pivot",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/maximum=300,/utopia lab/divisions=60,/utopia lab/major intervals=6,/utopia lab/unit={\\(\\mu\\mathrm A\\)},/utopia lab/reading=-120] (device) {lab/galvanometer};"
+    },
+    {
+      "id": "multimeter",
+      "name": "指针多用电表",
+      "aliases": [
+        "多用电表",
+        "万用表",
+        "指针式多用电表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "mode",
+        "multiplier",
+        "ohm center",
+        "overrange",
+        "preset",
+        "shared face",
+        "low AC"
+      ],
+      "anchors": [
+        "common",
+        "positive",
+        "selector",
+        "pivot",
+        "pointer",
+        "selector-tip"
+      ],
+      "example": "\\pic[/utopia lab/mode=OHM,/utopia lab/ohm center=20,/utopia lab/multiplier=10,/utopia lab/reading=200,/utopia lab/divisions=25,/utopia lab/maximum=50] (device) {lab/multimeter};"
+    },
+    {
+      "id": "resistance-box",
+      "name": "四盘电阻箱",
+      "aliases": [
+        "电阻箱",
+        "旋钮式电阻箱"
+      ],
+      "parameters": [
+        "reading"
+      ],
+      "anchors": [
+        "left",
+        "right"
+      ],
+      "example": "\\pic[/utopia lab/reading=2143] (device) {lab/resistance-box};"
+    },
+    {
+      "id": "dual-milliammeter",
+      "name": "双量程毫安表",
+      "aliases": [
+        "双量限毫安表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "secondary maximum",
+        "divisions",
+        "unit",
+        "active range",
+        "preset",
+        "major intervals",
+        "minimum",
+        "secondary minimum",
+        "secondary intervals",
+        "dial labels",
+        "secondary labels"
+      ],
+      "anchors": [
+        "minus",
+        "primary",
+        "secondary",
+        "pivot",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/preset=c65-ma-1-100] (device) {lab/dual-milliammeter};"
+    },
+    {
+      "id": "triple-voltmeter",
+      "name": "三量程电压表",
+      "aliases": [
+        "三量限电压表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "secondary maximum",
+        "divisions",
+        "unit",
+        "active range",
+        "preset",
+        "major intervals",
+        "minimum",
+        "secondary minimum",
+        "secondary intervals",
+        "dial labels",
+        "secondary labels",
+        "tertiary maximum",
+        "tertiary intervals"
+      ],
+      "anchors": [
+        "minus",
+        "primary",
+        "secondary",
+        "pivot",
+        "pointer",
+        "tertiary"
+      ],
+      "example": "\\pic[/utopia lab/preset=triple-v-6-30] (device) {lab/triple-voltmeter};"
+    },
+    {
+      "id": "triple-ammeter",
+      "name": "三量程电流表",
+      "aliases": [
+        "三量限电流表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "secondary maximum",
+        "divisions",
+        "unit",
+        "active range",
+        "preset",
+        "major intervals",
+        "minimum",
+        "secondary minimum",
+        "secondary intervals",
+        "dial labels",
+        "secondary labels",
+        "tertiary maximum",
+        "tertiary intervals"
+      ],
+      "anchors": [
+        "minus",
+        "primary",
+        "secondary",
+        "pivot",
+        "pointer",
+        "tertiary"
+      ],
+      "example": "\\pic[/utopia lab/preset=triple-a-1p5-30] (device) {lab/triple-ammeter};"
+    },
+    {
+      "id": "electronic-balance",
+      "name": "电子天平",
+      "aliases": [
+        "电子秤",
+        "天平读数"
+      ],
+      "parameters": [
+        "reading",
+        "unit"
+      ],
+      "anchors": [
+        "pan",
+        "display"
+      ],
+      "example": "\\pic[/utopia lab/reading=12.40,/utopia lab/unit=g] (device) {lab/electronic-balance};"
+    },
+    {
+      "id": "thermometer",
+      "name": "玻璃液柱温度计",
+      "aliases": [
+        "温度计",
+        "实验室温度计"
+      ],
+      "parameters": [
+        "maximum",
+        "divisions",
+        "reading"
+      ],
+      "anchors": [
+        "bulb",
+        "stem",
+        "meniscus"
+      ],
+      "example": "\\pic[/utopia lab/maximum=100,/utopia lab/divisions=50,/utopia lab/reading=68] (device) {lab/thermometer};"
+    },
+    {
+      "id": "rheostat",
+      "name": "滑动变阻器",
+      "aliases": [
+        "滑线变阻器",
+        "电阻丝"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "left",
+        "right",
+        "slider",
+        "topLeft",
+        "topRight"
+      ],
+      "example": "\\pic (device) {lab/rheostat};"
+    },
+    {
+      "id": "switch",
+      "name": "单刀开关实物示意",
+      "aliases": [
+        "开关",
+        "闸刀开关"
+      ],
+      "parameters": [
+        "angle"
+      ],
+      "anchors": [
+        "left",
+        "right",
+        "blade"
+      ],
+      "example": "\\pic (device) {lab/switch};"
+    },
+    {
+      "id": "dry-cell",
+      "name": "干电池",
+      "aliases": [
+        "电池",
+        "原电池电源"
+      ],
+      "parameters": [],
+      "anchors": [
+        "plus",
+        "minus"
+      ],
+      "example": "\\pic (device) {lab/dry-cell};"
+    },
+    {
+      "id": "electrode",
+      "name": "实验电极片",
+      "aliases": [
+        "电极",
+        "石墨电极",
+        "金属电极"
+      ],
+      "parameters": [
+        "label"
+      ],
+      "anchors": [
+        "terminal",
+        "face"
+      ],
+      "example": "\\pic (device) {lab/electrode};"
+    },
+    {
+      "id": "oscilloscope",
+      "name": "示波器",
+      "aliases": [
+        "示波器",
+        "示波屏"
+      ],
+      "parameters": [],
+      "anchors": [
+        "input",
+        "ground",
+        "display"
+      ],
+      "example": "\\pic (device) {lab/oscilloscope};"
+    },
+    {
+      "id": "photometer",
+      "name": "分光光度计",
+      "aliases": [
+        "光度计",
+        "分光光度计",
+        "比色计"
+      ],
+      "parameters": [
+        "label"
+      ],
+      "anchors": [
+        "sample",
+        "display"
+      ],
+      "example": "\\pic[/utopia lab/label={0.49}] (device) {lab/photometer};"
+    },
+    {
+      "id": "beaker",
+      "name": "烧杯",
+      "aliases": [
+        "平口烧杯"
+      ],
+      "parameters": [
+        "level",
+        "capacity"
+      ],
+      "anchors": [
+        "base",
+        "mouth",
+        "spout",
+        "meniscus"
+      ],
+      "example": "\\pic[/utopia lab/level=.55,/utopia lab/capacity={250 mL}] (device) {lab/beaker};"
+    },
+    {
+      "id": "graduated-cylinder",
+      "name": "量筒",
+      "aliases": [
+        "量筒读数",
+        "量液筒"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "base",
+        "mouth",
+        "meniscus"
+      ],
+      "example": "\\pic[/utopia lab/maximum=50,/utopia lab/divisions=25,/utopia lab/reading=24,/utopia lab/unit=mL] (device) {lab/graduated-cylinder};"
+    },
+    {
+      "id": "delivery-tube",
+      "name": "玻璃导气管",
+      "aliases": [
+        "导气管",
+        "玻璃管",
+        "弯导管",
+        "导管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "inlet",
+        "outlet"
+      ],
+      "example": "\\pic (device) {lab/delivery-tube};"
+    },
+    {
+      "id": "u-tube",
+      "name": "U 形液柱压强计",
+      "aliases": [
+        "U形管",
+        "压强计",
+        "U型管"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "left",
+        "right",
+        "leftSurface",
+        "rightSurface"
+      ],
+      "example": "\\pic (device) {lab/u-tube};"
+    },
+    {
+      "id": "microscope",
+      "name": "学生单目显微镜",
+      "aliases": [
+        "光学显微镜",
+        "单目显微镜"
+      ],
+      "parameters": [],
+      "anchors": [
+        "eyepiece",
+        "objective",
+        "stage",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/microscope};"
+    },
+    {
+      "id": "objective",
+      "name": "显微镜物镜与载玻片",
+      "aliases": [
+        "物镜工作距离",
+        "显微物镜"
+      ],
+      "parameters": [
+        "label",
+        "gap"
+      ],
+      "anchors": [
+        "lens",
+        "slide"
+      ],
+      "example": "\\pic[/utopia lab/gap=.7,/utopia lab/label={7 mm}] (device) {lab/objective};"
+    },
+    {
+      "id": "eyepiece",
+      "name": "显微镜目镜",
+      "aliases": [
+        "目镜",
+        "接目镜"
+      ],
+      "parameters": [
+        "label"
+      ],
+      "anchors": [
+        "eye",
+        "barrel"
+      ],
+      "example": "\\pic[/utopia lab/label={10$\\times$}] (device) {lab/eyepiece};"
+    },
+    {
+      "id": "cuvette",
+      "name": "比色杯",
+      "aliases": [
+        "比色皿",
+        "光度计比色杯"
+      ],
+      "parameters": [],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/cuvette};"
+    },
+    {
+      "id": "water-bath",
+      "name": "恒温水浴锅",
+      "aliases": [
+        "水浴锅",
+        "恒温槽"
+      ],
+      "parameters": [
+        "level",
+        "label"
+      ],
+      "anchors": [
+        "bath",
+        "probe",
+        "base"
+      ],
+      "example": "\\pic[/utopia lab/label={37~$^\\circ$C}] (device) {lab/water-bath};"
+    },
+    {
+      "id": "syringe",
+      "name": "刻度注射器",
+      "aliases": [
+        "注射器",
+        "气体注射器",
+        "带刻度注射器"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions"
+      ],
+      "anchors": [
+        "tip",
+        "plunger"
+      ],
+      "example": "\\pic[/utopia lab/maximum=10,/utopia lab/divisions=20,/utopia lab/reading=4.5] (device) {lab/syringe};"
+    },
+    {
+      "id": "stand",
+      "name": "铁架台与铁夹",
+      "aliases": [
+        "铁架台",
+        "铁夹",
+        "支架"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "clamp",
+        "base"
+      ],
+      "example": "\\pic[/utopia lab/level=.72] (device) {lab/stand};"
+    },
+    {
+      "id": "spirit-lamp",
+      "name": "酒精灯",
+      "aliases": [
+        "酒精灯焰",
+        "酒精灯芯"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "wick",
+        "flame"
+      ],
+      "example": "\\pic (device) {lab/spirit-lamp};"
+    },
+    {
+      "id": "milliammeter",
+      "name": "指针毫安表",
+      "aliases": [
+        "毫安表",
+        "mA表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit",
+        "preset",
+        "major intervals",
+        "current marking"
+      ],
+      "anchors": [
+        "minus",
+        "plus",
+        "pivot",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/maximum=50,/utopia lab/divisions=25,/utopia lab/reading=32] (device) {lab/milliammeter};"
+    },
+    {
+      "id": "microammeter",
+      "name": "指针微安表",
+      "aliases": [
+        "微安表",
+        "μA表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit",
+        "preset",
+        "major intervals"
+      ],
+      "anchors": [
+        "minus",
+        "plus",
+        "pivot",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/maximum=100,/utopia lab/divisions=50,/utopia lab/reading=65] (device) {lab/microammeter};"
+    },
+    {
+      "id": "dual-ammeter",
+      "name": "双量程电流表",
+      "aliases": [
+        "双量程安培表",
+        "0.6 A与3 A量程"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "secondary maximum",
+        "divisions",
+        "unit",
+        "active range",
+        "preset",
+        "major intervals",
+        "minimum",
+        "secondary minimum",
+        "secondary intervals",
+        "dial labels",
+        "secondary labels"
+      ],
+      "anchors": [
+        "minus",
+        "primary",
+        "secondary",
+        "pivot",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/maximum=3,/utopia lab/secondary maximum=.6,/utopia lab/active range=secondary,/utopia lab/divisions=30,/utopia lab/reading=.42] (device) {lab/dual-ammeter};"
+    },
+    {
+      "id": "dual-voltmeter",
+      "name": "双量程电压表",
+      "aliases": [
+        "双量程伏特表",
+        "3 V与15 V量程"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "secondary maximum",
+        "divisions",
+        "unit",
+        "active range",
+        "preset",
+        "major intervals",
+        "minimum",
+        "secondary minimum",
+        "secondary intervals",
+        "dial labels",
+        "secondary labels"
+      ],
+      "anchors": [
+        "minus",
+        "primary",
+        "secondary",
+        "pivot",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/maximum=15,/utopia lab/secondary maximum=3,/utopia lab/active range=primary,/utopia lab/divisions=30,/utopia lab/reading=9] (device) {lab/dual-voltmeter};"
+    },
+    {
+      "id": "probes",
+      "name": "红黑表笔",
+      "aliases": [
+        "多用电表表笔",
+        "测试笔",
+        "红黑表笔"
+      ],
+      "parameters": [],
+      "anchors": [
+        "red-tip",
+        "red-lead",
+        "black-tip",
+        "black-lead"
+      ],
+      "example": "\\pic (device) {lab/probes};"
+    },
+    {
+      "id": "burette-window",
+      "name": "滴定管局部读数",
+      "aliases": [
+        "滴定管读数",
+        "滴定管局部刻度"
+      ],
+      "parameters": [
+        "start",
+        "span",
+        "reading",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "meniscus",
+        "top",
+        "base"
+      ],
+      "example": "\\pic[/utopia lab/start=16,/utopia lab/span=2,/utopia lab/reading=16.73,/utopia lab/divisions=20,/utopia lab/unit=mL] (device) {lab/burette-window};"
+    },
+    {
+      "id": "cylinder-window",
+      "name": "量筒局部读数",
+      "aliases": [
+        "量筒读数",
+        "量筒局部刻度"
+      ],
+      "parameters": [
+        "start",
+        "span",
+        "reading",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "meniscus",
+        "top",
+        "base"
+      ],
+      "example": "\\pic[/utopia lab/start=20,/utopia lab/span=10,/utopia lab/reading=23.5,/utopia lab/divisions=10,/utopia lab/unit=mL] (device) {lab/cylinder-window};"
+    },
+    {
+      "id": "ruler",
+      "name": "刻度尺",
+      "aliases": [
+        "直尺",
+        "米尺",
+        "毫米刻度尺"
+      ],
+      "parameters": [
+        "maximum",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "zero",
+        "end"
+      ],
+      "example": "\\pic[/utopia lab/maximum=3,/utopia lab/divisions=3,/utopia lab/unit=cm] (device) {lab/ruler};"
+    },
+    {
+      "id": "vernier",
+      "name": "游标卡尺（十分度）",
+      "aliases": [
+        "游标卡尺",
+        "游标尺",
+        "十分度卡尺",
+        "十分度游标卡尺"
+      ],
+      "parameters": [
+        "reading"
+      ],
+      "anchors": [
+        "zero",
+        "fixed",
+        "moving"
+      ],
+      "example": "\\pic[/utopia lab/reading=4.6] (device) {lab/vernier};"
+    },
+    {
+      "id": "micrometer-scale",
+      "name": "螺旋测微器读数窗",
+      "aliases": [
+        "千分尺读数",
+        "测微头",
+        "微分筒"
+      ],
+      "parameters": [
+        "reading"
+      ],
+      "anchors": [
+        "datum",
+        "edge"
+      ],
+      "example": "\\pic[/utopia lab/reading=4.37] (device) {lab/micrometer-scale};"
+    },
+    {
+      "id": "micrometer",
+      "name": "外径螺旋测微器",
+      "aliases": [
+        "螺旋测微器",
+        "千分尺",
+        "测微螺杆"
+      ],
+      "parameters": [
+        "reading"
+      ],
+      "anchors": [
+        "anvil",
+        "spindle",
+        "drum",
+        "ratchet"
+      ],
+      "example": "\\pic[/utopia lab/reading=4.37] (device) {lab/micrometer};"
+    },
+    {
+      "id": "spring-scale",
+      "name": "弹簧测力计",
+      "aliases": [
+        "测力计",
+        "弹簧秤"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "ring",
+        "hook",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/reading=3.4,/utopia lab/maximum=5,/utopia lab/divisions=25,/utopia lab/unit=N] (device) {lab/spring-scale};"
+    },
+    {
+      "id": "balance",
+      "name": "托盘天平",
+      "aliases": [
+        "托盘天平",
+        "杠杆天平",
+        "天平"
+      ],
+      "parameters": [],
+      "anchors": [
+        "left",
+        "right",
+        "fulcrum"
+      ],
+      "example": "\\pic (device) {lab/balance};"
+    },
+    {
+      "id": "stopwatch",
+      "name": "单圈机械秒表",
+      "aliases": [
+        "秒表",
+        "机械停表",
+        "停表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "center",
+        "crown",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/maximum=60,/utopia lab/divisions=60,/utopia lab/reading=42,/utopia lab/unit=s] (device) {lab/stopwatch};"
+    },
+    {
+      "id": "single-slit",
+      "name": "单缝片",
+      "aliases": [
+        "单缝",
+        "单缝屏"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/single-slit};"
+    },
+    {
+      "id": "double-slit",
+      "name": "双缝片",
+      "aliases": [
+        "双缝",
+        "双缝屏"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/double-slit};"
+    },
+    {
+      "id": "interference-bench",
+      "name": "双缝干涉仪整机",
+      "aliases": [
+        "双缝干涉仪",
+        "双缝干涉实验仪",
+        "光具座",
+        "测微目镜"
+      ],
+      "parameters": [
+        "lamp position",
+        "filter position",
+        "single position",
+        "double position",
+        "receiver position",
+        "receiver"
+      ],
+      "anchors": [
+        "lamp",
+        "filter",
+        "single",
+        "double",
+        "receiver",
+        "rail"
+      ],
+      "example": "\\pic (device) {lab/interference-bench};"
+    },
+    {
+      "id": "fringe-eyepiece",
+      "name": "测微目镜视场",
+      "aliases": [
+        "测微目镜",
+        "分划板",
+        "干涉条纹"
+      ],
+      "parameters": [
+        "divisions",
+        "level"
+      ],
+      "anchors": [
+        "center",
+        "reticle"
+      ],
+      "example": "\\pic[/utopia lab/divisions=7,/utopia lab/level=.43] (device) {lab/fringe-eyepiece};"
+    },
+    {
+      "id": "capillary",
+      "name": "毛细管",
+      "aliases": [
+        "玻璃毛细管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "top",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/capillary};"
+    },
+    {
+      "id": "sensor-probe",
+      "name": "温度与气体探头",
+      "aliases": [
+        "温度传感器",
+        "氧气传感器",
+        "二氧化碳传感器"
+      ],
+      "parameters": [
+        "probe label",
+        "probe head"
+      ],
+      "anchors": [
+        "tip",
+        "lead"
+      ],
+      "example": "\\pic[/utopia lab/probe head=membrane,/utopia lab/probe label={$O_2$}] (device) {lab/sensor-probe};"
+    },
+    {
+      "id": "digital-voltmeter",
+      "name": "数字电压表",
+      "aliases": [
+        "数字式电压表",
+        "数字伏特表"
+      ],
+      "parameters": [
+        "reading"
+      ],
+      "anchors": [
+        "minus",
+        "plus",
+        "display"
+      ],
+      "example": "\\pic[/utopia lab/reading=2.30] (device) {lab/digital-voltmeter};"
+    }
+  ],
+  "meters": [
+    {
+      "id": "a-0p5-50",
+      "instrument": "ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 0.5,
+      "divisions": 50,
+      "division_value": 0.01,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.5"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "a-0p6-30",
+      "instrument": "ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 0.6,
+      "divisions": 30,
+      "division_value": 0.02,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "a-0p6-60",
+      "instrument": "ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 0.6,
+      "divisions": 60,
+      "division_value": 0.01,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "a-1-50",
+      "instrument": "ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 1,
+      "divisions": 50,
+      "division_value": 0.02,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8",
+        "1"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "a-2p5-50",
+      "instrument": "ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 2.5,
+      "divisions": 50,
+      "division_value": 0.05,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.5"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "a-3-15",
+      "instrument": "ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 15,
+      "division_value": 0.2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "a-3-30",
+      "instrument": "ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 30,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "a-3-60",
+      "instrument": "ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 60,
+      "division_value": 0.05,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.5",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "a-5-50",
+      "instrument": "ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 5,
+      "divisions": 50,
+      "division_value": 0.1,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-1-50",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 1,
+      "divisions": 50,
+      "division_value": 0.02,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8",
+        "1"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-2p5-50",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 2.5,
+      "divisions": 50,
+      "division_value": 0.05,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.5"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-3-15",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 15,
+      "division_value": 0.2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-3-30",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 30,
+      "division_value": 0.1,
+      "evidence": "exam-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-3-60",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 60,
+      "division_value": 0.05,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.5",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-5-50",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 5,
+      "divisions": 50,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-10-50",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 10,
+      "divisions": 50,
+      "division_value": 0.2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-15-30",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 15,
+      "divisions": 30,
+      "division_value": 0.5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "15"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-15-75",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 15,
+      "divisions": 75,
+      "division_value": 0.2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "15"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-25-50",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 25,
+      "divisions": 50,
+      "division_value": 0.5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-50-50",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 50,
+      "divisions": 50,
+      "division_value": 1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-100-50",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 100,
+      "divisions": 50,
+      "division_value": 2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "20",
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-150-30",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 150,
+      "divisions": 30,
+      "division_value": 5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "50",
+        "100",
+        "150"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "v-250-50",
+      "instrument": "voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 250,
+      "divisions": 50,
+      "division_value": 5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "50",
+        "100",
+        "150",
+        "200",
+        "250"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-1-50",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 1,
+      "divisions": 50,
+      "division_value": 0.02,
+      "evidence": "exam-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8",
+        "1.0"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-3-30",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 30,
+      "division_value": 0.1,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-5-50",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 5,
+      "divisions": 50,
+      "division_value": 0.1,
+      "evidence": "exam-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-10-50",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 10,
+      "divisions": 50,
+      "division_value": 0.2,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-15-30",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 15,
+      "divisions": 30,
+      "division_value": 0.5,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "15"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-30-30",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 30,
+      "divisions": 30,
+      "division_value": 1,
+      "evidence": "exam-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-50-25",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 50,
+      "divisions": 25,
+      "division_value": 2,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-50-50",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 50,
+      "divisions": 50,
+      "division_value": 1,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-100-50",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 100,
+      "divisions": 50,
+      "division_value": 2,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "20",
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-300-30",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 300,
+      "divisions": 30,
+      "division_value": 10,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "100",
+        "200",
+        "300"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-500-50",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 500,
+      "divisions": 50,
+      "division_value": 10,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "100",
+        "200",
+        "300",
+        "400",
+        "500"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ua-50-50",
+      "instrument": "microammeter",
+      "unit": "µA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 50,
+      "divisions": 50,
+      "division_value": 1,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ua-100-50",
+      "instrument": "microammeter",
+      "unit": "µA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 100,
+      "divisions": 50,
+      "division_value": 2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "20",
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ua-200-40",
+      "instrument": "microammeter",
+      "unit": "µA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 200,
+      "divisions": 40,
+      "division_value": 5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "50",
+        "100",
+        "150",
+        "200"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ua-200-50",
+      "instrument": "microammeter",
+      "unit": "µA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 200,
+      "divisions": 50,
+      "division_value": 4,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "40",
+        "80",
+        "120",
+        "160",
+        "200"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ua-300-30",
+      "instrument": "microammeter",
+      "unit": "µA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 300,
+      "divisions": 30,
+      "division_value": 10,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "100",
+        "200",
+        "300"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ua-500-50",
+      "instrument": "microammeter",
+      "unit": "µA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 500,
+      "divisions": 50,
+      "division_value": 10,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "100",
+        "200",
+        "300",
+        "400",
+        "500"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mv-50-50",
+      "instrument": "millivoltmeter",
+      "unit": "mV",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 50,
+      "divisions": 50,
+      "division_value": 1,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mv-100-50",
+      "instrument": "millivoltmeter",
+      "unit": "mV",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 100,
+      "divisions": 50,
+      "division_value": 2,
+      "evidence": "exam-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "20",
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mv-150-30",
+      "instrument": "millivoltmeter",
+      "unit": "mV",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 150,
+      "divisions": 30,
+      "division_value": 5,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "50",
+        "100",
+        "150"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mv-300-30",
+      "instrument": "millivoltmeter",
+      "unit": "mV",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 300,
+      "divisions": 30,
+      "division_value": 10,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "100",
+        "200",
+        "300"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "g-pm50-20",
+      "instrument": "galvanometer",
+      "unit": "µA",
+      "mode": "G",
+      "minimum": -50,
+      "maximum": 50,
+      "divisions": 20,
+      "division_value": 5,
+      "evidence": "illustrative-grid",
+      "multiplier": null,
+      "label_text": [
+        "-50",
+        "0",
+        "50"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "g-pm100-40",
+      "instrument": "galvanometer",
+      "unit": "µA",
+      "mode": "G",
+      "minimum": -100,
+      "maximum": 100,
+      "divisions": 40,
+      "division_value": 5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "-100",
+        "-50",
+        "0",
+        "50",
+        "100"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "g-pm300-60",
+      "instrument": "galvanometer",
+      "unit": "µA",
+      "mode": "G",
+      "minimum": -300,
+      "maximum": 300,
+      "divisions": 60,
+      "division_value": 10,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "-300",
+        "-200",
+        "-100",
+        "0",
+        "100",
+        "200",
+        "300"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "g-pm300-30",
+      "instrument": "galvanometer",
+      "unit": "µA",
+      "mode": "G",
+      "minimum": -300,
+      "maximum": 300,
+      "divisions": 30,
+      "division_value": 20,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "-300",
+        "-200",
+        "-100",
+        "0",
+        "100",
+        "200",
+        "300"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-a-3-30",
+      "instrument": "dual-ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 30,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "0.6 A",
+        "3 A"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-a-0p6-30",
+      "instrument": "dual-ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 0.6,
+      "divisions": 30,
+      "division_value": 0.02,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "0.6 A",
+        "3 A"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-a-3-60",
+      "instrument": "dual-ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 60,
+      "division_value": 0.05,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.5",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "0.6 A",
+        "3 A"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-a-0p6-60",
+      "instrument": "dual-ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 0.6,
+      "divisions": 60,
+      "division_value": 0.01,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.5",
+        "0.6"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "0.6 A",
+        "3 A"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-a-3-40-reverse",
+      "instrument": "dual-ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": -1,
+      "maximum": 3,
+      "divisions": 40,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "-1",
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "0.6 A",
+        "3 A"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-a-0p6-40-reverse",
+      "instrument": "dual-ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": -0.2,
+      "maximum": 0.6,
+      "divisions": 40,
+      "division_value": 0.02,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "-0.2",
+        "0",
+        "0.2",
+        "0.4",
+        "0.6"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "0.6 A",
+        "3 A"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-v-15-30",
+      "instrument": "dual-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 15,
+      "divisions": 30,
+      "division_value": 0.5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "15"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "15 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-v-3-30",
+      "instrument": "dual-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 30,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "15 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-v-15-60",
+      "instrument": "dual-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 15,
+      "divisions": 60,
+      "division_value": 0.25,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "2.5",
+        "5",
+        "7.5",
+        "10",
+        "12.5",
+        "15"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "15 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-v-3-60",
+      "instrument": "dual-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 60,
+      "division_value": 0.05,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.5",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "15 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-v-15-40-reverse",
+      "instrument": "dual-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": -5,
+      "maximum": 15,
+      "divisions": 40,
+      "division_value": 0.5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "-5",
+        "0",
+        "5",
+        "10",
+        "15"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "15 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "dual-v-3-40-reverse",
+      "instrument": "dual-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": -1,
+      "maximum": 3,
+      "divisions": 40,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "-1",
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "15 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dcv-0p5-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 0.5,
+      "divisions": 50,
+      "division_value": 0.01,
+      "evidence": "exam-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.1",
+        "0.2",
+        "0.3",
+        "0.4",
+        "0.5"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dcv-1-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 1,
+      "divisions": 50,
+      "division_value": 0.02,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8",
+        "1"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dcv-2p5-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 2.5,
+      "divisions": 50,
+      "division_value": 0.05,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.5"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dcv-10-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 10,
+      "divisions": 50,
+      "division_value": 0.2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dcv-50-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 50,
+      "divisions": 50,
+      "division_value": 1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dcv-250-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 250,
+      "divisions": 50,
+      "division_value": 5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "50",
+        "100",
+        "150",
+        "200",
+        "250"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dcv-500-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 500,
+      "divisions": 50,
+      "division_value": 10,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "100",
+        "200",
+        "300",
+        "400",
+        "500"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dcv-2500-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 2500,
+      "divisions": 50,
+      "division_value": 50,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "500",
+        "1000",
+        "1500",
+        "2000",
+        "2500"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-acv-1-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "ACV",
+      "minimum": 0,
+      "maximum": 1,
+      "divisions": 25,
+      "division_value": 0.04,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8",
+        "1"
+      ],
+      "geometry": "nonuniform-ac-example",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-acv-2p5-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "ACV",
+      "minimum": 0,
+      "maximum": 2.5,
+      "divisions": 25,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.5",
+        "1",
+        "1.5",
+        "2",
+        "2.5"
+      ],
+      "geometry": "nonuniform-ac-example",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-acv-10-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "ACV",
+      "minimum": 0,
+      "maximum": 10,
+      "divisions": 50,
+      "division_value": 0.2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-acv-50-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "ACV",
+      "minimum": 0,
+      "maximum": 50,
+      "divisions": 50,
+      "division_value": 1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-acv-250-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "ACV",
+      "minimum": 0,
+      "maximum": 250,
+      "divisions": 50,
+      "division_value": 5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "50",
+        "100",
+        "150",
+        "200",
+        "250"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-acv-500-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "ACV",
+      "minimum": 0,
+      "maximum": 500,
+      "divisions": 50,
+      "division_value": 10,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "100",
+        "200",
+        "300",
+        "400",
+        "500"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-acv-2500-v",
+      "instrument": "multimeter",
+      "unit": "V",
+      "mode": "ACV",
+      "minimum": 0,
+      "maximum": 2500,
+      "divisions": 50,
+      "division_value": 50,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "500",
+        "1000",
+        "1500",
+        "2000",
+        "2500"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dca-50-ua",
+      "instrument": "multimeter",
+      "unit": "µA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 50,
+      "divisions": 50,
+      "division_value": 1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dca-1-ma",
+      "instrument": "multimeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 1,
+      "divisions": 50,
+      "division_value": 0.02,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8",
+        "1"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dca-10-ma",
+      "instrument": "multimeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 10,
+      "divisions": 50,
+      "division_value": 0.2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dca-100-ma",
+      "instrument": "multimeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 100,
+      "divisions": 50,
+      "division_value": 2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "20",
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dca-500-ma",
+      "instrument": "multimeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 500,
+      "divisions": 50,
+      "division_value": 10,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "100",
+        "200",
+        "300",
+        "400",
+        "500"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dca-5-a",
+      "instrument": "multimeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 5,
+      "divisions": 50,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-aca-1-ma",
+      "instrument": "multimeter",
+      "unit": "mA",
+      "mode": "ACA",
+      "minimum": 0,
+      "maximum": 1,
+      "divisions": 50,
+      "division_value": 0.02,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8",
+        "1"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-aca-10-ma",
+      "instrument": "multimeter",
+      "unit": "mA",
+      "mode": "ACA",
+      "minimum": 0,
+      "maximum": 10,
+      "divisions": 50,
+      "division_value": 0.2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "2",
+        "4",
+        "6",
+        "8",
+        "10"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-aca-100-ma",
+      "instrument": "multimeter",
+      "unit": "mA",
+      "mode": "ACA",
+      "minimum": 0,
+      "maximum": 100,
+      "divisions": 50,
+      "division_value": 2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "20",
+        "40",
+        "60",
+        "80",
+        "100"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-aca-500-ma",
+      "instrument": "multimeter",
+      "unit": "mA",
+      "mode": "ACA",
+      "minimum": 0,
+      "maximum": 500,
+      "divisions": 50,
+      "division_value": 10,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "100",
+        "200",
+        "300",
+        "400",
+        "500"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-aca-5-a",
+      "instrument": "multimeter",
+      "unit": "A",
+      "mode": "ACA",
+      "minimum": 0,
+      "maximum": 5,
+      "divisions": 50,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-ohm-x1",
+      "instrument": "multimeter",
+      "unit": "Ω",
+      "mode": "OHM",
+      "minimum": 0,
+      "maximum": null,
+      "divisions": null,
+      "division_value": null,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": 1,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "20",
+        "50",
+        "200",
+        "∞"
+      ],
+      "geometry": "inverse-ohm",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": 20
+    },
+    {
+      "id": "mm-ohm-x10",
+      "instrument": "multimeter",
+      "unit": "Ω",
+      "mode": "OHM",
+      "minimum": 0,
+      "maximum": null,
+      "divisions": null,
+      "division_value": null,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": 10,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "20",
+        "50",
+        "200",
+        "∞"
+      ],
+      "geometry": "inverse-ohm",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": 20
+    },
+    {
+      "id": "mm-ohm-x100",
+      "instrument": "multimeter",
+      "unit": "Ω",
+      "mode": "OHM",
+      "minimum": 0,
+      "maximum": null,
+      "divisions": null,
+      "division_value": null,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": 100,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "20",
+        "50",
+        "200",
+        "∞"
+      ],
+      "geometry": "inverse-ohm",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": 20
+    },
+    {
+      "id": "mm-ohm-x1000",
+      "instrument": "multimeter",
+      "unit": "Ω",
+      "mode": "OHM",
+      "minimum": 0,
+      "maximum": null,
+      "divisions": null,
+      "division_value": null,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": 1000,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "20",
+        "50",
+        "200",
+        "∞"
+      ],
+      "geometry": "inverse-ohm",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": 20
+    },
+    {
+      "id": "mm-ohm-x10000",
+      "instrument": "multimeter",
+      "unit": "Ω",
+      "mode": "OHM",
+      "minimum": 0,
+      "maximum": null,
+      "divisions": null,
+      "division_value": null,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": 10000,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "20",
+        "50",
+        "200",
+        "∞"
+      ],
+      "geometry": "inverse-ohm",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": 20
+    },
+    {
+      "id": "triple-a-3-30",
+      "instrument": "triple-ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 30,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "0.6 A",
+        "1.5 A",
+        "3 A"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "triple-a-0p6-30",
+      "instrument": "triple-ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 0.6,
+      "divisions": 30,
+      "division_value": 0.02,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "0.6 A",
+        "1.5 A",
+        "3 A"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "triple-a-1p5-30",
+      "instrument": "triple-ammeter",
+      "unit": "A",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 1.5,
+      "divisions": 30,
+      "division_value": 0.05,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.5",
+        "1",
+        "1.5"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "0.6 A",
+        "1.5 A",
+        "3 A"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "triple-v-15-30",
+      "instrument": "triple-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 15,
+      "divisions": 30,
+      "division_value": 0.5,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "5",
+        "10",
+        "15"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "6 V",
+        "15 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "triple-v-3-30",
+      "instrument": "triple-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 30,
+      "division_value": 0.1,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "6 V",
+        "15 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "triple-v-6-30",
+      "instrument": "triple-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 6,
+      "divisions": 30,
+      "division_value": 0.2,
+      "evidence": "range-documented-grid-illustrative",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "2",
+        "4",
+        "6"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "6 V",
+        "15 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "c65-ma-2-100",
+      "instrument": "dual-milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 2,
+      "divisions": 100,
+      "division_value": 0.02,
+      "evidence": "manufacturer-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.4",
+        "0.8",
+        "1.2",
+        "1.6",
+        "2"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "1 mA",
+        "2 mA"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "c65-ma-1-100",
+      "instrument": "dual-milliammeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 1,
+      "divisions": 100,
+      "division_value": 0.01,
+      "evidence": "manufacturer-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.2",
+        "0.4",
+        "0.6",
+        "0.8",
+        "1"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "1 mA",
+        "2 mA"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "c65-v-6-100",
+      "instrument": "dual-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 6,
+      "divisions": 100,
+      "division_value": 0.06,
+      "evidence": "manufacturer-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "1.2",
+        "2.4",
+        "3.6",
+        "4.8",
+        "6"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "6 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "c65-v-3-100",
+      "instrument": "dual-voltmeter",
+      "unit": "V",
+      "mode": "DCV",
+      "minimum": 0,
+      "maximum": 3,
+      "divisions": 100,
+      "division_value": 0.03,
+      "evidence": "manufacturer-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "0.6",
+        "1.2",
+        "1.8",
+        "2.4",
+        "3"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "3 V",
+        "6 V"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "mm-dca-50-ma",
+      "instrument": "multimeter",
+      "unit": "mA",
+      "mode": "DCA",
+      "minimum": 0,
+      "maximum": 50,
+      "divisions": 50,
+      "division_value": 1,
+      "evidence": "exam-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "geometry": "shared-linear",
+      "terminals": [
+        "COM",
+        "+"
+      ],
+      "ohm_center": null
+    },
+    {
+      "id": "ma-ac-250-50",
+      "instrument": "milliammeter",
+      "unit": "mA",
+      "mode": "ACA",
+      "minimum": 0,
+      "maximum": 250,
+      "divisions": 50,
+      "division_value": 5,
+      "evidence": "exam-verified-grid",
+      "multiplier": null,
+      "label_text": [
+        "0",
+        "50",
+        "100",
+        "150",
+        "200",
+        "250"
+      ],
+      "geometry": "linear",
+      "terminals": [
+        "−",
+        "+"
+      ],
+      "ohm_center": null
+    }
+  ],
+  "assemblies": []
+}
