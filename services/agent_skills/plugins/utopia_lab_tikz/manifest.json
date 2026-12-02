@@ -1,0 +1,8 @@
+{
+  "name": "utopia-lab-tikz",
+  "version": "0.1.0",
+  "entry": "skill.py",
+  "class": "LabTikzSkill",
+  "enabled": true,
+  "description": "高中数理化生可编辑实验仪器图库"
+}

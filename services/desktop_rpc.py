@@ -57,9 +57,12 @@ def main(argv=None):
     from services.desktop_workspace import DesktopWorkspace
     from services.tex_environment_check import check_latex_environment
 
+    from services.instrument_figure_ui import desktop_handlers
+
     workspace = DesktopWorkspace(library, state)
     handlers = {**create_library_handlers(library, state, bank_lock=workspace.bank_lock), **workspace.handlers}
     handlers.update({'workspace.fileInfo': workspace.file_info, 'workspace.saveFileInfo': workspace.save_file_info})
+    handlers.update(desktop_handlers(library, workspace))
 
     def check_latex(_params):
         def test_layout(job):

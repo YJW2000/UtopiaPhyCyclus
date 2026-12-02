@@ -1,0 +1,101 @@
+% 铁架台与铁夹
+\tikzset{pics/lab/stand/.style={code={
+\UtopiaLabFluid
+\draw[lab solid] (-.52,0)--(.86,0)--(1.04,.14)--(-.33,.14)--cycle;
+\draw[lab solid] (-.27,.14) rectangle (-.19,2.48);
+\pgfmathsetmacro{\y}{.45+1.7*\labU}
+\draw[lab solid] (-.35,{\y-.075}) rectangle (.42,{\y+.075});
+\draw[lab fine] (.19,{\y+.075})--(.19,{\y+.18})--(.28,{\y+.18});
+\draw[lab line] (.42,\y)--(.56,\y)--(.67,{\y+.105})--(.84,{\y+.13})
+ (.56,\y)--(.67,{\y-.105})--(.84,{\y-.13});
+\coordinate (-clamp) at (.73,\y);\coordinate (-base) at (-.23,.14);
+}}}
+
+% 试管架
+\tikzset{pics/lab/rack/.style={code={
+\draw[lab solid] (-.91,0) rectangle (.91,.10);
+\foreach \x in {-.80,.80}{\draw[lab solid] ({\x-.04},.1) rectangle ({\x+.04},.88);}
+\draw[lab solid] (-.93,.85)--(.87,.85)--(1.01,1.02)--(-.79,1.02)--cycle;
+\foreach \x in {-.57,0,.57}{\draw[lab white] (\x,.935) ellipse[x radius=.14,y radius=.052];}
+\coordinate (-left) at (-.57,.935);\coordinate (-center) at (0,.935);\coordinate (-right) at (.57,.935);
+}}}
+
+% 酒精灯
+\tikzset{pics/lab/spirit-lamp/.style={code={
+\draw[lab white] (-.17,.77)..controls (-.30,.67) and (-.53,.50)..(-.59,.24)..controls (-.64,.05) and (-.52,0)..(-.36,0)--(.36,0)..controls (.52,0) and (.64,.05)..(.59,.24)..controls (.53,.50) and (.30,.67)..(.17,.77)--cycle;
+\draw[lab fine] (-.56,.21)..controls (-.28,.17) and (.28,.17)..(.56,.21);
+\draw[lab solid] (-.18,.73) rectangle (.18,.83);\draw[lab solid] (-.07,.83) rectangle (.07,.92);
+\draw[lab line] (-.038,.92)..controls (-.25,1.12) and (.06,1.29)..(.06,1.50)..controls (.33,1.13) and (.18,.96)..(.038,.92);
+\draw[lab fine] (-.02,.95)..controls (-.045,1.05) and (.08,1.11)..(.08,1.23)..controls (.15,1.08) and (.11,1.00)..(.02,.95);
+\coordinate (-base) at (0,0);\coordinate (-wick) at (0,.92);\coordinate (-flame) at (.06,1.50);
+}}}
+
+% 带盖坩埚
+\tikzset{pics/lab/crucible/.style={code={
+\draw[lab white] (-.50,.80)..controls (-.43,.23) and (-.28,.02)..(0,0)..controls (.28,.02) and (.43,.23)..(.50,.80);
+\draw[lab white] (0,.80) ellipse[x radius=.51,y radius=.09];
+\draw[lab solid] (-.51,.99)..controls (-.26,1.18) and (.26,1.18)..(.51,.99)..controls (.31,.89) and (-.31,.89)..cycle;
+\draw[lab solid] (0,1.135) ellipse[x radius=.08,y radius=.055];
+\coordinate (-rim) at (0,.8);\coordinate (-lid) at (0,1.135);\coordinate (-base) at (0,0);
+}}}
+
+% 蒸发皿
+\tikzset{pics/lab/evaporating-dish/.style={code={
+\draw[lab white] (-.68,.52)..controls (-.57,.01) and (.46,-.27)..(.68,.48);
+\draw[lab white] (-.68,.52)..controls (-.49,.65) and (.37,.67)..(.56,.54)--(.81,.54)--(.68,.46)..controls (.38,.33) and (-.42,.34)..cycle;
+\coordinate (-base) at (0,0);\coordinate (-lip) at (.81,.54);
+}}}
+
+% 研钵与研杵
+\tikzset{pics/lab/mortar/.style={code={
+\draw[lab white] (-.70,.66)..controls (-.63,.31) and (-.45,.09)..(-.23,.06)--(-.19,0)--(.19,0)--(.24,.06)..controls (.45,.09) and (.64,.31)..(.70,.66);
+\draw[lab white] (0,.66) ellipse[x radius=.70,y radius=.13];
+\draw[lab solid] (-.16,.64)..controls (-.16,.57) and (-.08,.55)..(.00,.59)--(.75,1.37)..controls (.81,1.45) and (.74,1.52)..(.66,1.46)--cycle;
+\coordinate (-mouth) at (0,.66);\coordinate (-base) at (0,0);\coordinate (-pestle) at (.72,1.41);
+}}}
+
+% 镊子
+\tikzset{pics/lab/forceps/.style={code={
+\draw[lab solid] (-.92,.07)..controls (-.56,.10) and (.28,.11)..(.95,.27)..controls (.50,.28) and (-.48,.29)..(-.91,.14)..controls (-1.0,.12) and (-1.0,.02)..(-.91,-.01)..controls (-.47,-.12) and (.34,-.18)..(.95,-.23)..controls (.27,-.08) and (-.62,.04)..cycle;
+\foreach \x in {-.57,-.49,...,-.17}{\draw[lab fine] (\x,.147)--++(.016,.056);}
+\coordinate (-tipOne) at (.95,.27);\coordinate (-tipTwo) at (.95,-.23);\coordinate (-grip) at (-.40,.165);
+}}}
+
+% 三脚架与陶土网
+\tikzset{pics/lab/tripod/.style={code={
+\foreach \a/\b in {-.5/-.77,.0/.13,.50/.78}{\draw[lab line] (\a,1.16)--(\b,0);}
+\draw[lab white] (-.71,1.17)--(.48,1.17)--(.75,1.35)--(-.45,1.35)--cycle;
+\foreach \x in {-.45,-.31,...,.48}{\draw[lab fine] (\x,1.18)--++(.22,.15);}
+\draw[lab fine] (-.56,1.25)--(.60,1.25);
+\coordinate (-top) at (0,1.26);\coordinate (-base) at (0,0);
+}}}
+
+% 燃烧匙
+\tikzset{pics/lab/combustion-spoon/.style={code={
+\draw[lab line] (-.62,1.28)--(-.09,.24)--(.06,.18);
+\draw[lab solid] (-.14,.20)..controls (-.13,-.02) and (.24,-.05)..(.32,.20);
+\draw[lab white] (.09,.20) ellipse[x radius=.23,y radius=.05];\coordinate (-handle) at (-.62,1.28);\coordinate (-bowl) at (.09,.18);
+}}}
+
+% 双孔橡皮塞
+\tikzset{pics/lab/rubber-stopper/.style={code={
+\draw[lab solid] (-.38,.36)--(-.28,0)--(.28,0)--(.38,.36);
+\draw[lab solid] (0,.36) ellipse[x radius=.38,y radius=.09];
+\foreach \x in {-.15,.15}{\draw[lab white] (\x,.36) ellipse[x radius=.061,y radius=.029];}
+\coordinate (-inlet) at (-.15,.36);\coordinate (-outlet) at (.15,.36);\coordinate (-base) at (0,0);
+}}}
+
+% 弹簧止水夹
+\tikzset{pics/lab/pinch-clamp/.style={code={
+\draw[lab line] (-.43,.88)..controls (-.20,1.27) and (.03,1.14)..(.08,.91)--(.26,.18)..controls (.29,.08) and (.21,.03)..(.15,.09)--(-.49,.78)..controls (-.61,.91) and (-.52,1.05)..(-.38,1.13);
+\draw[lab line] (-.36,.88)--(.37,.16)--(.54,.19) (-.12,.61)--(.28,.65);
+\coordinate (-jaw) at (.31,.18);\coordinate (-contact) at (-.09,.64);
+}}}
+% Focused meter and glassware controls
+\input{utopia-meters.tex}
+\input{utopia-volumetry.tex}
+\input{utopia-reading.tex}
+
+\input{utopia-length-time.tex}
+\input{utopia-interference.tex}
+\input{utopia-meter-presets.tex}

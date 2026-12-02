@@ -1,0 +1,29 @@
+% Shared drawing styles and per-picture keys. Dimensions in cm.
+\pgfkeys{/utopia lab/.is family,/utopia lab,
+  ink/.initial=black, shade/.initial=black!9, liquid color/.initial=black!16,
+  level/.initial=.45, reading/.initial=4, maximum/.initial=10,
+  divisions/.initial=10, label/.initial={}, unit/.initial={}, angle/.initial=44, gap/.initial=.54}
+\providecommand{\UtopiaLabValue}[1]{\pgfkeysvalueof{/utopia lab/#1}}
+\tikzset{lab line/.style={draw=\UtopiaLabValue{ink},line width=.55pt,line join=round,line cap=round},
+lab fine/.style={draw=\UtopiaLabValue{ink},line width=.32pt,line cap=round},
+lab solid/.style={lab line,fill=\UtopiaLabValue{shade}},
+lab white/.style={lab line,fill=white},
+lab liquid/.style={fill=\UtopiaLabValue{liquid color},draw=none},
+lab text/.style={text=\UtopiaLabValue{ink},font=\scriptsize,inner sep=.8pt},
+lab small/.style={lab text,font=\tiny}}
+% The FPU permits resistance in ohms even on the x10000 range.
+\usepgflibrary{fpu}
+\providecommand{\UtopiaLabFraction}[1]{%
+  \begingroup\pgfkeys{/pgf/fpu=true}\pgfmathparse{max(0,min(1,#1))}%
+  \pgfmathfloattofixed{\pgfmathresult}%
+  \edef\labReturn{\endgroup\def\noexpand\labF{\pgfmathresult}}\labReturn}
+% A bounded fractional fluid level and nonzero integer scale count.
+\providecommand{\UtopiaLabFluid}{\pgfmathsetmacro{\labU}{max(0,min(1,\UtopiaLabValue{level}))}}
+\providecommand{\UtopiaLabScale}{%
+  \pgfmathtruncatemacro{\labN}{max(1,min(120,round(\UtopiaLabValue{divisions})))}%
+  \pgfmathsetmacro{\labM}{max(.000001,\UtopiaLabValue{maximum})}%
+  \UtopiaLabFraction{\UtopiaLabValue{reading}/\labM}}
+\providecommand{\UtopiaLabNum}[1]{\pgfmathprintnumber[fixed,precision=3]{#1}}
+\pgfkeys{/utopia lab/.cd,lamp position/.initial=0,filter position/.initial=.70,
+ single position/.initial=1.33,double position/.initial=1.91,
+ receiver position/.initial=3.47,receiver/.initial=eyepiece}

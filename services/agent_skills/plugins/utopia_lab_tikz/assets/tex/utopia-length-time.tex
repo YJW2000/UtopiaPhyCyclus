@@ -1,0 +1,106 @@
+% 刻度尺
+\tikzset{pics/lab/ruler/.style={code={
+\UtopiaLabScale
+\draw[lab solid] (-.12,-.53) rectangle (3.83,.025);
+\pgfmathtruncatemacro{\N}{10*\labN}
+\foreach \i in {0,...,\N}{\pgfmathsetmacro{\xx}{3.56*(\i/\N)}
+\pgfmathsetmacro{\h}{mod(\i,10)==0?.23:(mod(\i,5)==0?.16:.09)}
+\draw[lab fine] (\xx,0)--++(0,-\h);}
+\foreach \i in {0,...,\labN}{\pgfmathsetmacro{\v}{\labM*\i/\labN}
+\node[lab small] at ({3.56*\i/\labN},-.35){\UtopiaLabNum{\v}};}
+\node[lab small,anchor=east] at (3.78,-.45){\UtopiaLabValue{unit}};
+\coordinate (-zero) at (0,0);\coordinate (-end) at (3.56,0);
+}}}
+
+% 游标卡尺（十分度）
+\tikzset{pics/lab/vernier/.style={code={
+\pgfmathsetmacro{\v}{max(0,min(10,round(10*\UtopiaLabValue{reading})/10))}
+\pgfmathsetmacro{\xx}{.16*\v}
+\draw[lab solid] (-.33,-.16) rectangle (3.45,.36);
+\draw[lab solid] (-.31,.36)--(-.31,.75)--(-.16,.62)--(-.07,.36)--cycle;
+\draw[lab solid] (-.31,-.16)--(-.31,-.83)--(0,-1.12)--(0,-.16)--cycle;
+\foreach \i in {0,...,20}{\pgfmathsetmacro{\h}{mod(\i,5)==0?.19:.10}\draw[lab fine] ({.16*\i},0)--++(0,\h);}
+\foreach \i in {0,5,...,20}{\node[lab small] at ({.16*\i},.26){\i};}
+\begin{scope}[xshift={\xx cm}]
+\draw[lab solid] (0,.36)--(.025,.68)--(.17,.80)--(.17,.36)--cycle;
+\draw[lab white] (-.06,0)--(1.58,0)--(1.58,-.32)--(.25,-.32)--(.25,-.84)--(0,-1.12)--(0,-.32)--(-.06,-.32)--cycle;
+\foreach \i in {0,...,10}{\pgfmathsetmacro{\h}{mod(\i,5)==0?.18:.09}\draw[lab fine] ({.144*\i},0)--++(0,-\h);}
+\foreach \i in {0,5,10}{\node[lab small] at ({.144*\i},-.24){\i};}
+\coordinate (-zero) at (0,0);\coordinate (-moving) at (0,-.75);\end{scope}
+\coordinate (-fixed) at (0,-.75);
+}}}
+
+% 螺旋测微器读数窗
+\tikzset{pics/lab/micrometer-scale/.style={code={
+\pgfmathtruncatemacro{\c}{max(0,min(1000,round(100*\UtopiaLabValue{reading})))}
+\pgfmathsetmacro{\edge}{.29+.23*(\c/100)}
+\pgfmathtruncatemacro{\index}{mod(\c,50)}
+\draw[lab white] (0,-.32) rectangle (2.80,.33);
+\draw[lab fine] (.29,0)--(\edge,0);
+\foreach \i in {0,...,10}{\pgfmathsetmacro{\pos}{.29+.23*\i}
+ \ifdim\pos pt<\dimexpr\edge pt+.001pt\relax\draw[lab fine] (\pos,0)--++(0,.14);
+ \ifnum\i=0\node[lab small] at (\pos,.235){0};\fi
+ \ifnum\i=5\node[lab small] at (\pos,.235){5};\fi\fi
+ \pgfmathsetmacro{\pos}{\pos+.115}\ifdim\pos pt<\dimexpr\edge pt+.001pt\relax\draw[lab fine] (\pos,0)--++(0,-.14);\fi}
+\begin{scope}[xshift={\edge cm}]
+\draw[lab solid] (0,-.37)--(.64,-.55)--(1.0,-.55)--(1,.55)--(.64,.55)--(0,.37)--cycle;
+\foreach \i in {-5,...,5}{\pgfmathtruncatemacro{\v}{mod(50+\index+\i,50)}
+ \pgfmathtruncatemacro{\m}{mod(\v,5)}\pgfmathsetmacro{\w}{\m==0?.34:.16}
+ \draw[lab fine] (0,{.071*\i})--++(\w,0);
+ \ifnum\m=0\node[lab small] at (.51,{.071*\i}){\v};\fi}
+\coordinate (-edge) at (0,0);\end{scope}\coordinate (-datum) at (.29,0);
+}}}
+
+% 外径螺旋测微器
+\tikzset{pics/lab/micrometer/.style={code={
+\pgfmathsetmacro{\v}{max(0,min(10,round(100*\UtopiaLabValue{reading})/100))}
+\pgfmathsetmacro{\xx}{-.91+.049*\v}
+\draw[lab solid] (-1.42,.54)--(-1.19,.54)--(-1.19,.10)..controls (-1.16,-.66) and (-.09,-.66)..(-.04,.13)--(-.04,.54)--(.22,.54)--(.22,.09)..controls (.18,-1.0) and (-1.40,-1.0)..(-1.42,.08)--cycle;
+\draw[lab white] (-1.31,.38) rectangle (-.91,.51);\draw[lab white] (\xx,.38) rectangle (.22,.51);
+\draw[lab solid] (.01,.28) rectangle (.74,.64);
+\draw[lab fine] (.04,.46)--(.71,.46);
+\foreach \i in {1,...,6}{\draw[lab fine] ({.04+.095*\i},.46)--++(0,.075);}
+\draw[lab solid] (.64,.24)--(.86,.17)--(1.31,.17)--(1.31,.75)--(.86,.75)--(.64,.68)--cycle;
+\foreach \i in {-2,...,2}{\draw[lab fine] (.65,{.46+.078*\i})--(.83,{.46+.078*\i});}
+\draw[lab solid] (1.31,.34) rectangle (1.61,.58);
+\foreach \x in {1.36,1.42,1.48,1.54}{\draw[lab fine] (\x,.35)--(\x,.56);}
+\coordinate (-anvil) at (-.91,.445);\coordinate (-spindle) at (\xx,.445);\coordinate (-drum) at (.65,.46);\coordinate (-ratchet) at (1.61,.46);
+}}}
+
+% 弹簧测力计
+\tikzset{pics/lab/spring-scale/.style={code={
+\UtopiaLabScale
+\draw[lab solid,rounded corners=.8mm] (-.40,0) rectangle (.40,2.32);
+\draw[lab white] (-.30,.25) rectangle (.30,2.08);
+\draw[lab line] (0,2.32)--(0,2.39) (0,2.50) circle(.11);
+\foreach \i in {0,...,\labN}{\pgfmathsetmacro{\yy}{1.97-1.51*\i/\labN}
+\draw[lab fine] (-.22,\yy)--(-.10,\yy);}
+\foreach \i in {0,...,5}{\pgfmathsetmacro{\vv}{\labM*\i/5}\node[lab small] at (.11,{1.97-1.51*\i/5}){\UtopiaLabNum{\vv}};}
+\pgfmathsetmacro{\yy}{1.97-1.51*\labF}\fill[\UtopiaLabValue{ink}] (-.24,\yy)--(-.01,{\yy+.05})--(-.01,{\yy-.05})--cycle;
+\node[lab small] at (0,.12){\UtopiaLabValue{unit}};
+\draw[lab line] (0,0)--(0,-.25) arc[start angle=180,end angle=360,radius=.09]--++(0,.055);
+\coordinate (-ring) at (0,2.61);\coordinate (-hook) at (.09,-.34);\coordinate (-pointer) at (-.24,\yy);
+}}}
+
+% 托盘天平
+\tikzset{pics/lab/balance/.style={code={
+\draw[lab solid] (-.60,0) rectangle (.60,.12);
+\draw[lab solid] (-.29,.12)--(0,.80)--(.29,.12)--cycle;
+\draw[lab solid] (-1.17,.73) rectangle (1.17,.81);
+\draw[lab fine] (-.30,1.24)..controls (-.12,1.37) and (.12,1.37)..(.30,1.24);
+\draw[lab line] (0,.78)--(0,1.31);\draw[lab white] (0,.78) circle(.06);
+\foreach \x in {-1.08,1.08}{\draw[lab line] (\x,.8)--(\x,1.01);\draw[lab solid] ({\x-.46},1.13)..controls ({\x-.33},.95) and ({\x+.33},.95)..({\x+.46},1.13)--cycle;}
+\coordinate (-left) at (-1.08,1.13);\coordinate (-right) at (1.08,1.13);\coordinate (-fulcrum) at (0,.78);
+}}}
+
+% 单圈机械秒表
+\tikzset{pics/lab/stopwatch/.style={code={
+\UtopiaLabScale
+\draw[lab solid] (-.09,.87) rectangle (.09,1.04);\draw[lab solid] (-.15,1.04) rectangle (.15,1.13);
+\draw[lab solid] (0,0) circle(.90);\draw[lab white] (0,0) circle(.84);
+\foreach \i in {1,...,\labN}{\pgfmathsetmacro{\aa}{90-360*(\i/\labN)}\draw[lab fine] (\aa:.73)--(\aa:.81);}
+\foreach \i in {0,...,5}{\pgfmathsetmacro{\aa}{90-60*\i}\pgfmathsetmacro{\vv}{\labM*\i/6}\node[lab small] at (\aa:.60){\UtopiaLabNum{\vv}};}
+\draw[lab line] (0,0)--({90-360*\labF}:.74);\draw[lab solid] (0,0) circle(.045);
+\node[lab small] at (0,-.28){\UtopiaLabValue{unit}};
+\coordinate (-center) at (0,0);\coordinate (-crown) at (0,1.13);\coordinate (-pointer) at ({90-360*\labF}:.74);
+}}}

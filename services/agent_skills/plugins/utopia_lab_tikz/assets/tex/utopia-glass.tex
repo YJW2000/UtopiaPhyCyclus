@@ -1,0 +1,185 @@
+
+% 量筒
+\tikzset{pics/lab/graduated-cylinder/.style={code={
+\UtopiaLabScale
+\draw[lab solid,rounded corners=.5mm] (-.44,-.09) rectangle (.44,.07);
+\begin{scope}\clip (-.25,.14) rectangle (.25,2.36);
+\fill[lab liquid] (-.25,.14)--(-.25,{.22+2*\labF+.038})..controls (-.14,{.22+2*\labF-.012}) and (.14,{.22+2*\labF-.012})..(.25,{.22+2*\labF+.038})--(.25,.14)--cycle;
+\draw[lab fine] (-.25,{.22+2*\labF+.038})..controls (-.14,{.22+2*\labF-.012}) and (.14,{.22+2*\labF-.012})..(.25,{.22+2*\labF+.038});\end{scope}
+\draw[lab line] (-.38,2.45)--(-.25,2.36)--(-.25,.14) arc[start angle=180,end angle=360,x radius=.25,y radius=.06]--(.25,2.40);
+\draw[lab fine] (.25,2.40)..controls (.18,2.46) and (-.18,2.45)..(-.38,2.45);
+\foreach \i in {0,...,\labN}{\pgfmathsetmacro{\yy}{.22+2*\i/\labN}
+ \draw[lab fine] (.12,\yy)--(.24,\yy);}
+\foreach \i in {0,.5,1}{\pgfmathsetmacro{\v}{\i*\labM}\node[lab small,anchor=west] at (.28,{.22+2*\i}){\UtopiaLabNum{\v}};}
+\node[lab small,anchor=west] at (.28,2.37){\UtopiaLabValue{unit}};
+\coordinate (-mouth) at (0,2.40);\coordinate (-base) at (0,-.09);\coordinate (-meniscus) at (0,{.22+2*\labF});
+}}}
+
+
+
+% 酸式滴定管
+\tikzset{pics/lab/burette/.style={code={
+\UtopiaLabScale
+\draw[lab line] (-.105,2.78)--(-.105,.51)--(-.065,.37)--(-.065,.10)--(-.03,-.19)--(0,-.30)--(.03,-.19)--(.065,.1)--(.065,.37)--(.105,.51)--(.105,2.78);
+\draw[lab fine] (0,2.78) ellipse[x radius=.12,y radius=.03];
+\pgfmathsetmacro{\y}{2.55-1.87*\labF}
+\fill[lab liquid] (-.10,.53) rectangle (.10,\y);
+\draw[lab fine] (-.10,{\y+.016})..controls (-.03,{\y-.008}) and (.03,{\y-.008})..(.10,{\y+.016});
+\foreach \i in {0,...,\labN}{\draw[lab fine] (.02,{2.55-1.87*\i/\labN})--(.105,{2.55-1.87*\i/\labN});}
+\foreach \i in {0,.5,1}{\pgfmathsetmacro{\v}{\i*\labM}\node[lab small,anchor=west] at (.14,{2.55-1.87*\i}){\UtopiaLabNum{\v}};}
+\node[lab small,anchor=east] at (-.13,2.60){\UtopiaLabValue{unit}};
+\draw[lab solid] (-.21,.21) rectangle (.21,.35);\draw[lab solid,rounded corners=.25mm] (.16,.12) rectangle (.23,.43);
+\coordinate (-mouth) at (0,2.78);\coordinate (-tip) at (0,-.30);\coordinate (-tap) at (0,.28);\coordinate (-meniscus) at (0,\y);
+}}}
+
+% 单标线移液管
+\tikzset{pics/lab/pipette/.style={code={
+\draw[lab white] (-.054,2.23)--(-.054,1.40)..controls (-.21,1.30) and (-.20,.88)..(-.056,.78)--(-.042,.16)--(0,.01)--(.042,.16)--(.056,.78)..controls (.20,.88) and (.21,1.30)..(.054,1.40)--(.054,2.23);
+\draw[lab fine] (0,2.23) ellipse[x radius=.059,y radius=.019];
+\draw[lab fine] (-.058,1.80)--(.058,1.80);
+\coordinate (-tip) at (0,.01);\coordinate (-mouth) at (0,2.23);\coordinate (-mark) at (0,1.80);
+}}}
+
+% 胶头滴管
+\tikzset{pics/lab/dropper/.style={code={
+\draw[lab white] (-.08,1.00)--(-.06,.42)--(-.026,.05)--(0,0)--(.026,.05)--(.06,.42)--(.08,1.00)--cycle;
+\draw[lab solid] (-.105,.96)--(-.105,1.13)..controls (-.36,1.61) and (.36,1.61)..(.105,1.13)--(.105,.96)--cycle;
+\draw[lab fine] (-.10,1.07)--(.10,1.07);
+\coordinate (-tip) at (0,0);\coordinate (-bulb) at (0,1.41);
+}}}
+
+% 锥形瓶
+\tikzset{pics/lab/erlenmeyer/.style={code={
+\UtopiaLabFluid
+\begin{scope}\clip (-.16,1.62)--(-.16,1.15)--(-.62,.18) ..controls (-.69,.03) and (-.60,0)..(-.48,0)--(.48,0)..controls (.60,0) and (.69,.03)..(.62,.18)--(.16,1.15)--(.16,1.62)--cycle;
+\fill[lab liquid] (-1.3,-.1)--(-1.3,{.05+1.48*\labU})..controls (-.44,{-.009+1.48*\labU}) and (.44,{-.009+1.48*\labU})..(1.3,{.05+1.48*\labU})--(1.3,-.1)--cycle;
+\draw[lab fine] (-1.3,{.05+1.48*\labU})..controls (-.44,{-.009+1.48*\labU}) and (.44,{-.009+1.48*\labU})..(1.3,{.05+1.48*\labU});\end{scope}
+\draw[lab line] (-.16,1.62)--(-.16,1.15)--(-.62,.18) ..controls (-.69,.03) and (-.60,0)..(-.48,0)--(.48,0)..controls (.60,0) and (.69,.03)..(.62,.18)--(.16,1.15)--(.16,1.62);
+\draw[lab fine] (0,1.62) ellipse[x radius=0.18,y radius=.045];
+\foreach \i in {0,...,3}{\draw[lab fine] ({.38-.055*\i},{.24+.14*\i})--++(.12,0);}
+\coordinate (-base) at (0,0);\coordinate (-mouth) at (0,1.62);
+}}}
+
+% 圆底烧瓶
+\tikzset{pics/lab/round-flask/.style={code={
+\UtopiaLabFluid
+\begin{scope}\clip (-.15,1.84)--(-.15,1.23) ..controls (-.77,1.05) and (-.82,.20)..(-.23,.038)..controls (-.08,-.018) and (.08,-.018)..(.23,.038)..controls (.82,.20) and (.77,1.05)..(.15,1.23)--(.15,1.84)--cycle;
+\fill[lab liquid] (-1.3,-.1)--(-1.3,{.05+1.64*\labU})..controls (-.44,{-.009+1.64*\labU}) and (.44,{-.009+1.64*\labU})..(1.3,{.05+1.64*\labU})--(1.3,-.1)--cycle;
+\draw[lab fine] (-1.3,{.05+1.64*\labU})..controls (-.44,{-.009+1.64*\labU}) and (.44,{-.009+1.64*\labU})..(1.3,{.05+1.64*\labU});\end{scope}
+\draw[lab line] (-.15,1.84)--(-.15,1.23) ..controls (-.77,1.05) and (-.82,.20)..(-.23,.038)..controls (-.08,-.018) and (.08,-.018)..(.23,.038)..controls (.82,.20) and (.77,1.05)..(.15,1.23)--(.15,1.84);
+\draw[lab fine] (0,1.84) ellipse[x radius=0.17,y radius=.045];
+
+\coordinate (-base) at (0,0);\coordinate (-mouth) at (0,1.84);
+}}}
+
+% 试管
+\tikzset{pics/lab/test-tube/.style={code={
+\UtopiaLabFluid
+\begin{scope}\clip (-.19,1.65)--(-.19,.2) arc[start angle=180,end angle=360,radius=.19]--(.19,1.65)--cycle;
+\fill[lab liquid] (-1.3,-.1)--(-1.3,{.05+1.52*\labU})..controls (-.44,{-.009+1.52*\labU}) and (.44,{-.009+1.52*\labU})..(1.3,{.05+1.52*\labU})--(1.3,-.1)--cycle;
+\draw[lab fine] (-1.3,{.05+1.52*\labU})..controls (-.44,{-.009+1.52*\labU}) and (.44,{-.009+1.52*\labU})..(1.3,{.05+1.52*\labU});\end{scope}
+\draw[lab line] (-.19,1.65)--(-.19,.2) arc[start angle=180,end angle=360,radius=.19]--(.19,1.65);
+\draw[lab fine] (0,1.65) ellipse[x radius=0.2,y radius=.045];
+
+\coordinate (-base) at (0,0);\coordinate (-mouth) at (0,1.65);
+}}}
+
+% 玻璃漏斗
+\tikzset{pics/lab/funnel/.style={code={
+\draw[lab white] (-.63,1.42)--(-.075,.73)--(-.075,.06)--(.075,.14)--(.075,.73)--(.63,1.42);
+\draw[lab white] (0,1.42) ellipse[x radius=.63,y radius=.09];
+\coordinate (-mouth) at (0,1.42);\coordinate (-tip) at (0,.10);
+}}}
+
+% 长颈漏斗
+\tikzset{pics/lab/thistle-funnel/.style={code={
+\draw[lab white] (-.27,1.81)..controls (-.19,1.69) and (-.03,1.67)..(-.15,1.54)..controls (-.35,1.33) and (-.20,1.17)..(-.041,1.12)--(-.041,.04)--(.041,.07)--(.041,1.12)..controls (.20,1.17) and (.35,1.33)..(.15,1.54)..controls (.03,1.67) and (.19,1.69)..(.27,1.81);
+\draw[lab fine] (0,1.81) ellipse[x radius=.28,y radius=.037];
+\coordinate (-mouth) at (0,1.81);\coordinate (-tip) at (0,.05);
+}}}
+
+% 双管洗气瓶
+\tikzset{pics/lab/wash-bottle/.style={code={
+\UtopiaLabFluid
+\draw[lab white,rounded corners=.6mm] (-.48,0) rectangle (.48,1.38);
+\fill[lab liquid] (-.46,.04) rectangle (.46,{.08+.94*\labU});
+\draw[lab fine] (-.46,{.08+.94*\labU})--(.46,{.08+.94*\labU});
+\draw[lab white] (-.48,1.38)--(-.25,1.55)--(.25,1.55)--(.48,1.38);
+\draw[lab solid] (-.26,1.5) rectangle (.26,1.65);
+\foreach \d in {-.025,.025}{\draw[lab fine,rounded corners=.7mm] (-.71,{1.88+\d})--({-.12+\d},{1.88+\d})--({-.12+\d},.17);
+\draw[lab fine,rounded corners=.7mm] ({.13+\d},1.30)--({.13+\d},{1.87+\d})--(.69,{1.87+\d});}
+\coordinate (-inlet) at (-.71,1.88);\coordinate (-outlet) at (.69,1.87);\coordinate (-base) at (0,0);
+}}}
+
+% 集气瓶与玻璃片
+\tikzset{pics/lab/gas-jar/.style={code={
+\draw[lab white] (-.31,1.60)--(-.31,1.42)..controls (-.52,1.36) and (-.54,1.24)..(-.54,1.14)--(-.54,.10) ..controls (-.53,.01) and (-.42,0)..(-.36,0)--(.36,0)..controls (.42,0) and (.53,.01)..(.54,.10)--(.54,1.14)..controls (.54,1.24) and (.52,1.36)..(.31,1.42)--(.31,1.60);
+\draw[lab fine] (0,1.60) ellipse[x radius=.32,y radius=.05];\draw[lab white] (-.42,1.71)--(.40,1.71)--(.53,1.82)--(-.29,1.82)--cycle;
+\coordinate (-mouth) at (0,1.60);\coordinate (-base) at (0,0);\coordinate (-cover) at (0,1.76);
+}}}
+
+% 细口试剂瓶
+\tikzset{pics/lab/stoppered-bottle/.style={code={
+\draw[lab white] (-.19,1.4)--(-.19,1.24)..controls (-.43,1.17) and (-.50,1.10)..(-.50,.97)--(-.50,.10)..controls (-.50,.02) and (-.46,0)..(-.36,0)--(.36,0)..controls (.46,0) and (.50,.02)..(.50,.10)--(.50,.97)..controls (.50,1.10) and (.43,1.17)..(.19,1.24)--(.19,1.4);
+\draw[lab solid] (-.17,1.35)--(-.20,1.5)--(-.15,1.55)--(.15,1.55)--(.20,1.5)--(.17,1.35)--cycle;
+\draw[lab fine] (-.37,.35) rectangle (.37,.80);\node[lab small] at (0,.575){\UtopiaLabValue{label}};
+\coordinate (-mouth) at (0,1.40);\coordinate (-base) at (0,0);\coordinate (-label) at (0,.575);
+}}}
+
+% 表面皿
+\tikzset{pics/lab/watch-glass/.style={code={
+\draw[lab white] (-.80,.23)..controls (-.51,-.05) and (.48,-.05)..(.80,.23);
+\draw[lab white] (0,.23) ellipse[x radius=.80,y radius=.105];
+\coordinate (-rim) at (.8,.23);\coordinate (-center) at (0,.08);
+}}}
+
+% 直形冷凝管
+\tikzset{pics/lab/condenser/.style={code={
+\draw[lab line] (-.09,0)--(-.09,2.20) (.09,0)--(.09,2.20);
+\draw[lab line,rounded corners=.5mm] (-.09,.28)--(-.25,.36)--(-.25,1.58)--(-.58,1.83)
+ (-.57,1.95)--(-.25,1.71)--(-.25,1.85)--(-.09,1.92)
+ (.09,1.92)--(.25,1.85)--(.25,.61)--(.57,.37) (.57,.25)--(.25,.49)--(.25,.36)--(.09,.28);
+\draw[lab fine] (-.09,0)--(.09,.04) (-.09,2.20)--(.09,2.20);
+\coordinate (-inlet) at (0,0);\coordinate (-outlet) at (0,2.2);\coordinate (-waterIn) at (.57,.31);\coordinate (-waterOut) at (-.575,1.89);
+}}}
+
+% 玻璃导气管
+\tikzset{pics/lab/delivery-tube/.style={code={
+\draw[lab line,rounded corners=1.5mm] (-.65,0)--(-.65,1.18)--(.64,1.18)--(.64,.35);
+\draw[lab line,rounded corners=1.2mm] (-.58,0)--(-.58,1.11)--(.57,1.11)--(.57,.35);
+\draw[lab fine] (-.65,0)--(-.58,.018) (.57,.35)--(.64,.37);
+\coordinate (-inlet) at (-.615,.01);\coordinate (-outlet) at (.605,.36);
+}}}
+
+% 球形干燥管
+\tikzset{pics/lab/drying-tube/.style={code={
+\draw[lab white] (-.065,0)--(-.065,.52)..controls (-.56,.71) and (-.48,1.27)..(-.17,1.40)--(-.17,1.74)--(.17,1.74)--(.17,1.40)..controls (.48,1.27) and (.56,.71)..(.065,.52)--(.065,0);
+\draw[lab fine] (0,1.74) ellipse[x radius=.18,y radius=.03];\draw[lab fine] (-.065,.0)--(.065,.02);
+\coordinate (-inlet) at (0,1.74);\coordinate (-outlet) at (0,.01);
+}}}
+
+% 玻璃棒
+\tikzset{pics/lab/glass-rod/.style={code={
+\draw[lab white,rounded corners=.4mm] (-.043,0) rectangle (.043,1.7);
+\draw[lab fine] (-.014,.10)--(-.014,1.60);
+\coordinate (-tip) at (0,0);\coordinate (-handle) at (0,1.7);
+}}}
+
+% U 形液柱压强计
+\tikzset{pics/lab/u-tube/.style={code={
+\UtopiaLabFluid
+\pgfmathsetmacro{\yl}{.35+.92*\labU}\pgfmathsetmacro{\yr}{1.62-\yl}
+\draw[lab line] (-.48,1.65)--(-.48,.48) arc[start angle=180,end angle=360,radius=.48]--(.48,1.65);
+\draw[lab line] (-.31,1.65)--(-.31,.48) arc[start angle=180,end angle=360,radius=.31]--(.31,1.65);
+\begin{scope}\clip (-.48,1.65)--(-.48,.48) arc[start angle=180,end angle=360,radius=.48]--(.48,1.65)--(.31,1.65)--(.31,.48) arc[start angle=0,end angle=-180,radius=.31]--(-.31,1.65)--cycle;
+\fill[lab liquid] (-.47,0) rectangle (0,\yl);\fill[lab liquid] (0,0) rectangle (.47,\yr);
+\draw[lab fine] (-.47,\yl)--(-.32,\yl) (.32,\yr)--(.47,\yr);\end{scope}
+\coordinate (-left) at (-.395,1.65);\coordinate (-right) at (.395,1.65);\coordinate (-leftSurface) at (-.395,\yl);\coordinate (-rightSurface) at (.395,\yr);
+}}}
+
+% 盐桥
+\tikzset{pics/lab/salt-bridge/.style={code={
+\draw[lab solid] (-.74,0)--(-.74,.79) arc[start angle=180,end angle=0,x radius=.74,y radius=.51]--(.74,0)--(.60,0)--(.60,.78) arc[start angle=0,end angle=180,x radius=.60,y radius=.38]--(-.60,0)--cycle;
+\draw[lab fine,densely dotted] (-.67,.09)--(-.67,.79) arc[start angle=180,end angle=0,x radius=.67,y radius=.44]--(.67,.09);
+\coordinate (-left) at (-.67,0);\coordinate (-right) at (.67,0);
+}}}

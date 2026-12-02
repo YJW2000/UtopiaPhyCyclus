@@ -308,6 +308,8 @@ def _build_standalone_document(tikz_code):
     cjk_package = "\\usepackage{ctex}\n" if re.search(r"[\u3400-\u9fff]", tikz_code) else ""
     # AI/OCR 生成的 TikZ 常用未定义的语义色名（primaryblue/meterblue/...），
     # 未定义时 xelatex 会报 pgfkeys unknown key；集中在 \tikzset 之前注入别名。
+    from .lab_tikz import embed_lab_definitions
+    tikz_code = embed_lab_definitions(tikz_code)
     palette_definitions = as_tex_definitions()
     # The tikz class option crops only tikzpicture environments and would omit
     # external images placed alongside them. Use the ordinary standalone box.
