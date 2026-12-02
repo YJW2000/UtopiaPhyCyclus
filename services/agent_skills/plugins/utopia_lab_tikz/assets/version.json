@@ -2,6 +2,7 @@
   "version": "0.1.0",
   "files": {
     "tex/utopia-biology.tex": "229654afaa9d36ebe97bd7c2bf05947c71bc99c8eda2ce7665f3e2f4598aa6a0",
+    "tex/utopia-chem-accessories.tex": "f106ea1817815d9c5c2317f3872fc4a4157ae289c4a5a99b8ea8c9cc69e97b6b",
     "tex/utopia-chem-assembly.tex": "fc49fc657d7523826d91ad1a6f37b0993f6ecd085def74ae559d188a6d51f4e3",
     "tex/utopia-chem-equipment.tex": "417c3c378d2abd872c7a7e97d43db9a0e45eab5a5615964896cab3d04539c2ef",
     "tex/utopia-core.tex": "93d0727f489db939bedb7cf63e2a6ab1f5ecd247e06e3ba7d96e87a7839eef0f",
@@ -14,10 +15,10 @@
     "tex/utopia-physics.tex": "773ceeb8b81acc0fae97b042a6bd5b076e226948bda78b6491ae7d9323b3f944",
     "tex/utopia-reading.tex": "8b10933bc5a5b74b11d829245784bff7eccae23338bdbdaed02e70657ffe6253",
     "tex/utopia-tools.tex": "19c97e3995198276b91b3b280ab0ebae8edcf20a69369e1f58df152d7be32f2f",
-    "tex/utopia-volumetry.tex": "51c293296831daa5a95b58ac65743163c0e6f88ce3dbb41579b14c33eca9d143",
-    "tex/utopialabtikz.sty": "49da1c835c06f5f46f32e4e088e93f47c52584489dee4223d1994f6adbaff337",
+    "tex/utopia-volumetry.tex": "29be6b42860b8b27714dcb6401cd06471be3e28c23ab33ea6b76e420f519ad6b",
+    "tex/utopialabtikz.sty": "f701440dbc125bb0d70e1a33ca5abbe1eb076d2c7d9af650c81cf6b69f431505",
     "catalog/chem-assemblies.json": "55bc5d64310c77db83e89abfb8ef15244335825fe44daf929df17733e1058508",
-    "catalog/instruments.json": "2848786e41266a557685aa37986e97ad161d781aba772ac7b8d613b2a507a49a",
+    "catalog/instruments.json": "9593bbe806af9f1b8746c1864ef8eb7e4366854e7bbc2e5f1dbf27a9bbaff41a",
     "catalog/meter-scales.json": "b7b83233505a210e97048004db7d8e16c005b967bdbc2a95c6d3de988a65fbbe",
     "tools/assemble.py": "7da8f85949976083fe8615b448415e2b8157d2ce13bec15edcd46d8325d10bd0",
     "LICENSE": "e0654fd81608269bf2b2b1b84db6d3f2e766178aa36ac2a3fbf3138a0817b60c"

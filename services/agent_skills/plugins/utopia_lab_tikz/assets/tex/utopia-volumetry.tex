@@ -21,12 +21,19 @@
 \coordinate (-mark) at (0,1.72);\coordinate (-meniscus) at (0,\yy);
 \coordinate (-mouth) at (0,2.25);\coordinate (-base) at (0,0);
 }}}
+\pgfkeys{/utopia lab/funnel shape/.initial=pear}
 \tikzset{pics/lab/separatory-funnel/.style={code={
 \UtopiaLabFluid
 \pgfmathsetmacro{\lowY}{.68+1.24*\labU*max(0,min(1,\UtopiaLabValue{interface}))}
 \pgfmathsetmacro{\highY}{.68+1.24*\labU}
 \def\body{(-.14,2.10)--(-.14,1.88)..controls (-.78,1.63) and (-.50,1.13)..(-.076,.67)
  --(.076,.67)..controls (.50,1.13) and (.78,1.63)..(.14,1.88)--(.14,2.10)}
+\edef\labShape{\UtopiaLabValue{funnel shape}}\def\labConical{conical}\def\labSphere{spherical}
+\ifx\labShape\labConical
+ \def\body{(-.14,2.10)--(-.14,1.88)..controls (-.32,1.86) and (-.51,1.84)..(-.54,1.76)--(-.076,.67)--(.076,.67)--(.54,1.76)..controls (.51,1.84) and (.32,1.86)..(.14,1.88)--(.14,2.10)}
+\else\ifx\labShape\labSphere
+ \def\body{(-.14,2.10)--(-.14,1.88)..controls (-.82,1.74) and (-.78,.82)..(-.076,.67)--(.076,.67)..controls (.78,.82) and (.82,1.74)..(.14,1.88)--(.14,2.10)}
+\fi\fi
 \ifdim\labU pt>0pt
  \begin{scope}\clip \body--cycle;
  \fill[\UtopiaLabValue{upper color}] (-.75,.665) rectangle (.75,\highY);
