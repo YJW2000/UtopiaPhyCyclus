@@ -1,0 +1,46 @@
+% Enlarged graduated reading window. Labels are the actual interval
+% (start through start+span). A burette increases downward, a cylinder upward.
+\pgfkeys{/utopia lab/.cd,start/.initial=0,span/.initial=2}
+\providecommand{\UtopiaLabWindow}[1]{%
+\pgfmathsetmacro{\startV}{\UtopiaLabValue{start}}\pgfmathsetmacro{\spanV}{max(.01,\UtopiaLabValue{span})}
+\pgfmathsetmacro{\fracV}{max(0,min(1,(\UtopiaLabValue{reading}-\startV)/\spanV))}
+\pgfmathtruncatemacro{\n}{max(2,min(60,round(\UtopiaLabValue{divisions})))}
+\ifnum#1=1\pgfmathsetmacro{\yy}{2.27-1.88*\fracV}\else\pgfmathsetmacro{\yy}{.39+1.88*\fracV}\fi
+\draw[lab line] (-.46,0)--(-.46,2.66) (.46,0)--(.46,2.66);
+\fill[lab liquid] (-.45,0)--(-.45,{\yy+.11})..controls (-.24,{\yy-.036667}) and (.24,{\yy-.036667})..(.45,{\yy+.11})--(.45,0)--cycle;
+\draw[lab line] (-.45,{\yy+.11})..controls (-.24,{\yy-.036667}) and (.24,{\yy-.036667})..(.45,{\yy+.11});
+\foreach \i in {0,...,\n}{\ifnum#1=1\pgfmathsetmacro{\tick}{2.27-1.88*\i/\n}\else\pgfmathsetmacro{\tick}{.39+1.88*\i/\n}\fi
+ \pgfmathtruncatemacro{\ii}{mod(\i,5)}\pgfmathsetmacro{\len}{\ii==0?.34:.15}
+ \draw[lab fine] (.46,\tick)--++(-\len,0);
+ \ifnum\ii=0\pgfmathsetmacro{\val}{\startV+\spanV*\i/\n}\node[lab small,anchor=west] at (.50,\tick){\UtopiaLabNum{\val}};\fi}
+\node[lab small,anchor=west] at (.51,2.54){\UtopiaLabValue{unit}};
+\coordinate (-meniscus) at (0,\yy);\coordinate (-top) at (0,2.66);
+\coordinate (-base) at (0,0);}
+\tikzset{pics/lab/burette-window/.style={code={\UtopiaLabWindow{1}}},
+pics/lab/cylinder-window/.style={code={\UtopiaLabWindow{0}}}}
+\tikzset{pics/lab/base-burette/.style={code={
+\UtopiaLabScale\pgfmathsetmacro{\yy}{2.57-1.56*\labF}
+\draw[lab line] (-.094,2.78)--(-.094,.89)--(-.053,.83) (.094,2.78)--(.094,.89)--(.053,.83);
+\fill[lab liquid] (-.090,.90) rectangle (.090,\yy);
+\draw[lab fine] (-.09,{\yy+.017})..controls (-.05,{\yy-.0057}) and (.05,{\yy-.0057})..(.09,{\yy+.017});
+\draw[lab fine] (0,2.78) ellipse[x radius=.108,y radius=.027];
+\foreach \i in {0,...,\labN}{\draw[lab fine] (.025,{2.57-1.56*\i/\labN})--(.094,{2.57-1.56*\i/\labN});}
+\foreach \i in {0,.5,1}{\pgfmathsetmacro{\vv}{\i*\labM}\node[lab small,anchor=west] at (.13,{2.57-1.56*\i}){\UtopiaLabNum{\vv}};}
+\draw[lab solid] (-.078,.86)--(-.075,.65)..controls (-.15,.55) and (-.13,.45)..(-.067,.40)--(-.068,.25)--(.068,.25)--(.067,.40)..controls (.13,.45) and (.15,.55)..(.075,.65)--(.078,.86)--cycle;
+\draw[lab white] (0,.53) circle(.068);\draw[lab line] (-.047,.25)--(-.035,.06)--(0,-.11)--(.035,.06)--(.047,.25);
+\coordinate (-mouth) at (0,2.78);\coordinate (-bead) at (0,.53);
+\coordinate (-tip) at (0,-.11);\coordinate (-meniscus) at (0,\yy);
+}}}
+\tikzset{pics/lab/beaker/.style={code={
+\UtopiaLabFluid
+\def\body{(-.79,1.66)--(-.66,1.51)--(-.61,.12)..controls (-.60,.02) and (-.50,0)..(-.39,0)--(.39,0)..controls (.50,0) and (.60,.02)..(.61,.12)--(.66,1.59)}
+\pgfmathsetmacro{\yy}{.08+1.43*\labU}
+\ifdim\labU pt>0pt\begin{scope}\clip \body--cycle;
+ \fill[lab liquid] (-.70,0)--(-.70,{\yy+.021})..controls (-.45,{\yy-.009}) and (.45,{\yy-.009})..(.70,{\yy+.021})--(.70,0)--cycle;
+ \draw[lab fine] (-.70,{\yy+.021})..controls (-.45,{\yy-.009}) and (.45,{\yy-.009})..(.70,{\yy+.021});\end{scope}\fi
+\draw[lab line] \body;\draw[lab fine] (-.79,1.66)..controls (-.75,1.62) and (-.69,1.59)..(-.60,1.57)..controls(-.26,1.49) and (.59,1.48)..(.66,1.59)..controls (.54,1.69) and (-.39,1.71)..(-.63,1.63)--cycle;
+\foreach \i in {1,...,5}{\pgfmathsetmacro{\xx}{.56+.010*\i}\draw[lab fine] (\xx,{.14+.22*\i})--++(-.17,0);}
+\node[lab small] at (-.10,1.10){\UtopiaLabValue{capacity}};
+\coordinate (-base) at (0,0);\coordinate (-mouth) at (0,1.60);\coordinate (-spout) at (-.79,1.66);
+\coordinate (-meniscus) at (0,\yy);
+}}}

@@ -119,7 +119,10 @@ fix_codex_config.py
 /.release-work/
 /deliverables/
 /.api_models_cache.json
-/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/utopia-lab-tikz/
 *.sqlite3
 *.sqlite3-*
 *.db

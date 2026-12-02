@@ -2,6 +2,8 @@ import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState 
 import type { FormEvent, KeyboardEvent, PointerEvent, Ref } from 'react'
 import { EditorChat, EditorModal } from './EditorChat'
 import { EditorPdf } from './EditorPdf'
+import { InstrumentFigures } from './InstrumentFigures'
+import './instrument-figures.css'
 import type { PdfAnnotationAction, PdfFit, PdfNavigation, PdfPosition, PdfTool, PdfViewState } from './EditorPdf'
 import ExamQuestions from './ExamQuestions'
 import type { Question } from './Bank'
@@ -1055,6 +1057,12 @@ function Workbench({
         else setLayout(previous => ({ ...previous, mode: 'review' }))
       } }}
       newTask={{ id: 'new-task', label: '新任务', disabled: Boolean(pending), onClick: startNewTask }} />
+    <InstrumentFigures source={draft.source} documentId={document.id} onSource={(next, original) => {
+      if (original !== latestDraft.current.source || next === original) return
+      changeSource(next)
+      if (compileRun.current) queuedCompileSource.current = next
+      else void compileCurrent(next)
+    }} />
     {notice && <div className="wb-notice" role="status"><span>{notice}</span>{compileLog && <button type="button" className="wb-btn" onClick={() => setShowLog(true)}>编译日志</button>}<button type="button" className="wb-icon" aria-label="关闭提示" onClick={() => setNotice('')}>×</button></div>}
     {(locateMode || locatingSource) && <div className="wb-notice" role="status">{locatingSource ? '正在定位对应的 LaTeX 源码…' : '在 PDF 上框选内容，查看对应的 LaTeX 源码。'}
       {locateMode && <button type="button" className="wb-icon" aria-label="取消定位源码" onClick={() => choosePdfTool('select')}>×</button>}

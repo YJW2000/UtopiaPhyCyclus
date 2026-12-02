@@ -258,7 +258,7 @@ def _tex_relative_path(path: Path, base: Path) -> str:
 
 def compile_tex_preview(source: str, project_dir: str, defaults: dict,
                         engine: str = 'xelatex', resource_dir: str = '', timeout: int = 45,
-                        *, editor_source: str | None = None, cache_dir=None, search_dirs=()) -> dict:
+                        *, editor_source: str | None = None, cache_dir=None, search_dirs=(), figure_mode=None) -> dict:
     executable = find_desktop_tool(engine)
     if engine not in ('xelatex', 'lualatex', 'pdflatex') or not executable:
         return dict(ok=False, error=f'未找到本地 {engine} 编译器，请检查 TeX Live / MiKTeX 的 PATH。', log='')
@@ -274,6 +274,11 @@ def compile_tex_preview(source: str, project_dir: str, defaults: dict,
         # Inverse search uses the editor's image path spelling. Compilers get
         # the actual working-directory-relative filenames below.
         original_document = document
+        from utils.instrument_figures import PREFIX, get_project_mode, render_figures
+        if PREFIX in document or 'lab/' in document or r'\UtopiaMeter' in document:
+            # Keep both branches (and line numbers) in the staged source for inverse search.
+            document = render_figures(document, figure_mode or get_project_mode(project_dir), portable=True,
+                                      project_dir=project_dir, source_dir=work_dir, search_dirs=search_dirs)
         if engine == 'xelatex':
             # This staged file is always UTF-8, even if the uploaded file was
             # decoded from GBK or UTF-16. Leave child-file defaults untouched.

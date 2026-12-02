@@ -1,0 +1,74 @@
+% 滑动变阻器
+\tikzset{pics/lab/rheostat/.style={code={
+\UtopiaLabFluid
+\draw[lab solid] (-1.58,-.19) rectangle (1.58,-.05);
+\foreach \x in {-1.22,1.22}{\draw[lab solid] ({\x-.10},-.05) rectangle ({\x+.10},.74);}
+\draw[lab solid,rounded corners=.8mm] (-1.19,.07) rectangle (1.19,.49);
+\foreach \i in {-21,...,21}{\draw[lab fine] ({.053*\i-.035},.09)--({.053*\i+.035},.47);}
+\draw[lab solid] (-1.29,.64) rectangle (1.29,.72);
+\pgfmathsetmacro{\x}{-1.03+2.06*\labU}
+\draw[lab solid] ({\x-.11},.6) rectangle ({\x+.11},.8);
+\draw[lab line] (\x,.60)--(\x,.5);
+\foreach \x in {-1.43,1.43}{\draw[lab solid] (\x,-.02) circle(.07);}
+\foreach \x in {-1.22,1.22}{\draw[lab white] (\x,.8) circle(.065);}
+\coordinate (-left) at (-1.43,-.02);\coordinate (-right) at (1.43,-.02);
+\coordinate (-topLeft) at (-1.22,.8);\coordinate (-topRight) at (1.22,.8);\coordinate (-slider) at (\x,.49);
+}}}
+
+% 单刀开关实物示意
+\tikzset{pics/lab/switch/.style={code={
+\draw[lab solid,rounded corners=.5mm] (-.76,0) rectangle (.76,.22);
+\foreach \x in {-.53,.53}{\draw[lab solid] ({\x-.09},.22) rectangle ({\x+.09},.38);}
+\begin{scope}[shift={(-.53,.34)},rotate=\UtopiaLabValue{angle}]\draw[lab solid] (0,-.035) rectangle (1.06,.035);
+\draw[lab solid,rounded corners=.5mm] (.82,.012) rectangle (1.16,.108);
+\coordinate (-blade) at (1.06,0);\end{scope}
+\draw[lab white] (-.53,.34) circle(.069);\coordinate (-left) at (-.65,.29);\coordinate (-right) at (.65,.29);
+}}}
+
+% 干电池
+\tikzset{pics/lab/dry-cell/.style={code={
+\draw[lab solid,rounded corners=.55mm] (-.88,-.36) rectangle (.80,.36);
+\draw[lab white] (.80,-.34) rectangle (.87,.34);
+\draw[lab solid] (.87,-.14) rectangle (.97,.14);
+\draw[lab fine] (-.70,-.35)--(-.70,.35);
+\node[lab text] at (-.54,.00){\(-\)};\node[lab text] at (.58,.00){\(+\)};
+\coordinate (-plus) at (.97,0);\coordinate (-minus) at (-.88,0);
+}}}
+
+% 实验电极片
+\tikzset{pics/lab/electrode/.style={code={
+\draw[lab solid] (-.15,0) rectangle (.15,1.31);
+\draw[lab white] (0,1.18) circle(.035);\draw[lab fine] (-.08,.12)--(-.08,.92);
+\node[lab small,anchor=west] at (.18,.8){\UtopiaLabValue{label}};
+\coordinate (-terminal) at (0,1.18);\coordinate (-face) at (0,.4);
+}}}
+
+% 示波器
+\tikzset{pics/lab/oscilloscope/.style={code={
+\draw[lab solid,rounded corners=1mm] (-1.20,0) rectangle (1.20,1.25);
+\draw[lab white,rounded corners=.6mm] (-1.08,.19) rectangle (.45,1.10);
+\begin{scope}\clip (-1.06,.21) rectangle (.43,1.08);
+\foreach \x in {-.90,-.69,...,.45}{\draw[lab fine,densely dotted] (\x,.2)--(\x,1.1);}
+\foreach \y in {.30,.50,...,1.10}{\draw[lab fine,densely dotted] (-1.07,\y)--(.45,\y);}
+\draw[lab line] plot[domain=-1.07:.44,samples=58] (\x,{.65+.23*sin(480*\x)});\end{scope}
+\foreach \x in {.68,.98}{\foreach \y in {.25,.61,.96}{\draw[lab white] (\x,\y) circle(.085);}}
+\coordinate (-input) at (.68,.25);\coordinate (-ground) at (.98,.25);\coordinate (-display) at (-.31,.65);
+}}}
+
+% pH 计
+\tikzset{pics/lab/ph-meter/.style={code={
+\draw[lab solid,rounded corners=.7mm] (-.70,0) rectangle (.63,.75);
+\draw[lab white] (-.57,.28) rectangle (.24,.58);\node[lab small] at (-.165,.43){pH \UtopiaLabValue{reading}};
+\draw[lab fine] (.45,.42) circle(.07);\draw[lab line,rounded corners=.8mm] (.40,.75)--(.40,1.17)--(.89,1.17)--(.89,.90);
+\draw[lab white] (.83,.91) rectangle (.95,.28);\draw[lab white] (.89,.23) ellipse[x radius=.045,y radius=.067];
+\coordinate (-probe) at (.89,.18);\coordinate (-display) at (-.165,.43);
+}}}
+
+% 分光光度计
+\tikzset{pics/lab/photometer/.style={code={
+\draw[lab solid] (-1.02,0)--(.86,0)--(1.02,.18)--(.91,.77)--(-.83,.77)--(-1.02,.18)--cycle;
+\draw[lab white] (-.77,.42)--(.05,.42)--(.08,.65)--(-.72,.65)--cycle;
+\draw[lab white] (.18,.48) rectangle (.71,.65);\node[lab small] at (.445,.565){\UtopiaLabValue{label}};
+\draw[lab fine] (-.46,.46)--(-.25,.46);\foreach \x in {.30,.46,.62}{\draw[lab fine] (\x,.29) circle(.045);}
+\coordinate (-sample) at (-.35,.55);\coordinate (-display) at (.445,.565);
+}}}

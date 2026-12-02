@@ -153,6 +153,14 @@ class _Assets:
             if file is not None:
                 target = ref.path_spelling(self.add(file))
                 source = source[:ref.start] + target + source[ref.end:]
+        from utils.instrument_figures import PREFIX, figure_attachments, list_figures
+        if PREFIX in source:
+            originals = {name: path for path, name in self.entries.items()}
+            for figure in list_figures(source):
+                refs = graphics_references(figure['original'])
+                if len(refs) == 1 and (relative := refs[0]['path']) in originals:
+                    for name, data in figure_attachments(figure, self.roots, [originals[relative].parent]):
+                        self.files[(Path(relative).parent / name).as_posix()] = data
         return source
 
 
@@ -236,8 +244,14 @@ def _refresh_project(root: Path, folder: Path, previous: dict, files: dict[str, 
 
 def prepare_question_project(root: Path, source: str, title: str, project_dir: Path,
                              resource_dirs: Iterable[Path], defaults: dict, *,
-                             synced_hash: str | None = None) -> dict[str, str]:
+                             synced_hash: str | None = None, figure_library=None) -> dict[str, str]:
     """Copy a draft and refresh a synced project without replacing its folder."""
+    from utils.instrument_figures import PREFIX, get_project_mode, render_figures
+    if PREFIX in source or 'lab/' in source or r'\UtopiaMeter' in source:
+        local = figure_library or project_dir
+        resource_dirs = tuple(resource_dirs)
+        source = render_figures(source, get_project_mode(local), portable=True, project_dir=local,
+                                source_dir=resource_dirs[0] if resource_dirs else local, search_dirs=resource_dirs)
     baseline = _digest(source)
     previous = None
     if root.exists() or root.is_symlink():

@@ -1,0 +1,831 @@
+% 平底烧瓶
+\tikzset{pics/lab/flat-flask/.style={code={
+\draw[lab line] (-.15,1.65)--(-.15,1.05)..controls (-.17,.89) and (-.66,.80)..(-.65,.46)..controls (-.64,.14) and (-.48,.02)..(-.32,.02)--(.32,.02)..controls (.48,.02) and (.64,.14)..(.65,.46)..controls (.66,.80) and (.17,.89)..(.15,1.05)--(.15,1.65);
+\draw[lab fine] (0,1.65) ellipse[x radius=0.16,y radius=0.045];
+\coordinate (-mouth) at (0,1.65);
+\coordinate (-clamp) at (0,1.25);
+\coordinate (-base) at (0,.02);
+}}}
+
+% 蒸馏烧瓶
+\tikzset{pics/lab/distilling-flask/.style={code={
+\draw[lab line] (-.15,1.65)--(-.15,1.05)..controls (-.17,.89) and (-.66,.80)..(-.65,.46)..controls (-.64,.14) and (-.48,.02)..(0,0)..controls (.48,.02) and (.64,.14)..(.65,.46)..controls (.66,.80) and (.17,.89)..(.15,1.05)--(.15,1.65);
+\draw[lab fine] (0,1.65) ellipse[x radius=0.16,y radius=0.045];
+\draw[lab line] (.149,1.42)--(.83,1.13) (.149,1.34)--(.80,1.06);
+\draw[white,line width=1.5pt] (.155,1.355)--(.155,1.409);
+\coordinate (-mouth) at (0,1.65);
+\coordinate (-side) at (.815,1.095);
+\coordinate (-out) at (.815,1.095);
+\coordinate (-clamp) at (0,1.51);
+\coordinate (-base) at (0,0);
+}}}
+
+% 三口烧瓶
+\tikzset{pics/lab/three-neck-flask/.style={code={
+\draw[lab line] (-.14,1.72)--(-.14,1.1)..controls (-.22,1.1) and (-.25,1.0)..(-.29,1.0)--(-.54,1.37)--(-.72,1.25)--(-.49,.89)..controls (-.77,.66) and (-.75,.28)..(-.46,.10)..controls (-.2,-.08) and (.2,-.08)..(.46,.10)..controls (.75,.28) and (.77,.66)..(.49,.89)--(.72,1.25)--(.54,1.37)--(.29,1.00)..controls (.25,1.0) and (.22,1.1)..(.14,1.1)--(.14,1.72);
+\draw[lab fine] (0,1.72) ellipse[x radius=0.15,y radius=0.045];
+\draw[lab fine] (-.72,1.25)--(-.54,1.37) (.54,1.37)--(.72,1.25);
+\coordinate (-mouth) at (0,1.72);
+\coordinate (-left) at (-.63,1.31);
+\coordinate (-right) at (.63,1.31);
+\coordinate (-base) at (0,-.01);
+\coordinate (-clamp) at (0,1.42);
+}}}
+
+% 三通蒸馏头
+\tikzset{pics/lab/distillation-head/.style={code={
+\draw[lab line] (-.13,0)--(-.13,1.56) (.13,0)--(.13,.81)--(.79,.48)--(.86,.61)--(.13,.98)--(.13,1.56);
+\draw[lab fine] (0,1.56) ellipse[x radius=0.15,y radius=0.045];
+\draw[lab fine] (-.13,.25)--(.13,.25) (.60,.59)--(.68,.70);
+\coordinate (-mouth) at (0,1.56);
+\coordinate (-in) at (0,0);
+\coordinate (-out) at (.825,.545);
+\coordinate (-side) at (.825,.545);
+}}}
+
+% 牛角管
+\tikzset{pics/lab/takeoff-adapter/.style={code={
+\draw[lab line] (-.77,1.24)--(-.09,.91)..controls (.23,.76) and (.28,.58)..(.28,.43)--(.28,.08) (-.70,1.38)--(.02,1.04)..controls (.35,.87) and (.44,.69)..(.44,.43)--(.43,.03)--(.28,.08);
+\draw[lab fine] (-.77,1.24)--(-.70,1.38) (-.59,1.18)--(-.52,1.29) (.28,.25)--(.44,.25);
+\coordinate (-in) at (-.735,1.31);
+\coordinate (-out) at (.355,.055);
+\coordinate (-tip) at (.355,.055);
+}}}
+
+% 刺形分馏柱
+\tikzset{pics/lab/fractionating-column/.style={code={
+\draw[lab line] (-.12,0)--(-.12,.21)--(-.20,.32)--(-.20,1.53)--(-.14,1.64)--(-.14,1.89) (.12,0)--(.12,.21)--(.20,.32)--(.20,1.53)--(.14,1.64)--(.14,1.89);
+\draw[lab fine] (0,1.89) ellipse[x radius=0.15,y radius=0.045];
+\foreach \y in {.42,.69,.96,1.23}{\draw[lab fine] (-.20,\y)--(.03,{\y+.12})--(-.20,{\y+.045}) (.20,{\y+.11})--(-.035,{\y+.23})--(.20,{\y+.16});}
+\coordinate (-in) at (0,0);
+\coordinate (-out) at (0,1.89);
+\coordinate (-mouth) at (0,1.89);
+\coordinate (-clamp) at (0,.95);
+}}}
+
+% 球形冷凝管
+\tikzset{pics/lab/allihn-condenser/.style={code={
+\draw[lab line] (-.12,0)--(-.12,.23)--(-.25,.29)--(-.25,1.67)--(-.13,1.75)--(-.13,1.98) (.12,0)--(.12,.23)--(.25,.29)--(.25,1.67)--(.13,1.75)--(.13,1.98);
+\draw[lab fine] (0,1.98) ellipse[x radius=0.14,y radius=0.045];
+\foreach \y in {.31,.64,.97,1.30}{\draw[lab fine] (-.065,\y)..controls (-.23,{\y+.09}) and (-.23,{\y+.22})..(-.065,{\y+.33}) (.065,\y)..controls (.23,{\y+.09}) and (.23,{\y+.22})..(.065,{\y+.33});}
+\draw[lab line] (-.25,1.54)--(-.49,1.66) (-.25,1.61)--(-.46,1.73) (.25,.38)--(.49,.50) (.25,.45)--(.46,.57);
+\coordinate (-in) at (0,0);
+\coordinate (-out) at (0,1.98);
+\coordinate (-mouth) at (0,1.98);
+\coordinate (-water-in) at (.475,.535);
+\coordinate (-water-out) at (-.475,1.695);
+\coordinate (-clamp) at (0,1);
+}}}
+
+% 具支试管
+\tikzset{pics/lab/sidearm-test-tube/.style={code={
+\draw[lab line] (-.18,1.56)--(-.18,.20) arc[start angle=180,end angle=360,radius=.18]--(.18,1.06)--(.60,1.24) (.65,1.32)--(.18,1.15)--(.18,1.56);
+\draw[lab fine] (0,1.56) ellipse[x radius=0.2,y radius=0.045];
+\coordinate (-mouth) at (0,1.56);
+\coordinate (-side) at (.625,1.28);
+\coordinate (-out) at (.625,1.28);
+\coordinate (-base) at (0,.02);
+\coordinate (-clamp) at (0,.85);
+}}}
+
+% 硬质玻璃管
+\tikzset{pics/lab/combustion-tube/.style={code={
+\draw[lab line] (-1,.50)--(1,.50) (-1,.25)--(1,.25);
+\draw[lab line] (-1,0.375) ellipse[x radius=0.038,y radius=0.125];
+\draw[lab fine] (1,.50) arc[start angle=90,end angle=-90,x radius=.038,y radius=.125];
+\coordinate (-left) at (-1,.375);
+\coordinate (-right) at (1,.375);
+\coordinate (-in) at (-1,.375);
+\coordinate (-out) at (1,.375);
+\coordinate (-clamp) at (0,.375);
+}}}
+
+% 广口试剂瓶
+\tikzset{pics/lab/wide-mouth-bottle/.style={code={
+\draw[lab line] (-0.36,1.35)--(-0.36,1.03)..controls (-0.36,.94) and (-0.51,.93)..(-0.51,.77)--(-0.51,.09) [rounded corners=.055cm] --(-0.51,0)--(0.51,0)--(0.51,.09)--(0.51,.77)..controls (0.51,.93) and (0.36,.94)..(0.36,1.03)--(0.36,1.35);
+\draw[lab fine] (0,1.35) ellipse[x radius=0.36,y radius=0.045];
+\draw[lab solid] (-.36,1.28)--(-.38,1.42)--(.38,1.42)--(.36,1.28);
+\coordinate (-mouth) at (0,1.35);
+\coordinate (-stopper) at (0,1.42);
+\coordinate (-base) at (0,0);
+}}}
+
+% 棕色广口瓶
+\tikzset{pics/lab/amber-wide-bottle/.style={code={
+\begin{scope}[fill=black!15]
+\draw[lab line,fill=black!16] (-0.34,1.35)--(-0.34,1.03)..controls (-0.34,.94) and (-0.5,.93)..(-0.5,.77)--(-0.5,.06)--(-0.46,0)--(0.46,0)--(0.5,.06)--(0.5,.77)..controls (0.5,.93) and (0.34,.94)..(0.34,1.03)--(0.34,1.35)--cycle;
+\end{scope}
+\draw[lab white] (-.29,.34) rectangle (.29,.72);
+\draw[lab solid] (-0.34,1.29)--(-0.37,1.43)--(0.37,1.43)--(0.34,1.29);
+\coordinate (-mouth) at (0,1.35);
+\coordinate (-stopper) at (0,1.43);
+\coordinate (-base) at (0,0);
+}}}
+
+% 棕色细口瓶
+\tikzset{pics/lab/amber-narrow-bottle/.style={code={
+\begin{scope}[fill=black!15]
+\draw[lab line,fill=black!16] (-0.17,1.35)--(-0.17,1.03)..controls (-0.17,.94) and (-0.5,.93)..(-0.5,.77)--(-0.5,.06)--(-0.46,0)--(0.46,0)--(0.5,.06)--(0.5,.77)..controls (0.5,.93) and (0.17,.94)..(0.17,1.03)--(0.17,1.35)--cycle;
+\end{scope}
+\draw[lab white] (-.29,.34) rectangle (.29,.72);
+\draw[lab solid] (-0.17,1.29)--(-0.2,1.43)--(0.2,1.43)--(0.17,1.29);
+\coordinate (-mouth) at (0,1.35);
+\coordinate (-stopper) at (0,1.43);
+\coordinate (-base) at (0,0);
+}}}
+
+% 玻璃滴瓶
+\tikzset{pics/lab/dropping-bottle/.style={code={
+\draw[lab line] (-0.16,1.35)--(-0.16,1.03)..controls (-0.16,.94) and (-0.39,.93)..(-0.39,.77)--(-0.39,.09) [rounded corners=.055cm] --(-0.39,0)--(0.39,0)--(0.39,.09)--(0.39,.77)..controls (0.39,.93) and (0.16,.94)..(0.16,1.03)--(0.16,1.35);
+\draw[lab fine] (0,1.35) ellipse[x radius=0.16,y radius=0.045];
+\draw[lab solid] (-.16,1.28) rectangle (.16,1.39);
+\draw[lab solid] (-.07,1.39)..controls (-.09,1.63) and (-.22,1.79)..(0,1.80)..controls (.21,1.79) and (.09,1.63)..(.07,1.39)--cycle;
+\draw[lab fine] (-.025,1.28)--(-.025,.26)--(0,.18)--(.025,.26)--(.025,1.28);
+\coordinate (-mouth) at (0,1.35);
+\coordinate (-bulb) at (0,1.8);
+\coordinate (-tip) at (0,.18);
+\coordinate (-base) at (0,0);
+}}}
+
+% 棕色滴瓶
+\tikzset{pics/lab/amber-dropping-bottle/.style={code={
+\begin{scope}[fill=black!15]
+\draw[lab line,fill=black!16] (-0.16,1.35)--(-0.16,1.03)..controls (-0.16,.94) and (-0.39,.93)..(-0.39,.77)--(-0.39,.06)--(-0.35000000000000003,0)--(0.35000000000000003,0)--(0.39,.06)--(0.39,.77)..controls (0.39,.93) and (0.16,.94)..(0.16,1.03)--(0.16,1.35)--cycle;
+\end{scope}
+\draw[lab white] (-.29,.34) rectangle (.29,.72);
+\draw[lab solid] (-.16,1.28) rectangle (.16,1.39);
+\draw[lab solid] (-.07,1.39)..controls (-.09,1.63) and (-.22,1.79)..(0,1.80)..controls (.21,1.79) and (.09,1.63)..(.07,1.39)--cycle;
+\draw[lab fine] (-.025,1.28)--(-.025,.26)--(0,.18)--(.025,.26)--(.025,1.28);
+\coordinate (-mouth) at (0,1.35);
+\coordinate (-bulb) at (0,1.8);
+\coordinate (-tip) at (0,.18);
+\coordinate (-base) at (0,0);
+}}}
+
+% 称量瓶
+\tikzset{pics/lab/weighing-bottle/.style={code={
+\draw[lab line] (-.39,.68)--(-.39,.09)..controls (-.39,-.01) and (.39,-.01)..(.39,.09)--(.39,.68);
+\draw[lab line] (0,0.68) ellipse[x radius=0.4,y radius=0.065];
+\draw[lab line] (-.44,.72)--(-.44,.80) (.44,.72)--(.44,.80);
+\draw[lab line] (0,0.8) ellipse[x radius=0.44,y radius=0.07];
+\coordinate (-mouth) at (0,.68);
+\coordinate (-lid) at (0,.80);
+\coordinate (-base) at (0,.02);
+}}}
+
+% 下口瓶
+\tikzset{pics/lab/aspirator-bottle/.style={code={
+\draw[lab line] (-0.2,1.35)--(-0.2,1.03)..controls (-0.2,.94) and (-0.54,.93)..(-0.54,.77)--(-0.54,.09) [rounded corners=.055cm] --(-0.54,0)--(0.54,0)--(0.54,.09)--(0.54,.77)..controls (0.54,.93) and (0.2,.94)..(0.2,1.03)--(0.2,1.35);
+\draw[lab fine] (0,1.35) ellipse[x radius=0.2,y radius=0.045];
+\draw[lab line] (.54,.18)--(.89,.18)--(.89,.25)--(.54,.25);
+\draw[lab solid] (-.21,1.31) rectangle (.21,1.43);
+\coordinate (-mouth) at (0,1.35);
+\coordinate (-side) at (.89,.215);
+\coordinate (-out) at (.89,.215);
+\coordinate (-base) at (0,0);
+}}}
+
+% 碘量瓶
+\tikzset{pics/lab/iodine-flask/.style={code={
+\draw[lab line] (-.15,1.38)--(-.15,1.03)--(-.62,.12) [rounded corners=.07cm]--(-.59,0)--(.59,0)--(.62,.12)--(.15,1.03)--(.15,1.38);
+\draw[lab line] (-.28,1.44)..controls (-.27,1.25) and (.27,1.25)..(.28,1.44);
+\draw[lab solid] (-.13,1.34)--(-.18,1.56)--(.18,1.56)--(.13,1.34)--cycle;
+\draw[lab line] (0,1.58) ellipse[x radius=0.2,y radius=0.06];
+\coordinate (-mouth) at (0,1.38);
+\coordinate (-stopper) at (0,1.58);
+\coordinate (-base) at (0,0);
+}}}
+
+% 液封集气瓶
+\tikzset{pics/lab/gas-jar-seal/.style={code={
+\draw[lab line] (-0.27,1.35)--(-0.27,1.03)..controls (-0.27,.94) and (-0.52,.93)..(-0.52,.77)--(-0.52,.09) [rounded corners=.055cm] --(-0.52,0)--(0.52,0)--(0.52,.09)--(0.52,.77)..controls (0.52,.93) and (0.27,.94)..(0.27,1.03)--(0.27,1.35);
+\draw[lab fine] (0,1.35) ellipse[x radius=0.27,y radius=0.045];
+\draw[lab line] (-.48,1.46)--(-.46,1.20)--(-.27,1.20) (.48,1.46)--(.46,1.20)--(.27,1.20);
+\draw[lab line] (0,1.46) ellipse[x radius=0.48,y radius=0.06];
+\draw[lab line] (-.39,1.39)--(-.39,1.24) (.39,1.39)--(.39,1.24) (-.39,1.39)..controls (-.28,1.59) and (.28,1.59)..(.39,1.39);
+\coordinate (-mouth) at (0,1.35);
+\coordinate (-seal) at (0,1.21);
+\coordinate (-base) at (0,0);
+}}}
+
+% 废液收集瓶
+\tikzset{pics/lab/waste-bottle/.style={code={
+\draw[lab line] (-.63,.08) [rounded corners=.08cm]--(-.63,1.04)--(-.41,1.34)--(.35,1.34)--(.63,1.05)--(.63,.08)--(.56,0)--(-.56,0)--cycle;
+\draw[lab solid] (-.36,1.34) rectangle (-.09,1.47);
+\draw[lab fine] (-.02,1.19)--(.04,1.28)--(.36,1.28)--(.44,1.19)--cycle;
+\draw[lab fine] (-.39,.35) rectangle (.40,.81);
+\node[lab small] at (0,.59) {\strut\UtopiaLabValue{label}};
+\coordinate (-mouth) at (-.225,1.45);
+\coordinate (-label) at (0,.59);
+\coordinate (-base) at (0,0);
+}}}
+
+% 抽滤瓶
+\tikzset{pics/lab/filter-flask/.style={code={
+\draw[lab line] (-.17,1.51)--(-.17,1.03)--(-.63,.13) [rounded corners=.05cm]--(-.60,0)--(.60,0)--(.63,.13)--(.17,1.03)--(.17,1.16)--(.65,1.28) (.68,1.38)--(.17,1.26)--(.17,1.51);
+\draw[lab fine] (0,1.51) ellipse[x radius=0.19,y radius=0.045];
+\draw[lab fine] (.54,1.26)--(.56,1.35) (.59,1.27)--(.61,1.36);
+\coordinate (-mouth) at (0,1.51);
+\coordinate (-side) at (.665,1.33);
+\coordinate (-out) at (.665,1.33);
+\coordinate (-clamp) at (0,1.42);
+\coordinate (-base) at (0,0);
+}}}
+
+% 布氏漏斗
+\tikzset{pics/lab/buchner-funnel/.style={code={
+\draw[lab line] (-.45,1.30)--(-.45,.80)--(-.08,.54)--(-.08,.04)--(.08,.01)--(.08,.54)--(.45,.80)--(.45,1.30);
+\draw[lab line] (0,1.3) ellipse[x radius=0.45,y radius=0.075];
+\draw[lab fine] (-.44,.82)--(.44,.82);
+\foreach \x in {-.3,-.15,0,.15,.3}{\draw[lab fine] (\x,.79)--(\x,.84);}
+\coordinate (-mouth) at (0,1.30);
+\coordinate (-plate) at (0,.82);
+\coordinate (-tip) at (0,.025);
+\coordinate (-out) at (0,.025);
+}}}
+
+% 折叠滤纸锥
+\tikzset{pics/lab/filter-paper-cone/.style={code={
+\draw[lab line] (-.57,.80)--(0,0)--(.57,.80);
+\draw[lab line] (0,0.8) ellipse[x radius=0.57,y radius=0.105];
+\draw[lab fine] (0,0)--(-.27,.72) (0,0)--(-.19,.71);
+\coordinate (-mouth) at (0,.80);
+\coordinate (-tip) at (0,0);
+\coordinate (-base) at (0,0);
+}}}
+
+% 圆形滤纸
+\tikzset{pics/lab/filter-disc/.style={code={
+\draw[lab line] (0,0.15) ellipse[x radius=0.57,y radius=0.13];
+\draw[lab fine] (-.43,.10)..controls (-.14,-.008) and (.22,-.006)..(.42,.06);
+\coordinate (-center) at (0,.15);
+\coordinate (-left) at (-.57,.15);
+\coordinate (-right) at (.57,.15);
+}}}
+
+% 实验用干燥器
+\tikzset{pics/lab/desiccator/.style={code={
+\draw[lab line] (-.71,.97)--(-.63,.71)--(-.43,.51)--(-.40,.11)..controls (-.39,-.02) and (.39,-.02)..(.40,.11)--(.43,.51)--(.63,.71)--(.71,.97);
+\draw[lab line] (0,0.97) ellipse[x radius=0.75,y radius=0.09];
+\draw[lab line] (-.70,1.02)..controls (-.61,1.30) and (-.22,1.33)..(-.10,1.40)..controls (-.18,1.61) and (.18,1.61)..(.10,1.40)..controls (.23,1.33) and (.61,1.30)..(.70,1.02);
+\draw[lab line] (0,0.64) ellipse[x radius=0.53,y radius=0.055];
+\foreach \x in {-.34,-.17,0,.17,.34}{\fill[black!55] (\x,.65) ellipse[x radius=.027,y radius=.011];}
+\draw[lab fine] (-.34,.18)--(-.24,.23)--(-.13,.16)--(.01,.23)--(.12,.16)--(.23,.22)--(.33,.16);
+\coordinate (-lid) at (0,1.54);
+\coordinate (-plate) at (0,.64);
+\coordinate (-base) at (0,.02);
+}}}
+
+% 气体干燥塔
+\tikzset{pics/lab/drying-tower/.style={code={
+\draw[lab line] (-.38,.05)--(-.38,1.38)..controls (-.38,1.47) and (-.24,1.51)..(-.22,1.51)--(-.22,1.65) (.22,1.65)--(.22,1.51)..controls (.24,1.51) and (.38,1.47)..(.38,1.38)--(.38,.05)--cycle;
+\draw[lab line] (-.38,.22)--(-.69,.22) (-.38,.30)--(-.69,.30) (.38,1.30)--(.68,1.30) (.38,1.37)--(.68,1.37);
+\draw[lab fine] (-.38,.43)--(.38,.43) (-.38,1.24)--(.38,1.24);
+\draw[lab solid] (-.24,1.59) rectangle (.24,1.72);
+\foreach \x/\y in {-.2/.54,.05/.65,.21/.52,-.13/.85,.14/.94,-.22/1.07,.06/1.13}{\draw[lab fine] (\x,\y) circle[radius=.045];}
+\coordinate (-in) at (-.69,.26);
+\coordinate (-out) at (.68,1.335);
+\coordinate (-mouth) at (0,1.65);
+\coordinate (-base) at (0,.05);
+}}}
+
+% U 形干燥管
+\tikzset{pics/lab/u-drying-tube/.style={code={
+\draw[lab line] (-.48,1.33)--(-.48,.46) arc[start angle=180,end angle=360,radius=.48]--(.48,1.33) (-.27,1.33)--(-.27,.46) arc[start angle=180,end angle=360,radius=.27]--(.27,1.33);
+\draw[lab fine] (-0.375,1.33) ellipse[x radius=0.12,y radius=0.045];
+\draw[lab fine] (0.375,1.33) ellipse[x radius=0.12,y radius=0.045];
+\foreach \x/\y in {-.35/.39,-.41/.59,.39/.42,.34/.63,-.19/.14,.06/.09,.24/.20}{\draw[lab fine] (\x,\y) circle[radius=.031];}
+\coordinate (-left) at (-.375,1.33);
+\coordinate (-right) at (.375,1.33);
+\coordinate (-in) at (-.375,1.33);
+\coordinate (-out) at (.375,1.33);
+\coordinate (-base) at (0,-.02);
+}}}
+
+% 启普发生器
+\tikzset{pics/lab/kipp-generator/.style={code={
+\draw[lab line] (-.12,2.27)..controls (-.66,2.25) and (-.52,1.79)..(-.09,1.69)--(-.07,.43) (.12,2.27)..controls (.66,2.25) and (.52,1.79)..(.09,1.69)--(.07,.43);
+\draw[lab fine] (0,2.27) ellipse[x radius=0.14,y radius=0.045];
+\draw[lab line] (-.20,1.64)..controls (-.56,1.55) and (-.59,1.23)..(-.29,1.08)..controls (-.19,1.02) and (-.19,.98)..(-.31,.91)..controls (-.75,.70) and (-.64,.11)..(-.33,.05)--(.33,.05)..controls (.64,.11) and (.75,.70)..(.31,.91)..controls (.19,.98) and (.19,1.02)..(.29,1.08)..controls (.48,1.16) and (.56,1.40)..(.36,1.53)..controls (.25,1.63) and (.20,1.63)..(.20,1.64);
+\draw[lab solid] (-.22,1.62) rectangle (.22,1.70);
+\draw[lab line] (.46,1.34)--(.65,1.34)--(.65,1.18)--(.79,1.18) (.48,1.27)--(.59,1.27)--(.59,1.12)--(.79,1.12);
+\draw[lab fine] (.62,1.18)--(.62,1.40) (.55,1.40)--(.69,1.40);
+\draw[lab line] (-.4,.02)--(.4,.02);
+\coordinate (-mouth) at (0,2.27);
+\coordinate (-out) at (.79,1.15);
+\coordinate (-tap) at (.62,1.32);
+\coordinate (-base) at (0,0);
+}}}
+
+% 恒压滴液漏斗
+\tikzset{pics/lab/pressure-equalizing-funnel/.style={code={
+\draw[lab line] (-.12,2.18)--(-.12,1.99)..controls (-.26,1.97) and (-.26,1.87)..(-.26,1.76)--(-.26,1.07)..controls (-.26,.90) and (-.07,.88)..(-.06,.77)--(-.05,.56) (.12,2.18)--(.12,1.99)..controls (.26,1.97) and (.26,1.87)..(.26,1.76)--(.26,1.07)..controls (.26,.90) and (.07,.88)..(.06,.77)--(.05,.56);
+\draw[lab fine] (0,2.18) ellipse[x radius=0.14,y radius=0.045];
+\draw[lab solid] (-.10,2.12)--(-.13,2.25)--(.13,2.25)--(.10,2.12)--cycle;
+\draw[lab solid] (-.13,.48) rectangle (.13,.56);
+\draw[lab line] (-.05,.48)--(-.05,.03)--(.05,-.01)--(.05,.48) (.26,1.83)--(.44,1.83)--(.44,.29)--(.05,.29) (.26,1.90)--(.51,1.90)--(.51,.23)--(.05,.23);
+\draw[lab fine] (0,.55)--(.20,.67) (.12,.70)--(.23,.62);
+\coordinate (-mouth) at (0,2.18);
+\coordinate (-tip) at (0,0);
+\coordinate (-out) at (0,0);
+\coordinate (-tap) at (0,.52);
+\coordinate (-bypass) at (.475,1.10);
+\coordinate (-clamp) at (0,1.50);
+}}}
+
+% 筒形滴液漏斗
+\tikzset{pics/lab/dropping-funnel/.style={code={
+\draw[lab line] (-.12,1.87)--(-.12,1.71)--(-.24,1.60)--(-.24,.90)--(-.055,.69)--(-.055,.47) (.12,1.87)--(.12,1.71)--(.24,1.60)--(.24,.90)--(.055,.69)--(.055,.47);
+\draw[lab fine] (0,1.87) ellipse[x radius=0.13,y radius=0.045];
+\draw[lab solid] (-.14,1.84) rectangle (.14,1.96);
+\draw[lab solid] (-.14,.40) rectangle (.14,.48);
+\draw[lab fine] (-.044,.4)--(-.044,.02)--(.044,0)--(.044,.4) (.06,.49)--(.18,.61) (.12,.64)--(.22,.56);
+\coordinate (-mouth) at (0,1.87);
+\coordinate (-tip) at (0,.01);
+\coordinate (-out) at (0,.01);
+\coordinate (-tap) at (0,.44);
+\coordinate (-clamp) at (0,1.24);
+}}}
+
+% 双球安全漏斗
+\tikzset{pics/lab/safety-funnel/.style={code={
+\draw[lab line] (-.23,1.9)..controls (-.21,1.69) and (-.03,1.7)..(-.03,1.56)..controls (-.28,1.43) and (-.23,1.2)..(-.035,1.18)--(-.035,.99)..controls (-.26,.84) and (-.21,.68)..(-.035,.61)--(-.035,.04) (.23,1.9)..controls (.21,1.69) and (.03,1.7)..(.03,1.56)..controls (.28,1.43) and (.23,1.2)..(.035,1.18)--(.035,.99)..controls (.26,.84) and (.21,.68)..(.035,.61)--(.035,.01);
+\draw[lab fine] (0,1.9) ellipse[x radius=0.24,y radius=0.045];
+\coordinate (-mouth) at (0,1.9);
+\coordinate (-tip) at (0,.025);
+\coordinate (-out) at (0,.025);
+}}}
+
+% 三通玻璃管
+\tikzset{pics/lab/t-connector/.style={code={
+\draw[lab line] (-.83,.70)--(.83,.70) (-.83,.58)--(-.06,.58)--(-.06,.02) (.06,.02)--(.06,.58)--(.83,.58);
+\draw[lab line] (-0.83,0.64) ellipse[x radius=0.025,y radius=0.06];
+\draw[lab line] (0.83,0.64) ellipse[x radius=0.025,y radius=0.06];
+\draw[lab fine] (0,0.02) ellipse[x radius=0.06,y radius=0.022];
+\coordinate (-left) at (-.83,.64);
+\coordinate (-right) at (.83,.64);
+\coordinate (-side) at (0,.02);
+\coordinate (-in) at (-.83,.64);
+\coordinate (-out) at (.83,.64);
+}}}
+
+% 玻璃活塞
+\tikzset{pics/lab/glass-stopcock/.style={code={
+\draw[lab line] (-.74,.45)--(-.16,.45) (-.74,.54)--(-.16,.54) (.16,.45)--(.74,.45) (.16,.54)--(.74,.54);
+\draw[lab white] (-.17,.33)--(.17,.33)--(.13,.66)--(-.13,.66)--cycle;
+\draw[lab line] (0,.65)--(0,.86) (-.23,.87)--(.23,.87);
+\draw[lab fine,dashed] (-.15,.49)--(.15,.49);
+\coordinate (-in) at (-.74,.495);
+\coordinate (-out) at (.74,.495);
+\coordinate (-tap) at (0,.49);
+\coordinate (-handle) at (0,.87);
+}}}
+
+% 软质连接管
+\tikzset{pics/lab/rubber-hose/.style={code={
+\draw[lab line] (-.82,.24)..controls (-.45,.24) and (-.48,1.04)..(.02,1.04)..controls (.45,1.04) and (.5,.65)..(.82,.65) (-.82,.12)..controls (-.35,.12) and (-.40,.92)..(.02,.92)..controls (.42,.92) and (.48,.53)..(.82,.53);
+\draw[lab line] (-0.82,0.18) ellipse[x radius=0.035,y radius=0.06];
+\draw[lab line] (0.82,0.59) ellipse[x radius=0.035,y radius=0.06];
+\coordinate (-left) at (-.82,.18);
+\coordinate (-right) at (.82,.59);
+\coordinate (-in) at (-.82,.18);
+\coordinate (-out) at (.82,.59);
+}}}
+
+% 螺旋止水夹
+\tikzset{pics/lab/screw-pinchcock/.style={code={
+\draw[lab line,line width=1.2pt] (-.4,.18)--(.37,.18)--(.37,.83)--(-.30,.83)--(-.30,.68);
+\draw[lab line] (0,1.02)--(0,.39) (-.21,1.02)--(.21,1.02) (-.26,.37)--(.27,.37);
+\draw[lab fine] (-.07,.53)--(.07,.55) (-.07,.61)--(.07,.63) (-.07,.69)--(.07,.71);
+\coordinate (-clamp) at (0,.28);
+\coordinate (-screw) at (0,1.02);
+}}}
+
+% 磨口玻璃塞
+\tikzset{pics/lab/glass-stopper/.style={code={
+\draw[lab white] (-.145,.02)--(-.22,.53)--(-.20,.64)--(.20,.64)--(.22,.53)--(.145,.02)--cycle;
+\draw[lab line] (-.10,.64)--(-.10,.76) (.10,.64)--(.10,.76);
+\draw[lab line] (0,0.83) ellipse[x radius=0.25,y radius=0.13];
+\foreach \y in {.14,.23,.32,.41}{\draw[lab fine] (-.115,\y)--(.12,{\y+.10});}
+\coordinate (-base) at (0,.02);
+\coordinate (-joint) at (0,.32);
+\coordinate (-handle) at (0,.83);
+}}}
+
+% 气体储气袋
+\tikzset{pics/lab/gas-bag/.style={code={
+\draw[lab white] (-.91,.12) [rounded corners=.10cm]--(.79,.09)--(.92,1.05)--(-.80,1.10)--cycle;
+\draw[lab fine,dotted] (-.78,.23)--(.69,.20)--(.79,.95)--(-.68,.98)--cycle;
+\draw[lab line] (.38,1.05)--(.38,1.29)--(.48,1.29)--(.48,1.05);
+\draw[lab solid] (.31,1.19)--(.54,1.19);
+\coordinate (-mouth) at (.43,1.29);
+\coordinate (-in) at (.43,1.29);
+\coordinate (-out) at (.43,1.29);
+\coordinate (-base) at (0,.10);
+}}}
+
+% 塑料洗瓶
+\tikzset{pics/lab/squeeze-wash-bottle/.style={code={
+\draw[lab line] (-0.2,1.35)--(-0.2,1.03)..controls (-0.2,.94) and (-0.43,.93)..(-0.43,.77)--(-0.43,.09) [rounded corners=.055cm] --(-0.43,0)--(0.43,0)--(0.43,.09)--(0.43,.77)..controls (0.43,.93) and (0.2,.94)..(0.2,1.03)--(0.2,1.35);
+\draw[lab fine] (0,1.35) ellipse[x radius=0.2,y radius=0.045];
+\draw[lab solid] (-.20,1.30) rectangle (.20,1.43);
+\draw[lab line] (.03,1.43)--(.03,1.61)--(.49,1.84)--(.73,1.66) (.105,1.43)--(.105,1.56)--(.49,1.75)--(.70,1.61);
+\draw[lab fine] (.045,1.30)--(.20,.14);
+\coordinate (-mouth) at (0,1.35);
+\coordinate (-tip) at (.715,1.635);
+\coordinate (-out) at (.715,1.635);
+\coordinate (-base) at (0,0);
+}}}
+
+% 洗耳球
+\tikzset{pics/lab/suction-bulb/.style={code={
+\draw[lab solid] (-.035,1.47)--(-.10,1.06)..controls (-.11,.96) and (-.52,.83)..(-.52,.49)..controls (-.52,-.14) and (.51,-.14)..(.51,.49)..controls (.51,.83) and (.11,.96)..(.10,1.06)--(.035,1.47)--cycle;
+\draw[lab fine] (-.08,.99)--(.08,.99);
+\coordinate (-tip) at (0,1.47);
+\coordinate (-bulb) at (0,.50);
+\coordinate (-base) at (0,.02);
+}}}
+
+% 二连球
+\tikzset{pics/lab/double-bulb/.style={code={
+\draw[lab line] (-0.43,0.46) ellipse[x radius=0.31,y radius=0.27];
+\draw[lab line] (0.43,0.46) ellipse[x radius=0.32,y radius=0.31];
+\draw[lab line] (-.13,.43)--(.12,.43) (-.13,.49)--(.12,.49) (-.74,.42)--(-.91,.42) (-.74,.50)--(-.91,.50) (.75,.43)--(.94,.43) (.75,.49)--(.94,.49);
+\foreach \x in {.23,.37,.51,.65}{\draw[lab fine] (\x,.34)--({\x+.06},.55);}
+\coordinate (-in) at (-.91,.46);
+\coordinate (-out) at (.94,.46);
+}}}
+
+% 泥三角
+\tikzset{pics/lab/clay-triangle/.style={code={
+\draw[lab line] (-.85,-.10)--(0,1.09)--(.85,-.10)--cycle;
+\foreach \a/\b/\c/\d in {-.68/.0/-.15/.76,.15/.76/.68/.0,-.55/-.1/.55/-.1}{\draw[lab solid,line width=3.4pt] (\a,\b)--(\c,\d);\draw[white,line width=1pt] (\a,\b)--(\c,\d);}
+\coordinate (-center) at (0,.28);
+\coordinate (-left) at (-.85,-.10);
+\coordinate (-right) at (.85,-.10);
+}}}
+
+% 陶土网
+\tikzset{pics/lab/wire-gauze/.style={code={
+\draw[lab line] (-.79,0)--(.64,0)--(.88,.65)--(-.55,.65)--cycle;
+\begin{scope}\clip (-.79,0)--(.64,0)--(.88,.65)--(-.55,.65)--cycle;\foreach \x in {-1,-.9,...,1}{\draw[lab fine] (\x,-.01)--({\x+.25},.70);}\foreach \y in {0,.1,...,.7}{\draw[lab fine] (-.81,\y)--(.91,\y);}\end{scope}
+\draw[lab solid] (.03,.32) ellipse[x radius=.40,y radius=.18];
+\coordinate (-center) at (.03,.32);
+\coordinate (-left) at (-.79,0);
+\coordinate (-right) at (.64,0);
+}}}
+
+% 漏斗架
+\tikzset{pics/lab/funnel-rack/.style={code={
+\draw[lab solid] (-.9,.02) rectangle (.9,.14);\draw[lab solid] (-.71,.14) rectangle (-.59,1.65);
+\draw[lab line] (-.66,1.42)--(.72,1.42)--(.82,1.54)--(-.57,1.54)--cycle;\draw[lab fine] (.33,1.49) ellipse[x radius=.24,y radius=.045];
+\coordinate (-holder) at (.33,1.49);
+\coordinate (-base) at (0,.02);
+}}}
+
+% 滴定夹
+\tikzset{pics/lab/burette-clamp/.style={code={
+\draw[lab solid] (-.17,.24) rectangle (.17,.56);\draw[lab line] (-.17,.39)--(-.71,.61)--(-.83,.55) (-.17,.34)--(-.70,.30)--(-.84,.39) (.17,.39)--(.71,.61)--(.83,.55) (.17,.34)--(.70,.30)--(.84,.39);
+\draw[lab fine] (-.03,.45) circle[radius=.033];\draw[lab line] (0,.56)--(0,.72) (-.13,.72)--(.13,.72);
+\coordinate (-post) at (0,.40);
+\coordinate (-left) at (-.77,.46);
+\coordinate (-right) at (.77,.46);
+}}}
+
+% 升降台
+\tikzset{pics/lab/lab-jack/.style={code={
+\draw[lab solid] (-.81,0) rectangle (.81,.11) (-.81,.89) rectangle (.81,1.0);
+\draw[lab line] (-.67,.12)--(.62,.49)--(-.67,.89) (.67,.12)--(-.62,.49)--(.67,.89) (-.58,.49)--(.98,.49);\draw[lab fine] (.98,.49) circle[radius=.11];
+\coordinate (-top) at (0,1);
+\coordinate (-base) at (0,0);
+\coordinate (-knob) at (.98,.49);
+}}}
+
+% 移液管架
+\tikzset{pics/lab/pipette-rack/.style={code={
+\draw[lab solid] (-.73,.04) rectangle (.73,.13);\draw[lab line] (0,.13)--(0,1.38) (-.56,1.13)--(.61,1.13);
+\foreach \x in {-.42,-.2,.21,.43}{\draw[lab fine] (\x,1.12) arc[start angle=180,end angle=360,radius=.04];}
+\coordinate (-base) at (0,.04);
+\coordinate (-support) at (0,1.13);
+}}}
+
+% 滴管架
+\tikzset{pics/lab/dropper-rack/.style={code={
+\draw[lab solid] (-.6,.04) rectangle (.60,.13);\draw[lab line] (-.51,.13)--(-.51,.88) (.51,.13)--(.51,.88);
+\draw[lab line] (-.6,.88) rectangle (.60,.98);\foreach \x in {-.38,-.13,.13,.38}{\draw[lab fine] (\x,.93) ellipse[x radius=.062,y radius=.023];}
+\coordinate (-base) at (0,.04);
+\coordinate (-holder) at (0,.93);
+}}}
+
+% 比色管架
+\tikzset{pics/lab/colorimeter-tube-rack/.style={code={
+\draw[lab solid] (-.76,.03) rectangle (.76,.12);\draw[lab line] (-.68,.12)--(-.68,1.15) (.68,.12)--(.68,1.15) (-.78,1.15) rectangle (.78,1.24);
+\foreach \x in {-.48,0,.48}{\draw[lab fine] (\x,1.20) ellipse[x radius=.13,y radius=.025];\draw[lab line] ({\x-.13},1.17)--({\x-.13},.25) arc[start angle=180,end angle=360,x radius=.13,y radius=.07]--({\x+.13},1.17);}
+\coordinate (-base) at (0,.03);
+\coordinate (-holder) at (0,1.2);
+}}}
+
+% 坩埚钳
+\tikzset{pics/lab/crucible-tongs/.style={code={
+\draw[lab line] (-.76,.16)..controls (-1,-.18) and (-.57,-.29)..(-.48,.03)--(.41,.78)..controls (.69,.90) and (.69,1.13)..(.58,1.24) (-.70,.02)--(.45,.99)..controls (.50,1.10) and (.46,1.20)..(.40,1.29);
+\draw[lab line] (-.84,.32)..controls (-1.04,.61) and (-.76,.71)..(-.58,.46)--(.38,.75)..controls (.49,.83) and (.54,.86)..(.69,.92);\draw[lab fine] (.09,.65) circle[radius=.055];
+\coordinate (-grip) at (-.72,.24);
+\coordinate (-jaw) at (.54,1.12);
+}}}
+
+% 烧杯夹
+\tikzset{pics/lab/beaker-tongs/.style={code={
+\draw[lab line] (-.78,0)..controls (-1,.22) and (-.85,.41)..(-.6,.27)--(.27,.78)..controls (.48,1.19) and (.7,1.20)..(.83,1.01) (-.80,.51)..controls (-1,.77) and (-.73,.92)..(-.53,.68)--(.19,.64)..controls (.45,.62) and (.67,.66)..(.82,.84);
+\draw[lab fine] (.10,.65) circle[radius=.055];
+\coordinate (-grip) at (-.71,.37);
+\coordinate (-jaw) at (.70,.94);
+}}}
+
+% 木制试管夹
+\tikzset{pics/lab/test-tube-holder/.style={code={
+\draw[lab solid] (-.83,.18)--(.39,.34)--(.50,.43)--(.73,.47)--(.78,.59)--(.43,.54)--(-.83,.28)--cycle;
+\draw[lab solid] (-.37,.43)--(.42,.45)--(.48,.49)--(.71,.52)--(.78,.59)--(.40,.60)--(-.37,.54)--cycle;
+\draw[lab fine] (-.17,.39) circle[radius=.07];
+\coordinate (-grip) at (-.61,.27);
+\coordinate (-jaw) at (.63,.52);
+}}}
+
+% 药匙
+\tikzset{pics/lab/spatula/.style={code={
+\draw[lab solid] (-.93,.16)..controls (-1,.09) and (-.9,.02)..(-.78,.06)--(.38,.52)..controls (.67,.47) and (.96,.72)..(.84,.82)..controls (.72,.91) and (.45,.75)..(.37,.60)--cycle;
+\draw[lab fine] (.45,.62)..controls (.56,.57) and (.79,.66)..(.82,.76);
+\coordinate (-grip) at (-.75,.15);
+\coordinate (-bowl) at (.64,.69);
+}}}
+
+% 直玻璃管
+\tikzset{pics/lab/straight-glass-tube/.style={code={
+\draw[lab line] (-.86,.23)--(.86,.23) (-.86,.32)--(.86,.32);
+\draw[lab fine] (-.86,.275) ellipse[x radius=.018,y radius=.045];\draw[lab fine] (.86,.275) ellipse[x radius=.018,y radius=.045];
+\coordinate (-in) at (-.86,.275);
+\coordinate (-out) at (.86,.275);
+}}}
+
+% 玻璃弯管
+\tikzset{pics/lab/bent-glass-tube/.style={code={
+\draw[lab line,rounded corners=2pt] (-.76,.92)--(.34,.92)--(.34,.15) (-.76,.83)--(.25,.83)--(.25,.15);
+\coordinate (-in) at (-.76,.875);
+\coordinate (-out) at (.295,.15);
+}}}
+
+% 离心管
+\tikzset{pics/lab/centrifuge-tube/.style={code={
+\draw[lab white] (-.18,1.57)--(-.18,.48)--(0,.04)--(.18,.48)--(.18,1.57)--cycle;\draw[lab solid] (-.21,1.58) rectangle (.21,1.69);
+\foreach \y in {.53,.70,.87,1.04,1.21,1.38}{\draw[lab fine] (.07,\y)--(.17,\y);}
+\coordinate (-mouth) at (0,1.57);
+\coordinate (-base) at (0,.04);
+}}}
+
+% 具塞比色管
+\tikzset{pics/lab/color-comparison-tube/.style={code={
+\draw[lab line] (-.17,1.8)--(-.17,.10) arc[start angle=180,end angle=360,x radius=.17,y radius=.055]--(.17,1.8);
+\draw[lab solid] (-.16,1.77)--(-.20,1.98)--(.20,1.98)--(.16,1.77)--cycle;\draw[lab fine] (-.17,1.47)--(.17,1.47) (.05,1.18)--(.17,1.18);
+\coordinate (-mouth) at (0,1.8);
+\coordinate (-mark) at (0,1.47);
+\coordinate (-base) at (0,.05);
+}}}
+
+% 圆水槽
+\tikzset{pics/lab/round-trough/.style={code={
+\UtopiaLabFluid\draw[lab line] (-.94,.94)--(-.75,.10)..controls (-.55,-.01) and (.56,-.01)..(.75,.10)--(.94,.94);
+\draw[lab fine] (0,.94) ellipse[x radius=.94,y radius=.13];\draw[lab fine] (0,{.15+.61*\labU}) ellipse[x radius={.76+.12*\labU},y radius=.095];
+\coordinate (-rim) at (0,.94);
+\coordinate (-base) at (0,.03);
+\coordinate (-water) at (0,{.15+.61*\labU});
+}}}
+
+% 结晶皿
+\tikzset{pics/lab/crystallizing-dish/.style={code={
+\draw[lab line] (-.78,.66)--(-.78,.09)..controls (-.61,-.03) and (.61,-.03)..(.78,.09)--(.78,.66);\draw[lab fine] (0,.66) ellipse[x radius=.78,y radius=.115];
+\coordinate (-mouth) at (0,.66);
+\coordinate (-base) at (0,.02);
+}}}
+
+% 蓝色钴玻璃
+\tikzset{pics/lab/cobalt-glass/.style={code={
+\draw[lab line,fill=blue!23] (-.60,.05)--(.38,.05)--(.68,.83)--(-.28,.83)--cycle;\draw[lab fine] (-.48,.17)--(-.26,.70);
+\coordinate (-center) at (.04,.44);
+\coordinate (-base) at (-.11,.05);
+}}}
+
+% 白色点滴板
+\tikzset{pics/lab/spot-plate/.style={code={
+\draw[lab solid,rounded corners=2pt] (-.83,.02) rectangle (.83,.94);\foreach \x in {-.49,0,.49}{\foreach \y in {.28,.68}{\draw[lab fine] (\x,\y) ellipse[x radius=.15,y radius=.11];}}
+\coordinate (-center) at (0,.48);
+\coordinate (-well) at (-.49,.68);
+}}}
+
+% 井穴板
+\tikzset{pics/lab/well-plate/.style={code={
+\draw[lab white,rounded corners=2pt] (-.80,.04) rectangle (.80,1.12);\foreach \x in {-.48,0,.48}{\foreach \y in {.27,.58,.89}{\draw[lab fine] (\x,\y) circle[radius=.115];}}
+\coordinate (-center) at (0,.58);
+\coordinate (-well) at (-.48,.89);
+}}}
+
+% 塑料多用滴管
+\tikzset{pics/lab/plastic-transfer-pipette/.style={code={
+\draw[lab line] (-.035,.02)--(-.062,.48)--(-.067,1)..controls (-.34,1.52) and (-.13,1.79)..(0,1.79)..controls (.18,1.79) and (.31,1.49)..(.067,1.00)--(.062,.48)--(.035,.02)--cycle;
+\coordinate (-tip) at (0,.02);
+\coordinate (-bulb) at (0,1.52);
+}}}
+
+% 铂丝
+\tikzset{pics/lab/platinum-wire/.style={code={
+\draw[lab solid,rounded corners=.5mm] (-.90,.14) rectangle (-.18,.26);\draw[lab fine] (-.18,.20)--(.55,.20)..controls (.79,.20) and (.82,.40)..(.66,.40)..controls (.52,.40) and (.48,.27)..(.59,.22);
+\coordinate (-handle) at (-.63,.20);
+\coordinate (-tip) at (.67,.32);
+}}}
+
+% 磁力加热搅拌器
+\tikzset{pics/lab/hotplate-stirrer/.style={code={
+\draw[lab solid,rounded corners=1mm] (-.73,.04) rectangle (.73,.55);\draw[lab line] (0,.57) ellipse[x radius=.65,y radius=.12];\draw[lab fine] (-.32,.27) circle[radius=.095] (.29,.27) circle[radius=.095];\draw[lab fine] (-.32,.27)--(-.28,.33) (.29,.27)--(.34,.31);
+\coordinate (-plate) at (0,.61);
+\coordinate (-base) at (0,.04);
+}}}
+
+% 电热套
+\tikzset{pics/lab/heating-mantle/.style={code={
+\draw[lab solid,rounded corners=1mm] (-.68,0) rectangle (.68,.61);\draw[lab line] (-.68,.61)..controls (-.38,.04) and (.38,.04)..(.68,.61);\draw[lab fine] (0,.62) ellipse[x radius=.67,y radius=.105];\draw[lab fine] (.42,.2) circle[radius=.075];
+\coordinate (-seat) at (0,.38);
+\coordinate (-base) at (0,0);
+}}}
+
+% 本生灯
+\tikzset{pics/lab/gas-burner/.style={code={
+\draw[lab solid] (-.47,.02)--(-.36,.14)--(.36,.14)--(.47,.02)--cycle;\draw[lab line] (-.12,.14)--(-.12,1.19)--(.12,1.19)--(.12,.14) (.12,.19)--(.48,.30)--(.46,.37)--(.12,.26);
+\draw[lab fine] (0,.31) ellipse[x radius=.048,y radius=.08];\draw[lab line] (-.08,1.20)..controls (-.17,1.42) and (-.01,1.53)..(0,1.78)..controls (.20,1.46) and (.16,1.28)..(.08,1.20);
+\coordinate (-base) at (0,.02);
+\coordinate (-inlet) at (.47,.335);
+\coordinate (-flame) at (0,1.54);
+}}}
+
+% 酒精喷灯
+\tikzset{pics/lab/alcohol-torch/.style={code={
+\draw[lab solid,rounded corners=.12cm] (-.45,.06) rectangle (.45,.62);\draw[lab line] (-.15,.62)--(-.13,.92)--(.22,1.13)--(.27,1.02)--(.03,.84)--(.02,.62);\draw[lab fine] (.29,.62)--(.29,.75) (.2,.75)--(.38,.75);
+\draw[lab line] (.27,1.01)..controls (.61,1.08) and (.72,1.34)..(.91,1.38)..controls (.68,1.38) and (.41,1.25)..(.23,1.13);
+\coordinate (-base) at (0,.06);
+\coordinate (-flame) at (.68,1.28);
+}}}
+
+% 循环水泵
+\tikzset{pics/lab/suction-pump/.style={code={
+\draw[lab solid,rounded corners=1mm] (-.71,.03) rectangle (.71,.98);\draw[lab white] (-.54,.79) rectangle (.54,1.28);\draw[lab fine] (-.25,1.03) circle[radius=.12] (.25,1.03) circle[radius=.12];\draw[lab fine] (-.25,1.03)--(-.19,1.10) (.25,1.03)--(.32,1.07);\draw[lab line] (.71,.72)--(.9,.72) (.71,.65)--(.9,.65);
+\coordinate (-in) at (.90,.685);
+\coordinate (-base) at (0,.03);
+}}}
+
+% 称量纸
+\tikzset{pics/lab/weighing-paper/.style={code={
+\draw[lab white] (-.81,.54)--(-.58,.07)--(.49,.06)--(.81,.53)--(.48,.73)--(-.50,.73)--cycle;\draw[lab fine] (-.58,.07)--(-.35,.48)--(.44,.48)--(.49,.06) (-.35,.48)--(-.50,.73) (.44,.48)--(.48,.73);
+\coordinate (-center) at (0,.30);
+\coordinate (-base) at (0,.06);
+}}}
+
+% 砝码盒
+\tikzset{pics/lab/weights-box/.style={code={
+\draw[lab solid] (-.82,.06) rectangle (.82,.5);\foreach \x/\s in {-.53/1,-.14/.83,.18/.62,.47/.49}{\begin{scope}[shift={(\x,.47)},scale=\s]\draw[lab line] (-.15,0) rectangle (.15,.38) (-.058,.38) rectangle (.058,.49);\end{scope}}
+\coordinate (-base) at (0,.06);
+\coordinate (-center) at (0,.40);
+}}}
+
+% 试管刷
+\tikzset{pics/lab/test-tube-brush/.style={code={
+\draw[lab line] (0,.04)--(0,1.65);\draw[lab fine] (0,1.74) circle[radius=.082];
+\foreach \y/\w in {.06/.07,.13/.14,.21/.17,.29/.17,.37/.17,.45/.17,.53/.17,.61/.17,.69/.17,.77/.17}{\draw[lab fine] (0,\y)--(-\w,{\y+.10}) (0,\y)--(\w,{\y+.10});}
+\coordinate (-handle) at (0,1.74);
+\coordinate (-tip) at (0,.04);
+}}}
+
+% 烧瓶刷
+\tikzset{pics/lab/flask-brush/.style={code={
+\draw[lab line] (0,.04)--(0,1.65);\draw[lab fine] (0,1.74) circle[radius=.082];
+\foreach \y/\w in {.05/.08,.13/.23,.21/.32,.29/.38,.37/.40,.45/.38,.53/.33,.61/.26,.69/.16,.77/.07}{\draw[lab fine] (0,\y)--(-\w,{\y+.10}) (0,\y)--(\w,{\y+.10});}
+\coordinate (-handle) at (0,1.74);
+\coordinate (-tip) at (0,.04);
+}}}
+
+% 滴定管刷
+\tikzset{pics/lab/burette-brush/.style={code={
+\draw[lab line] (0,.04)--(0,1.65);\draw[lab fine] (0,1.74) circle[radius=.082];
+\foreach \y/\w in {.05/.04,.12/.07,.19/.08,.26/.08,.33/.08,.40/.08,.47/.08,.54/.08,.61/.08}{\draw[lab fine] (0,\y)--(-\w,{\y+.10}) (0,\y)--(\w,{\y+.10});}
+\coordinate (-handle) at (0,1.74);
+\coordinate (-tip) at (0,.04);
+}}}
+
+% 刻度吸量管
+\tikzset{pics/lab/graduated-pipette/.style={code={
+\draw[lab line] (-.045,2.35)--(-.045,.34)--(-.014,.07) (.045,2.35)--(.045,.34)--(.014,.07);\foreach \y in {.49,.57,...,2.09}{\draw[lab fine] (.004,\y)--(.046,\y);}
+\coordinate (-mouth) at (0,2.35);
+\coordinate (-tip) at (0,.07);
+}}}
+
+% 量杯
+\tikzset{pics/lab/measuring-cup/.style={code={
+\draw[lab line] (-.54,1.31)--(-.28,.13)..controls (-.20,.06) and (.20,.06)..(.28,.13)--(.56,1.30);\draw[lab fine] (0,1.30) ellipse[x radius=.54,y radius=.07];
+\foreach \y in {.31,.49,.67,.85,1.03,1.21}{\draw[lab fine] ({.18+.19*\y},\y)--({.27+.19*\y},\y);}
+\coordinate (-mouth) at (0,1.30);
+\coordinate (-base) at (0,.08);
+}}}
+
+% 滴眼瓶
+\tikzset{pics/lab/eyedrop-bottle/.style={code={
+\draw[lab line,rounded corners=1mm] (-.32,.04) rectangle (.32,.79);\draw[lab solid] (-.17,.79) rectangle (.17,.94);\draw[lab line] (-.12,.94)--(-.038,1.25)--(.038,1.25)--(.12,.94);
+\coordinate (-tip) at (0,1.25);
+\coordinate (-base) at (0,.04);
+}}}
+
+% 长方形透明水槽
+\tikzset{pics/lab/rectangular-trough/.style={code={
+\draw[lab line] (-.93,.77)--(-.93,.08)--(.78,.08)--(.78,.77)--cycle;\draw[lab fine] (-.93,.77)--(-.73,.91)--(.98,.91)--(.78,.77) (.98,.91)--(.98,.21)--(.78,.08);
+\UtopiaLabFluid\draw[lab fine] (-.92,{.12+.58*\labU})--(.78,{.12+.58*\labU})--(.97,{.24+.58*\labU});
+\coordinate (-base) at (0,.08);
+\coordinate (-rim) at (0,.77);
+\coordinate (-water) at (0,{.12+.58*\labU});
+}}}
+
+% 打孔器
+\tikzset{pics/lab/cork-borer/.style={code={
+\foreach \x/\w/\h in {-.48/.13/1.31,-.13/.105/1.20,.19/.085/1.1,.45/.066/1.0}{\draw[lab line] ({\x-\w},.10)--({\x-\w},\h)--({\x+\w},\h)--({\x+\w},.10);\draw[lab fine] (\x,.10) ellipse[x radius=\w,y radius=.038];}
+\coordinate (-tip) at (-.48,.10);
+\coordinate (-handle) at (-.48,1.31);
+}}}
+
+% 护目镜
+\tikzset{pics/lab/goggles/.style={code={
+\draw[lab line] (-.72,.64)..controls (-.45,.77) and (.45,.77)..(.72,.64)--(.67,.29)..controls (.49,.14) and (.22,.16)..(.12,.32)--(0,.41)--(-.12,.32)..controls (-.22,.16) and (-.49,.14)..(-.67,.29)--cycle;\draw[lab fine] (-.72,.60)--(-.92,.71) (.72,.60)--(.93,.71);
+\coordinate (-center) at (0,.46);
+}}}
+
+% 学生直流电源
+\tikzset{pics/lab/power-supply/.style={code={
+\draw[lab solid,rounded corners=1mm] (-.82,.03) rectangle (.82,.93);\draw[lab white] (-.63,.55) rectangle (-.12,.78);\draw[lab fine] (.38,.67) circle[radius=.12] (.38,.67)--(.44,.74);
+\foreach \x in {-.38,.34}{\draw[lab line] (\x,.26) circle[radius=.085];}\node[lab small] at (-.38,.43){$-$};\node[lab small] at (.34,.43){$+$};
+\coordinate (-minus) at (-.38,.26);
+\coordinate (-plus) at (.34,.26);
+\coordinate (-base) at (0,.03);
+}}}
+
+% 水流抽气器
+\tikzset{pics/lab/water-aspirator/.style={code={
+\draw[lab line] (-.12,1.51)--(-.12,.90)--(-.05,.69)--(-.12,.37)--(-.12,.07) (.12,1.51)--(.12,.90)--(.06,.69)--(.12,.37)--(.12,.07) (.10,.84)--(.48,1.05) (.08,.72)--(.51,.96);
+\coordinate (-waterIn) at (0,1.51);
+\coordinate (-waterOut) at (0,.07);
+\coordinate (-suction) at (.50,1.0);
+}}}
+
+% 恒温干燥箱
+\tikzset{pics/lab/drying-oven/.style={code={
+\draw[lab solid,rounded corners=1mm] (-.75,.02) rectangle (.75,1.20);\draw[lab white] (-.64,.19) rectangle (.30,1.04);\draw[lab fine] (-.55,.43)--(.21,.43) (-.55,.70)--(.21,.70);\draw[lab line] (.53,.41) circle[radius=.085];\draw[lab white] (.37,.78) rectangle (.66,.94);
+\coordinate (-chamber) at (-.15,.61);
+\coordinate (-base) at (0,.02);
+}}}
+
+% 数字温度计
+\tikzset{pics/lab/digital-thermometer/.style={code={
+\draw[lab solid,rounded corners=.05cm] (-.22,.74) rectangle (.22,1.48);\draw[lab white] (-.15,1.18) rectangle (.15,1.37);\draw[lab line] (-.03,.74)--(-.02,.07)--(.02,.07)--(.03,.74);\draw[lab fine] (0,.94) circle[radius=.055];
+\coordinate (-tip) at (0,.07);
+\coordinate (-display) at (0,1.28);
+}}}
+
+% 电解槽
+\tikzset{pics/lab/electrolysis-cell/.style={code={
+\draw[lab line] (-.72,.99)--(-.72,.08)--(.72,.08)--(.72,.99);\UtopiaLabFluid\draw[lab fine] (-.72,{.16+.66*\labU})--(.72,{.16+.66*\labU});
+\draw[lab solid] (-.39,.22) rectangle (-.32,1.29) (.32,.22) rectangle (.39,1.29);
+\coordinate (-left) at (-.355,1.29);
+\coordinate (-right) at (.355,1.29);
+\coordinate (-base) at (0,.08);
+}}}
+
+% 多孔隔膜
+\tikzset{pics/lab/porous-diaphragm/.style={code={
+\draw[lab fine,dashed] (-.025,.02) rectangle (.025,1.34);
+\coordinate (-top) at (0,1.34);
+\coordinate (-base) at (0,.02);
+}}}
+
+% 气体注射器
+\tikzset{pics/lab/gas-syringe/.style={code={
+\draw[lab line] (-.96,.40)--(-.67,.40)--(-.67,.25)--(.61,.25) (-.96,.48)--(-.67,.48)--(-.67,.63)--(.61,.63);
+\draw[lab solid] (.19,.27) rectangle (.27,.61);\draw[lab line] (.27,.41)--(.87,.41) (.27,.47)--(.87,.47) (.88,.29)--(.88,.59);\foreach \x in {-.50,-.35,...,.55}{\draw[lab fine] (\x,.53)--(\x,.62);}
+\coordinate (-tip) at (-.96,.44);
+\coordinate (-plunger) at (.88,.44);
+}}}
+
+% 集气瓶挂扣
+\tikzset{pics/lab/plastic-jar-hook/.style={code={
+\draw[lab line] (-.4,.30)..controls (-.40,-.02) and (.42,-.02)..(.40,.30)--(.36,.50)--(.20,.50) (-.40,.30)--(-.35,.51)--(-.19,.51);\draw[lab line] (.05,.06)--(.05,.88)..controls (.05,1.16) and (.42,1.16)..(.42,.95);
+\coordinate (-jaw) at (0,.22);
+\coordinate (-hook) at (.24,1.09);
+}}}
+
+% 电子秒表
+\tikzset{pics/lab/digital-timer/.style={code={
+\draw[lab solid,rounded corners=.10cm] (-.45,.07) rectangle (.45,.90);\draw[lab white] (-.35,.46) rectangle (.35,.73);\node[lab small] at (0,.595){00:00};\draw[lab fine] (-.25,.27) circle[radius=.06] (.25,.27) circle[radius=.06];
+\coordinate (-display) at (0,.59);
+\coordinate (-base) at (0,.07);
+}}}

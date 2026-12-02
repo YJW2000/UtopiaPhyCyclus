@@ -40,12 +40,16 @@ FILES = [
     'docs/Windows兼容性与测试.md', 'tools/windows_sandbox_test.ps1',
     'tools/check_portable_dlls.py',
     'tools/clean_windows_guest.py', 'tools/clean_windows_guest.ps1',
+    '.agents/skills/utopia-lab-tikz/SKILL.md',
+    'services/agent_skills/plugins/utopia_lab_tikz/SKILL.md',
+    'services/agent_skills/plugins/utopia_lab_tikz/assets/LICENSE',
     'services/agent_skills/plugins/draw_solenoid_tikz/SKILL.md',
     'services/agent_skills/plugins/draw_solenoid_tikz/assets/solenoid-patterns.tex',
     'services/agent_skills/plugins/physics-image-to-latex/SKILL.md',
     'services/agent_skills/plugins/physics-image-to-latex/references/sources.md',
 ]
 TREES = {
+    'services/agent_skills/plugins/utopia_lab_tikz/assets/tex': {'.tex', '.sty'},
     'services': {'.py', '.mjs', '.json'},
     'utils': {'.py', '.html'},
     'static': {'.js', '.png', '.webp', '.md'},

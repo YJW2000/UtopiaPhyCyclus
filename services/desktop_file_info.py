@@ -257,6 +257,10 @@ def save_file_info(library: Path, path: str, fields: dict, expected_hash: str) -
             if new_path.exists() or existing:
                 raise FileExistsError('目标题目文件或索引已存在，请调整文件信息。')
             source = rebase_question_assets(source, library, old_path.parent, new_path.parent)
+            from utils.instrument_figures import PREFIX
+            if PREFIX in source:
+                from utils.image_assets import package_question_images
+                source = package_question_images(source, new_path.name, new_path.parent, library, old_path.parent)
         payload = _encode_source(source, previous_bytes)
 
         def recheck_source():

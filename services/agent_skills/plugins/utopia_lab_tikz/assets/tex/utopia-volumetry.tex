@@ -1,0 +1,64 @@
+% Volumetric glassware. level=0 yields an empty vessel. For a volumetric flask
+% level=1 places the bottom of the meniscus directly on its single mark.
+\pgfkeys{/utopia lab/.cd,upper color/.initial=black!6,interface/.initial=.38,
+ stopper/.initial=true,tap/.initial=closed,capacity/.initial={},layers/.initial=2}
+\tikzset{pics/lab/volumetric-flask/.style={code={
+\UtopiaLabFluid
+\def\body{(-.11,2.25)--(-.11,1.09)..controls (-.14,.88) and (-.58,.58)..(-.54,.24)
+ ..controls (-.52,.05) and (-.41,0)..(-.30,0)--(.30,0)..controls (.41,0) and (.52,.05)..(.54,.24)
+ ..controls (.58,.58) and (.14,.88)..(.11,1.09)--(.11,2.25)}
+\pgfmathsetmacro{\yy}{1.72*\labU}
+\ifdim\labU pt>0pt
+ \begin{scope}\clip \body--cycle;
+ \fill[lab liquid] (-.65,-.01)--(-.65,{\yy+.027})--(-.12,{\yy+.027})
+ ..controls (-.07,{\yy-.009}) and (.07,{\yy-.009})..(.12,{\yy+.027})--(.65,{\yy+.027})--(.65,-.01)--cycle;
+ \draw[lab fine] (-.65,{\yy+.027})--(-.12,{\yy+.027})..controls (-.07,{\yy-.009}) and (.07,{\yy-.009})..(.12,{\yy+.027})--(.65,{\yy+.027});\end{scope}\fi
+\draw[lab line] \body;\draw[lab fine] (0,2.25) ellipse[x radius=.14,y radius=.035];
+\draw[lab fine] (-.115,1.72)--(.115,1.72);
+\edef\closedFlag{\UtopiaLabValue{stopper}}\def\trueFlag{true}\ifx\closedFlag\trueFlag
+ \draw[lab solid] (-.097,2.21)--(-.134,2.42)--(-.13,2.54)--(.13,2.54)--(.134,2.42)--(.097,2.21)--cycle;\fi
+\node[lab small] at (0,.43){\UtopiaLabValue{capacity}};
+\coordinate (-mark) at (0,1.72);\coordinate (-meniscus) at (0,\yy);
+\coordinate (-mouth) at (0,2.25);\coordinate (-base) at (0,0);
+}}}
+\tikzset{pics/lab/separatory-funnel/.style={code={
+\UtopiaLabFluid
+\pgfmathsetmacro{\lowY}{.68+1.24*\labU*max(0,min(1,\UtopiaLabValue{interface}))}
+\pgfmathsetmacro{\highY}{.68+1.24*\labU}
+\def\body{(-.14,2.10)--(-.14,1.88)..controls (-.78,1.63) and (-.50,1.13)..(-.076,.67)
+ --(.076,.67)..controls (.50,1.13) and (.78,1.63)..(.14,1.88)--(.14,2.10)}
+\ifdim\labU pt>0pt
+ \begin{scope}\clip \body--cycle;
+ \fill[\UtopiaLabValue{upper color}] (-.75,.665) rectangle (.75,\highY);
+ \ifnum\UtopiaLabValue{layers}>1\relax
+ \fill[lab liquid] (-.75,.665) rectangle (.75,\lowY);
+ \draw[lab fine] (-.75,\lowY)--(.75,\lowY);\fi
+ \draw[lab fine] (-.75,\highY)--(.75,\highY);\end{scope}\fi
+\draw[lab line] \body;\draw[lab fine] (0,2.10) ellipse[x radius=.15,y radius=.036];
+\edef\closedFlag{\UtopiaLabValue{stopper}}\def\trueFlag{true}
+\ifx\closedFlag\trueFlag
+ \draw[lab solid] (-.14,2.06)--(-.19,2.25)--(-.16,2.34)--(.16,2.34)--(.19,2.25)--(.14,2.06)--cycle;\fi
+\draw[lab line] (-.076,.67)--(-.055,.23)--(-.045,0)--(.045,.042)--(.055,.23)--(.076,.67);
+\draw[lab white] (-.21,.46) rectangle (.21,.56);
+\edef\state{\UtopiaLabValue{tap}}\def\opened{open}
+\ifx\state\opened \draw[lab solid] (-.047,.36) rectangle (.047,.66);
+\else \draw[lab solid] (-.17,.477) rectangle (.17,.542);\fi
+\coordinate (-mouth) at (0,2.10);\coordinate (-tap) at (0,.51);\coordinate (-tip) at (0,0);
+\coordinate (-interface) at (0,\lowY);\coordinate (-surface) at (0,\highY);
+}}}
+% Optical front view of a liquid level at a single calibration ring.
+\tikzset{pics/lab/meniscus/.style={code={
+\UtopiaLabFluid\pgfmathsetmacro{\yy}{.15+1.40*\labU}
+\draw[lab line] (-.36,0)--(-.36,1.75) (.36,0)--(.36,1.75);
+\fill[lab liquid] (-.35,0)--(-.35,{\yy+.10})..controls (-.23,{\yy-.03333}) and (.23,{\yy-.03333})..(.35,{\yy+.10})--(.35,0)--cycle;
+\draw[lab line] (-.35,{\yy+.10})..controls (-.23,{\yy-.03333}) and (.23,{\yy-.03333})..(.35,{\yy+.10});
+\draw[lab fine] (-.47,.85)--(.47,.85);\coordinate (-mark) at (0,.85);\coordinate (-bottom) at (0,\yy);
+}}}
+% A pair of meter probes with separately addressable lead and tip terminals.
+\tikzset{pics/lab/probes/.style={code={
+\foreach \x/\col/\nm in {-.43/black/black,.43/red!65!black/red}{\begin{scope}[xshift={\x cm}]
+\draw[lab fine] (0,1.09)--(0,1.66);
+\draw[lab line,fill=\col] (-.058,.28)--(-.10,.85)--(-.085,1.09)--(.085,1.09)--(.10,.85)--(.058,.28)--cycle;
+\draw[lab solid] (-.14,.86) rectangle (.14,.93);\draw[lab fine] (0,.28)..controls (-.015,.09) and (.065,.05)..(.07,-.04);
+\coordinate (-\nm-tip) at (0,1.66);\coordinate (-\nm-lead) at (.07,-.04);\end{scope}}
+}}}

@@ -20,6 +20,8 @@ def _skill_body() -> str:
 
 def build_ocr_prompt(task: str, source_prompt: str = '') -> str:
     parts = [task, f'【内置技能：{_NAME}】\n{_skill_body()}']
+    from utils.lab_tikz import ocr_instrument_hint
+    parts.append(ocr_instrument_hint())
     if source_prompt.strip():
         parts.append(
             '【原有题库识别提示词】\n'
