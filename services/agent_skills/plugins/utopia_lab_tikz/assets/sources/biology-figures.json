@@ -1,0 +1,473 @@
+{
+  "equipment_standard": {
+    "title": "教育部 JY/T 0656—2025 普通高中生物学教学装备配置标准",
+    "url": "https://www.moe.gov.cn/srcsite/A06/s3732/202507/W020250701322477404120.pdf",
+    "coverage": "PDF 第28页光学显微镜、第31页观察用具、第40页解剖器、第43页血细胞计数板；用于核对器材名称和配备。"
+  },
+  "relation_legend": {
+    "source-variant": "对照具体题图绘制，按该题选择标号、形态或参数。",
+    "style-reference": "可核对制图方式；图元为其他视图或通用教学模型。",
+    "original-micrograph": "原题使用显微照片，录题保留真实图像。"
+  },
+  "figures": [
+    {
+      "id": "js13-q27-osmosis",
+      "exam": "2013年普通高等学校招生全国统一考试（江苏卷）生物",
+      "question": 27,
+      "relation": "source-variant",
+      "instruments": [
+        "funnel-osmometer"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "铁架台从左夹持长颈漏斗，膜封住漏斗下口，烧杯液面和漏斗内液面引出高度差。",
+      "authority_reference": "https://www.jseea.cn/webfile/upload/old/contents/channel_6/2013/06/1306100857696.pdf#page=61",
+      "authority_locator": "江苏省教育考试院合订本印刷第60页，题27。",
+      "index_url": "https://swzx.yctu.edu.cn/xkkc/list.htm",
+      "visual_source": "https://swzx.yctu.edu.cn/_upload/article/files/70/48/7c9852ec41d68577d1bf87506b2c/5348fcec-1053-46ab-bb5f-2cb133b4dad0.doc",
+      "publisher": "江苏省教育考试院原题；图形比对使用盐城师范学院同题存档 DOC 的内嵌原图。",
+      "file_sha256": "898db3b8dc01b30f61e552cee9cfcd591acdd98c7971003e95abcfa003a59a0e",
+      "crop_pixels": [
+        1175,
+        1069
+      ],
+      "crop_sha256": "dc2a7e77a2ed6c7cc4fc51222932d69ed494850d42d34da7792c3a3228cd6843",
+      "comparison": {
+        "method": "同尺寸注册，灰度小于128为笔画，双向欧氏距离容差2像素的前景F1。",
+        "whole_figure_f1": 0.9015,
+        "body_box_xyxy": [
+          188,
+          0,
+          907,
+          1040
+        ],
+        "body_f1": 0.9911
+      }
+    },
+    {
+      "id": "js24-q2-cell",
+      "exam": "江苏省2024年普通高中学业水平选择性考试 生物",
+      "publisher": "盐城师范学院海洋与生物工程学院公开转载试卷",
+      "index_url": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
+      "question": 2,
+      "subfigure": "cell",
+      "object_keywords": [
+        "动物细胞局部",
+        "内质网",
+        "高尔基体",
+        "线粒体",
+        "囊泡",
+        "溶酶体"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "图中简化的人体细胞为封闭外轮廓，线粒体位于左上、细胞核和内质网在左下、高尔基体在右侧；分散的小圆点表示编号④所指囊泡，独立圆形另标溶酶体。按单项原图重绘时需保留标号及其落点。",
+      "visual_source": "https://swzx.yctu.edu.cn/_upload/article/files/0d/51/4108941d468aa4208b2f88c4e966/d81f53a3-465d-4942-b6fc-32b27bdecaed.pdf#page=1",
+      "visual_source_page_1based": 1,
+      "authority_reference": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
+      "file_sha256": "915cb2552269d179beab5da4c941ddd22dcc18b024c14c757f5bd9b6127426fd",
+      "crop_box": [
+        381.0,
+        562.7,
+        504.9,
+        656.35
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.32,
+        842.04
+      ],
+      "crop_pixels": [
+        176,
+        133
+      ],
+      "crop_sha256": "ae234a1b0728f75d08f7299d41671b09948d6eff557af10cbdfbf306bde6427f",
+      "relation": "style-reference",
+      "instruments": [
+        "animal-cell",
+        "golgi-apparatus",
+        "rough-endoplasmic-reticulum"
+      ]
+    },
+    {
+      "id": "js24-q6-mitochondrion",
+      "exam": "江苏省2024年普通高中学业水平选择性考试 生物",
+      "publisher": "盐城师范学院海洋与生物工程学院公开转载试卷",
+      "index_url": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
+      "question": 6,
+      "subfigure": "mitochondrion",
+      "object_keywords": [
+        "线粒体"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "弯豆形双轮廓；内膜凹折与膜连续，右方三条引线指向外膜、内膜和基质。原卷还标出氧气和二氧化碳方向。",
+      "visual_source": "https://swzx.yctu.edu.cn/_upload/article/files/0d/51/4108941d468aa4208b2f88c4e966/d81f53a3-465d-4942-b6fc-32b27bdecaed.pdf#page=2",
+      "visual_source_page_1based": 2,
+      "authority_reference": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
+      "file_sha256": "915cb2552269d179beab5da4c941ddd22dcc18b024c14c757f5bd9b6127426fd",
+      "crop_box": [
+        419.1,
+        412.1,
+        510.8,
+        488.85
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.32,
+        842.04
+      ],
+      "crop_pixels": [
+        196,
+        164
+      ],
+      "crop_sha256": "411b4d5256f89b40b0d70155082dbc4c84210f95eaed1877b7107618bea9fa63",
+      "relation": "source-variant",
+      "instruments": [
+        "mitochondrion-js2024"
+      ]
+    },
+    {
+      "id": "js24-q10-neuron",
+      "exam": "江苏省2024年普通高中学业水平选择性考试 生物",
+      "publisher": "盐城师范学院海洋与生物工程学院公开转载试卷",
+      "index_url": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
+      "question": 10,
+      "subfigure": "neuron",
+      "object_keywords": [
+        "神经元",
+        "神经末梢"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "反射弧局部图，并非整条反射弧。分枝末端与细胞体附近的两个接点以及伸出的长突起都与题目相连。",
+      "visual_source": "https://swzx.yctu.edu.cn/_upload/article/files/0d/51/4108941d468aa4208b2f88c4e966/d81f53a3-465d-4942-b6fc-32b27bdecaed.pdf#page=3",
+      "visual_source_page_1based": 3,
+      "authority_reference": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
+      "file_sha256": "915cb2552269d179beab5da4c941ddd22dcc18b024c14c757f5bd9b6127426fd",
+      "crop_box": [
+        401.8,
+        199.8,
+        488.1,
+        256.25
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.32,
+        842.04
+      ],
+      "crop_pixels": [
+        239,
+        156
+      ],
+      "crop_sha256": "53e54ea516cb41ee19ef6a2da1c436dad33979e7b549c035c9a544c2c18fd42b",
+      "relation": "source-variant",
+      "instruments": [
+        "neuron-js2024"
+      ]
+    },
+    {
+      "id": "js24-q17-division",
+      "exam": "江苏省2024年普通高中学业水平选择性考试 生物",
+      "publisher": "盐城师范学院海洋与生物工程学院公开转载试卷",
+      "index_url": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
+      "question": 17,
+      "subfigure": "division",
+      "object_keywords": [
+        "部分同源染色体及其相关基因"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "圆形细胞中分成两组长短不同的染色体，同源染色体采用空白、深色区分，字母与着丝粒位置关联。",
+      "visual_source": "https://swzx.yctu.edu.cn/_upload/article/files/0d/51/4108941d468aa4208b2f88c4e966/d81f53a3-465d-4942-b6fc-32b27bdecaed.pdf#page=4",
+      "visual_source_page_1based": 4,
+      "authority_reference": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
+      "file_sha256": "915cb2552269d179beab5da4c941ddd22dcc18b024c14c757f5bd9b6127426fd",
+      "crop_box": [
+        401.75,
+        410.1,
+        499.35,
+        505.3
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.32,
+        842.04
+      ],
+      "crop_pixels": [
+        271,
+        264
+      ],
+      "crop_sha256": "7651563bb4bc9e6e2de6198ac8d808df2358cd30b641b5f77a65d55ba0bd9314",
+      "relation": "style-reference",
+      "instruments": []
+    },
+    {
+      "id": "js14-q15-slide",
+      "exam": "2014年普通高等学校招生全国统一考试 江苏卷生物",
+      "publisher": "盐城师范学院海洋与生物工程学院刊发学科网扫描件",
+      "index_url": "https://swzx.yctu.edu.cn/2017/0506/c3235a30066/page.htm",
+      "question": 15,
+      "subfigure": "slide",
+      "object_keywords": [
+        "wicking-slide",
+        "microscope",
+        "slide",
+        "cover-glass"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "上方题干指明紫色洋葱鳞片叶外表皮临时装片；一道操作示意中出现三台同向单筒显微镜。两次换液均画在薄片一侧滴加，另一侧有吸水纸；装片过程、换液结果不能从仪器外形推断。",
+      "visual_source": "https://swzx.yctu.edu.cn/_upload/article/images/09/ff/c7524ea54d628bd7bbfc954e2504/8f5a2084-b26d-44bb-8e5d-48d7484c267e.jpg",
+      "visual_source_page_1based": 2,
+      "authority_reference": "https://swzx.yctu.edu.cn/2017/0506/c3235a30066/page.htm",
+      "file_sha256": "1517123bd990b38e19c073c2526f09888f70258472d206fb875a5ef3fbbf6358",
+      "crop_box": [
+        153,
+        924,
+        670,
+        1015
+      ],
+      "box_units": "scan pixels, top-left origin",
+      "page_size": [
+        800,
+        1178
+      ],
+      "crop_pixels": [
+        517,
+        91
+      ],
+      "crop_sha256": "d11128ede225dba713d09f6c32eeccdcf3b250033189229ef067f8cdd7c9514f",
+      "relation": "source-variant",
+      "instruments": [
+        "wicking-slide"
+      ]
+    },
+    {
+      "id": "js14-q28-division",
+      "exam": "2014年普通高等学校招生全国统一考试 江苏卷生物",
+      "publisher": "盐城师范学院海洋与生物工程学院刊发学科网扫描件",
+      "index_url": "https://swzx.yctu.edu.cn/2017/0506/c3235a30066/page.htm",
+      "question": 28,
+      "subfigure": "division",
+      "object_keywords": [
+        "减数分裂细胞",
+        "染色体"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "题干明确为非洲爪蟾精巢切片的显微观察示意；四个轮廓标甲、乙、丙、丁，分别呈圆形或不同缢缩程度，黑实和留白染色体分组，星状纺锤体两极置于细胞上下端。",
+      "visual_source": "https://swzx.yctu.edu.cn/_upload/article/images/09/ff/c7524ea54d628bd7bbfc954e2504/46576516-0b72-4a73-971a-c266cfdcacae.jpg",
+      "visual_source_page_1based": 5,
+      "authority_reference": "https://swzx.yctu.edu.cn/2017/0506/c3235a30066/page.htm",
+      "file_sha256": "c747c5bc9d17ade9f84da5f2f4a3379da73282f6745a9287238952c69e98fafb",
+      "crop_box": [
+        199,
+        157,
+        608,
+        265
+      ],
+      "box_units": "scan pixels, top-left origin",
+      "page_size": [
+        800,
+        1156
+      ],
+      "crop_pixels": [
+        409,
+        108
+      ],
+      "crop_sha256": "cc61db798010ab49bc90591ed321afead6cc036832443d6cc1cb574d6033e366",
+      "relation": "source-variant",
+      "instruments": [
+        "spermatocyte-js2014"
+      ]
+    },
+    {
+      "id": "js15-q21-strips",
+      "exam": "2015年普通高等学校招生全国统一考试 江苏卷生物",
+      "publisher": "江苏省教育考试院合订本题文；图像来源为腾讯高考/学科网同期试卷",
+      "index_url": "https://www.jseea.cn/webfile/upload/old/contents/channel_6/2015/06/1506101049510.pdf#page=60",
+      "question": 21,
+      "subfigure": "strips",
+      "object_keywords": [
+        "pigment-strip-pair",
+        "chromatography-strip"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "两条直立纸条，底部各有虚线点样线；四条带中心高度两侧对应，宽度随样品不同。中间竖列罗马数字，两端的箭头分别指向两张纸；纸条下有两个处理名称。",
+      "visual_source": "https://mat1.gtimg.com/edu/word/gaokao/2015st/jiangsushengwu.pdf#page=5",
+      "visual_source_page_1based": 5,
+      "authority_reference": "https://www.jseea.cn/webfile/upload/old/contents/channel_6/2015/06/1506101049510.pdf#page=60",
+      "file_sha256": "043eae799d723c59702b7c172a416e785417ca8480dfc92f7f2bd6cdf872501c",
+      "crop_box": [
+        69.0,
+        333.35,
+        186.1,
+        482.65
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.32,
+        841.92
+      ],
+      "crop_pixels": [
+        328,
+        418
+      ],
+      "crop_sha256": "6055f8e4473d056c8eee8fa962c630a053e377200d9142cd9ed9ad5ed6f16591",
+      "relation": "source-variant",
+      "instruments": [
+        "pigment-strip-pair"
+      ]
+    },
+    {
+      "id": "js15-q26-organelles",
+      "exam": "2015年普通高等学校招生全国统一考试 江苏卷生物",
+      "publisher": "江苏省教育考试院合订本题文；图像来源为腾讯高考/学科网同期试卷",
+      "index_url": "https://www.jseea.cn/webfile/upload/old/contents/channel_6/2015/06/1506101049510.pdf#page=60",
+      "question": 26,
+      "subfigure": "organelles",
+      "object_keywords": [
+        "真核细胞局部",
+        "核糖体",
+        "内质网",
+        "高尔基体",
+        "线粒体",
+        "叶绿体",
+        "细胞核"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "此图意在比较真核细胞结构及转运。①、②、③为核糖体、内质网、高尔基体，④示波折内膜的线粒体，⑤用短叠片和连接线表示叶绿体。核结构和转运箭头另画。请勿理解为某种完整动物细胞同时具备叶绿体。",
+      "visual_source": "https://mat1.gtimg.com/edu/word/gaokao/2015st/jiangsushengwu.pdf#page=7",
+      "visual_source_page_1based": 7,
+      "authority_reference": "https://www.jseea.cn/webfile/upload/old/contents/channel_6/2015/06/1506101049510.pdf#page=60",
+      "file_sha256": "043eae799d723c59702b7c172a416e785417ca8480dfc92f7f2bd6cdf872501c",
+      "crop_box": [
+        69.0,
+        75.25,
+        339.0,
+        270.25
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.32,
+        841.92
+      ],
+      "crop_pixels": [
+        864,
+        622
+      ],
+      "crop_sha256": "868de984c8222b192bcb8e3fd13fed949e27aaa6f1edc38eacacfd71bf144181",
+      "relation": "source-variant",
+      "instruments": [
+        "chloroplast"
+      ],
+      "variant": "plastid view=js2015"
+    },
+    {
+      "id": "hn21-q18-a",
+      "exam": "湖南省2021年普通高中学业水平选择性考试 生物学",
+      "publisher": "公开排印转载；交叉核验中国教育在线考后发布页，未取得省考试院原卷图像",
+      "index_url": "https://gaokao.eol.cn/shiti/zhenti/202107/t20210729_2141521.shtml",
+      "question": 18,
+      "subfigure": "a",
+      "object_keywords": [
+        "叶绿体",
+        "基粒",
+        "类囊体膜"
+      ],
+      "figure_kind": "exam-linework",
+      "observations": "图a为半剖灰度模型，物体内部有多堆圆盘，题图标出基粒、类囊体膜、内膜和外膜。相邻图b是局部膜机理图；本裁框只收图a。",
+      "visual_source": "https://17094505.s21i.faiusr.com/61/ABUIABA9GAAg87rfhwYo4InUxgY.pdf#page=7",
+      "visual_source_page_1based": 7,
+      "authority_reference": "https://gaokao.eol.cn/shiti/zhenti/202107/t20210729_2141521.shtml",
+      "file_sha256": "7235d9cb9b8facf50099721429de0847606c33c5a8023ad4cd1f1918a6a2468d",
+      "crop_box": [
+        103.68,
+        516,
+        244,
+        656.28
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.3,
+        841.9
+      ],
+      "crop_pixels": [
+        187,
+        187
+      ],
+      "crop_sha256": "a3cf6443ae0f883ac788893dd8d88a52ef0727eafbfe9e5ba34450289713599e",
+      "relation": "source-variant",
+      "instruments": [
+        "chloroplast-hn2021"
+      ]
+    },
+    {
+      "id": "zj24jan-q4-field",
+      "exam": "2024年1月浙江省普通高校招生选考科目考试 生物学",
+      "publisher": "公开排印转载；浙江省教育考试院《浙江考试》2024年第5期第35页指明第4题题图种类",
+      "index_url": "https://www.zjzs.net/attach/0/e5f5d6759de949e6817b59c9420e1777.pdf#page=1",
+      "question": 4,
+      "subfigure": "field",
+      "object_keywords": [
+        "洋葱根尖有丝分裂装片",
+        "显微实拍"
+      ],
+      "figure_kind": "retain-original-micrograph",
+      "observations": "原图为矩形洋葱根尖显微观察像，四条外侧引线指向原始细胞及实见染色体。编号和真实空间关系决定题意，不能用规则化的四幅分裂模型代替。",
+      "visual_source": "https://down.jiaoyuwu.com/m00/ac/d7/8ee522fef51acbfd0bc5a041910f0d70.pdf#page=1",
+      "visual_source_page_1based": 1,
+      "authority_reference": "https://www.zjzs.net/attach/0/e5f5d6759de949e6817b59c9420e1777.pdf#page=1",
+      "file_sha256": "8dd29912c31eeb627b8a2dd9fe9d80a9987a48d4066cafc310d5bf5fde84211e",
+      "crop_box": [
+        36.0,
+        255.75,
+        327.0,
+        439.5
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.32,
+        841.92
+      ],
+      "crop_pixels": [
+        657,
+        417
+      ],
+      "crop_sha256": "12bdd2c340aabbc72400ec0878b6f3b50f00c06b1cad9b52d3de60c3367b9620",
+      "relation": "original-micrograph",
+      "instruments": []
+    },
+    {
+      "id": "zj22-q11-field",
+      "exam": "2022年6月浙江省普通高校招生选考科目考试 生物",
+      "publisher": "公开排印同卷图；浙江省教育考试院评析明确列举第11题质壁分离及复原实验，图形另核对同卷原题",
+      "index_url": "https://www.zjzs.net/art/2022/6/13/art_31_4562.html",
+      "question": 11,
+      "subfigure": "field",
+      "object_keywords": [
+        "质壁分离",
+        "质壁分离复原",
+        "显微观察"
+      ],
+      "figure_kind": "retain-original-micrograph",
+      "observations": "甲乙丙为三幅圆形视野，按横向实心箭头顺序相连。甲丙表皮细胞灰度纹理相似，乙可见原生质体与细胞壁之间的浅色间隙。保留原卷影像，原生质体轮廓、题签与顺序均不可推造。",
+      "visual_source": "https://cdn.zizzs.com/zixunzhan/202310/56457226-e3ab-44a8-8746-32e32aa94ec7.pdf#page=2",
+      "visual_source_page_1based": 2,
+      "authority_reference": "https://www.zjzs.net/art/2022/6/13/art_31_4562.html",
+      "file_sha256": "2779a1daa37d7cb9e3496d3ec557e8a47625fdbbbecc65975f781a33264b86e3",
+      "crop_box": [
+        172.56,
+        313.92,
+        422.76,
+        381.0
+      ],
+      "box_units": "PDF points, top-left origin",
+      "page_size": [
+        595.3,
+        841.9
+      ],
+      "crop_pixels": [
+        671,
+        180
+      ],
+      "crop_sha256": "ea5d2e118df88c44e9d10c68355f7961c0e30175167a1eb4135cca95cb3bda16",
+      "relation": "original-micrograph",
+      "instruments": []
+    }
+  ]
+}

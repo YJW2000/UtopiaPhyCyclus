@@ -1,0 +1,370 @@
+% Biology observation tools. Dimensions in cm; countable marks are native paths.
+\pgfkeys{/utopia lab/.cd,
+  wicking paper/.initial=1, wicking dropper/.initial=1,
+  field pointer/.initial=0, field angle/.initial=0,
+  reticle ticks/.initial=40, reticle angle/.initial=0, stage ticks/.initial=100,
+  grid groups/.initial=5, grid rules/.initial=2,
+  scissor opening/.initial=19, quadrat divisions/.initial=1,
+  pigment bands/.initial={2.303/.071,1.942/.093,1.082/.214,.842/.136},
+  normal caption/.initial={}, strong caption/.initial={}, baseline caption/.initial={}
+}
+
+% Jiangsu 2014, Q15: a skewed slide, upright pipette and upturned blotting paper.
+\tikzset{pics/lab/wicking-slide/.style={code={
+  \draw[lab white] (-1.25,0)--(.72,0)--(1.20,.27)--(-.78,.27)--cycle;
+  \draw[lab fine] (-1.25,0)--(-1.25,-.045)--(.72,-.045)--(1.20,.23)--(1.20,.27)
+                  (.72,-.045)--(.72,0);
+  \draw[lab fine] (-.37,.05)--(.15,.05)--(.39,.20)--(-.13,.20)--cycle;
+  \draw[lab fine] (-.22,.091)..controls (-.10,.13) and (.02,.16)..(.13,.144)
+                  ..controls (.08,.11) and (-.05,.076)..(-.22,.091);
+  \ifnum\UtopiaLabValue{wicking paper}>0
+    \draw[lab white] (.02,.07)..controls (.31,.055) and (.60,.22)..(.79,.45)
+       --(.97,.50)..controls (.83,.27) and (.56,.085)..(.23,.052)--cycle;
+    \draw[lab fine] (.15,.073)..controls (.46,.09) and (.67,.25)..(.80,.38);
+  \fi
+  \ifnum\UtopiaLabValue{wicking dropper}>0
+    \draw[lab white] (-.26,.39)--(-.30,.51)--(-.30,1.11)--(-.20,1.11)
+        --(-.20,.52)--(-.24,.39)--cycle;
+    \draw[lab solid,fill=\UtopiaLabValue{ink}] (-.32,1.06)
+        ..controls (-.36,1.18) and (-.35,1.49)..(-.29,1.57)
+        ..controls (-.25,1.64) and (-.19,1.57)..(-.18,1.51)
+        ..controls (-.14,1.37) and (-.15,1.17)..(-.19,1.06)--cycle;
+    \draw[lab fine] (-.25,.55)--(-.25,.97);
+  \fi
+  \coordinate (-slide) at (0,.13);
+  \coordinate (-paper) at (.78,.40);
+  \coordinate (-cover) at (.23,.10);
+  \coordinate (-tip) at (-.25,.39);
+}}}
+
+% An empty field; named anchors allow the specimen to be composed separately.
+\tikzset{pics/lab/microscope-field/.style={code={
+  \draw[lab line] (0,0) circle[radius=1];
+  \begin{scope}[rotate=\UtopiaLabValue{field angle}]
+    \ifnum\UtopiaLabValue{field pointer}>0
+      \fill[\UtopiaLabValue{ink}] (.998,.053)--(.36,0)--(.998,-.053)--cycle;
+    \fi
+    \coordinate (-pointer) at (.36,0);
+  \end{scope}
+  \coordinate (-center) at (0,0);
+  \coordinate (-north) at (0,1);
+  \coordinate (-east) at (1,0);
+  \coordinate (-south) at (0,-1);
+  \coordinate (-west) at (-1,0);
+}}}
+
+% The reticle scale uses divisions; a physical unit depends on calibration.
+\tikzset{pics/lab/ocular-reticle/.style={code={
+  \draw[lab line] (0,0) circle[radius=1.1];
+  \pgfmathtruncatemacro{\labTicks}{min(100,max(5,round(\UtopiaLabValue{reticle ticks})))}
+  \begin{scope}[rotate=\UtopiaLabValue{reticle angle}]
+    \draw[lab fine] (-.89,0)--(.89,0);
+    \foreach \i in {0,...,\labTicks}{
+      \pgfmathsetmacro{\labPos}{-.89+1.78*\i/\labTicks}
+      \pgfmathtruncatemacro{\labMod}{mod(\i,10)}
+      \ifnum\labMod=0
+        \draw[lab line] (\labPos,0)--++(0,.15);
+        \node[lab small,below] at (\labPos,0) {\i};
+      \else
+        \pgfmathsetmacro{\labMark}{mod(\i,5)==0 ? .10 : .059}
+        \draw[lab fine] (\labPos,0)--++(0,\labMark);
+      \fi
+    }
+    \coordinate (-zero) at (-.89,0);
+    \coordinate (-end) at (.89,0);
+  \end{scope}
+  \coordinate (-center) at (0,0);
+}}}
+
+% Engraving in the slide window and a magnified view of the same scale.
+\tikzset{pics/lab/stage-micrometer/.style={code={
+  \draw[lab white,rounded corners=.35mm] (-1.5,-.51) rectangle (1.5,.51);
+  \draw[lab fine] (-.18,0) circle[radius=.38];
+  \draw[lab line] (-.23,0)--(-.13,0);
+  \node[lab small,align=center] at (.85,0) {\UtopiaLabValue{label}};
+  \draw[lab fine,densely dotted] (-.23,-.04)--(-1.34,-.81) (-.13,-.04)--(1.34,-.81);
+  \pgfmathtruncatemacro{\labTicks}{min(100,max(5,round(\UtopiaLabValue{stage ticks})))}
+  \draw[lab line] (-1.34,-1.02)--(1.34,-1.02);
+  \foreach \i in {0,...,\labTicks}{
+    \pgfmathsetmacro{\labPos}{-1.34+2.68*\i/\labTicks}
+    \pgfmathsetmacro{\labMark}{mod(\i,10)==0 ? .19 : (mod(\i,5)==0 ? .14 : .075)}
+    \draw[lab fine,line width=.23pt] (\labPos,-1.02)--++(0,\labMark);
+  }
+  \coordinate (-scale) at (-.18,0);
+  \coordinate (-zero) at (-1.34,-1.02);
+  \coordinate (-end) at (1.34,-1.02);
+  \coordinate (-window) at (-.18,.38);
+  \coordinate (-edge) at (1.50,0);
+}}}
+
+% Central square of the haemocytometer: 25 groups of 16, or 16 groups of 25.
+% Each option has exactly 20 by 20 elementary subdivisions. Border-line
+% multiplicity is independent so the engraved pattern can follow the source.
+\tikzset{pics/lab/counting-grid/.style={code={
+  \pgfmathtruncatemacro{\labGroups}{\UtopiaLabValue{grid groups}==4 ? 4 : 5}
+  \pgfmathtruncatemacro{\labStep}{20/\labGroups}
+  \pgfmathtruncatemacro{\labRules}{min(3,max(1,round(\UtopiaLabValue{grid rules})))}
+  \draw[lab line] (0,0) rectangle (2,2);
+  \foreach \i in {1,...,19}{
+    \pgfmathsetmacro{\labPos}{\i/10}
+    \pgfmathtruncatemacro{\labMod}{mod(\i,\labStep)}
+    \ifnum\labMod=0
+      \ifnum\labRules=1
+        \draw[lab line] (\labPos,0)--(\labPos,2) (0,\labPos)--(2,\labPos);
+      \else
+        \foreach \d in {-.014,.014}{
+          \draw[lab fine] ({\labPos+\d},0)--({\labPos+\d},2)
+                          (0,{\labPos+\d})--(2,{\labPos+\d});
+        }
+        \ifnum\labRules=3
+          \draw[lab fine] (\labPos,0)--(\labPos,2) (0,\labPos)--(2,\labPos);
+        \fi
+      \fi
+    \else
+      \draw[lab fine] (\labPos,0)--(\labPos,2) (0,\labPos)--(2,\labPos);
+    \fi
+  }
+  \coordinate (-center) at (1,1);
+  \coordinate (-nw) at (0,2);
+  \coordinate (-ne) at (2,2);
+  \coordinate (-sw) at (0,0);
+  \coordinate (-se) at (2,0);
+}}}
+
+% Two separate arms rotate about the same pin. Rounded finger rings remain open.
+\tikzset{pics/lab/dissecting-scissors/.style={code={
+  \pgfmathsetmacro{\labHalfAngle}{max(2,min(32,\UtopiaLabValue{scissor opening}/2))}
+  \foreach \side in {-1,1}{
+    \begin{scope}[rotate={\side*\labHalfAngle},yscale=\side]
+      \draw[lab white] (-.95,-.17)..controls (-.55,-.15) and (-.34,-.033)..(-.08,-.045)
+          --(.095,-.078)--(1.28,.018)..controls (.83,.11) and (.40,.106)..(.02,.078)
+          ..controls (-.35,.105) and (-.65,-.045)..(-.94,-.057)--cycle;
+      \draw[lab line,rotate around={-14:(-1.13,-.14)}] (-1.13,-.14) ellipse[x radius=.27,y radius=.181];
+      \draw[lab fine,rotate around={-14:(-1.13,-.14)}] (-1.13,-.14) ellipse[x radius=.217,y radius=.132];
+    \end{scope}
+  }
+  \draw[lab white] (0,0) circle[radius=.044];
+  \draw[lab fine] (-.020,-.013)--(.020,.013);
+  \coordinate (-pivot) at (0,0);
+  \coordinate (-upper-tip) at ({1.28*cos(\labHalfAngle)-.018*sin(\labHalfAngle)},{1.28*sin(\labHalfAngle)+.018*cos(\labHalfAngle)});
+  \coordinate (-lower-tip) at ({1.28*cos(\labHalfAngle)-.018*sin(\labHalfAngle)},{-1.28*sin(\labHalfAngle)-.018*cos(\labHalfAngle)});
+}}}
+
+\tikzset{pics/lab/mounted-needle/.style={code={
+  \draw[lab solid] (-1.5,-.072)..controls (-1.56,-.07) and (-1.56,.07)..(-1.50,.072)
+       --(.28,.082)--(.43,.051)--(.43,-.051)--(.28,-.082)--cycle;
+  \draw[lab white] (.30,-.060) rectangle (.49,.060);
+  \draw[lab white] (.49,-.030)--(1.50,0)--(.49,.030)--cycle;
+  \foreach \x in {-.34,-.25,-.16,-.07,.02,.11,.20}{
+    \draw[lab fine] (\x,-.055)--++(.045,.107);
+  }
+  \coordinate (-tip) at (1.50,0);
+  \coordinate (-handle) at (-.71,0);
+}}}
+
+\tikzset{pics/lab/hand-lens/.style={code={
+  \draw[lab solid,rounded corners=.6mm] (-.11,-1.43) rectangle (.11,-.62);
+  \draw[lab fine] (-.074,-1.33)--(-.074,-.81);
+  \draw[lab solid] (-.14,-.69)--(.14,-.69)--(.10,-.54)--(-.10,-.54)--cycle;
+  \draw[lab solid] (0,0) circle[radius=.58];
+  \draw[lab white] (0,0) circle[radius=.505];
+  \draw[lab fine] (-.39,.12) arc[start angle=158,end angle=116,radius=.40];
+  \coordinate (-center) at (0,0);
+  \coordinate (-rim) at (0,.58);
+  \coordinate (-handle) at (0,-1.40);
+}}}
+
+% Plan view of a quadrat frame; dividers may be omitted for a plain square.
+\tikzset{pics/lab/quadrat-frame/.style={code={
+  \pgfmathtruncatemacro{\labDiv}{max(1,min(20,round(\UtopiaLabValue{quadrat divisions})))}
+  \draw[lab line] (0,0) rectangle (1.8,1.8);
+  \draw[lab fine] (.039,.039) rectangle (1.761,1.761);
+  \ifnum\labDiv>1
+    \pgfmathtruncatemacro{\labLast}{\labDiv-1}
+    \foreach \i in {1,...,\labLast}{
+      \pgfmathsetmacro{\labPos}{.039+1.722*\i/\labDiv}
+      \draw[lab fine] (\labPos,.039)--(\labPos,1.761) (.039,\labPos)--(1.761,\labPos);
+    }
+  \fi
+  \coordinate (-center) at (.9,.9);
+  \coordinate (-nw) at (0,1.8);
+  \coordinate (-se) at (1.8,0);
+}}}
+
+% Paper chromatography in the Jiangsu 2015 biology paper, Q21. Heights and
+% widths follow the scan. Each band is entered as height/thickness in cm.
+\tikzset{pics/lab/chromatography-strip/.style={code={
+  \draw[lab white] (-.265,2.82)--(.265,2.82)--(.265,.085)
+                    --(.104,0)--(-.104,0)--(-.265,.085)--cycle;
+  \edef\labBands{\UtopiaLabValue{pigment bands}}
+  \ifx\labBands\empty\else
+    \foreach \h/\t in \labBands{
+      \begin{scope}
+        \clip (-.258,.016) rectangle (.258,2.81);
+        \fill[\UtopiaLabValue{ink}!28] (-.265,{\h-.5*\t}) rectangle (.265,{\h+.5*\t});
+        \foreach \j in {1,...,16}{
+          \draw[draw=\UtopiaLabValue{ink}!44,line width=.15pt]
+            ({-.267+.032*\j},{\h-.5*\t})--++(0,\t);
+        }
+      \end{scope}
+    }
+  \fi
+  \draw[lab fine,dash pattern=on 1.3pt off 1.05pt] (-.264,.272)--(.264,.272);
+  \coordinate (-baseline) at (0,.272);
+  \coordinate (-base) at (0,0);
+  \coordinate (-top) at (0,2.82);
+  \coordinate (-left) at (-.265,.272);
+  \coordinate (-right) at (.265,.272);
+}}}
+
+% Keep the small position offsets as well as the different band widths in the print.
+\tikzset{pics/lab/pigment-strip-pair/.style={code={
+  \pic[/utopia lab/pigment bands={2.303/.071,1.942/.093,1.082/.214,.842/.136}]
+      (-normal) at (-.85,0) {lab/chromatography-strip};
+  \pic[/utopia lab/pigment bands={2.342/.178,1.935/.164,1.042/.136,.825/.100}]
+      (-strong) at (.85,0) {lab/chromatography-strip};
+  \foreach \h/\romanband in {2.31/I,1.94/II,1.08/III,.84/IV}{
+    \node[lab text] at (0,\h) {$\mathrm{\romanband}$};
+    \draw[lab line,-latex] (-.27,\h)--(-.574,\h);
+    \draw[lab line,-latex] (.27,\h)--(.574,\h);
+  }
+  \node[lab small] at (0,.272) {\UtopiaLabValue{baseline caption}};
+  \draw[lab line,-latex] (-.40,.272)--(-.574,.272);
+  \draw[lab line,-latex] (.40,.272)--(.574,.272);
+  \node[lab text,below] at (-.85,-.015) {\UtopiaLabValue{normal caption}};
+  \node[lab text,below] at (.85,-.015) {\UtopiaLabValue{strong caption}};
+  \coordinate (-band-one) at (0,2.31);
+  \coordinate (-band-two) at (0,1.94);
+  \coordinate (-band-three) at (0,1.08);
+  \coordinate (-band-four) at (0,.84);
+}}}
+
+% Jiangsu 2014 Q28(1), panel identifiers follow the four original drawings.
+% A distal exchange is an actual part of the arm path, so it follows rotation.
+\pgfkeys{/utopia lab/.cd,
+  division panel/.is choice,
+  division panel/jia/.code={\def\UtopiaDivisionPanel{1}},
+  division panel/yi/.code={\def\UtopiaDivisionPanel{2}},
+  division panel/bing/.code={\def\UtopiaDivisionPanel{3}},
+  division panel/ding/.code={\def\UtopiaDivisionPanel{4}},
+  division panel/甲/.style={/utopia lab/division panel=jia},
+  division panel/乙/.style={/utopia lab/division panel=yi},
+  division panel/丙/.style={/utopia lab/division panel=bing},
+  division panel/丁/.style={/utopia lab/division panel=ding}}
+\providecommand{\UtopiaDivisionPanel}{1}
+
+% Angle, length, transverse curvature, fill and optional contrasting terminal.
+\providecommand{\UtopiaLabFrogArm}[5]{%
+  \begin{scope}[rotate=#1]
+    \def\labArmPath{(0,.025)..controls ({.34*#2},.042) and ({.70*#2},{#3+.062})..
+       (#2,{#3+.063})..controls ({#2+.071},{#3+.062}) and ({#2+.070},{#3-.054})..
+       (#2,{#3-.055})..controls ({.67*#2},{#3-.055}) and ({.28*#2},-.03)..(0,-.022)--cycle}
+    \draw[lab line,fill=#4] \labArmPath;
+    \def\labTipFill{#5}
+    \ifx\labTipFill\empty\else
+      \begin{scope}
+        \clip \labArmPath;
+        \fill[#5] ({#2-.074},-.28) rectangle ({#2+.13},.28);
+        \draw[lab fine] ({#2-.074},-.28)--({#2-.074},.28);
+      \end{scope}
+      \draw[lab fine] \labArmPath;
+    \fi
+  \end{scope}}
+
+\providecommand{\UtopiaLabFrogPole}{%
+  \foreach \a/\labRay in {5/.20,24/.17,47/.22,74/.16,102/.20,128/.18,152/.22,
+                        176/.17,200/.19,223/.20,246/.19,274/.18,300/.20,326/.18}{
+    \draw[lab line] (\a:.088)--(\a:\labRay);
+  }
+  \draw[lab line,line width=.85pt] (-.043,-.040)--(.015,.052) (.024,-.047)--(.064,.017);}
+
+\tikzset{pics/lab/spermatocyte-js2014/.style={code={
+  \def\labDark{\UtopiaLabValue{ink}}
+  \ifnum\UtopiaDivisionPanel=1
+    \draw[lab white] (0,0) ellipse[x radius=.99,y radius=1.00];
+    \def\labPoleY{.59}
+  \else
+    \draw[lab white] (0,1.11)..controls (-.79,1.13) and (-1.25,.47)..(-.62,0)
+      ..controls (-1.22,-.50) and (-.80,-1.13)..(0,-1.11)
+      ..controls (.80,-1.13) and (1.22,-.50)..(.62,0)
+      ..controls (1.25,.47) and (.79,1.13)..(0,1.11)--cycle;
+    \def\labPoleY{.89}
+  \fi
+  \foreach \side in {-1,1}{
+    \begin{scope}[yscale=\side]
+      \begin{scope}[shift={(0,\labPoleY)}]\UtopiaLabFrogPole\end{scope}
+      \ifcase\UtopiaDivisionPanel\or
+        \draw[lab fine] (0,.49)--(0,.12) (-.05,.50)--(-.29,.18) (.05,.50)--(.26,.17);
+      \or
+        \draw[lab fine] (-.025,.81)--(0,.56) (.038,.81)--(.053,.57);
+      \or
+        \draw[lab fine] (-.043,.82)--(-.29,.59) (.06,.82)--(.30,.59);
+      \or
+        \draw[lab fine] (-.045,.83)--(-.053,.58) (.045,.83)--(.053,.58);
+      \fi
+    \end{scope}
+  }
+  \ifcase\UtopiaDivisionPanel\or
+    % Two paired replicated homologues; the exchanged ends are on the left.
+    \begin{scope}[shift={(0,.005)}]
+      \UtopiaLabFrogArm{188}{.50}{.025}{white}{\labDark}
+      \UtopiaLabFrogArm{209}{.51}{-.005}{white}{}
+      \UtopiaLabFrogArm{-5}{.52}{.02}{white}{}
+      \UtopiaLabFrogArm{-16}{.53}{.015}{white}{}
+      \draw[lab line,fill=white] (0,0) circle[radius=.055];
+    \end{scope}
+    \begin{scope}[shift={(0,.135)}]
+      \UtopiaLabFrogArm{168}{.54}{.002}{\labDark}{}
+      \UtopiaLabFrogArm{184}{.52}{.000}{\labDark}{white}
+      \UtopiaLabFrogArm{28}{.47}{.018}{\labDark}{}
+      \UtopiaLabFrogArm{7}{.50}{-.015}{\labDark}{}
+      \draw[lab line,fill=white] (0,0) circle[radius=.054];
+    \end{scope}
+  \or
+    % One V towards each pole. Only the lower left arm has a light tip.
+    \foreach \side in {-1,1}{
+      \begin{scope}[yscale=\side,shift={(0,.56)}]
+        \ifnum\side=-1
+          \UtopiaLabFrogArm{-116}{.40}{-.012}{\labDark}{white}
+        \else
+          \UtopiaLabFrogArm{-116}{.40}{-.012}{\labDark}{}
+        \fi
+        \UtopiaLabFrogArm{-67}{.40}{.013}{\labDark}{}
+        \draw[lab fine,fill=white] (0,0) circle[radius=.030];
+      \end{scope}
+    }
+  \or
+    % Each pole receives a dark and a light V as in the print.
+    \foreach \side in {-1,1}{
+      \begin{scope}[yscale=\side]
+        \begin{scope}[shift={(-.29,.56)}]
+          \UtopiaLabFrogArm{-140}{.44}{.02}{\labDark}{}
+          \UtopiaLabFrogArm{-87}{.40}{.02}{\labDark}{}
+          \draw[lab fine,fill=white] (0,0) circle[radius=.033];
+        \end{scope}
+        \begin{scope}[shift={(.31,.56)}]
+          \UtopiaLabFrogArm{-99}{.40}{-.01}{white}{}
+          \UtopiaLabFrogArm{-55}{.42}{.018}{white}{}
+          \draw[lab fine,fill=white] (0,0) circle[radius=.033];
+        \end{scope}
+      \end{scope}
+    }
+  \or
+    % Four arms per replicated homologue; the inner left arm carries the
+    % opposing fill at its distal end in each daughter lobe.
+    \foreach \side in {-1,1}{
+      \begin{scope}[yscale=\side,shift={(0,.55)}]
+        \ifnum\side=1 \def\labBody{\labDark}\def\labEnd{white}
+        \else          \def\labBody{white}\def\labEnd{\labDark}\fi
+        \UtopiaLabFrogArm{-146}{.50}{.015}{\labBody}{}
+        \UtopiaLabFrogArm{-112}{.40}{.015}{\labBody}{\labEnd}
+        \UtopiaLabFrogArm{-77}{.41}{.015}{\labBody}{}
+        \UtopiaLabFrogArm{-54}{.48}{.02}{\labBody}{}
+        \draw[lab line,fill=white] (0,0) circle[radius=.055];
+      \end{scope}
+    }
+  \fi
+  \coordinate (-center) at (0,0);
+  \coordinate (-upper-pole) at (0,\labPoleY);
+  \coordinate (-lower-pole) at (0,-\labPoleY);
+}}}

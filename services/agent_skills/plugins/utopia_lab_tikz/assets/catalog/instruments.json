@@ -3818,5 +3818,658 @@
     ],
     "example": "\\pic[/utopia lab/reading=2.30] (device) {lab/digital-voltmeter};",
     "category": "chem-equipment"
+  },
+  {
+    "id": "plant-cell",
+    "name": "成熟绿色植物细胞模式图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "植物细胞",
+      "叶肉细胞",
+      "中央大液泡"
+    ],
+    "parameters": [],
+    "anchors": [
+      "wall",
+      "membrane",
+      "vacuole",
+      "tonoplast",
+      "nucleus",
+      "chloroplast",
+      "cytoplasm"
+    ],
+    "example": "\\pic (device) {lab/plant-cell};",
+    "category": "biology"
+  },
+  {
+    "id": "animal-cell",
+    "name": "动物细胞模式图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "真核动物细胞",
+      "动物细胞剖面",
+      "动物细胞"
+    ],
+    "parameters": [],
+    "anchors": [
+      "membrane",
+      "nucleus",
+      "nucleolus",
+      "mitochondrion",
+      "golgi",
+      "cytoplasm"
+    ],
+    "example": "\\pic (device) {lab/animal-cell};",
+    "category": "biology"
+  },
+  {
+    "id": "plasmolysed-cell",
+    "name": "洋葱鳞片叶表皮细胞质壁分离",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "质壁分离",
+      "质壁分离复原",
+      "洋葱鳞片叶表皮细胞",
+      "原生质体收缩"
+    ],
+    "parameters": [
+      "plasmolysis"
+    ],
+    "anchors": [
+      "wall",
+      "membrane",
+      "tonoplast",
+      "vacuole",
+      "nucleus",
+      "gap"
+    ],
+    "example": "\\pic[/utopia lab/plasmolysis=.65] (device) {lab/plasmolysed-cell};",
+    "category": "biology",
+    "usage": "plasmolysis 取 0 至 1，随值增大原生质体与液泡缩小，细胞壁轮廓保持不变。示意材料为洋葱鳞片叶外表皮。"
+  },
+  {
+    "id": "chloroplast",
+    "name": "叶绿体结构模式图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "叶绿体",
+      "类囊体",
+      "基粒",
+      "基质片层",
+      "2015江苏卷叶绿体",
+      "江苏第26题叶绿体"
+    ],
+    "parameters": [
+      "plastid view"
+    ],
+    "anchors": [
+      "outer-membrane",
+      "inner-membrane",
+      "granum",
+      "thylakoid",
+      "lamella",
+      "stroma"
+    ],
+    "example": "\\pic (device) {lab/chloroplast};",
+    "category": "biology",
+    "usage": "plastid view=section 为通用双层包膜剖面；js2015 对应 2015 江苏卷第26题图⑤的小型轮廓，保留原图五组高度错落的片层。紧密轮廓中的内外膜在试题印刷尺度难以分别辨认。"
+  },
+  {
+    "id": "mitochondrion",
+    "name": "线粒体纵剖面",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "线粒体",
+      "线粒体嵴",
+      "线粒体内膜"
+    ],
+    "parameters": [],
+    "anchors": [
+      "outer-membrane",
+      "inner-membrane",
+      "crista",
+      "matrix",
+      "intermembrane-space"
+    ],
+    "example": "\\pic (device) {lab/mitochondrion};",
+    "category": "biology"
+  },
+  {
+    "id": "mitochondrion-js2024",
+    "name": "2024年江苏卷第6题线粒体轮廓",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "江苏卷第6题线粒体",
+      "2024江苏卷线粒体",
+      "带气体箭头的竖向肾形线粒体"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "outer-membrane",
+      "inner-membrane",
+      "crista",
+      "matrix",
+      "intermembrane-space"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/mitochondrion-js2024};",
+    "category": "biology",
+    "usage": "exam markings 取 on 或 off，控制原卷两组气体箭头、编号与引线。核对 2024 年江苏省普通高中学业水平选择性考试生物学卷，第 2 页第 6 题。"
+  },
+  {
+    "id": "cell-nucleus",
+    "name": "细胞核结构模式图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "细胞核",
+      "核孔",
+      "核仁",
+      "核膜",
+      "染色质"
+    ],
+    "parameters": [],
+    "anchors": [
+      "envelope",
+      "pore",
+      "nucleolus",
+      "chromatin"
+    ],
+    "example": "\\pic (device) {lab/cell-nucleus};",
+    "category": "biology"
+  },
+  {
+    "id": "membrane-bilayer",
+    "name": "细胞膜磷脂双分子层切面",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "细胞膜",
+      "生物膜",
+      "磷脂双分子层",
+      "流动镶嵌模型"
+    ],
+    "parameters": [],
+    "anchors": [
+      "head",
+      "tail",
+      "protein",
+      "outer-face",
+      "inner-face"
+    ],
+    "example": "\\pic (device) {lab/membrane-bilayer};",
+    "category": "biology"
+  },
+  {
+    "id": "stomatal-apparatus",
+    "name": "双子叶植物气孔与保卫细胞",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "保卫细胞",
+      "气孔开闭",
+      "气孔器",
+      "气孔"
+    ],
+    "parameters": [
+      "stoma opening"
+    ],
+    "anchors": [
+      "pore",
+      "ventral-wall",
+      "guard-cell",
+      "chloroplast",
+      "nucleus"
+    ],
+    "example": "\\pic[/utopia lab/stoma opening=.65] (device) {lab/stomatal-apparatus};",
+    "category": "biology",
+    "usage": "stoma opening 取 0 至 1。0 表示两侧腹壁相贴，1 表示本图最大开度。"
+  },
+  {
+    "id": "golgi-apparatus",
+    "name": "高尔基体与囊泡",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "高尔基体",
+      "高尔基复合体",
+      "高尔基体扁平膜囊"
+    ],
+    "parameters": [],
+    "anchors": [
+      "cisterna",
+      "vesicle"
+    ],
+    "example": "\\pic (device) {lab/golgi-apparatus};",
+    "category": "biology"
+  },
+  {
+    "id": "rough-endoplasmic-reticulum",
+    "name": "粗面内质网及核糖体",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "粗糙内质网",
+      "粗面内质网",
+      "附着核糖体"
+    ],
+    "parameters": [],
+    "anchors": [
+      "ribosome",
+      "cisterna"
+    ],
+    "example": "\\pic (device) {lab/rough-endoplasmic-reticulum};",
+    "category": "biology"
+  },
+  {
+    "id": "plant-mitosis",
+    "name": "植物细胞有丝分裂时相",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "植物细胞有丝分裂",
+      "洋葱根尖细胞有丝分裂",
+      "细胞周期模式图",
+      "细胞板"
+    ],
+    "parameters": [
+      "mitosis phase"
+    ],
+    "anchors": [
+      "wall",
+      "equator",
+      "upper-pole",
+      "lower-pole"
+    ],
+    "example": "\\pic[/utopia lab/mitosis phase=metaphase] (device) {lab/plant-mitosis};",
+    "category": "biology",
+    "usage": "mitosis phase 可取 interphase、prophase、metaphase、anaphase、telophase。示例为 2n=4 的纵向示意，赤道和两极为方向参照。"
+  },
+  {
+    "id": "chloroplast-hn2021",
+    "name": "2021年湖南卷第18题图a叶绿体剖开模型",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "湖南卷叶绿体剖面",
+      "叶绿体侧切",
+      "叶绿体剖开示意图"
+    ],
+    "parameters": [],
+    "anchors": [
+      "outer-membrane",
+      "inner-membrane",
+      "granum",
+      "thylakoid",
+      "lamella",
+      "stroma"
+    ],
+    "example": "\\pic (device) {lab/chloroplast-hn2021};",
+    "category": "biology",
+    "usage": "参照2021年湖南省普通高中学业水平选择性考试生物学第18题图a的外形、剖切轮廓和片层排列，四处结构引线可用锚点按题目另标。"
+  },
+  {
+    "id": "neuron-js2024",
+    "name": "2024年江苏卷第10题反射弧神经元局部",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "反射弧局部结构",
+      "神经元模式图",
+      "神经元",
+      "轴突末梢",
+      "树突",
+      "神经元胞体",
+      "2024江苏卷神经元"
+    ],
+    "parameters": [
+      "exam markings",
+      "neuron a",
+      "neuron b",
+      "neuron I"
+    ],
+    "anchors": [
+      "soma",
+      "nucleus",
+      "axon",
+      "dendrite",
+      "contact-a",
+      "contact-b",
+      "terminal-a",
+      "terminal-b"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/neuron-js2024};",
+    "category": "biology",
+    "usage": "按2024江苏卷第10题局部的原图方向绘制。a、b 表示两个传入的轴突末梢，Ⅰ位于接收神经元的轴突。exam markings=off 同时隐藏所有符号；neuron a、neuron b、neuron I 各取 on 或 off，可单独显隐。接触点与末梢分别设有锚点。"
+  },
+  {
+    "id": "wicking-slide",
+    "name": "盖玻片边缘滴液与吸水纸装片",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "临时装片换液",
+      "吸水纸引流",
+      "装片滴液图"
+    ],
+    "parameters": [
+      "wicking paper",
+      "wicking dropper"
+    ],
+    "anchors": [
+      "slide",
+      "cover",
+      "paper",
+      "tip"
+    ],
+    "example": "\\pic[/utopia lab/wicking paper=1,/utopia lab/wicking dropper=1] (device) {lab/wicking-slide};",
+    "category": "biology"
+  },
+  {
+    "id": "microscope-field",
+    "name": "圆形显微视野与指针",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "显微镜视野",
+      "显微视野",
+      "视野指针"
+    ],
+    "parameters": [
+      "field pointer",
+      "field angle"
+    ],
+    "anchors": [
+      "center",
+      "north",
+      "east",
+      "south",
+      "west",
+      "pointer"
+    ],
+    "example": "\\pic[/utopia lab/field pointer=1,/utopia lab/field angle=35] (device) {lab/microscope-field};",
+    "category": "biology"
+  },
+  {
+    "id": "ocular-reticle",
+    "name": "目镜测微尺视场",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "目镜测微尺",
+      "目镜标尺",
+      "目镜分划板"
+    ],
+    "parameters": [
+      "reticle ticks",
+      "reticle angle"
+    ],
+    "anchors": [
+      "zero",
+      "end",
+      "center"
+    ],
+    "example": "\\pic[/utopia lab/reticle ticks=40,/utopia lab/reticle angle=0] (device) {lab/ocular-reticle};",
+    "category": "biology"
+  },
+  {
+    "id": "stage-micrometer",
+    "name": "载物台测微尺",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "物镜测微尺",
+      "镜台测微尺",
+      "测微尺标定载玻片"
+    ],
+    "parameters": [
+      "label",
+      "stage ticks"
+    ],
+    "anchors": [
+      "scale",
+      "window",
+      "edge",
+      "zero",
+      "end"
+    ],
+    "example": "\\pic[/utopia lab/label={1 mm/100},/utopia lab/stage ticks=100] (device) {lab/stage-micrometer};",
+    "category": "biology"
+  },
+  {
+    "id": "counting-grid",
+    "name": "血细胞计数板中央方格放大图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "血球计数板计数区",
+      "25×16计数格",
+      "16×25计数格",
+      "计数室方格"
+    ],
+    "parameters": [
+      "grid groups",
+      "grid rules"
+    ],
+    "anchors": [
+      "center",
+      "nw",
+      "ne",
+      "sw",
+      "se"
+    ],
+    "example": "\\pic[/utopia lab/grid groups=5,/utopia lab/grid rules=2] (device) {lab/counting-grid};",
+    "category": "biology"
+  },
+  {
+    "id": "dissecting-scissors",
+    "name": "解剖剪",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "解剖剪刀",
+      "直形解剖剪",
+      "生物实验剪刀"
+    ],
+    "parameters": [
+      "scissor opening"
+    ],
+    "anchors": [
+      "pivot",
+      "upper-tip",
+      "lower-tip"
+    ],
+    "example": "\\pic[/utopia lab/scissor opening=19] (device) {lab/dissecting-scissors};",
+    "category": "biology"
+  },
+  {
+    "id": "mounted-needle",
+    "name": "解剖针",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "具柄解剖针",
+      "解剖针尖"
+    ],
+    "parameters": [],
+    "anchors": [
+      "tip",
+      "handle"
+    ],
+    "example": "\\pic (device) {lab/mounted-needle};",
+    "category": "biology"
+  },
+  {
+    "id": "hand-lens",
+    "name": "手持放大镜",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "放大镜",
+      "手持凸透镜"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "rim",
+      "handle"
+    ],
+    "example": "\\pic (device) {lab/hand-lens};",
+    "category": "biology"
+  },
+  {
+    "id": "quadrat-frame",
+    "name": "样方框",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "样方框架",
+      "植物样方",
+      "样方法调查"
+    ],
+    "parameters": [
+      "quadrat divisions"
+    ],
+    "anchors": [
+      "center",
+      "nw",
+      "se"
+    ],
+    "example": "\\pic[/utopia lab/quadrat divisions=3] (device) {lab/quadrat-frame};",
+    "category": "biology"
+  },
+  {
+    "id": "chromatography-strip",
+    "name": "色素纸层析滤纸条",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "层析滤纸条",
+      "光合色素条带",
+      "滤纸层析结果"
+    ],
+    "parameters": [
+      "pigment bands"
+    ],
+    "anchors": [
+      "baseline",
+      "base",
+      "top",
+      "left",
+      "right"
+    ],
+    "example": "\\pic[/utopia lab/pigment bands={2.303/.071,1.942/.093,1.082/.214,.842/.136}] (device) {lab/chromatography-strip};",
+    "category": "biology"
+  },
+  {
+    "id": "pigment-strip-pair",
+    "name": "两种光照下的色素层析比较图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "正常光照与强光照",
+      "江苏2015第21题",
+      "双滤纸色素带"
+    ],
+    "parameters": [
+      "normal caption",
+      "strong caption",
+      "baseline caption"
+    ],
+    "anchors": [
+      "normal-top",
+      "strong-top",
+      "normal-baseline",
+      "strong-baseline",
+      "band-one",
+      "band-two",
+      "band-three",
+      "band-four"
+    ],
+    "example": "\\pic[/utopia lab/normal caption={正常光照},/utopia lab/strong caption={强光照},/utopia lab/baseline caption={点样线}] (device) {lab/pigment-strip-pair};",
+    "category": "biology"
+  },
+  {
+    "id": "spermatocyte-js2014",
+    "name": "非洲爪蟾精巢切片细胞分裂示意图（2014江苏）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "精巢切片不同分裂时期",
+      "江苏2014第28题",
+      "非洲爪蟾精母细胞"
+    ],
+    "parameters": [
+      "division panel"
+    ],
+    "anchors": [
+      "center",
+      "upper-pole",
+      "lower-pole"
+    ],
+    "example": "\\pic[/utopia lab/division panel=ding] (device) {lab/spermatocyte-js2014};",
+    "category": "biology"
+  },
+  {
+    "id": "funnel-osmometer",
+    "name": "半透膜长颈漏斗渗透装置",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "渗透作用装置",
+      "渗透平衡",
+      "2013江苏27",
+      "渗透作用演示器",
+      "液面差"
+    ],
+    "parameters": [
+      "bath level",
+      "osmotic head",
+      "osmosis labels"
+    ],
+    "anchors": [
+      "inside",
+      "outside",
+      "membrane",
+      "clamp",
+      "foot"
+    ],
+    "example": "\\pic[/utopia lab/bath level=.625,/utopia lab/osmotic head=.605] (device) {lab/funnel-osmometer};",
+    "category": "biology",
+    "usage": "bath level 以烧杯高度为单位（0.15–0.96）；osmotic head 是内外液面差占烧杯高度的比例，0 表示等高。液柱上端限制在管颈内。osmosis labels=false 可隐去标注。"
   }
 ]
