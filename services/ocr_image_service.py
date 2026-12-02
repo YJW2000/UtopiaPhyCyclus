@@ -17,7 +17,7 @@ from utils.instrument_figures import PAIR_INSTRUCTIONS, read_pair_requests, safe
 
 OCR_CROP_INSTRUCTIONS = r"""
 【自动保留原图插图协议（优先于要求手工上传或全部 TikZ 重绘的旧规则）】
-实物照片、实验仪器、实物装置和仪器读数/刻度，直接从对应原图裁剪，不能猜画。
+实物照片和确实无法可靠复刻的仪器使用真实裁图。可辨认的仪器、读数和组合装置在原位用 TikZ 重绘，原始裁图留作核对。
 在题干、某个选项、答案或解析中原本应出现该插图的位置，输出：
 \UtopiaImageCrop{原图编号}{左,上,右,下}
 例如 \UtopiaImageCrop{1}{120,250,780,610}。
