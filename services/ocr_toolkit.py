@@ -42,7 +42,7 @@ def dispatch_hint():
 
 
 def _terms(text):
-    return text.casefold().replace("μ", "µ").replace("×", "x").replace(" ", "")
+    return " ".join(text.casefold().replace("μ", "µ").replace("×", "x").split())
 
 
 def _matches(label, text):
@@ -76,11 +76,12 @@ def _meters(data, instruments, text):
         if isinstance(maximum, (float, int)):
             unit = _terms(row["unit"])
             suffixes = {unit, {"a":"安","v":"伏","ma":"毫安","mv":"毫伏","µa":"微安"}.get(unit, unit)}
-            if any(re.search(r"(?<![.\d])" + re.escape(f"{maximum:g}{suffix}"), text) for suffix in suffixes):
+            if any(re.search(r"(?<![.\d])" + re.escape(f"{maximum:g}") + r"\s*" + re.escape(suffix), text)
+                   for suffix in suffixes):
                 score += 8
-        if row["divisions"] and re.search(r"(?<!\d)" + str(row["divisions"]) + r"(?:格|等分)", text):
+        if row["divisions"] and re.search(r"(?<!\d)" + str(row["divisions"]) + r"\s*(?:格|等分)", text):
             score += 4
-        if row["multiplier"] and re.search(r"x" + str(row["multiplier"]) + r"(?!\d)", text):
+        if row["multiplier"] and re.search(r"x\s*" + str(row["multiplier"]) + r"(?!\d)", text):
             score += 10
         if row["evidence"] in ("exam-verified-grid", "manufacturer-verified-grid"):
             score += 1
@@ -149,8 +150,11 @@ def _request(text, have_reference):
         raise ValueError("后台返回的仪器检索标记不完整，请重试。")
     if _foreign(text) or (not have_reference and ("[[INSTRUMENT" in text or _PIC.search(text) or _PRESET.search(text))):
         return text
-    if not have_reference and any(t in text for t in ("[[FIG:", r"\UtopiaImageCrop", r"\begin{tikzpicture}")):
-        if reference(text):
+    # A transcription can preserve the caption while dropping the drawing.
+    figure_cues = ("[[FIG:", r"\UtopiaImageCrop", r"\begin{tikzpicture}", "如图", "下图", "图中", "见图", "图示")
+    if not have_reference:
+        caption = any(cue in text for cue in figure_cues) or re.search(r"\b(?:fig(?:ure)?\.?|diagram|shown below)\b", text, re.I)
+        if caption and reference(text):
             return text
     return ""
 

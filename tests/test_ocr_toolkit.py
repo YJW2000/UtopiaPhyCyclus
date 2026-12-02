@@ -45,6 +45,27 @@ def test_cross_bank_picture_preserves_original_crop(crop):
     assert result["fragments"][0]["latex"] == "[[INSTRUMENT:unreproducible]]" + crop + "[[/INSTRUMENT]]"
 
 
+def test_visible_instrument_caption_recovers_a_missing_drawing():
+    name = {"physics": "电流表", "math": "刻度尺", "chemistry": "烧杯"}[toolkit.subject()]
+    initial = "读出图中" + name + "的读数。"
+    calls = []
+
+    def recognize(prompt):
+        calls.append(prompt)
+        text = initial if len(calls) == 1 else "已按原图转写。"
+        return {"fragments": [{"latex": text}]}
+
+    result = toolkit.route_page("识别", recognize)
+    assert len(calls) == 2 and "【本题仪器资料" in calls[1]
+    assert result["fragments"][0]["latex"] == "已按原图转写。"
+    assert toolkit.route_messages([], lambda _: name + "的用途是什么？") == name + "的用途是什么？"
+
+
+def test_latin_id_in_an_english_caption_matches_at_word_boundaries():
+    shape = {"physics": "ammeter", "math": "ruler", "chemistry": "beaker"}[toolkit.subject()]
+    assert "lab/" + shape + "}" in toolkit.reference("Read the " + shape + " in the diagram.")
+
+
 def test_unresolved_lookup_stops_before_saving():
     marker = "[[LAB_LOOKUP:刻度尺]]"
     messages = []
