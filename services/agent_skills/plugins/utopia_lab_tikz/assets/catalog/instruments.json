@@ -128,7 +128,8 @@
     ],
     "aliases": [
       "多用电表",
-      "万用表"
+      "万用表",
+      "指针式多用电表"
     ],
     "parameters": [
       "reading",
@@ -483,7 +484,8 @@
     ],
     "aliases": [
       "光度计",
-      "分光光度计"
+      "分光光度计",
+      "比色计"
     ],
     "parameters": [
       "label"
@@ -577,7 +579,9 @@
     ],
     "aliases": [
       "分液漏斗",
-      "梨形漏斗"
+      "梨形漏斗",
+      "锥形分液漏斗",
+      "球形分液漏斗"
     ],
     "parameters": [
       "level",
@@ -585,7 +589,8 @@
       "tap",
       "interface",
       "layers",
-      "upper color"
+      "upper color",
+      "funnel shape"
     ],
     "anchors": [
       "mouth",
@@ -875,7 +880,8 @@
     "aliases": [
       "导气管",
       "玻璃管",
-      "弯导管"
+      "弯导管",
+      "导管"
     ],
     "parameters": [],
     "anchors": [
@@ -1727,7 +1733,8 @@
     "aliases": [
       "游标卡尺",
       "游标尺",
-      "十分度卡尺"
+      "十分度卡尺",
+      "十分度游标卡尺"
     ],
     "parameters": [
       "reading"
@@ -2423,7 +2430,8 @@
     ],
     "aliases": [
       "玻璃干燥器",
-      "干燥皿"
+      "干燥皿",
+      "干燥器"
     ],
     "parameters": [],
     "anchors": [
@@ -2687,7 +2695,8 @@
     "aliases": [
       "蒸馏水洗瓶",
       "挤压洗瓶",
-      "洗涤瓶"
+      "洗涤瓶",
+      "洗瓶"
     ],
     "parameters": [],
     "anchors": [
@@ -3281,7 +3290,9 @@
     "subjects": [
       "chemistry"
     ],
-    "aliases": [],
+    "aliases": [
+      "毛刷"
+    ],
     "parameters": [],
     "anchors": [
       "handle",
@@ -3435,7 +3446,8 @@
     ],
     "aliases": [
       "稳压电源",
-      "学生电源"
+      "学生电源",
+      "电源"
     ],
     "parameters": [],
     "anchors": [
@@ -3580,7 +3592,8 @@
     ],
     "aliases": [
       "电子计时器",
-      "数字秒表"
+      "数字秒表",
+      "计时器"
     ],
     "parameters": [],
     "anchors": [
@@ -3612,7 +3625,10 @@
     "subjects": [
       "chemistry"
     ],
-    "aliases": [],
+    "aliases": [
+      "滴定台",
+      "方座支架"
+    ],
     "parameters": [
       "support height",
       "clamp height",
@@ -3627,5 +3643,180 @@
     ],
     "example": "\\pic (device) {lab/apparatus-support};",
     "category": "chem-assembly"
+  },
+  {
+    "id": "porcelain-boat",
+    "name": "瓷舟",
+    "aliases": [
+      "燃烧舟",
+      "瓷质燃烧舟"
+    ],
+    "subjects": [
+      "chemistry"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/porcelain-boat};",
+    "category": "chem-equipment"
+  },
+  {
+    "id": "capillary",
+    "name": "毛细管",
+    "aliases": [
+      "玻璃毛细管"
+    ],
+    "subjects": [
+      "chemistry",
+      "physics"
+    ],
+    "parameters": [],
+    "anchors": [
+      "top",
+      "tip"
+    ],
+    "example": "\\pic (device) {lab/capillary};",
+    "category": "chem-equipment"
+  },
+  {
+    "id": "iron-ring",
+    "name": "铁圈",
+    "aliases": [
+      "铁架台铁圈",
+      "铁环"
+    ],
+    "subjects": [
+      "chemistry"
+    ],
+    "parameters": [],
+    "anchors": [
+      "post",
+      "center"
+    ],
+    "example": "\\pic (device) {lab/iron-ring};",
+    "category": "chem-equipment"
+  },
+  {
+    "id": "safety-bottle",
+    "name": "防倒吸安全瓶",
+    "aliases": [
+      "安全瓶",
+      "缓冲瓶"
+    ],
+    "subjects": [
+      "chemistry"
+    ],
+    "parameters": [],
+    "anchors": [
+      "inlet",
+      "outlet",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/safety-bottle};",
+    "category": "chem-equipment"
+  },
+  {
+    "id": "sample-vial",
+    "name": "样品瓶",
+    "aliases": [
+      "进样瓶",
+      "留样瓶"
+    ],
+    "subjects": [
+      "chemistry"
+    ],
+    "parameters": [],
+    "anchors": [
+      "mouth",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/sample-vial};",
+    "category": "chem-equipment"
+  },
+  {
+    "id": "sintered-funnel",
+    "name": "砂芯漏斗",
+    "aliases": [
+      "玻璃砂芯漏斗",
+      "玻璃砂板漏斗"
+    ],
+    "subjects": [
+      "chemistry"
+    ],
+    "parameters": [],
+    "anchors": [
+      "mouth",
+      "filter",
+      "tip"
+    ],
+    "example": "\\pic (device) {lab/sintered-funnel};",
+    "category": "chem-equipment"
+  },
+  {
+    "id": "ph-electrode",
+    "name": "pH 复合电极",
+    "aliases": [
+      "pH传感器",
+      "玻璃电极"
+    ],
+    "subjects": [
+      "chemistry"
+    ],
+    "parameters": [
+      "electrode label"
+    ],
+    "anchors": [
+      "tip",
+      "lead"
+    ],
+    "example": "\\pic (device) {lab/ph-electrode};",
+    "category": "chem-equipment"
+  },
+  {
+    "id": "sensor-probe",
+    "name": "温度与气体探头",
+    "aliases": [
+      "温度传感器",
+      "氧气传感器",
+      "二氧化碳传感器"
+    ],
+    "subjects": [
+      "chemistry",
+      "physics"
+    ],
+    "parameters": [
+      "probe label",
+      "probe head"
+    ],
+    "anchors": [
+      "tip",
+      "lead"
+    ],
+    "example": "\\pic[/utopia lab/probe head=membrane,/utopia lab/probe label={$O_2$}] (device) {lab/sensor-probe};",
+    "category": "chem-equipment"
+  },
+  {
+    "id": "digital-voltmeter",
+    "name": "数字电压表",
+    "aliases": [
+      "数字式电压表",
+      "数字伏特表"
+    ],
+    "subjects": [
+      "chemistry",
+      "physics"
+    ],
+    "parameters": [
+      "reading"
+    ],
+    "anchors": [
+      "minus",
+      "plus",
+      "display"
+    ],
+    "example": "\\pic[/utopia lab/reading=2.30] (device) {lab/digital-voltmeter};",
+    "category": "chem-equipment"
   }
 ]
