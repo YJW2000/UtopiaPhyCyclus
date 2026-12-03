@@ -5,7 +5,7 @@ import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 import { errorMessage } from './editorContract'
 import type { EditorAttachment, PdfPanel } from './editorContract'
 import { inkBounds, InkOverlay, inkSnapshot, MagicNote, MAX_INK_POINTS, readMarks, saveMarks } from './PdfMagicPen'
-import type { InkPoint, InkRect, PdfMark } from './PdfMagicPen'
+import type { InkPoint, InkRect, NoteMode, PdfMark } from './PdfMagicPen'
 import { findPdfMatches, FULL_PAGE, normalizePdfQuery, readPdfOutline, readPdfText, readPdfTrim, savePdfTrim } from './pdfReading'
 import type { PdfFit, PdfMatch, PdfOutlineItem, PdfTool, PdfViewState } from './pdfReading'
 import './pdf-reading.css'
@@ -28,7 +28,7 @@ interface PdfProps {
   onCropToggle: () => void
   onCapture: (capture: EditorAttachment) => void
   annotationKey?: string
-  onAnnotation?: (capture: EditorAttachment, note: string) => void
+  onAnnotation?: (capture: EditorAttachment, note: string) => boolean
   onNavigate: (page: number, offset: number, fromScroll: boolean) => void
   onZoom: (zoom: number) => void
   hideToolbar?: boolean
@@ -64,6 +64,7 @@ interface MarkDraft {
   path: string
   mark: PdfMark
   anchor: InkPoint
+  mode: NoteMode
   capture?: EditorAttachment
 }
 interface AnnotationHistory { path?: string | null; key?: string; past: PdfMark[][]; future: PdfMark[][] }
@@ -286,10 +287,10 @@ export function EditorPdf({ path, label, panel, position, navigation, pending, e
     return { id: crypto.randomUUID(), title: `${label} · 第 ${page} 页${annotated ? '批注' : ''}`, page, panel, dataUrl, rect }
   }
 
-  function openMark(mark: PdfMark, anchor: InkPoint, capture?: EditorAttachment) {
+  function openMark(mark: PdfMark, anchor: InkPoint, capture?: EditorAttachment, mode: NoteMode = 'note') {
     if (!path) return
     setAnnotationError('')
-    setMarkDraft({ path, mark, anchor, capture })
+    setMarkDraft({ path, mark, anchor, capture, mode })
   }
 
   function updateMarks(next: PdfMark[]) {
@@ -320,18 +321,23 @@ export function EditorPdf({ path, label, panel, position, navigation, pending, e
     }
   }, [annotationAction?.stamp])
 
-  function saveMark(note: string, includeInChat: boolean) {
+  function saveMark(note: string) {
     if (!markDraft || markDraft.path !== path) return
     const { mark, capture } = markDraft
-    if (includeInChat && (!capture || !onAnnotation)) {
-      setAnnotationError('当前 PDF 页还未绘制完成，稍后可重新打开批注并加入对话。')
+    if (!capture || !onAnnotation) {
+      setAnnotationError('当前页还没有可用的截图，请重新选择批注位置。')
+      return
+    }
+    const instruction = mark.quote ? `选中文字：“${mark.quote}”\n${note}` : note
+    if (!onAnnotation({ ...capture, id: mark.id }, instruction)) {
+      setAnnotationError('当前任务最多可附带 8 张截图，请移除一张后重试。')
       return
     }
     updateMarks(marks.some(item => item.id === mark.id)
       ? marks.map(item => item.id === mark.id ? { ...mark, note } : item)
       : [...marks, { ...mark, note }])
     setMarkDraft(undefined)
-    if (includeInChat && capture) onAnnotation?.(capture, `第 ${mark.page} 页批注：${note}`)
+    window.getSelection()?.removeAllRanges()
   }
 
   function chooseTool(next: PdfTool) {
@@ -387,18 +393,19 @@ export function EditorPdf({ path, label, panel, position, navigation, pending, e
       </>}
     </div>}
     {magic && count > 0 && <div className="wb-magic-controls">
-      <span role="status">点一下或划过 PDF，添加批注</span>
+      <span role="status">选中文字或框选图像后，点击指令或按数字键加入修改任务。</span>
       <button type="button" className="wb-btn" disabled={!pageMarks.length}
         onClick={() => updateMarks(marks.filter(mark => mark.id !== pageMarks.at(-1)?.id))}>撤销本页最后一笔</button>
       <button type="button" className="wb-btn" disabled={!pageMarks.length}
         onClick={() => updateMarks(marks.filter(mark => mark.page !== position.page))}>清除本页批注</button>
     </div>}
+    {annotationError && !markDraft && <div className="wb-magic-controls" role="alert">{annotationError}</div>}
     {!!count && (trimming || savedRect !== FULL_PAGE) && <div className="wb-magic-controls wb-trim-controls">
       <span role="status">{trimming ? '拖动框选要保留的内容。裁剪适用于当前 PDF 的所有页面。' : '已裁剪预览页边距'}</span>
       {trimming && <button type="button" className="wb-btn" onClick={() => chooseTool('select')}>取消裁剪</button>}
       {savedRect !== FULL_PAGE && <button type="button" className="wb-btn" onClick={() => changeTrim(FULL_PAGE)}>恢复页边距</button>}
     </div>}
-    <div className={`wb-pdf-scroll${crop || trimming ? ' wb-pdf-cropping' : activeTool === 'hand' ? ' wb-pdf-panning' : activeTool === 'select' ? ' wb-pdf-selecting' : ' wb-pdf-marking'}`}
+    <div className={`wb-pdf-scroll${crop || trimming ? ' wb-pdf-cropping' : activeTool === 'hand' ? ' wb-pdf-panning' : activeTool === 'mark' ? ' wb-pdf-marking' : ' wb-pdf-selecting'}`}
       ref={scroller} onScroll={scrolled} tabIndex={0} aria-label={`${label}滚动区`}
       onFocus={onFocusPanel} onPointerDown={event => {
         onFocusPanel?.()
@@ -437,19 +444,21 @@ export function EditorPdf({ path, label, panel, position, navigation, pending, e
           rasterWidth={rasterWidth} rasterHeight={Math.ceil(rasterWidth * pageAspect)}
           tool={activeTool} trim={trim} selectable={page >= skip && page <= skip + Math.ceil(size.height / step)}
           marks={marks.filter(mark => mark.page === page)}
+          activeRects={markDraft?.path === path && markDraft?.mark.page === page ? markDraft.mark.rects : undefined}
           matches={matchesByPage.get(page) ?? NO_MATCHES} currentMatch={currentMatch}
           openMarkId={openMarkId}
           onCapture={(dataUrl, rect) => onCapture(attachment(page, dataUrl, rect))}
           onTrim={changeTrim}
-          onMark={(mark, anchor, capture) => {
+          onSelectionError={setAnnotationError}
+          onMark={(mark, anchor, capture, mode) => {
             setOpenMarkId(undefined)
-            openMark(mark, anchor, capture && attachment(page, capture.dataUrl, capture.rect, true))
+            openMark(mark, anchor, capture && attachment(page, capture.dataUrl, capture.rect, true), mode)
           }}
           onHighlight={mark => updateMarks([...marks, mark])}
         />)}
       </div>}
     </div>
-    {markDraft && markDraft.path === path && <MagicNote key={markDraft.mark.id} anchor={markDraft.anchor} initial={markDraft.mark.note} plain={Boolean(markDraft.mark.kind)}
+    {markDraft && markDraft.path === path && <MagicNote key={markDraft.mark.id} anchor={markDraft.anchor} initial={markDraft.mark.note} mode={markDraft.mode}
       error={annotationError} onClose={() => {
         setMarkDraft(undefined)
         scroller.current?.focus({ preventScroll: true })
@@ -469,12 +478,14 @@ interface PdfPageProps {
   trim: InkRect
   selectable: boolean
   marks: PdfMark[]
+  activeRects?: InkRect[]
   matches: PdfMatch[]
   currentMatch?: PdfMatch
   openMarkId?: string
   onCapture: (dataUrl: string, rect: InkRect) => void
   onTrim: (rect: InkRect) => void
-  onMark: (mark: PdfMark, anchor: InkPoint, capture?: PageCapture) => void
+  onSelectionError: (message: string) => void
+  onMark: (mark: PdfMark, anchor: InkPoint, capture?: PageCapture, mode?: NoteMode) => void
   onHighlight: (mark: PdfMark) => void
 }
 
@@ -492,11 +503,11 @@ function captureRegion(source: HTMLCanvasElement, rect: InkRect, mark?: PdfMark)
   const context = snapshot.getContext('2d')
   if (!context) return undefined
   context.drawImage(source, left * source.width, top * source.height, widthPx, heightPx, 0, 0, snapshot.width, snapshot.height)
-  if (mark) inkSnapshot(context, mark.points, rect, mark.kind === 'mark')
+  if (mark && !mark.rects?.length) inkSnapshot(context, mark.points, rect, mark.kind === 'mark')
   return { dataUrl: snapshot.toDataURL('image/jpeg', 0.91), rect }
 }
 
-function PdfPage({ document, page, width, height, rasterWidth, rasterHeight, top, tool, trim, selectable, marks, matches, currentMatch, openMarkId, onCapture, onTrim, onMark, onHighlight }: PdfPageProps) {
+function PdfPage({ document, page, width, height, rasterWidth, rasterHeight, top, tool, trim, selectable, marks, activeRects, matches, currentMatch, openMarkId, onCapture, onTrim, onSelectionError, onMark, onHighlight }: PdfPageProps) {
   const paper = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const pointer = useRef<{ id: number; kind: PdfTool; points: InkPoint[] } | undefined>(undefined)
@@ -508,7 +519,9 @@ function PdfPage({ document, page, width, height, rasterWidth, rasterHeight, top
   const trimHeight = trim[3] - trim[1]
   const displayedWidth = aspect ? Math.min(width / trimWidth, height / trimHeight / aspect) : width / trimWidth
   const displayedHeight = aspect ? displayedWidth * aspect : height / trimHeight
-  const boxTool = tool === 'crop' || tool === 'trim'
+  const annotating = tool === 'note' || tool === 'magic'
+  const boxTool = tool === 'crop' || tool === 'trim' || annotating
+  const textDrag = useRef<number | null>(null)
 
   useEffect(() => {
     let active = true
@@ -566,10 +579,13 @@ function PdfPage({ document, page, width, height, rasterWidth, rasterHeight, top
     return [...points.slice(0, MAX_INK_POINTS - 1), next]
   }
 
-  function pickMark(mark: PdfMark, anchor: InkPoint) {
+  function pickMark(mark: PdfMark, anchor: InkPoint, mode: NoteMode = 'note') {
     const source = canvas.current
-    const rect = inkBounds(mark.points, displayedWidth, displayedHeight)
-    onMark(mark, anchor, source && rendered.pdfPage ? captureRegion(source, rect, mark) : undefined)
+    const rect = mark.rects?.length ? [
+      Math.min(...mark.rects.map(r => r[0])), Math.min(...mark.rects.map(r => r[1])),
+      Math.max(...mark.rects.map(r => r[2])), Math.max(...mark.rects.map(r => r[3])),
+    ] as InkRect : inkBounds(mark.points, displayedWidth, displayedHeight)
+    onMark(mark, anchor, source && rendered.pdfPage ? captureRegion(source, rect, mark) : undefined, mode)
   }
 
   const markToOpen = marks.find(mark => mark.id === openMarkId)
@@ -580,8 +596,43 @@ function PdfPage({ document, page, width, height, rasterWidth, rasterHeight, top
     pickMark(markToOpen, { x: box.left + x * box.width, y: box.top + y * box.height })
   }, [markToOpen, rendered.pdfPage])
 
+  function finishTextSelection(event: globalThis.PointerEvent) {
+    if (textDrag.current !== event.pointerId) return
+    textDrag.current = null
+    const selection = window.getSelection()
+    const box = paper.current?.getBoundingClientRect()
+    if (!selection?.rangeCount || selection.isCollapsed || !box) return
+    const range = selection.getRangeAt(0)
+    const layer = paper.current?.querySelector('.wb-pdf-text-layer')
+    if (!layer?.contains(range.startContainer) || !layer.contains(range.endContainer)) {
+      onSelectionError('请在同一页内选择文字，跨页内容可分两条批注加入任务。')
+      return
+    }
+    const quote = range.toString().trim()
+    const rects: InkRect[] = Array.from(range.getClientRects()).map(rect => [
+      Math.max(trim[0], (rect.left - box.left) / box.width), Math.max(trim[1], (rect.top - box.top) / box.height),
+      Math.min(trim[2], (rect.right - box.left) / box.width), Math.min(trim[3], (rect.bottom - box.top) / box.height),
+    ] as InkRect).filter(([l,t,r,b]) => r > l && b > t)
+    if (!quote || !rects.length) return
+    const last = rects[rects.length - 1]
+    const mark: PdfMark = { id: crypto.randomUUID(), page, note: '', quote, rects, points: [{ x: last[2], y: last[3] }], kind: 'note' }
+    pickMark(mark, { x: event.clientX, y: event.clientY }, tool === 'select' ? 'choose' : tool === 'magic' ? 'magic' : 'note')
+  }
+
+  useEffect(() => {
+    const finish = (event: globalThis.PointerEvent) => finishTextSelection(event)
+    window.addEventListener('pointerup', finish)
+    return () => window.removeEventListener('pointerup', finish)
+  })
+
   function startGesture(event: PointerEvent<HTMLDivElement>) {
-    if (tool === 'select' || tool === 'hand' || !rendered.pdfPage || !event.isPrimary || event.button !== 0) return
+    if (tool === 'hand' || !rendered.pdfPage || !event.isPrimary || event.button !== 0) return
+    if ((tool === 'select' || annotating) && (event.target as Element).closest('.wb-pdf-text-layer span')) {
+      textDrag.current = event.pointerId
+      return
+    }
+    if (tool === 'select') return
+    window.getSelection()?.removeAllRanges()
     event.preventDefault()
     event.currentTarget.setPointerCapture(event.pointerId)
     const points = [getPoint(event)]
@@ -594,7 +645,7 @@ function PdfPage({ document, page, width, height, rasterWidth, rasterHeight, top
     const active = pointer.current
     if (!active || active.id !== event.pointerId || active.kind !== tool) return
     if (boxTool) setSelection(getSelection(event))
-    else if (tool !== 'note') {
+    else {
       active.points = extendStroke(active.points, getPoint(event))
       setDrawing(active.points)
     }
@@ -606,11 +657,15 @@ function PdfPage({ document, page, width, height, rasterWidth, rasterHeight, top
     const bounds = getSelection(event)
     clearGesture()
     if (active.kind !== tool) return
-    if (tool === 'magic' || tool === 'note' || tool === 'mark') {
-      const points = tool === 'note' ? active.points : extendStroke(active.points, getPoint(event))
-      const mark: PdfMark = { id: crypto.randomUUID(), page, points, note: '', kind: tool === 'magic' ? undefined : tool }
-      if (tool === 'mark') onHighlight(mark)
-      else pickMark(mark, { x: event.clientX, y: event.clientY })
+    if (tool === 'mark') {
+      onHighlight({ id: crypto.randomUUID(), page, points: extendStroke(active.points, getPoint(event)), note: '', kind: tool })
+      return
+    }
+    if (annotating) {
+      const rects: InkRect[] = bounds && bounds.width * displayedWidth >= 4 && bounds.height * displayedHeight >= 4
+        ? [[bounds.x, bounds.y, bounds.x + bounds.width, bounds.y + bounds.height]] : []
+      pickMark({ id: crypto.randomUUID(), page, note: '', points: [getPoint(event)], rects, kind: 'note' },
+        { x: event.clientX, y: event.clientY }, tool)
       return
     }
     const source = canvas.current
@@ -628,11 +683,13 @@ function PdfPage({ document, page, width, height, rasterWidth, rasterHeight, top
         onPointerCancel={clearGesture} onLostPointerCapture={clearGesture}>
         <canvas ref={canvas} style={{ visibility: rendered.pdfPage ? 'visible' : 'hidden' }} />
         {rendered.error && <p className="wb-page-error">{rendered.error}</p>}
-        {tool === 'select' && selectable && rendered.pdfPage && rendered.natural && <PdfTextPlane pdfPage={rendered.pdfPage} viewport={rendered.natural} width={displayedWidth} />}
+        {(tool === 'select' || annotating) && selectable && rendered.pdfPage && rendered.natural && <PdfTextPlane pdfPage={rendered.pdfPage} viewport={rendered.natural} width={displayedWidth} />}
         {matches.flatMap((match, index) => match.rects.map(([left, y, right, bottom], segment) => <div key={`${index}:${segment}`}
           className={`wb-pdf-find-mark${match === currentMatch ? ' is-current' : ''}`} aria-hidden="true"
           style={{ left: `${left * 100}%`, top: `${y * 100}%`, width: `${Math.max(0, right - left) * 100}%`, height: `${Math.max(0, bottom - y) * 100}%` }} />))}
         <InkOverlay marks={marks} drawing={tool === 'magic' || tool === 'mark' ? drawing : []} highlight={tool === 'mark'} onPick={pickMark} />
+        {activeRects?.map(([l,t,r,b], index) => <div key={index} className="wb-active-text-mark" aria-hidden="true"
+          style={{ left: `${l * 100}%`, top: `${t * 100}%`, width: `${(r-l) * 100}%`, height: `${(b-t) * 100}%` }} />)}
         {boxTool && selection && <div className={`wb-crop-area${tool === 'trim' ? ' wb-trim-area' : ''}`}
           style={{ left: `${selection.x * 100}%`, top: `${selection.y * 100}%`, width: `${selection.width * 100}%`, height: `${selection.height * 100}%` }} />}
       </div>

@@ -23,7 +23,7 @@ const presets: Note[] = [
   { id: 'verify', icon: 'verify', label: '核实', instruction: '对照引用的文献或原始来源核实这里。只在确实有误时修改，并说明核对了什么。' },
 ]
 
-function resolve(notes: QuickNote[] | null): Note[] {
+export function resolveQuickNotes(notes: QuickNote[] | null): Note[] {
   if (!notes) return presets
   return notes.map(note => {
     const preset = presets.find(item => item.id === note.id)
@@ -71,7 +71,7 @@ export default function MagicPenSettings() {
     return () => { active = false }
   }, [attempt])
 
-  const notes = saved === undefined ? [] : resolve(saved)
+  const notes = saved === undefined ? [] : resolveQuickNotes(saved)
   const label = draft?.label.replace(/[·\s]+/g, ' ').trim()
   const instruction = draft?.instruction.trim()
 

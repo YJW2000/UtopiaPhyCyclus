@@ -1168,6 +1168,8 @@ class DesktopWorkspace:
             current_hash = hashlib.sha256(previous).hexdigest()
             if current_hash != document['_questionHash']:
                 raise ValueError('原题文件已有新版本。请从题库重新打开原题，再核对工作稿中的修改。')
+            if 'questions' in params:
+                return self._save_confirmed_question(document, path, params['questions'])
             original = decode_tex(previous)
             source = document['source']
             if _sha(source) == document.get('_questionDraftHash'):
@@ -1220,6 +1222,52 @@ class DesktopWorkspace:
             record_operation('update_question_content', path=str(path), related_path=backup,
                              question_id=str(question_id), details='LaTeX content updated in desktop workbench')
             return self._public(document)
+
+    def _save_confirmed_question(self, document, path, requested):
+        from services.desktop_file_info import rebase_question_assets, save_file_info
+        from services.operation_log import record_operation
+        from utils.latex_ops import parse_meta_data
+
+        draft = document['source']
+        previous = self._draft_fields(document, draft)
+        if len(previous) != 1 or not draft.strip():
+            raise ValueError('保存原题需要一份包含一道题的工作稿。')
+        fields, = validate_question_fields(requested, previous, require_all=True)
+        if fields != previous[0]:
+            draft = rewrite_draft_questions(draft, [fields])
+        directory = self._directory(document['id'])
+
+        def prepare(target, original):
+            nonlocal draft
+            if parse_meta_data(original)[0].get('ID') != parse_meta_data(draft)[0].get('ID'):
+                raise ValueError('保存原题需要保留原有题库 ID。')
+            if target == path and _sha(draft) == document.get('_questionDraftHash'):
+                return original
+            draft = rebase_question_assets(draft, self.library, path.parent, target.parent, draft_dir=directory)
+            refs = graphics_references(draft)
+            if not refs and INSTRUMENT_PREFIX not in draft:
+                return draft
+            assets = target.parent / (target.stem + ' 相关图')
+            if assets.resolve() != assets:
+                raise ValueError('原题相关图目录指向其他位置，无法保存。')
+            for ref in refs:
+                resolve_image(ref['path'], self.library, directory, draft)
+            return package_question_images(draft, target.name, target.parent, self.library, directory)
+
+        saved = save_file_info(self.library, document['questionPath'], {k: v for k, v in fields.items() if k != 'kind'},
+                               document['_questionHash'], prepare_draft=prepare)
+        target, chapter = self._question(saved['path'])
+        self._replace_source(document, draft)
+        if document['title'] == path.stem:
+            document['title'] = target.stem
+        document.update(chapter=chapter, questionPath=saved['path'], _sourceDirectory=str(target.parent),
+                        _origin=os.path.normcase(str(target)), _questionDraftHash=_sha(draft))
+        if document['_questionHash'] != saved['sourceHash'] or path != target:
+            record_operation('update_question_content', path=str(target), related_path=str(path),
+                             question_id=saved['id'], details='Confirmed question information and content')
+        document['_questionHash'] = saved['sourceHash']
+        self._write(document)
+        return {**self._public(document), 'confirmedInfo': fields}
 
     def export_tex(self, params):
         with self.lock:

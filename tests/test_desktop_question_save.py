@@ -161,3 +161,40 @@ def test_deleted_original_cannot_be_recreated_by_saving_a_draft(question_bank):
     assert not path.exists()
     assert question_index.get_row(params['questionPath'], csv_path=index) is None
     assert workspace.open({'id': draft['id']})['source'] == draft['source']
+
+
+def test_confirmed_save_moves_edited_question_and_reindexes_atomically(question_bank, monkeypatch):
+    from pathlib import Path
+    from services.question_type_service import QUESTION_TYPES
+    from utils.core_config import SUBJECTS
+
+    workspace, library, original, original_source, params, index = question_bank
+    draft = _filled_draft(workspace, params)
+    request = {'id': draft['id'], 'revision': draft['revision']}
+    [prefill] = workspace.question_info(request)['questions']
+    assert original.read_bytes() == original_source.encode('utf-8')
+    fields = dict(prefill, year='2027', paper='期末测试', number='6', subject=SUBJECTS[1], tags='复核', kind=QUESTION_TYPES[1])
+    request['questions'] = [fields]
+    with monkeypatch.context() as patch:
+        patch.setattr(question_index, '_bump', lambda conn: (_ for _ in ()).throw(RuntimeError('索引错误')))
+        with pytest.raises(RuntimeError, match='索引错误'):
+            workspace.save_question(request)
+    assert original.read_bytes() == original_source.encode('utf-8')
+    assert workspace.open(request)['source'] == draft['source']
+    assert question_index.get_row(params['questionPath'], csv_path=index)['题目ID'] == '47'
+
+    saved = workspace.save_question(request)
+    path = library / 'chapters' / saved['questionPath']
+    assert path.parent == library / 'chapters' / fields['subject'] / '2027'
+    assert not original.exists() and path.is_file()
+    assert saved['confirmedInfo'] == fields and saved['title'] == path.stem
+    assert workspace.question_info({'id': saved['id']})['questions'] == [fields]
+    assert workspace.create({'questionPath': saved['questionPath']})['id'] == saved['id']
+    assert question_index.get_row(params['questionPath'], csv_path=index) is None
+    row = question_index.get_row(saved['questionPath'], csv_path=index)
+    assert (row['题目ID'], row['标签'], row['题型'], row['原卷题号'], row['答案']) == ('47', '复核', fields['kind'], '6', '向右')
+    source = path.read_text(encoding='utf-8')
+    assert '% ID: 47' in source and '期末测试' in source
+    asset = resolve_image(graphics_references(source)[0]['path'], library, path.parent, source)
+    assert asset.read_bytes() == b'original image'
+    assert Path(saved['sourcePath']).read_text(encoding='utf-8') == saved['source']
