@@ -30,7 +30,7 @@ const MIME_TYPES = new Map(Object.entries({
 const METHODS = new Set([
   'system.ping', 'library.demo', 'library.summary', 'library.statistics', 'library.search', 'library.assemble', 'library.imageInput',
   'system.check_latex',
-  'workspace.fileInfo', 'workspace.saveFileInfo',
+  'workspace.fileInfo', 'workspace.saveFileInfo', 'workspace.questionInfo', 'workspace.saveQuestionInfo',
   'figures.settings', 'figures.list', 'figures.select', 'figures.compare', 'figures.verify', 'figures.preview', 'figures.export_png',
   'library.check', 'library.maintenanceStatus', 'context.chat', 'ui.load', 'ui.save', 'ui.providers', 'ui.models',
   'library.deleteQuestions',

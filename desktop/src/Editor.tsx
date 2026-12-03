@@ -6,6 +6,8 @@ import { InstrumentFigures } from './InstrumentFigures'
 import './instrument-figures.css'
 import type { PdfAnnotationAction, PdfFit, PdfNavigation, PdfPosition, PdfTool, PdfViewState } from './EditorPdf'
 import ExamQuestions from './ExamQuestions'
+import QuestionInfoDialog from './QuestionInfoDialog'
+import type { QuestionInfo } from './QuestionInfoDialog'
 import type { Question } from './Bank'
 import PaneDivider from './PaneDivider'
 import { WorkbenchBookmarks, WorkbenchFind, WorkbenchIcon, WorkbenchRail, WorkbenchToolbar } from './WorkbenchToolbar'
@@ -19,7 +21,6 @@ export type { EditorDocument } from './editorContract'
 
 type Mode = 'review' | 'split' | 'chat'
 type View = 'preview' | 'source' | 'original' | 'compare'
-type Sheet = 'library' | 'recognize'
 type Utility = 'find' | 'bookmarks' | 'notes'
 
 export type ProjectDocumentAction = 'source' | 'original' | 'changes' | 'metadata' | 'save'
@@ -74,7 +75,6 @@ interface ChatRun { controller: AbortController; id?: string; message: EditorMes
 interface CompareState { id: string; before?: string; after?: string; loading: boolean; error?: string }
 interface BankExport { files: { file: string; status: 'success' | 'skip' | 'error'; message: string }[] }
 
-const questionKinds = ['单项选择题', '多项选择题', '实验题', '计算题']
 const pdfTools = [
   ['select', '选取文字', 'select'], ['hand', '抓手拖动', 'hand'], ['crop', '框选 PDF', 'region'],
   ['magic', '魔法笔', 'magic'], ['mark', '高亮标记', 'mark'], ['note', 'PDF 批注', 'note'],
@@ -178,10 +178,9 @@ function Workbench({
   const [pending, setPending] = useState<EditorMessage>()
   const [proposalId, setProposalId] = useState<string>()
   const [compare, setCompare] = useState<CompareState>()
-  const [sheet, setSheet] = useState<Sheet>()
-  const [sheetBusy, setSheetBusy] = useState(false)
-  const [sheetError, setSheetError] = useState('')
-  const [chapters, setChapters] = useState<string[]>([])
+  const [pageRangeOpen, setPageRangeOpen] = useState(false)
+  const [rangeError, setRangeError] = useState('')
+  const [questionInfo, setQuestionInfo] = useState<{ mode: 'edit' | 'export'; document: EditorDocument }>()
   const [sourceRange, setSourceRange] = useState({ start: 0, end: 0 })
   const [renaming, setRenaming] = useState(false)
   const [selectExamQuestions, setSelectExamQuestions] = useState(false)
@@ -274,7 +273,7 @@ function Workbench({
     if (JSON.stringify(latestDraft.current) !== JSON.stringify(documentDraft(previous))) return
     accept(document, true)
     setPreview({ path: document.previewPath, source: document.previewCurrent === false ? undefined : document.source })
-    if (docked && document.source !== previous.source && document.previewCurrent === false) {
+    if (document.source !== previous.source && document.previewCurrent === false) {
       if (compileRun.current) queuedCompileSource.current = document.source
       else void compileCurrent(document.source)
     }
@@ -812,18 +811,12 @@ function Workbench({
     </div>
   }
 
-  function openSheet(kind: Sheet) {
-    setSheetError('')
-    setSheet(kind)
-    if (kind === 'library') void editorCall<string[]>('workspace.chapters').then(setChapters).catch(error => setSheetError(errorMessage(error)))
-  }
-
   async function recognize(firstPage: number, lastPage: number) {
     if (recognitionRun.current) return
     const controller = new AbortController()
     recognitionRun.current = controller
     setReconstructing(true)
-    setSheet(undefined)
+    setPageRangeOpen(false)
     setRecognitionProgress('')
     setNotice('')
     try {
@@ -853,39 +846,51 @@ function Workbench({
 
   function startRecognition() {
     if (imageInput) void recognize(1, 1)
-    else openSheet('recognize')
+    else {
+      setRangeError('')
+      setPageRangeOpen(true)
+    }
   }
 
-  async function submitSheet(event: FormEvent<HTMLFormElement>) {
+  function submitPageRange(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (sheetBusy) return
     const data = new FormData(event.currentTarget)
-    if (sheet === 'recognize') {
-      const firstPage = Number(data.get('firstPage'))
-      const lastPage = Number(data.get('lastPage'))
-      if (!Number.isInteger(firstPage) || !Number.isInteger(lastPage) || lastPage < firstPage) {
-        setSheetError('请填写有效的页码范围。')
-        return
-      }
-      await recognize(firstPage, lastPage)
+    const firstPage = Number(data.get('firstPage'))
+    const lastPage = Number(data.get('lastPage'))
+    if (!Number.isInteger(firstPage) || !Number.isInteger(lastPage) || lastPage < firstPage) {
+      setRangeError('请填写有效的页码范围。')
       return
     }
-    setSheetBusy(true)
-    setSheetError('')
+    void recognize(firstPage, lastPage)
+  }
+
+  async function openQuestionInfo(mode: 'edit' | 'export') {
     try {
-      await persist()
-      const tags = String(data.get('tags') ?? '').split(/[,，、]/).map(value => value.trim()).filter(Boolean)
-      const result = await runTask<BankExport>('workspace.export', { source: latestDraft.current.source, chapter: data.get('chapter'), title: data.get('title'), kind: data.get('kind'), tags })
+      const saved = await persist()
+      if (lifecycle.current?.signal.aborted) return
+      if (mode === 'edit' && saved.questionPath && onEditFileInfo) onEditFileInfo(saved)
+      else setQuestionInfo({ mode, document: saved })
+    } catch { /* Draft save errors are visible in the workbench. */ }
+  }
+
+  async function saveQuestionInfo(questions: QuestionInfo[]) {
+    if (!questionInfo) return
+    const { mode, document: saved } = questionInfo
+    const params = { id: saved.id, revision: saved.revision, questions }
+    if (mode === 'export') {
+      const result = await runTask<BankExport>('workspace.export', { ...params, source: saved.source })
       const failures = result.files.filter(item => item.status !== 'success')
-      if (!failures.length) {
-        setSheet(undefined)
-        setNotice(`已另存 ${result.files.length} 道题到题库`)
-      } else {
-        setSheetError([`已另存 ${result.files.length - failures.length} 道题。`, ...failures.map(item => `${item.file}　${item.message}`)].join('\n'))
+      if (failures.length) throw new Error([`已另存 ${result.files.length - failures.length} 道题。`, ...failures.map(item => `${item.file}　${item.message}`)].join('\n'))
+      setNotice(`已另存 ${result.files.length} 道题到题库`)
+    } else {
+      const next = await editorCall<EditorDocument>('workspace.saveQuestionInfo', params)
+      accept(next, true)
+      if (next.source !== saved.source) {
+        if (compileRun.current) queuedCompileSource.current = next.source
+        else void compileCurrent(next.source)
       }
-    } catch (error) {
-      setSheetError(errorMessage(error))
-    } finally { setSheetBusy(false) }
+    }
+    setQuestionInfo(undefined)
   }
 
   async function exportTex() {
@@ -938,11 +943,6 @@ function Workbench({
     void compileCurrent(next.source)
   }
 
-  async function editFileInfo() {
-    try { onEditFileInfo?.(await persist()) }
-    catch { /* The save status already shows the error. */ }
-  }
-
   async function openProject() {
     if (papilotBusy) return
     setPapilotBusy(true)
@@ -970,10 +970,10 @@ function Workbench({
     if (action === 'source') changeView('source')
     if (action === 'original') changePair('original')
     if (action === 'changes') changeView('compare')
-    if (action === 'metadata') void editFileInfo()
+    if (action === 'metadata') void openQuestionInfo('edit')
     if (action === 'save') {
       if (latestRecord.current.questionPath) void saveQuestion()
-      else openSheet('library')
+      else void openQuestionInfo('export')
     }
   }
 
@@ -1017,13 +1017,13 @@ function Workbench({
       onClick: () => setLayout(previous => ({ ...previous, sync: !previous.sync })),
     }] : []),
   ]
-  const titleLabel = record.exam ? '试卷名称' : '题目标题'
   const fileActions: WorkbenchAction[] = [
-    { id: 'rename', label: `编辑${titleLabel}`, onClick: () => setRenaming(true) },
-    ...(onEditFileInfo ? [{ id: 'file-info', label: '修改文件信息', onClick: () => void editFileInfo() }] : []),
+    record.exam ? { id: 'rename', label: '编辑试卷名称', onClick: () => setRenaming(true) }
+      : { id: 'file-info', label: record.questionPath ? '修改文件信息' : '编辑题目信息',
+          disabled: reconstructing, onClick: () => void openQuestionInfo('edit') },
     { id: 'save', label: savingQuestion ? '正在保存…' : record.questionPath ? '保存原题' : '另存入库', icon: 'save',
-      disabled: librarySaveDisabled || Boolean(record.questionPath && pending), onClick: () => { if (record.questionPath) void saveQuestion(); else openSheet('library') } },
-    ...(record.questionPath ? [{ id: 'save-copy', label: '另存入库', disabled: librarySaveDisabled, onClick: () => openSheet('library') }] : []),
+      disabled: librarySaveDisabled || Boolean(record.questionPath && pending), onClick: () => { if (record.questionPath) void saveQuestion(); else void openQuestionInfo('export') } },
+    ...(record.questionPath ? [{ id: 'save-copy', label: '另存入库', disabled: librarySaveDisabled, onClick: () => void openQuestionInfo('export') }] : []),
     ...(record.pdfPath ? [{ id: 'recognize', label: reconstructing ? '正在识别…' : recognitionLabel, disabled: reconstructing, onClick: startRecognition }] : []),
     ...(draft.source.trim() ? [{ id: 'fill-solution', label: pendingSolution ? '审阅答案与解析' : fillingSolution ? '正在补充…' : '补充答案与解析',
       disabled: !pendingSolution && (Boolean(pending) || reconstructing || savingQuestion),
@@ -1131,7 +1131,8 @@ function Workbench({
       </aside>
     </div>
     {selectExamQuestions && record.exam && <ExamQuestions paths={record.exam.paths} basket={examBasket} onAdd={appendExamQuestions} onClose={() => setSelectExamQuestions(false)} />}
-    {renaming && <EditorModal title={`编辑${titleLabel}`} onClose={() => setRenaming(false)}>
+    {questionInfo && <QuestionInfoDialog document={questionInfo.document} mode={questionInfo.mode} onSave={saveQuestionInfo} onClose={() => setQuestionInfo(undefined)} />}
+    {renaming && record.exam && <EditorModal title="编辑试卷名称" onClose={() => setRenaming(false)}>
       <form className="wb-form" onSubmit={event => {
         event.preventDefault()
         const title = String(new FormData(event.currentTarget).get('title') ?? '').trim()
@@ -1140,24 +1141,19 @@ function Workbench({
         setRenaming(false)
         void persist().catch(() => {})
       }}>
-        <label>{titleLabel}<input name="title" defaultValue={draft.title} required autoFocus /></label>
-        <div className="wb-form-actions"><button type="button" className="wb-btn" onClick={() => setRenaming(false)}>取消</button><button type="submit" className="wb-btn wb-primary">保存标题</button></div>
+        <label>试卷名称<input name="title" defaultValue={draft.title} required autoFocus /></label>
+        <div className="wb-form-actions"><button type="button" className="wb-btn" onClick={() => setRenaming(false)}>取消</button><button type="submit" className="wb-btn wb-primary">保存名称</button></div>
       </form>
     </EditorModal>}
     {showLog && <EditorModal title="LaTeX 编译日志" onClose={() => setShowLog(false)}><pre className="wb-log">{compileLog}</pre></EditorModal>}
-    {sheet && <EditorModal title={sheet === 'library' ? '另存入题库' : '识别原卷'} onClose={() => { if (!sheetBusy) setSheet(undefined) }}>
-      <form className="wb-form" onSubmit={event => void submitSheet(event)}>
-        {sheet === 'library' ? <>
-          <label>题目标题<input name="title" defaultValue={draft.title} required /></label>
-          <label>知识板块<select name="chapter" required defaultValue={record.chapter ?? ''}><option value="" disabled>{chapters.length ? '请选择题库小节' : '正在读取题库…'}</option>{chapters.map(chapter => <option key={chapter}>{chapter}</option>)}</select></label>
-          <label>题型<select name="kind" required defaultValue=""><option value="" disabled>请选择题型</option>{questionKinds.map(kind => <option key={kind}>{kind}</option>)}</select></label>
-          <label>标签<input name="tags" placeholder="用逗号分隔，可留空" /></label>
-        </> : <div className="wb-page-range">
+    {pageRangeOpen && <EditorModal title="识别原卷" onClose={() => setPageRangeOpen(false)}>
+      <form className="wb-form" onSubmit={submitPageRange}>
+        <div className="wb-page-range">
           <label>起始页<input name="firstPage" type="number" min={1} max={record.pdfPageCount} defaultValue={layout.pdf.original.page} required /></label>
           <label>结束页<input name="lastPage" type="number" min={1} max={record.pdfPageCount} defaultValue={layout.pdf.original.page} required /></label>
-        </div>}
-        {sheetError && <p className="wb-form-error" role="alert">{sheetError}</p>}
-        <div className="wb-form-actions"><button type="button" className="wb-btn" disabled={sheetBusy} onClick={() => setSheet(undefined)}>取消</button><button type="submit" className="wb-btn wb-primary" disabled={sheetBusy}>{sheetBusy ? '处理中…' : sheet === 'library' ? '另存入库' : '开始识别'}</button></div>
+        </div>
+        {rangeError && <p className="wb-form-error" role="alert">{rangeError}</p>}
+        <div className="wb-form-actions"><button type="button" className="wb-btn" onClick={() => setPageRangeOpen(false)}>取消</button><button type="submit" className="wb-btn wb-primary">开始识别</button></div>
       </form>
     </EditorModal>}
   </div>

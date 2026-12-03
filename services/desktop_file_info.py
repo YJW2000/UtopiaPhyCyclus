@@ -19,7 +19,7 @@ from utils.latex_ops import generate_filename, parse_meta_data
 
 _FIELDS = ('year', 'paperType', 'paper', 'number', 'subject')
 _COLUMNS = ('年份', '试卷类型', '试卷名称', '原卷题号', '知识板块')
-_INVALID_COMPONENT = re.compile(r'[<>:"/\\|?*{}%#$^~&\[\]\x00-\x1f]')
+_INVALID_COMPONENT = re.compile(r'[<>:"/\\|?*{}%#$^~&_\[\]\x00-\x1f]')
 _META = re.compile(
     r'(?m)^%(?: === Meta Data ===| === Begin Label Data ===)\n'
     r'(?P<body>[\s\S]*?)^%(?: === End Meta ===| === End\s+Label Data ===)(?=\n|$)'
@@ -124,18 +124,22 @@ def update_question_header(source, fields):
     return replace_parsed_problem_header(repair_problem_headers(restored), fields)
 
 
-def update_question_tags(source, tags):
-    tag_line = f'% 标签: {tags}'
+def update_question_label(source, key, value):
+    label_line = f'% {key}: {value}'
     block = _META.search(source)
     if block is None:
-        return f'% === Begin Label Data ===\n{tag_line}\n% === End  Label Data ===\n\n' + source
+        return f'% === Begin Label Data ===\n{label_line}\n% === End  Label Data ===\n\n' + source
     body = block['body']
-    tag = re.search(r'(?m)^%\s*标签\s*:[^\n]*', body)
+    tag = re.search(rf'(?m)^%\s*{re.escape(key)}\s*:[^\n]*', body)
     if tag:
-        body = body[:tag.start()] + tag_line + body[tag.end():]
+        body = body[:tag.start()] + label_line + body[tag.end():]
     else:
-        body += tag_line + '\n'
+        body += label_line + '\n'
     return source[:block.start('body')] + body + source[block.end('body'):]
+
+
+def update_question_tags(source, tags):
+    return update_question_label(source, '标签', tags)
 
 
 def _resolve_input(name, library, parent):

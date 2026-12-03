@@ -86,8 +86,8 @@ export const lessonScreenshots: Record<string, Partial<Record<number, GuideScree
   'save-question': {
     2: {
       src: saveQuestion,
-      title: '填写标题、知识板块、题型和标签后另存入库',
-      alt: '另存入题库对话框依次显示题目标题、知识板块、题型、标签和另存入库按钮。',
+      title: '核对题目信息后另存入库',
+      alt: '另存入题库窗口，右下角是确认入库按钮。',
       previewWidth: 404,
     },
   },
