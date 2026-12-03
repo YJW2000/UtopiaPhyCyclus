@@ -27,12 +27,46 @@ struct BankImage: Identifiable, Codable, Hashable {
     let sha256: String
 }
 
+struct QuestionSource: Codable, Equatable {
+    static let paperTypes = ["G": "高考题", "M": "模拟题", "W": "外国题", "XK": "学考题",
+                             "XS": "线上联考", "QJ": "强基计划题", "JS": "竞赛题", "WK": "挖空题"]
+    var year = ""
+    var paperType = "M"
+    var paper = ""
+    var number = ""
+    var secondary: [String] = []
+    var kind = ""
+    var tags = ""
+
+    func fields(chapter: String) -> [String] {
+        [year, paperType, paper, number, ([chapter] + secondary.filter { $0 != chapter }).joined(separator: "，")]
+    }
+
+    func validate(config: BankConfig) throws {
+        let unsafe = CharacterSet(charactersIn: #"<>:"/\|?*{}%#$^~&[]"#).union(.controlCharacters)
+        guard year.range(of: #"^[0-9]{4}$"#, options: .regularExpression) != nil,
+              Self.paperTypes[paperType] != nil, !paper.trimmingCharacters(in: .whitespaces).isEmpty,
+              paper.rangeOfCharacter(from: unsafe) == nil, paper.count <= 120,
+              number.range(of: #"^[0-9]+$"#, options: .regularExpression) != nil,
+              kind.isEmpty || config.questionTypes.contains(kind),
+              tags.rangeOfCharacter(from: .controlCharacters) == nil else { throw BankError.invalidSource }
+        guard secondary.allSatisfy(config.chapters.contains) else { throw BankError.unknownChapter }
+    }
+}
+
+extension BankConfig {
+    var questionTypes: [String] {
+        subject == "math" ? ["单项选择题", "多项选择题", "填空题", "解答题"] : ["单项选择题", "多项选择题", "实验题", "计算题"]
+    }
+}
+
 struct BankQuestion: Identifiable, Codable, Equatable {
     var id = UUID()
     var chapter: String
     var prompt = ""
     var answer = ""
     var solution = ""
+    var source: QuestionSource?
     var images: [BankImage] = []
     var createdAt = Date()
     var updatedAt = Date()
@@ -40,7 +74,7 @@ struct BankQuestion: Identifiable, Codable, Equatable {
 
 enum BankError: LocalizedError {
     case invalidConfig, wrongSubject, unsupportedFormat, duplicateID
-    case missingPrompt, unknownChapter, unreadableImage, emptySelection, oversizedRecord
+    case missingPrompt, unknownChapter, unreadableImage, emptySelection, oversizedRecord, invalidSource
 
     var errorDescription: String? {
         switch self {
@@ -50,6 +84,7 @@ enum BankError: LocalizedError {
         case .duplicateID: return "备份中有重复或冲突的编号。"
         case .missingPrompt: return "请填写题干，或添加至少一张题图。"
         case .unknownChapter: return "知识板块不在本学科目录内。"
+        case .invalidSource: return "请核对四位年份、试卷类别、试卷名称、数字题号与本学科题型。"
         case .unreadableImage: return "题图缺失、损坏或内容校验失败。"
         case .emptySelection: return "请先选择要组卷的题目。"
         case .oversizedRecord: return "单道题的文字与题图目录超过 4 MiB，请缩短文字或拆题。"
@@ -106,6 +141,7 @@ final class BankStore: ObservableObject {
 
     private func validate(_ value: BankQuestion) throws {
         guard config.chapters.contains(value.chapter) else { throw BankError.unknownChapter }
+        try value.source?.validate(config: config)
         guard !value.prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !value.images.isEmpty else {
             throw BankError.missingPrompt
         }

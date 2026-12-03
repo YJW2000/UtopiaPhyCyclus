@@ -52,7 +52,8 @@ private struct BankExport: Identifiable {
         let invalid = CharacterSet(charactersIn: "/:\\").union(.controlCharacters)
         let cleaned = name.components(separatedBy: invalid).joined(separator: "_")
             .trimmingCharacters(in: CharacterSet(charactersIn: ".").union(.whitespacesAndNewlines))
-        let filename = String(cleaned.prefix(60))
+        var filename = cleaned
+        while filename.utf8.count + ext.utf8.count + 1 > 255 { filename.removeLast() }
         url = folder.appendingPathComponent(filename.isEmpty ? "题库" : filename).appendingPathExtension(ext)
         do { try write(url) }
         catch {
@@ -109,7 +110,8 @@ private struct LibraryView: View {
         return store.questions.filter { question in
             guard chapter.isEmpty || question.chapter == chapter else { return false }
             guard !words.isEmpty else { return true }
-            let fields = [question.chapter, question.prompt, question.answer, question.solution]
+            let fields = [question.chapter, question.prompt, question.answer, question.solution,
+                          question.source?.kind ?? "", question.source?.tags ?? ""] + (question.source?.fields(chapter: question.chapter) ?? [])
             return words.allSatisfy { term in fields.contains { $0.localizedStandardContains(term) } }
         }.sorted { $0.updatedAt > $1.updatedAt }
     }
@@ -321,12 +323,14 @@ private struct LibraryView: View {
 
     private func exportText(_ question: BankQuestion, format: TextExport) {
         do {
-            outgoing = try BankExport(name: "\(question.chapter)-题文", ext: format == .plain ? "txt" : "tex") { url in
+            let name = question.source?.fields(chapter: question.chapter)
+                .map { $0.replacingOccurrences(of: "-", with: "－") }.joined(separator: "-") ?? "\(question.chapter)-题文"
+            outgoing = try BankExport(name: name, ext: format == .plain ? "txt" : "tex") { url in
                 let text: String
                 switch format {
                 case .wrappedTeX:
                     text = OfflineIntake.tex(prompt: question.prompt, answer: question.answer,
-                                             solution: question.solution, chapter: question.chapter)
+                                             solution: question.solution, chapter: question.chapter, source: question.source)
                 case .rawTeX: text = question.prompt
                 case .plain:
                     text = [question.prompt, "答案\n" + question.answer, "解析\n" + question.solution].joined(separator: "\n\n")
@@ -343,7 +347,13 @@ private struct QuestionDetail: View {
     var body: some View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 24) {
-                Text(question.chapter).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                Text(question.source?.fields(chapter: question.chapter).joined(separator: " · ") ?? question.chapter)
+                    .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("questionDetailSource")
+                if let source = question.source, !source.kind.isEmpty || !source.tags.isEmpty {
+                    Text([source.kind, source.tags].filter { !$0.isEmpty }.joined(separator: " · "))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
                 Text(question.prompt.isEmpty ? "图片题" : question.prompt)
                     .font(.title3).textSelection(.enabled)
                     .accessibilityIdentifier("questionDetailPrompt")

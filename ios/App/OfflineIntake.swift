@@ -76,10 +76,17 @@ enum OfflineIntake {
         return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     }
 
-    static func tex(prompt: String, answer: String, solution: String, chapter: String = "未分类") -> String {
-        let year = Calendar(identifier: .gregorian).component(.year, from: Date())
-        return """
-        \\begin{problem}{\(year)}{M}{iPad}{1}{\(chapter)}
+    static func tex(prompt: String, answer: String, solution: String, chapter: String = "未分类",
+                    source: QuestionSource? = nil) -> String {
+        let fields = source?.fields(chapter: chapter) ?? ["待填写", "M", "待填写", "1", chapter]
+        var labels = [String]()
+        if let source {
+            if !source.kind.isEmpty { labels.append("% 题型: " + source.kind) }
+            if !source.tags.isEmpty { labels.append("% 标签: " + source.tags) }
+        }
+        let prefix = labels.isEmpty ? "" : "% === Begin Label Data ===\n" + labels.joined(separator: "\n") + "\n% === End  Label Data ===\n\n"
+        return prefix + """
+        \\begin{problem}\(fields.map { "{" + $0 + "}" }.joined())
         \(prompt)
         \\end{problem}
         \\begin{answer}
@@ -91,20 +98,44 @@ enum OfflineIntake {
         """
     }
 
+    static func header(from tex: String) -> (source: QuestionSource, chapters: [String])? {
+        let text = tex as NSString
+        guard let opening = EditorTeXSource.problemOpenings(tex).first else { return nil }
+        let start = NSMaxRange(opening)
+        let group = #"\s*\{([^{}\r\n]*)\}"#
+        guard let regex = try? NSRegularExpression(pattern: Array(repeating: group, count: 5).joined()),
+              let match = regex.firstMatch(in: tex, options: .anchored,
+                                           range: NSRange(location: start, length: text.length - start)) else { return nil }
+        let values = (1...5).map { text.substring(with: match.range(at: $0)).trimmingCharacters(in: .whitespaces) }
+        var info = QuestionSource(year: values[0] == "待填写" ? "" : values[0], paperType: values[1],
+                                  paper: values[2] == "待填写" ? "" : values[2], number: values[3])
+        let prefix = text.substring(to: opening.location)
+        let blocks = try? NSRegularExpression(pattern: #"(?ms)^% === (?:Begin Label Data|Meta Data) ===\s*$\n(.*?)^% === End\s+(?:Label Data|Meta) ===[ \t]*$"#)
+        if let block = blocks?.matches(in: prefix, range: NSRange(prefix.startIndex..., in: prefix)).last {
+            for line in (prefix as NSString).substring(with: block.range(at: 1)).components(separatedBy: .newlines) {
+                if line.hasPrefix("% 题型:") { info.kind = String(line.dropFirst(5)).trimmingCharacters(in: .whitespaces) }
+                if line.hasPrefix("% 标签:") { info.tags = String(line.dropFirst(5)).trimmingCharacters(in: .whitespaces) }
+            }
+        }
+        return (info, values[4].split { $0 == "，" || $0 == "," }.map { $0.trimmingCharacters(in: .whitespaces) })
+    }
+
     static func fields(from tex: String) -> (prompt: String, answer: String, solution: String) {
+        let opening = EditorTeXSource.problemOpenings(tex).first
+        let body = opening.map { (tex as NSString).substring(from: $0.location) } ?? tex
         func sections(_ env: String, header: String = "", method: Bool = false) -> [String] {
             let pattern = #"\\begin\{"# + env + #"\}"# + header + #"(.*?)\\end\{"# + env + #"\}"#
             guard let regex = try? NSRegularExpression(pattern: pattern, options: .dotMatchesLineSeparators) else {
                 return []
             }
-            let source = tex as NSString
-            return regex.matches(in: tex, range: NSRange(location: 0, length: source.length)).map {
+            let source = body as NSString
+            return regex.matches(in: body, range: NSRange(location: 0, length: source.length)).map {
                 let body = source.substring(with: $0.range(at: method ? 2 : 1)).trimmingCharacters(in: .whitespacesAndNewlines)
                 guard method, $0.range(at: 1).location != NSNotFound else { return body }
                 return "【" + source.substring(with: $0.range(at: 1)) + "】\n" + body
             }
         }
-        let problems = sections("problem", header: #"(?:(?:[ \t]*\{[^{}\n]*\}){5})?"#)
+        let problems = sections("problem", header: #"(?:(?:\s*\{[^{}\n]*\}){5})?"#)
         return (problems.isEmpty ? tex : problems.joined(separator: "\n\n"),
                 sections("answer").joined(separator: "\n\n"),
                 sections("solutions", header: #"(?:\[([^\]]*)\])?"#, method: true).joined(separator: "\n\n"))
