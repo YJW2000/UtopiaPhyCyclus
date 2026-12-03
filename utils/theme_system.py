@@ -375,7 +375,7 @@ def _generate_theme_css_cached(skin_id: str = None, mode: str = None, revision: 
 
     /* Expanded rail shares one width with Streamlit's inner scroll container. */
     section[data-testid="stSidebar"][aria-expanded="true"] {{
-        --mc-nav-width: 154px;
+        --mc-nav-width: 76px;
         width: var(--mc-nav-width) !important;
         min-width: var(--mc-nav-width) !important;
         max-width: var(--mc-nav-width) !important;
@@ -385,19 +385,18 @@ def _generate_theme_css_cached(skin_id: str = None, mode: str = None, revision: 
         width: var(--mc-nav-width) !important;
         min-width: var(--mc-nav-width) !important;
         max-width: var(--mc-nav-width) !important;
-        padding: 0.45rem 0.25rem 1rem !important;
+        padding: 0.45rem 0 1rem !important;
     }}
     /* 窄栏内排版：图标/字号/内边距统一收一档 */
     section[data-testid="stSidebar"] .mc-sidebar-brand-box {{
-        display: grid;
-        grid-template-columns: 32px max-content;
-        column-gap: 7px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
         padding: 0.2rem 0 0.55rem !important;
         margin-bottom: 0.25rem !important;
-        text-align: left;
+        text-align: center;
     }}
     section[data-testid="stSidebar"] .mc-sidebar-avatar {{
-        grid-row: 1 / span 2;
         width: 32px !important;
         height: 32px !important;
         min-width: 32px !important;
@@ -407,8 +406,12 @@ def _generate_theme_css_cached(skin_id: str = None, mode: str = None, revision: 
         border-radius: 9px !important;
         margin: 0 !important;
     }}
-    section[data-testid="stSidebar"] .mc-brand-line1 {{font-size: 18px !important;}}
-    section[data-testid="stSidebar"] .mc-brand-line2 {{font-size: 12px !important;}}
+    section[data-testid="stSidebar"] .mc-brand-line1 {{font-size: 14px !important;}}
+    section[data-testid="stSidebar"] .mc-brand-line2 {{
+        max-inline-size: 4.2em;
+        font-size: 10px !important;
+        white-space: normal !important;
+    }}
     /* 下半组（当前页面在它上方）不显示选中高亮，避免出现两个"当前页" */
     section[data-testid="stSidebar"][aria-expanded="true"] div[role="radiogroup"][aria-label="工作流导航（续）"] > label:has(input:checked) {{
         background: transparent !important;
@@ -512,13 +515,13 @@ def _generate_theme_css_cached(skin_id: str = None, mode: str = None, revision: 
         font-size: 11.6px !important;
     }}
     section[data-testid="stSidebar"] .mc-sidebar-status {{
-        padding: 6px 8px !important;
+        padding: 5px 2px !important;
         margin-top: 14px !important;
         margin-bottom: 8px !important;
         font-size: 10.6px !important;
         line-height: 1.3 !important;
         gap: 2px !important;
-        white-space: nowrap !important;
+        white-space: normal !important;
         letter-spacing: -0.01em !important;
         text-align: center !important;
         border-radius: 9999px !important;
