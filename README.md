@@ -1,5 +1,7 @@
 # 乌托邦高中数学题库助手
 
+**Windows、Mac 与 iPad 经典版**　下载本学科的发布包。Windows 和 Mac 在本机运行，iPad 用 Safari 连接主机。[跨平台安装与数据迁移](docs/跨平台发布.md)
+
 UtopiaMath 面向高中数学教师，提供题目归档、检索和 LaTeX 组卷。采用 19 个数学知识板块和“未分类”，支持单项选择题、多项选择题、填空题和解答题。板块按[JinLingxi 数学版分类](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant/blob/ea520622fa28dbd7e9dc8df14f1d9e08b6c6a7a1/utils/core_config.py#L28-L32)的顺序排列。
 
 **从源码启动**　在 Windows 上安装 64 位 Python 3.10–3.12 后，双击 `启动乌托邦高中数学题库助手.bat` 打开经典工作台。桌面界面需先安装 Python 依赖，再到 `desktop` 目录执行 `npm ci`、`npm run build` 和 `npm start`。编译 PDF 需要 XeLaTeX。

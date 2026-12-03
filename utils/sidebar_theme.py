@@ -33,4 +33,9 @@ html body .stApp section[data-testid="stSidebar"] label[data-mc-flyout]:focus-vi
  font:inherit;font-size:13px;font-weight:600;cursor:pointer;line-height:1.4;}
 #mc-sidebar-flyout .mc-flyout-item:is(:hover,:focus-visible) {background:var(--mc-accent-soft)!important;outline:2px solid var(--mc-accent);outline-offset:-2px;}
 #mc-sidebar-flyout .mc-flyout-item.is-current {background:var(--mc-action-bg)!important;color:var(--mc-action-text)!important;}
+@media (pointer:coarse) {
+ html body .stApp section[data-testid="stSidebar"][aria-expanded] [role="radiogroup"]>label,
+ #mc-sidebar-flyout .mc-flyout-item {min-height:44px!important;}
+ #mc-sidebar-flyout {max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;}
+}
 '''
