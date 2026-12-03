@@ -59,6 +59,7 @@ struct QuestionEditor: View {
     @State private var loadingPhoto = false
     @State private var confirmDiscard = false
     @State private var saveConflict = false
+    @State private var confirmingSave = false
     @State private var notice: BankNotice?
     @State private var pendingImport: PendingTextImport?
 
@@ -169,7 +170,12 @@ struct QuestionEditor: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("保存") { save(draft) }
+                    Button("保存") {
+                        do {
+                            try draft.source?.validate(config: store.config)
+                            confirmingSave = true
+                        } catch { notice = BankNotice(message: error.localizedDescription) }
+                    }
                     .disabled(!canSave)
                     .accessibilityIdentifier("saveQuestion")
                 }
@@ -212,6 +218,10 @@ struct QuestionEditor: View {
                 notice = BankNotice(message: error.localizedDescription)
             }
         }
+        .alert(store.questions.contains { $0.id == draft.id } ? "确认保存原题" : "确认录入题目", isPresented: $confirmingSave) {
+            Button("返回编辑", role: .cancel) {}
+            Button("确认保存") { save(draft) }.accessibilityIdentifier("confirmSaveQuestion")
+        } message: { Text(saveSummary) }
         .alert(item: $notice) { Alert(title: Text("编辑题目"), message: Text($0.message)) }
         .alert("原题已更新或删除", isPresented: $saveConflict) {
             Button("另存为新题") {
@@ -229,6 +239,15 @@ struct QuestionEditor: View {
             .autocorrectionDisabled()
             .accessibilityLabel(label)
             .accessibilityIdentifier(id)
+    }
+
+    private var saveSummary: String {
+        let fields = draft.source?.fields(chapter: draft.chapter) ?? ["", "", "", "", draft.chapter]
+        let labels = ["年份", "试卷类别", "试卷名称", "原卷题号", "知识板块", "题型", "标签"]
+        let values = fields + [draft.source?.kind ?? "", draft.source?.tags ?? ""]
+        return zip(labels, values).map { label, value in
+            "\(label)　\(value.isEmpty ? "未填写" : value)"
+        }.joined(separator: "\n")
     }
 
     private func sourceField(_ key: WritableKeyPath<QuestionSource, String>) -> Binding<String> {

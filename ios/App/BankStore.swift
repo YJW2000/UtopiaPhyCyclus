@@ -39,7 +39,8 @@ struct QuestionSource: Codable, Equatable {
     var tags = ""
 
     func fields(chapter: String) -> [String] {
-        [year, paperType, paper, number, ([chapter] + secondary.filter { $0 != chapter }).joined(separator: "，")]
+        [year, paperType, paper.replacingOccurrences(of: "-", with: "－"), number,
+         ([chapter] + secondary.filter { $0 != chapter }).joined(separator: "，")]
     }
 
     func validate(config: BankConfig) throws {
