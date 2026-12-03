@@ -1,5 +1,7 @@
 # 乌托邦高中化学题库助手
 
+**Windows、Mac 与 iPad 经典版**　下载本学科的发布包。Windows 和 Mac 在本机运行，iPad 用 Safari 连接主机。[跨平台安装与数据迁移](docs/跨平台发布.md)
+
 UtopiaChem 面向高中化学教师，提供题目归档、检索和 LaTeX 组卷。采用 27 个化学知识板块和“未分类”，支持实验题。板块按桌面 UtopiaChem 化学版分类的顺序排列。
 
 **从源码启动**　在 Windows 上安装 64 位 Python 3.10–3.12 后，双击 `启动乌托邦高中化学题库助手.bat` 打开经典工作台。桌面界面需先安装 Python 依赖，再到 `desktop` 目录执行 `npm ci`、`npm run build` 和 `npm start`。编译 PDF 需要 XeLaTeX。

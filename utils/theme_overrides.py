@@ -84,6 +84,10 @@ html body :is(.stApp,[role="dialog"]) div[data-testid="column"]:has(.delete-rest
  html body .stApp :is(input,textarea,[data-baseweb="select"]) {min-width:0!important;max-width:100%!important;}
  html body .stApp div[data-testid="stHorizontalBlock"]:has([data-testid="stFileUploader"])>div[data-testid="column"]:has(h2) {border-right:0!important;min-height:45px!important;margin-bottom:6px!important;}
 }
+@media (pointer:coarse) {
+ html body .stApp :is([data-testid="stButton"],[data-testid="stDownloadButton"],[data-testid="stFormSubmitButton"])>button {min-height:44px!important;}
+ html body .stApp :is(input:not([type="radio"]):not([type="checkbox"]),textarea) {font-size:16px!important;}
+}
 '''
 
 def component_overrides(tokens):

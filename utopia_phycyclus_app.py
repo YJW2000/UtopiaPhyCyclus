@@ -6290,25 +6290,25 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                 saved = [log for log in logs if log["status"] == "success"]
                 st.info(f"上次处理：{len(saved)} 道已保存，{sum(log['status'] == 'skip' for log in logs)} 道跳过，"
                         f"{sum(log['status'] == 'error' for log in logs)} 道失败。")
+
+                def _browse_ai_batch(paths):
+                    st.session_state.update(main_sidebar_radio="🔍\n全局浏览\n与编辑", adv_search_active=False,
+                                            recent_saved_active=True, recent_saved_paths=paths)
+
                 with st.expander("查看处理日志", expanded=True):
                     for index, log in enumerate(logs):
                         if log["status"] == "success":
                             label_col, open_col = st.columns([4, 1])
                             label_col.success(log["file"])
-                            if open_col.button("📂 打开", key=f"{save_key}_open_{index}"):
-                                try:
-                                    os.startfile(log["path"])
-                                except OSError as exc:
-                                    st.error(str(exc))
+                            open_col.button("📂 打开", key=f"{save_key}_open_{index}", on_click=_browse_ai_batch,
+                                            args=([log["path"]],))
                         elif log["status"] == "skip":
                             st.warning(f"{log['file']}：{log['msg']}")
                         else:
                             st.error(f"{log['file']}：{log['msg']}")
                 if saved:
-                    def _browse_ai_batch():
-                        st.session_state.update(main_sidebar_radio="🔍\n全局浏览\n与编辑", adv_search_active=False,
-                                                recent_saved_active=True, recent_saved_paths=[log["path"] for log in saved])
-                    st.button("跳转至全局浏览查看 ↗", key=f"{save_key}_browse", on_click=_browse_ai_batch)
+                    st.button("跳转至全局浏览查看 ↗", key=f"{save_key}_browse", on_click=_browse_ai_batch,
+                              args=([log["path"] for log in saved],))
             
     # === 右侧：实时预览与保存（仅单题模式） ===
     with col_right:

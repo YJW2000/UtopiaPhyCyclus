@@ -86,7 +86,7 @@ def available_port():
             if hasattr(socket, 'SO_EXCLUSIVEADDRUSE'):
                 probe.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
             try:
-                probe.bind(('0.0.0.0', port))
+                probe.bind(('127.0.0.1', port))
                 return port
             except OSError:
                 pass
@@ -141,7 +141,7 @@ def main():
         return
     port = available_port()
     child = subprocess.Popen([sys.executable, '-m', 'streamlit', 'run', str(root/'utopia_phycyclus_app.py'),
-        f'--server.port={port}', '--server.headless=true',
+        f'--server.port={port}', '--server.address=127.0.0.1', '--server.headless=true',
         # 代码/样式改动后自动热更新：轮询监听（不依赖 watchdog）+ 自动重跑，
         # 避免服务进程缓存旧脚本、只在浏览器里刷新始终看不到新界面。
         '--server.fileWatcherType=poll', '--server.runOnSave=true'], cwd=root)
