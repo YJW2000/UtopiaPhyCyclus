@@ -161,18 +161,28 @@ class ClassicUpdates(unittest.TestCase):
 
     def test_detached_worker_waits_for_exit_and_launches_verified_version(self):
         # Exercise the actual worker and native ZIP launcher, without requiring Streamlit in CI.
-        server = """from http.server import BaseHTTPRequestHandler, HTTPServer
+        server = """from http.server import BaseHTTPRequestHandler
 from pathlib import Path
+from socketserver import TCPServer
 import sys
+import time
 class Handle(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path != '/_stcore/health':
+            self.send_error(404)
+            return
         Path('served-version').write_text(Path('VERSION').read_text())
         self.send_response(200)
+        self.send_header('Content-Length', '2')
         self.end_headers()
         self.wfile.write(b'ok')
-server = HTTPServer(('127.0.0.1', int(sys.argv[1])), Handle)
-server.timeout = 10
-server.handle_request()
+with TCPServer(('127.0.0.1', int(sys.argv[1])), Handle) as server:
+    server.timeout = .1
+    deadline = time.monotonic() + 60
+    Path('fixture-listening').touch()
+    while not Path('fixture-stop').exists() and time.monotonic() < deadline:
+        server.handle_request()
+Path('fixture-stopped').touch()
 """
         if os.name == 'nt':
             launchers = {'Start-Windows.cmd': f'@echo off\r\n"{sys.executable}" server.py %2\r\n'.encode()}
@@ -189,23 +199,40 @@ server.handle_request()
         apply.atomic_json(self.job.parent / 'pending.json', self.job.name)
         worker = self.job / 'worker.py'
         shutil.copyfile(apply.__file__, worker)
-        process = subprocess.Popen([sys.executable, '-I', str(worker), str(self.root)],
-                                   cwd=self.job.parent, stdin=subprocess.PIPE,
-                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        try:
-            time.sleep(.2)
-            self.assertIsNone(process.poll())
-            self.assertEqual((self.root / 'VERSION').read_text(), '1.2.0')
-            process.stdin.close()
-            process.stdin = None
-            output, _ = process.communicate(timeout=20)
-            self.assertEqual(process.returncode, 0, output.decode('utf-8', 'replace'))
-            self.assertEqual((self.root / 'served-version').read_text(), '1.2.1')
-            self.assertEqual(apply.read_json(self.job.parent / 'result.json'), '已更新至 1.2.1。')
-        finally:
-            if process.poll() is None:
-                process.kill()
-                process.wait(timeout=10)
+        # The relaunched application outlives the worker and inherits its output.
+        # Waiting on a pipe shared with that application would also wait for it to exit.
+        log = self.job.parent / 'fixture.log'
+        with log.open('wb') as output:
+            process = subprocess.Popen([sys.executable, '-I', str(worker), str(self.root)],
+                                       cwd=self.job.parent, stdin=subprocess.PIPE,
+                                       stdout=output, stderr=subprocess.STDOUT)
+            try:
+                deadline = time.monotonic() + 10
+                while not (self.job / 'worker-ready').exists():
+                    if process.poll() is not None or time.monotonic() >= deadline:
+                        self.fail('Worker did not reach its handoff: ' + log.read_text(errors='replace'))
+                    time.sleep(.05)
+                self.assertEqual((self.root / 'VERSION').read_text(), '1.2.0')
+                process.stdin.close()
+                try:
+                    process.wait(timeout=45)
+                except subprocess.TimeoutExpired:
+                    self.fail('Worker did not finish; listener started='
+                              + str((self.root / 'fixture-listening').exists()) + '\n'
+                              + log.read_text(errors='replace'))
+                self.assertEqual(process.returncode, 0, log.read_text(errors='replace'))
+                self.assertEqual(apply.read_json(self.job.parent / 'result.json'), '已更新至 1.2.1。')
+                self.assertEqual((self.root / 'served-version').read_text(), '1.2.1')
+            finally:
+                process.stdin.close()
+                if process.poll() is None:
+                    process.kill()
+                    process.wait(timeout=10)
+                (self.root / 'fixture-stop').touch()
+                deadline = time.monotonic() + 5
+                while ((self.root / 'fixture-listening').exists()
+                       and not (self.root / 'fixture-stopped').exists() and time.monotonic() < deadline):
+                    time.sleep(.05)
 
     def test_git_preflight_rejects_dirty_and_nonfastforward(self):
         def git(*args):
