@@ -1,7 +1,8 @@
-"""Build and verify the classic Windows, macOS and iPad-host packages from Git HEAD."""
+"""Build the desktop workbenches and native iPad Xcode project from Git HEAD."""
 from __future__ import annotations
 
 import argparse
+import ast
 from contextlib import nullcontext
 import io
 import json
@@ -23,10 +24,25 @@ ROOT = release.ROOT
 LAUNCHERS = 'tools/platform_launchers/'
 WINDOWS = 'Start-Windows.cmd'
 MACOS = 'Start-Mac.command'
-PLATFORMS = {'windows': (WINDOWS,), 'macos': (MACOS,), 'ipad-host': (WINDOWS, MACOS)}
-SUBJECTS = ('physics', 'math', 'chemistry')
+PLATFORMS = ('windows', 'macos', 'ipad')
+SUBJECTS = {'physics': '物理', 'math': '数学', 'chemistry': '化学'}
 GUIDE = 'docs/跨平台发布.md'
 EMPTY_BANK = '# 本地题库\n\n请在工作台导入自己的题目。\n'.encode()
+IOS_PROJECT = 'ios/UtopiaBank.xcodeproj/project.pbxproj'
+PLAYGROUND_MANIFEST = 'ios/PlaygroundManifest.swift'
+IOS_FILES = {IOS_PROJECT, 'ios/UtopiaBank.xcodeproj/xcshareddata/xcschemes/UtopiaBank.xcscheme',
+             'ios/App/UtopiaBankApp.swift', 'ios/App/BankViews.swift', 'ios/App/BankStore.swift',
+             'ios/App/QuestionEditor.swift', 'ios/App/LocalPaper.swift', 'ios/App/BankBackup.swift',
+             'ios/App/OfflineIntake.swift', 'ios/Tests/BankTests.swift', 'ios/UITests/BankUITests.swift',
+             'ios/Assets.xcassets/Contents.json', 'ios/Assets.xcassets/AppIcon.appiconset/Contents.json',
+             'ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png'}
+HOST_PATHS = {GUIDE, '.streamlit/config.toml', 'LICENSE', 'NOTICE.md', 'COPYING-AGPL-3.0',
+              'THIRD_PARTY_NOTICES.md', 'dependency-sources.json', 'VERSION', 'env.example',
+              'requirements.txt', 'utopia_phycyclus_app.py', 'UtopiaPhyCyclus_book.cls', 'ocr_prompt.txt',
+              'tools/portable_entry.py', 'diagnostics/jfk.wav', 'diagnostics/README.md',
+              'fig/UtopiaPhyCyclus_sisyphus_icon.ico'}
+HOST_FOLDERS = ('services/', 'utils/', 'static/', 'licenses/', 'Test Paper Group/主题模板/',
+                '.agents/skills/utopia-lab-tikz/')
 
 
 def git(*args, input_data=None):
@@ -36,8 +52,8 @@ def git(*args, input_data=None):
 
 def read_release_sources():
     commit = git('rev-parse', '--verify', 'HEAD^{commit}').decode().strip()
-    launcher_paths = {LAUNCHERS + name for name in (WINDOWS, MACOS, 'launch.py', 'iPad.html')}
-    required = set(release.FILES) | {GUIDE} | launcher_paths
+    launcher_paths = {LAUNCHERS + name for name in (WINDOWS, MACOS, 'launch.py')}
+    required = set(release.FILES) | {GUIDE, 'utils/core_config.py', PLAYGROUND_MANIFEST} | launcher_paths | IOS_FILES
     selected = {}
     # Resolve names and blobs from one immutable tree, including in detached CI checkouts.
     for entry in git('ls-tree', '-rz', commit).split(b'\0'):
@@ -73,6 +89,9 @@ def read_release_sources():
     private = release.private_hashes()
     for name, data in sources.items():
         release.inspect_entry(name, data, private)
+        if name.startswith('ios/') and PurePosixPath(name).suffix in {'.swift', '.pbxproj', '.xcscheme'}:
+            # Apply the existing text credential scan to Swift/Xcode file types as well.
+            release.inspect_entry(name + '.txt', data, private)
 
     subjects = [s for s in SUBJECTS if f'services/agent_skills/plugins/{s}-image-to-latex/SKILL.md' in required]
     if len(subjects) != 1:
@@ -83,12 +102,62 @@ def read_release_sources():
     return commit, subjects[0], version, sources
 
 
+def read_chapters(sources):
+    # Read literal chapter names without executing the app or loading its .env.
+    module = ast.parse(sources['utils/core_config.py'])
+    if any(isinstance(node, ast.ImportFrom) and node.module == 'utils.subject_catalog'
+           and any(alias.name == 'SUBJECTS' for alias in node.names) for node in module.body):
+        module = ast.parse(sources['utils/subject_catalog.py'])
+    chapters = next((ast.literal_eval(node.value) for node in module.body
+                     if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name)
+                     and target.id == 'SUBJECTS' for target in node.targets)), None)
+    if not isinstance(chapters, list) or not all(isinstance(name, str) and name.strip() for name in chapters):
+        raise ValueError('Expected a literal list of branch chapter names in SUBJECTS')
+    if len(set(chapters)) != len(chapters) or '未分类' not in chapters:
+        raise ValueError('Chapter names must be unique and include 未分类')
+    return chapters
+
+
+def ipad_files(subject, sources):
+    files = {name: sources[name] for name in IOS_FILES | {GUIDE, 'LICENSE', 'NOTICE.md', 'VERSION'}}
+    display_name = f'乌托邦高中{SUBJECTS[subject]}题库助手'
+    config = {'subject': subject, 'displayName': display_name, 'chapters': read_chapters(sources)}
+    files['ios/App/BankConfig.json'] = (json.dumps(config, ensure_ascii=False, indent=2) + '\n').encode()
+    # The Xcode template uses this setting in the app and test bundle identifiers.
+    setting = rb'UTOPIA_SUBJECT = (?:physics|math|chemistry);'
+    project, matches = re.subn(setting, f'UTOPIA_SUBJECT = {subject};'.encode(), files[IOS_PROJECT])
+    if not matches:
+        raise ValueError(f'Missing subject build setting in {IOS_PROJECT}')
+    files[IOS_PROJECT] = project
+
+    # Files.app unpacks real source files under the app playground on the iPad.
+    # The Xcode project and playground share the exact same app and bundled catalog.
+    package = f'Utopia-{subject}.swiftpm/'
+    manifest = sources[PLAYGROUND_MANIFEST].decode()
+    if re.search(r'\.\s*(?:package|binaryTarget)\s*\(', manifest):
+        raise ValueError('The offline app playground must have no external package or binary dependencies')
+    manifest, ids = re.subn(r'org\.utopiacyclus\.bank\.(?:physics|math|chemistry)\b',
+                            'org.utopiacyclus.bank.' + subject, manifest)
+    manifest, titles = re.subn(r'乌托邦高中(?:物理|数学|化学)题库助手', display_name, manifest)
+    if not ids or not titles:
+        raise ValueError(f'Missing app identifier or title in {PLAYGROUND_MANIFEST}')
+    playground = {package + name.removeprefix('ios/'): data for name, data in files.items()
+                  if name.startswith('ios/App/')}
+    playground[package + 'Package.swift'] = manifest.encode()
+    files.update(playground)
+    return files
+
+
 def package_files(platform, subject, version, commit, sources):
-    files = {name: data for name, data in sources.items() if not name.startswith(LAUNCHERS)}
-    files['chapters/README.md'] = EMPTY_BANK
-    files[LAUNCHERS + 'launch.py'] = sources[LAUNCHERS + 'launch.py']
-    files['iPad.html'] = sources[LAUNCHERS + 'iPad.html']
-    for launcher in PLATFORMS[platform]:
+    if platform == 'ipad':
+        files = ipad_files(subject, sources)
+    else:
+        # The UI reads the 256px ICO fallback at 192px. The 1254px PNG and README
+        # illustrations are only needed in the source checkout.
+        files = {name: data for name, data in sources.items() if name in HOST_PATHS or name.startswith(HOST_FOLDERS)}
+        files['chapters/README.md'] = EMPTY_BANK
+        files[LAUNCHERS + 'launch.py'] = sources[LAUNCHERS + 'launch.py']
+        launcher = WINDOWS if platform == 'windows' else MACOS
         data = sources[LAUNCHERS + launcher].replace(b'\r\n', b'\n')
         files[launcher] = data.replace(b'\n', b'\r\n') if launcher == WINDOWS else data
     manifest = {'subject': subject, 'version': version, 'platform': platform, 'commit': commit,
@@ -107,7 +176,7 @@ def write_archive(target, files):
             info = zipfile.ZipInfo(f'{target.stem}/{name}')  # stable timestamp (1980-01-01)
             info.create_system = 3
             info.external_attr = zip_mode(name) << 16
-            archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+            archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
 
 def verify_archive(target, files):
@@ -147,7 +216,7 @@ def run(output=None, verify=False):
             (Path(stage) / 'SHA256SUMS.txt').write_bytes(checksums)
             for name in [*names, 'SHA256SUMS.txt']:
                 os.replace(Path(stage) / name, output / name)
-    print(f'Verified {subject} {version} ({commit[:12]}) Windows, macOS and iPad-host: {output}')
+    print(f'Verified {subject} {version} ({commit[:12]}) Windows, macOS and native iPad project: {output}')
 
 
 if __name__ == '__main__':

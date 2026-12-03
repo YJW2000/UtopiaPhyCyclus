@@ -1,6 +1,6 @@
 # 乌托邦高中化学题库助手
 
-**Windows、Mac 与 iPad 经典版**　下载本学科的发布包。Windows 和 Mac 在本机运行，iPad 用 Safari 连接主机。[跨平台安装与数据迁移](docs/跨平台发布.md)
+**Windows、Mac 与 iPad 发布版**　Windows 和 Mac 在本机运行经典工作台。iPad 在设备上运行原生 SwiftUI 题库，可离线录题、检索和组卷。[跨平台安装与数据迁移](docs/跨平台发布.md)
 
 UtopiaChem 面向高中化学教师，提供题目归档、检索和 LaTeX 组卷。采用 27 个化学知识板块和“未分类”，支持实验题。板块按桌面 UtopiaChem 化学版分类的顺序排列。
 

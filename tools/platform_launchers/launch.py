@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if stream is not None and hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="启动本学科题库的浏览器工作台")
     parser.add_argument("--check", action="store_true", help="安装依赖并检查运行环境")
     parser.add_argument("--no-browser", action="store_true", help="保持服务运行，不自动打开浏览器")
@@ -53,8 +56,6 @@ def main():
     else:
         port = args.port or available_port()
         print(f"本机题库地址 http://127.0.0.1:{port}", flush=True)
-        print(f"iPad SSH 转发目标 127.0.0.1:{port}。连接步骤见压缩包中的 iPad.html。",
-              flush=True)
         sys.argv = [str(entry), "--port", str(port)]
         if args.no_browser:
             sys.argv.append("--no-browser")
