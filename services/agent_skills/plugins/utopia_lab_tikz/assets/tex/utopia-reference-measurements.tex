@@ -1,0 +1,102 @@
+% Front elevations use measured landmarks of the supplied sheets. All figures omit external teaching labels.
+\tikzset{pics/lab/micrometer-front-school/.style={code={
+ \begin{scope}[x=.018cm,y=-.018cm]
+ \begin{scope}[shift={(-290,-555)},line join=round,line cap=round]
+ \path[draw=black!90,fill=black!22,line width=.45pt]
+ (301,423)--(327,423)--(327,475)..controls (329,505) and (375,520)..(401,489)
+ ..controls (407,482) and (409,475)..(409,461)--(409,410)--(449,410)--(449,454)
+ ..controls (442,465) and (444,475)..(443,488)..controls (441,532) and (407,553)..(366,554)
+ ..controls (322,554) and (292,526)..(291,486)--(291,459)--(301,442)--cycle;
+ \path[draw=black!83,fill=black!41,line width=.36pt]
+ (295,475)--(325,475)..controls (331,516) and (406,519)..(411,475)--(440,475)
+ ..controls (439,522) and (412,549)..(365,551)..controls (324,551) and (292,520)..(295,475)--cycle;
+ \foreach \x/\y in {325/515,412/514}{
+ \draw[lab fine] (\x,\y) circle[x radius=5,y radius=5] ({\x-3.4},{\y-2.4})--({\x+3.4},{\y+2.4});}
+ \foreach \xa/\xb/\ya/\yb in {327/334/425/442,357/408/424/442,449/489/422/453,537/574/414/462,574/596/417/460,596/600/420/457,600/616/426/451,616/635/423/454,635/643/428/450}{
+ \shade[draw=black!83,line width=.37pt,top color=black!29,bottom color=black!40,middle color=white] (\xa,\ya) rectangle (\xb,\yb);}
+ \path[draw=black!83,line width=.42pt,top color=black!29,bottom color=black!39,middle color=white] (482,420)--(494,416)--(537,416)--(537,460)--(494,460)--(482,455)--cycle;
+ \draw[lab fine] (450,437.5)--(482,437.5);
+ \foreach \n in {0,...,5}{\draw[lab fine] ({456+5.0*\n},434)--({456+5.0*\n},438.2);}
+ \foreach \n in {0,...,4}{\draw[lab fine] ({458.5+5.0*\n},438)--({458.5+5.0*\n},442);}
+ \foreach \n in {0,...,12}{\draw[lab fine] (482,{421+2.63*\n})--({485.7+2.1*(mod(\n,5)==1)},{421+2.63*\n});}
+ \foreach \y/\v in {425/45,438/40,451/35}{\node[inner sep=0pt,font=\fontsize{6.7}{7}\selectfont] at (498,\y){\v};}
+ \node[inner sep=0pt,font=\fontsize{4.8}{5}\selectfont] at (466,449){0 mm};
+ \draw[lab solid] (416,422) rectangle (440,448);
+ \path[lab solid,rounded corners=.6mm] (425,443) rectangle (431,466);
+ \draw[lab line,fill=black!24] (428,435) circle[x radius=11.5,y radius=11.5];
+ \fill (428,435) circle[x radius=8.8,y radius=8.8];
+ \draw[white,line width=.36pt] (425.8,432.8)--(430.2,437.2) (425.8,437.2)--(430.2,432.8);
+ \node[fill=white,inner sep=.42pt,font=\fontsize{6.8}{7.1}\selectfont] at (367,515){0.01 mm};
+ \node[fill=white,inner sep=.42pt,font=\fontsize{6.8}{7.1}\selectfont] at (367,535){$0\mathord{\sim}15$ mm};
+ \coordinate (-anvil) at (334,434);\coordinate (-spindle) at (357,434);
+ \coordinate (-lock) at (428,435);\coordinate (-index) at (482,437.5);
+ \coordinate (-ratchet) at (628,438);\coordinate (-frame) at (367,553);
+ \end{scope}\end{scope}
+}}}
+\tikzset{pics/lab/micrometer-window-school/.style={code={
+ \begin{scope}[x=.026cm,y=-.026cm]\begin{scope}[shift={(-408,-929)}]
+ \draw[lab line] (409,820)--(446,820)--(446,919)--(409,919) (446,829)--(521,829)
+ (446,912)--(521,912) (446,870.5)--(521,870.5);
+ \draw[lab line] (579,810)--(543,810)--(521,829)--(521,912)--(541,930)--(579,930);
+ \foreach \x in {483,500.5,518}{\draw[lab line] (\x,870.5)--(\x,890);}
+ \foreach \x in {493,510.5}{\draw[lab line] (\x,870.5)--(\x,852);}
+ \foreach \n in {6,...,25}{\pgfmathsetmacro{\labY}{870.5-(\n-15)*3.57}
+ \draw[lab line] (521,\labY)--({521+ (mod(\n,5)==0?12:6)},\labY);}
+ \node[lab text,font=\fontsize{8}{8}\selectfont] at (483,902){0};
+ \node[lab text,font=\fontsize{8}{8}\selectfont] at (546,852.7){20};
+ \node[lab text,font=\fontsize{8}{8}\selectfont] at (546,888.35){10};
+ \coordinate (-index) at (521,870.5);\coordinate (-zero) at (483,870.5);
+ \end{scope}\end{scope}
+}}}
+\tikzset{pics/lab/vernier-front-school/.style={code={
+ \begin{scope}[x=.0176cm,y=-.0176cm]\begin{scope}[shift={(-242,-1246)},line join=round,line cap=round]
+ \draw[lab white] (738,1123)--(785,1123)--(785,1129)--(775,1129)--(772,1133)--(738,1133)--cycle;
+ \draw[lab white] (242,1095)--(275,1095)--(278,1090)--(278,1053)
+ ..controls (285,1058) and (294,1078)..(294,1107)--(742,1108)--(744,1111)--(744,1147)--(740,1150)
+ --(275,1150)--(275,1176)--(280,1181)--(280,1246)..controls (272,1243) and (264,1240)..(261,1235)
+ --(243,1159)--cycle;
+ \draw[lab fine] (243,1109)--(739,1109)--(739,1144)--(243,1144);
+ \draw[lab fine] (266,1238)--(266,1212)--(279,1212);
+ \fill (266,1212)--(279,1215)--(279,1212)--cycle;
+ \draw[lab white] (305,1107)..controls (304,1080) and (312,1063)..(322,1053)--(322,1085)--(318,1085)--(318,1094)--(444,1094)--(451,1100)--(451,1109)--cycle;
+ \foreach \n in {0,...,180}{\pgfmathsetmacro{\labX}{284+2.41*\n}
+ \pgfmathsetmacro{\labTop}{mod(\n,10)==0?1121:mod(\n,5)==0?1124:1128}
+ \draw[lab fine,line width=.22pt] (\labX,1143)--(\labX,{\labX>361 && \labX<447 ? max(\labTop+3,1129) : \labTop});}
+ \foreach \n in {0,...,13}{\node[inner sep=0pt,font=\fontsize{5.0}{5.4}\selectfont] at ({284+24.1*\n},{\n>3 && \n<7 ? 1123.8 : 1117}){\n};}
+ \node[inner sep=0pt,font=\fontsize{5.0}{5.4}\selectfont] at (615,1118){cm};
+ \draw[lab white] (321,1141)--(326,1136)--(449,1136)--(454,1142)--(452,1149)--(452,1163)--(447,1161)
+ --(355,1161)--(339,1238)..controls (335,1242) and (326,1245)..(320,1246)--(320,1181)--(324,1176)--cycle;
+ \draw[lab fine] (324,1153)--(450,1153) (325,1158)--(446,1158) (358,1160)--(337,1236) (334,1238)--(334,1211)--(321,1211);
+ \fill (321,1211)--(334,1211)--(321,1215)--cycle;
+ \draw[lab solid] (418,1161)..controls (429,1170) and (439,1172)..(447,1163)--cycle;
+ \foreach \j in {0,...,4}{\draw[lab fine,line width=.2pt] ({426+3*\j},1162)--({432+3*\j},1167);}
+ \foreach \n in {0,...,10}{\draw[lab fine,line width=.24pt] ({330+2.169*\n},1136)--({328.35+2.169*\n},{mod(\n,5)==0?1143:1140});}
+ \node[inner sep=0pt,font=\fontsize{5.2}{5.5}\selectfont] at (328,1147){0};
+ \node[inner sep=0pt,font=\fontsize{5.2}{5.5}\selectfont] at (359,1146){10};
+ \node[inner sep=0pt,font=\fontsize{5.4}{5.8}\selectfont] at (429,1146){0.1 mm};
+ \foreach \x in {334,383,432}{\draw[lab fine] (\x,1156) circle[x radius=1.3,y radius=1.3];}
+ \draw[lab fine] (360,1094)--(360,1108)--(364,1118)--(447,1118)--(444,1110)--(444,1094);
+ \draw[lab solid] (401,1094) rectangle (407,1087);
+ \draw[lab white] (404,1088) ellipse[x radius=9,y radius=4.2];
+ \foreach \j in {-5,-2,1,4}{\draw[lab fine] ({404+\j},1085)--({404+\j},1090);}
+ \foreach \y in {1119,1136}{\draw[lab fine] (735,\y) circle[x radius=2.3,y radius=2.3] (733.4,{\y+1.3})--(736.6,{\y-1.3});}
+ \coordinate (-outer-fixed) at (280,1220);\coordinate (-outer-moving) at (320,1220);
+ \coordinate (-inner-fixed) at (278,1053);\coordinate (-inner-moving) at (322,1053);
+ \coordinate (-lock) at (404,1088);\coordinate (-depth) at (785,1126);\coordinate (-vernier-zero) at (330,1136);
+ \end{scope}\end{scope}
+}}}
+\tikzset{pics/lab/ruler-wood-block-school/.style={code={
+ \begin{scope}[x=.022cm,y=-.022cm]\begin{scope}[shift={(-279,-644)},line join=round,line cap=round]
+ \draw[lab white,line width=.67pt] (300,552) rectangle (517.62,498);
+ \foreach \a/\b/\c/\d in {377/332/310/300,421/395/339/320,466/438/382/357,498/478/454/444,516/507/487/485}{
+ \draw[lab fine] (\a,501)..controls (\b,511) and (\c,516)..(\d,534)
+ ..controls (\d,540) and ({\d+28},540)..({min(515,\d+70)},550);}
+ \draw[lab white,line width=1.28pt] (280,552)--(600,552)..controls (615,556) and (604,570)..(599,581)
+ ..controls (594,596) and (584,609)..(592,620)..controls (599,629) and (612,633)..(604,644)--(280,644)--cycle;
+ \foreach \n in {0,...,32}{\draw[lab line,line width=.72pt] ({300+9.3*\n},552)--({300+9.3*\n},{mod(\n,10)==0?608:mod(\n,5)==0?594:581});}
+ \foreach \n in {0,...,3}{\node[inner sep=0pt,font=\fontsize{10}{10.5}\selectfont] at ({300+93*\n},628){\n};}
+ \node[inner sep=0pt,font=\fontsize{9.3}{10}\selectfont] at (332,624){cm};
+ \coordinate (-start) at (300,552);\coordinate (-end) at (517.62,552);
+ \coordinate (-zero) at (300,552);\coordinate (-one-cm) at (393,552);
+ \end{scope}\end{scope}
+}}}

@@ -355,7 +355,7 @@ def test_image_draft_persists_and_recognizes_editable_source(workspace, monkeypa
     def agent(prompt, schema, images, *, timeout):
         calls.append(images)
         assert len(images) == 1 and images[0].startswith(b'\x89PNG\r\n\x1a\n')
-        assert 'physics-image-to-latex' in prompt and '保留化学式的下标、离子电荷' in prompt
+        assert 'chemistry-image-to-latex' in prompt and '保留化学式的下标、离子电荷' in prompt
         assert len(prompt) < 1500
         assert timeout == budget and selected_provider() == provider and selected_model() == model
         with Image.open(BytesIO(images[0])) as submitted:

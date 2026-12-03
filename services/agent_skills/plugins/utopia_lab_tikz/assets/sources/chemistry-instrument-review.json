@@ -1,0 +1,621 @@
+{
+  "subject": "chemistry",
+  "figures": [
+    {
+      "id": "separation-bj2022-q5b",
+      "subject": "chemistry",
+      "title": "北京2022化学第5题B",
+      "name": "分液漏斗与承接烧杯（北京2022第5题B）",
+      "question": "5选项B",
+      "source_kind": "exam",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/6dcd90b0-089a-4138-a8a8-9c876c83a080.pdf#page=2",
+      "source_pdf_sha256": "5c833a9fe3e697a5703dbd4777a3bb6e290feba398a482b08a85acc7a49346e1",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        182.8000030517578,
+        59.67498779296875,
+        245.10000610351562,
+        151.91998291015625
+      ],
+      "source_crop_sha256": "094f5f41ff261d71d5317d5e0592db390f881473cb739ccd3b54df71b892bfd3",
+      "crop_pixels": [
+        181,
+        268
+      ],
+      "print_width_mm": 21.98,
+      "semantic_checks": "图中铁架台横夹位于漏斗中部、位于玻璃前；上下层纹理和指向下层的 CCl₄ 原位保留。活塞的手柄向右。下端斜切口进入承接烧杯口，左壁接近管尖；塞子按题图就位。",
+      "readability": "22毫米原卷宽度的150、300 dpi渲染中，下标4、下层标注线及漏斗管尖均可辨。",
+      "limitations": "原图像素下的 CCl₄ 字体、夹具局部扫描抗锯齿、液体底纹仍存差异。",
+      "method": "原卷嵌入位图，不清除原图噪声；每轮用相同原裁框和原生像素网格，XeLaTeX矢量源按四倍超采样、Lanczos缩回原尺寸。灰度<145墨迹的双向欧氏距离F1；单列原位RGB及边缘的严格验收。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.9284,
+          "f1_2px": 0.9616
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.9982,
+          "f1_2px": 1.0
+        },
+        {
+          "pass": "shipped",
+          "f1_1px": 0.9962,
+          "f1_2px": 1.0
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "e9b91195df4091f79d03e10cc2b5ce5049c895f98d757c44b76c992efdc989ef",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 9608,
+          "matching_pixels": 4038,
+          "fraction": 0.42027477102414657,
+          "displaced_edge_pixels": 30,
+          "passed": false
+        },
+        {
+          "name": "活塞及流出端",
+          "pixels": 1212,
+          "matching_pixels": 593,
+          "fraction": 0.4892739273927393,
+          "displaced_edge_pixels": 0,
+          "passed": false
+        },
+        {
+          "name": "两液层与夹持",
+          "pixels": 2434,
+          "matching_pixels": 933,
+          "fraction": 0.38331963845521777,
+          "displaced_edge_pixels": 0,
+          "passed": false
+        },
+        {
+          "name": "下层标注",
+          "pixels": 1436,
+          "matching_pixels": 590,
+          "fraction": 0.41086350974930363,
+          "displaced_edge_pixels": 28,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "transfer-gs2024-q6c",
+      "subject": "chemistry",
+      "title": "甘肃2024化学第6题C",
+      "name": "容量瓶转移操作（甘肃2024第6题C）",
+      "question": "6选项C",
+      "source_kind": "exam",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2024/GS/%E5%8C%96%E5%AD%A6/%E7%94%98%E8%82%83%E5%8C%96%E5%AD%A6-%E8%AF%95%E9%A2%98-p.pdf#page=2",
+      "source_pdf_sha256": "b2bd2ca630c5a2e035447a0ef4e68af3b737c3ba1f71d417aeb55b86a55d565d",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        249.9250030517578,
+        448.0250244140625,
+        290.42498779296875,
+        546.2750244140625
+      ],
+      "source_crop_sha256": "d779b8dd20c2a76fdd8732b20335f54e4b0e8c72b5a688e5cbba359e722cf48f",
+      "crop_pixels": [
+        123,
+        300
+      ],
+      "print_width_mm": 14.29,
+      "semantic_checks": "上部烧杯向左侧杯嘴倾斜，与长玻璃棒相接，杯内液面和瓶内分段液体线分别保留。玻璃棒进入瓶口且棒端低于单条蓝色刻度线；悬挂的玻璃塞在瓶颈右侧。该图是转移操作。",
+      "readability": "原卷14.3毫米宽；在150、300 dpi渲染可区分杯嘴、引流棒、瓶口、外置瓶塞及刻度线。",
+      "limitations": "玻璃厚度、瓶塞渐变和倾斜烧杯的浅灰反射有微小色阶差；没有据图假设玻璃棒用于定容。",
+      "method": "原卷嵌入位图，不清除原图噪声；每轮用相同原裁框和原生像素网格，XeLaTeX矢量源按四倍超采样、Lanczos缩回原尺寸。灰度<145墨迹的双向欧氏距离F1；单列原位RGB及边缘的严格验收。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.8832,
+          "f1_2px": 0.9647
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.9901,
+          "f1_2px": 0.9938
+        },
+        {
+          "pass": "shipped",
+          "f1_1px": 0.9903,
+          "f1_2px": 0.9938
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "62f565c34f61eaf13888683fdad40e7c41947d13028cf2011fc04055bed69dcf",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 10675,
+          "matching_pixels": 5410,
+          "fraction": 0.506791569086651,
+          "displaced_edge_pixels": 43,
+          "passed": false
+        },
+        {
+          "name": "杯嘴与引流棒",
+          "pixels": 1395,
+          "matching_pixels": 824,
+          "fraction": 0.5906810035842294,
+          "displaced_edge_pixels": 0,
+          "passed": false
+        },
+        {
+          "name": "外置瓶塞",
+          "pixels": 1459,
+          "matching_pixels": 469,
+          "fraction": 0.32145305003427005,
+          "displaced_edge_pixels": 20,
+          "passed": false
+        },
+        {
+          "name": "刻度线与棒端",
+          "pixels": 770,
+          "matching_pixels": 327,
+          "fraction": 0.42467532467532465,
+          "displaced_edge_pixels": 0,
+          "passed": false
+        },
+        {
+          "name": "瓶底液体",
+          "pixels": 1388,
+          "matching_pixels": 646,
+          "fraction": 0.4654178674351585,
+          "displaced_edge_pixels": 2,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "titration-gs2024-q6b",
+      "subject": "chemistry",
+      "title": "甘肃2024化学第6题B",
+      "name": "滴定管量取液体与锥形瓶（甘肃2024第6题B）",
+      "question": "6选项B",
+      "source_kind": "exam",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2024/GS/%E5%8C%96%E5%AD%A6/%E7%94%98%E8%82%83%E5%8C%96%E5%AD%A6-%E8%AF%95%E9%A2%98-p.pdf#page=2",
+      "source_pdf_sha256": "b2bd2ca630c5a2e035447a0ef4e68af3b737c3ba1f71d417aeb55b86a55d565d",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        147.0749969482422,
+        448.0250244140625,
+        173.3249969482422,
+        546.2750244140625
+      ],
+      "source_crop_sha256": "0d008210470207fe5089ac88965c235f4eee6e72e77e0f508284dd39da60da71",
+      "crop_pixels": [
+        80,
+        300
+      ],
+      "print_width_mm": 9.26,
+      "semantic_checks": "题干要求准确量取15.00 mL；图中为带旋塞的直玻璃管与锥形瓶，管身只画刻线及局部液体纹理。右伸旋塞柄、下方渐尖管嘴及其与瓶口间的空隙可辨；锥形瓶瓶底有五排液体短划。",
+      "readability": "原卷9.3毫米宽，150 dpi时管嘴和瓶口可分开，300 dpi可辨长短线；需查看细小线纹时放大。",
+      "limitations": "原图管身缺少量程数字和单位，插画只能说明器皿及相对位置，无法从图中计算液体读数。",
+      "method": "原卷嵌入位图，不清除原图噪声；每轮用相同原裁框和原生像素网格，XeLaTeX矢量源按四倍超采样、Lanczos缩回原尺寸。灰度<145墨迹的双向欧氏距离F1；单列原位RGB及边缘的严格验收。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.9774,
+          "f1_2px": 0.9914
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.9907,
+          "f1_2px": 0.9988
+        },
+        {
+          "pass": "shipped",
+          "f1_1px": 0.9893,
+          "f1_2px": 0.9986
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "9ead0c8820b6757ae8d5af7646e955e2681e8c44175505ae5bc7e73199590a88",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 6109,
+          "matching_pixels": 2630,
+          "fraction": 0.4305123588148633,
+          "displaced_edge_pixels": 11,
+          "passed": false
+        },
+        {
+          "name": "管身分度和液面",
+          "pixels": 2164,
+          "matching_pixels": 1024,
+          "fraction": 0.4731977818853974,
+          "displaced_edge_pixels": 4,
+          "passed": false
+        },
+        {
+          "name": "旋塞和尖嘴",
+          "pixels": 482,
+          "matching_pixels": 222,
+          "fraction": 0.4605809128630705,
+          "displaced_edge_pixels": 0,
+          "passed": false
+        },
+        {
+          "name": "管尖与瓶口间隙",
+          "pixels": 319,
+          "matching_pixels": 186,
+          "fraction": 0.5830721003134797,
+          "displaced_edge_pixels": 0,
+          "passed": false
+        },
+        {
+          "name": "瓶体和液体",
+          "pixels": 3191,
+          "matching_pixels": 1217,
+          "fraction": 0.3813851457223441,
+          "displaced_edge_pixels": 7,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "fountain-fs2023-q6",
+      "subject": "chemistry",
+      "title": "北京房山2023高三一模化学第6题",
+      "name": "倒置烧瓶喷泉装置（房山2023一模第6题）",
+      "question": "6题干",
+      "source_kind": "mock",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/d686b332-6d21-42eb-a18f-095342df29a0.pdf#page=2",
+      "source_pdf_sha256": "168d51af4b55199a63a0527aa6cbdf78646a6be9050c9736c1605a7f76da3d76",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        476.79998779296875,
+        108.5,
+        532.14599609375,
+        220.04998779296875
+      ],
+      "source_crop_sha256": "406f3339a6f358526c51752986b83e98b3c868a77dcdde0c07481fc263549ee7",
+      "crop_pixels": [
+        169,
+        341
+      ],
+      "print_width_mm": 19.52,
+      "semantic_checks": "倒置烧瓶在上，直导管穿塞，上端伸入烧瓶，下端浸入承接烧杯的液体中。另一塞孔为短滴管。弹簧夹位于中段软管下方，a、b、c、d 分别沿原卷引线标示烧瓶内气体、滴管内液体、弹簧夹及烧杯内液体。",
+      "readability": "原卷19.5毫米宽，150 dpi能追踪穿塞两管、夹与液面的关系，300 dpi可分辨喷口与断续液滴。",
+      "limitations": "原卷小位图有明显阶梯边缘；喷流细痕、夹具反光和插画字重在平滑重绘后与扫描像素有差。",
+      "method": "原卷嵌入位图，不清除原图噪声；每轮用相同原裁框和原生像素网格，XeLaTeX矢量源按四倍超采样、Lanczos缩回原尺寸。灰度<145墨迹的双向欧氏距离F1；单列原位RGB及边缘的严格验收。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.9396,
+          "f1_2px": 0.9732
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.9755,
+          "f1_2px": 0.9962
+        },
+        {
+          "pass": "shipped",
+          "f1_1px": 0.9766,
+          "f1_2px": 0.9966
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "e0fc95b44e45512480337a9255f31782728540df06bacc0ea872c0077c0b8b6c",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 16072,
+          "matching_pixels": 6684,
+          "fraction": 0.41587854654056744,
+          "displaced_edge_pixels": 275,
+          "passed": false
+        },
+        {
+          "name": "瓶塞与两管",
+          "pixels": 1707,
+          "matching_pixels": 656,
+          "fraction": 0.38429994141769186,
+          "displaced_edge_pixels": 19,
+          "passed": false
+        },
+        {
+          "name": "液面与浸没端",
+          "pixels": 1482,
+          "matching_pixels": 591,
+          "fraction": 0.39878542510121456,
+          "displaced_edge_pixels": 46,
+          "passed": false
+        },
+        {
+          "name": "喷口与喷线",
+          "pixels": 1388,
+          "matching_pixels": 539,
+          "fraction": 0.388328530259366,
+          "displaced_edge_pixels": 42,
+          "passed": false
+        },
+        {
+          "name": "夹与题面字母",
+          "pixels": 653,
+          "matching_pixels": 282,
+          "fraction": 0.4318529862174579,
+          "displaced_edge_pixels": 6,
+          "passed": false
+        },
+        {
+          "name": "右侧标注",
+          "pixels": 1045,
+          "matching_pixels": 497,
+          "fraction": 0.4755980861244019,
+          "displaced_edge_pixels": 4,
+          "passed": false
+        }
+      ]
+    },
+    {
+      "id": "water-baths-dc2022",
+      "subject": "chemistry",
+      "title": "2022 年北京东城区高三一模化学 · 第8A题图",
+      "name": "冷热水浴中的两只烧瓶",
+      "question": "8A",
+      "source_kind": "mock",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/1cf3ef45-a8af-4dd8-b517-f2c9ae987bfa.pdf#page=2",
+      "source_pdf_sha256": "d308fd0ca4d097625a49c838284cd0173ac14b98e750efaacd14cb38936df903",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        75,
+        382,
+        186,
+        478
+      ],
+      "source_crop_sha256": "301e31dcfd4fcbbbca5077f70ce59bbe4e80d131396ff0843dd269a2602d9ca8",
+      "crop_pixels": [
+        333,
+        288
+      ],
+      "print_width_mm": 39.16,
+      "semantic_checks": "两只烧杯内各放一只带塞圆底烧瓶，瓶口由同一根导管相接。左侧标热水且填色较深，右侧标冰水且填色较浅。",
+      "readability": "原卷宽度下以150及300 dpi复核轮廓、箭头、器口、液面和题签。",
+      "limitations": "对齐原卷矢量坐标，保留器材、箭头和题签。",
+      "method": "早期私有器皿局部按在原页中的位置放回整图，缺失部分留白。第二轮排印标注，第三轮按源 PDF 坐标复核字形与器皿矢量轮廓。216 dpi 原网格、阈值142、1像素容差。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.8159,
+          "correct_color_fraction": 0.7816
+        },
+        {
+          "pass": "typeset",
+          "f1_1px": 0.8564,
+          "correct_color_fraction": 0.7181
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9979,
+          "correct_color_fraction": 0.9899
+        }
+      ],
+      "strict_status": "verified",
+      "strict_candidate_sha256": "9bfecccd89c9d715440c1da3a109b6dc9ffb881bcf375cfdfa681d86d1979b82",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 18975,
+          "matching_pixels": 18784,
+          "fraction": 0.9899341238471673,
+          "displaced_edge_pixels": 4,
+          "passed": true
+        },
+        {
+          "name": "导管和两端的塞子",
+          "pixels": 1990,
+          "matching_pixels": 1988,
+          "fraction": 0.9989949748743718,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        },
+        {
+          "name": "左瓶与水浴液面",
+          "pixels": 4574,
+          "matching_pixels": 4568,
+          "fraction": 0.9986882378662003,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        },
+        {
+          "name": "右瓶与水浴液面",
+          "pixels": 4616,
+          "matching_pixels": 4600,
+          "fraction": 0.9965337954939342,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        },
+        {
+          "name": "热水和冰水题签",
+          "pixels": 1619,
+          "matching_pixels": 1609,
+          "fraction": 0.993823347745522,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "wash-bottle-dc2022",
+      "subject": "chemistry",
+      "title": "2022 年北京东城区高三一模化学 · 第8B题图",
+      "name": "带进出口的洗气瓶",
+      "question": "8B",
+      "source_kind": "mock",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/1cf3ef45-a8af-4dd8-b517-f2c9ae987bfa.pdf#page=2",
+      "source_pdf_sha256": "d308fd0ca4d097625a49c838284cd0173ac14b98e750efaacd14cb38936df903",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        191,
+        390,
+        264,
+        466
+      ],
+      "source_crop_sha256": "049c1b252d21e1bd5e59095a130142027eef869c95be56f206b730587b2bf958",
+      "crop_pixels": [
+        219,
+        228
+      ],
+      "print_width_mm": 25.75,
+      "semantic_checks": "左侧箭头指入长管，长管末端位于液面下。右侧短管止于液面上方；出口箭头朝右，旁标尾气处理。",
+      "readability": "原卷宽度下以150及300 dpi复核轮廓、箭头、器口、液面和题签。",
+      "limitations": "对齐原卷矢量坐标，保留器材、箭头和题签。",
+      "method": "早期私有器皿局部按在原页中的位置放回整图，缺失部分留白。第二轮排印标注，第三轮按源 PDF 坐标复核字形与器皿矢量轮廓。216 dpi 原网格、阈值142、1像素容差。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.6978,
+          "correct_color_fraction": 0.7089
+        },
+        {
+          "pass": "typeset",
+          "f1_1px": 0.8169,
+          "correct_color_fraction": 0.6371
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9981,
+          "correct_color_fraction": 0.9778
+        }
+      ],
+      "strict_status": "verified",
+      "strict_candidate_sha256": "48c485e90fdb41693388880d332572caed697174edbfc538656cfed3cda6daae",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 10627,
+          "matching_pixels": 10391,
+          "fraction": 0.9777924155453092,
+          "displaced_edge_pixels": 12,
+          "passed": true
+        },
+        {
+          "name": "左进右出箭头及两管口",
+          "pixels": 1394,
+          "matching_pixels": 1394,
+          "fraction": 1.0,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        },
+        {
+          "name": "长管入液与短管止点",
+          "pixels": 1550,
+          "matching_pixels": 1506,
+          "fraction": 0.9716129032258064,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        },
+        {
+          "name": "塞子与瓶肩",
+          "pixels": 1714,
+          "matching_pixels": 1713,
+          "fraction": 0.9994165694282381,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        },
+        {
+          "name": "溶液题签",
+          "pixels": 2522,
+          "matching_pixels": 2515,
+          "fraction": 0.9972244250594766,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "id": "paired-test-tubes-dc2022",
+      "subject": "chemistry",
+      "title": "2022 年北京东城区高三一模化学 · 第8C题图",
+      "name": "两支试管中的同一待测液",
+      "question": "8C",
+      "source_kind": "mock",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/1cf3ef45-a8af-4dd8-b517-f2c9ae987bfa.pdf#page=2",
+      "source_pdf_sha256": "d308fd0ca4d097625a49c838284cd0173ac14b98e750efaacd14cb38936df903",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        269,
+        386,
+        350,
+        478
+      ],
+      "source_crop_sha256": "6cbb726b87ac87a629aa4aaa5f425485f0ad9c9a464a74fe3f8baf75461aed4e",
+      "crop_pixels": [
+        243,
+        276
+      ],
+      "print_width_mm": 28.58,
+      "semantic_checks": "两支开口试管、两个向下箭头和两侧液面均按整幅原题核对。「某待测液」的两根引线分别指向两管，右下方网页水印未进入重绘。",
+      "readability": "原卷宽度下以150及300 dpi复核轮廓、箭头、器口、液面和题签。",
+      "limitations": "C 图右下水印与线条相叠，保留原页用于完整差异核对。",
+      "method": "早期私有器皿局部按在原页中的位置放回整图，缺失部分留白。第二轮排印标注，第三轮按源 PDF 坐标复核字形与器皿矢量轮廓。216 dpi 原网格、阈值142、1像素容差。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.3489,
+          "correct_color_fraction": 0.3669
+        },
+        {
+          "pass": "typeset",
+          "f1_1px": 0.8127,
+          "correct_color_fraction": 0.4069
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9983,
+          "correct_color_fraction": 0.6596
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "0de35db13b94fe89f9a74b8dbf64c8bc2d22db8ca15ddfa3def322eda034ccb9",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 15142,
+          "matching_pixels": 9988,
+          "fraction": 0.6596222427684586,
+          "displaced_edge_pixels": 341,
+          "passed": false
+        },
+        {
+          "name": "左试管液面和管口",
+          "pixels": 1191,
+          "matching_pixels": 1183,
+          "fraction": 0.9932829554995802,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        },
+        {
+          "name": "右试管液面和管口",
+          "pixels": 1543,
+          "matching_pixels": 1272,
+          "fraction": 0.8243681140635126,
+          "displaced_edge_pixels": 29,
+          "passed": false
+        },
+        {
+          "name": "两个向下箭头",
+          "pixels": 394,
+          "matching_pixels": 394,
+          "fraction": 1.0,
+          "displaced_edge_pixels": 0,
+          "passed": true
+        },
+        {
+          "name": "原待测液的两根引线",
+          "pixels": 3105,
+          "matching_pixels": 1260,
+          "fraction": 0.4057971014492754,
+          "displaced_edge_pixels": 40,
+          "passed": false
+        }
+      ]
+    }
+  ]
+}

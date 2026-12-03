@@ -1,0 +1,3280 @@
+{
+  "subject": "chemistry",
+  "instruments": [
+    {
+      "id": "electronic-balance",
+      "name": "电子天平",
+      "aliases": [
+        "电子秤",
+        "天平读数"
+      ],
+      "parameters": [
+        "reading",
+        "unit"
+      ],
+      "anchors": [
+        "pan",
+        "display"
+      ],
+      "example": "\\pic[/utopia lab/reading=12.40,/utopia lab/unit=g] (device) {lab/electronic-balance};"
+    },
+    {
+      "id": "thermometer",
+      "name": "玻璃液柱温度计",
+      "aliases": [
+        "温度计",
+        "实验室温度计"
+      ],
+      "parameters": [
+        "maximum",
+        "divisions",
+        "reading"
+      ],
+      "anchors": [
+        "bulb",
+        "stem",
+        "meniscus"
+      ],
+      "example": "\\pic[/utopia lab/maximum=100,/utopia lab/divisions=50,/utopia lab/reading=68] (device) {lab/thermometer};"
+    },
+    {
+      "id": "dry-cell",
+      "name": "干电池",
+      "aliases": [
+        "电池",
+        "原电池电源"
+      ],
+      "parameters": [],
+      "anchors": [
+        "plus",
+        "minus"
+      ],
+      "example": "\\pic (device) {lab/dry-cell};"
+    },
+    {
+      "id": "electrode",
+      "name": "实验电极片",
+      "aliases": [
+        "电极",
+        "石墨电极",
+        "金属电极"
+      ],
+      "parameters": [
+        "label"
+      ],
+      "anchors": [
+        "terminal",
+        "face"
+      ],
+      "example": "\\pic (device) {lab/electrode};"
+    },
+    {
+      "id": "ph-meter",
+      "name": "pH 计",
+      "aliases": [
+        "pH计",
+        "酸度计"
+      ],
+      "parameters": [
+        "reading"
+      ],
+      "anchors": [
+        "probe",
+        "display"
+      ],
+      "example": "\\pic[/utopia lab/reading=7.20] (device) {lab/ph-meter};"
+    },
+    {
+      "id": "photometer",
+      "name": "分光光度计",
+      "aliases": [
+        "光度计",
+        "分光光度计",
+        "比色计"
+      ],
+      "parameters": [
+        "label"
+      ],
+      "anchors": [
+        "sample",
+        "display"
+      ],
+      "example": "\\pic[/utopia lab/label={0.49}] (device) {lab/photometer};"
+    },
+    {
+      "id": "beaker",
+      "name": "烧杯",
+      "aliases": [
+        "平口烧杯"
+      ],
+      "parameters": [
+        "level",
+        "capacity",
+        "pour angle"
+      ],
+      "anchors": [
+        "base",
+        "mouth",
+        "spout",
+        "meniscus",
+        "wall-contact"
+      ],
+      "example": "\\pic[/utopia lab/level=.55,/utopia lab/capacity={250 mL}] (device) {lab/beaker};"
+    },
+    {
+      "id": "graduated-cylinder",
+      "name": "量筒",
+      "aliases": [
+        "量筒读数",
+        "量液筒"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "base",
+        "mouth",
+        "meniscus"
+      ],
+      "example": "\\pic[/utopia lab/maximum=50,/utopia lab/divisions=25,/utopia lab/reading=24,/utopia lab/unit=mL] (device) {lab/graduated-cylinder};"
+    },
+    {
+      "id": "volumetric-flask",
+      "name": "容量瓶",
+      "aliases": [
+        "量瓶",
+        "定容瓶"
+      ],
+      "parameters": [
+        "level",
+        "stopper",
+        "capacity"
+      ],
+      "anchors": [
+        "base",
+        "mouth",
+        "mark",
+        "meniscus",
+        "rod-contact"
+      ],
+      "example": "\\pic[/utopia lab/level=1,/utopia lab/capacity={100 mL},/utopia lab/stopper=false] (device) {lab/volumetric-flask};"
+    },
+    {
+      "id": "separatory-funnel",
+      "name": "梨形分液漏斗",
+      "aliases": [
+        "分液漏斗",
+        "梨形漏斗",
+        "锥形分液漏斗",
+        "球形分液漏斗"
+      ],
+      "parameters": [
+        "level",
+        "stopper",
+        "tap",
+        "interface",
+        "layers",
+        "upper color",
+        "funnel shape"
+      ],
+      "anchors": [
+        "mouth",
+        "tap",
+        "tip",
+        "interface",
+        "surface",
+        "drain-edge"
+      ],
+      "example": "\\pic[/utopia lab/level=.83,/utopia lab/interface=.56,/utopia lab/tap=closed,/utopia lab/layers=2] (device) {lab/separatory-funnel};"
+    },
+    {
+      "id": "burette",
+      "name": "酸式滴定管",
+      "aliases": [
+        "玻璃活塞滴定管",
+        "滴定管"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "mouth",
+        "tap",
+        "tip",
+        "meniscus"
+      ],
+      "example": "\\pic[/utopia lab/maximum=50,/utopia lab/divisions=50,/utopia lab/reading=18,/utopia lab/unit=mL] (device) {lab/burette};"
+    },
+    {
+      "id": "pipette",
+      "name": "单标线移液管",
+      "aliases": [
+        "大肚移液管",
+        "移液管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "mouth",
+        "mark"
+      ],
+      "example": "\\pic (device) {lab/pipette};"
+    },
+    {
+      "id": "dropper",
+      "name": "胶头滴管",
+      "aliases": [
+        "滴管",
+        "胶头"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "bulb"
+      ],
+      "example": "\\pic (device) {lab/dropper};"
+    },
+    {
+      "id": "erlenmeyer",
+      "name": "锥形瓶",
+      "aliases": [
+        "三角瓶",
+        "锥瓶"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "base",
+        "mouth"
+      ],
+      "example": "\\pic (device) {lab/erlenmeyer};"
+    },
+    {
+      "id": "round-flask",
+      "name": "圆底烧瓶",
+      "aliases": [
+        "圆底瓶",
+        "单口烧瓶",
+        "烧瓶"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "base",
+        "mouth"
+      ],
+      "example": "\\pic (device) {lab/round-flask};"
+    },
+    {
+      "id": "test-tube",
+      "name": "试管",
+      "aliases": [
+        "圆底试管"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "base",
+        "mouth"
+      ],
+      "example": "\\pic (device) {lab/test-tube};"
+    },
+    {
+      "id": "funnel",
+      "name": "玻璃漏斗",
+      "aliases": [
+        "过滤漏斗",
+        "短颈漏斗"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "tip",
+        "drain-edge"
+      ],
+      "example": "\\pic (device) {lab/funnel};"
+    },
+    {
+      "id": "thistle-funnel",
+      "name": "长颈漏斗",
+      "aliases": [
+        "长颈漏斗",
+        "球形长颈漏斗"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/thistle-funnel};"
+    },
+    {
+      "id": "wash-bottle",
+      "name": "双管洗气瓶",
+      "aliases": [
+        "洗气瓶",
+        "长进短出"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/wash-bottle};"
+    },
+    {
+      "id": "gas-jar",
+      "name": "集气瓶与玻璃片",
+      "aliases": [
+        "集气瓶",
+        "广口集气瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "base",
+        "cover"
+      ],
+      "example": "\\pic (device) {lab/gas-jar};"
+    },
+    {
+      "id": "stoppered-bottle",
+      "name": "细口试剂瓶",
+      "aliases": [
+        "试剂瓶",
+        "细口瓶"
+      ],
+      "parameters": [
+        "label"
+      ],
+      "anchors": [
+        "mouth",
+        "base",
+        "label"
+      ],
+      "example": "\\pic[/utopia lab/label=蒸馏水] (device) {lab/stoppered-bottle};"
+    },
+    {
+      "id": "watch-glass",
+      "name": "表面皿",
+      "aliases": [
+        "表面玻璃",
+        "玻璃皿"
+      ],
+      "parameters": [],
+      "anchors": [
+        "rim",
+        "center"
+      ],
+      "example": "\\pic (device) {lab/watch-glass};"
+    },
+    {
+      "id": "condenser",
+      "name": "直形冷凝管",
+      "aliases": [
+        "利比希冷凝管",
+        "直形冷凝器",
+        "冷凝管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "waterIn",
+        "waterOut"
+      ],
+      "example": "\\pic (device) {lab/condenser};"
+    },
+    {
+      "id": "delivery-tube",
+      "name": "玻璃导气管",
+      "aliases": [
+        "导气管",
+        "玻璃管",
+        "弯导管",
+        "导管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "inlet",
+        "outlet"
+      ],
+      "example": "\\pic (device) {lab/delivery-tube};"
+    },
+    {
+      "id": "drying-tube",
+      "name": "球形干燥管",
+      "aliases": [
+        "干燥管",
+        "球形干燥管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "inlet",
+        "outlet"
+      ],
+      "example": "\\pic (device) {lab/drying-tube};"
+    },
+    {
+      "id": "glass-rod",
+      "name": "玻璃棒",
+      "aliases": [
+        "玻棒",
+        "搅拌棒"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "handle",
+        "side-left",
+        "side-right",
+        "feed-left"
+      ],
+      "example": "\\pic (device) {lab/glass-rod};"
+    },
+    {
+      "id": "u-tube",
+      "name": "U 形液柱压强计",
+      "aliases": [
+        "U形管",
+        "压强计",
+        "U型管"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "left",
+        "right",
+        "leftSurface",
+        "rightSurface"
+      ],
+      "example": "\\pic (device) {lab/u-tube};"
+    },
+    {
+      "id": "salt-bridge",
+      "name": "盐桥",
+      "aliases": [
+        "盐桥",
+        "凝胶盐桥"
+      ],
+      "parameters": [],
+      "anchors": [
+        "left",
+        "right"
+      ],
+      "example": "\\pic (device) {lab/salt-bridge};"
+    },
+    {
+      "id": "petri-dish",
+      "name": "培养皿",
+      "aliases": [
+        "玻璃培养皿",
+        "培养皿侧视图"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "rim",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/petri-dish};"
+    },
+    {
+      "id": "cuvette",
+      "name": "比色杯",
+      "aliases": [
+        "比色皿",
+        "光度计比色杯"
+      ],
+      "parameters": [],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/cuvette};"
+    },
+    {
+      "id": "micropipette",
+      "name": "可调移液器",
+      "aliases": [
+        "移液器",
+        "微量移液器"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "plunger"
+      ],
+      "example": "\\pic (device) {lab/micropipette};"
+    },
+    {
+      "id": "centrifuge",
+      "name": "台式离心机",
+      "aliases": [
+        "离心机",
+        "台式离心机"
+      ],
+      "parameters": [],
+      "anchors": [
+        "lid",
+        "rotor"
+      ],
+      "example": "\\pic (device) {lab/centrifuge};"
+    },
+    {
+      "id": "water-bath",
+      "name": "恒温水浴锅",
+      "aliases": [
+        "水浴锅",
+        "恒温槽"
+      ],
+      "parameters": [
+        "level",
+        "label"
+      ],
+      "anchors": [
+        "bath",
+        "probe",
+        "base"
+      ],
+      "example": "\\pic[/utopia lab/label={37~$^\\circ$C}] (device) {lab/water-bath};"
+    },
+    {
+      "id": "syringe",
+      "name": "刻度注射器",
+      "aliases": [
+        "注射器",
+        "气体注射器",
+        "带刻度注射器"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions"
+      ],
+      "anchors": [
+        "tip",
+        "plunger"
+      ],
+      "example": "\\pic[/utopia lab/maximum=10,/utopia lab/divisions=20,/utopia lab/reading=4.5] (device) {lab/syringe};"
+    },
+    {
+      "id": "stand",
+      "name": "铁架台与铁夹",
+      "aliases": [
+        "铁架台",
+        "铁夹",
+        "支架"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "clamp",
+        "base"
+      ],
+      "example": "\\pic[/utopia lab/level=.72] (device) {lab/stand};"
+    },
+    {
+      "id": "rack",
+      "name": "试管架",
+      "aliases": [
+        "木制试管架",
+        "试管架"
+      ],
+      "parameters": [],
+      "anchors": [
+        "left",
+        "center",
+        "right"
+      ],
+      "example": "\\pic (device) {lab/rack};"
+    },
+    {
+      "id": "spirit-lamp",
+      "name": "酒精灯",
+      "aliases": [
+        "酒精灯焰",
+        "酒精灯芯"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "wick",
+        "flame"
+      ],
+      "example": "\\pic (device) {lab/spirit-lamp};"
+    },
+    {
+      "id": "crucible",
+      "name": "带盖坩埚",
+      "aliases": [
+        "瓷坩埚",
+        "坩埚"
+      ],
+      "parameters": [],
+      "anchors": [
+        "rim",
+        "base",
+        "lid"
+      ],
+      "example": "\\pic (device) {lab/crucible};"
+    },
+    {
+      "id": "evaporating-dish",
+      "name": "蒸发皿",
+      "aliases": [
+        "瓷蒸发皿",
+        "蒸发器皿"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "lip"
+      ],
+      "example": "\\pic (device) {lab/evaporating-dish};"
+    },
+    {
+      "id": "mortar",
+      "name": "研钵与研杵",
+      "aliases": [
+        "研钵",
+        "研杵"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "base",
+        "pestle"
+      ],
+      "example": "\\pic (device) {lab/mortar};"
+    },
+    {
+      "id": "forceps",
+      "name": "镊子",
+      "aliases": [
+        "尖头镊",
+        "直镊"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tipOne",
+        "tipTwo",
+        "grip"
+      ],
+      "example": "\\pic (device) {lab/forceps};"
+    },
+    {
+      "id": "tripod",
+      "name": "三脚架与陶土网",
+      "aliases": [
+        "三脚架",
+        "陶土网",
+        "石棉网"
+      ],
+      "parameters": [],
+      "anchors": [
+        "top",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/tripod};"
+    },
+    {
+      "id": "combustion-spoon",
+      "name": "燃烧匙",
+      "aliases": [
+        "燃烧匙",
+        "燃烧勺"
+      ],
+      "parameters": [],
+      "anchors": [
+        "handle",
+        "bowl"
+      ],
+      "example": "\\pic (device) {lab/combustion-spoon};"
+    },
+    {
+      "id": "rubber-stopper",
+      "name": "双孔橡皮塞",
+      "aliases": [
+        "双孔塞",
+        "瓶塞",
+        "橡胶塞"
+      ],
+      "parameters": [],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/rubber-stopper};"
+    },
+    {
+      "id": "pinch-clamp",
+      "name": "弹簧止水夹",
+      "aliases": [
+        "止水夹",
+        "弹簧夹"
+      ],
+      "parameters": [],
+      "anchors": [
+        "jaw",
+        "contact"
+      ],
+      "example": "\\pic (device) {lab/pinch-clamp};"
+    },
+    {
+      "id": "meniscus",
+      "name": "容量瓶定容读数窗",
+      "aliases": [
+        "定容读数",
+        "单标线",
+        "液面相切"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "mark",
+        "bottom"
+      ],
+      "example": "\\pic[/utopia lab/level=.5] (device) {lab/meniscus};"
+    },
+    {
+      "id": "base-burette",
+      "name": "碱式滴定管",
+      "aliases": [
+        "带玻璃珠滴定管",
+        "碱式滴定管"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions"
+      ],
+      "anchors": [
+        "mouth",
+        "bead",
+        "tip",
+        "meniscus"
+      ],
+      "example": "\\pic[/utopia lab/maximum=50,/utopia lab/divisions=50,/utopia lab/reading=15] (device) {lab/base-burette};"
+    },
+    {
+      "id": "burette-window",
+      "name": "滴定管局部读数",
+      "aliases": [
+        "滴定管读数",
+        "滴定管局部刻度"
+      ],
+      "parameters": [
+        "start",
+        "span",
+        "reading",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "meniscus",
+        "top",
+        "base"
+      ],
+      "example": "\\pic[/utopia lab/start=16,/utopia lab/span=2,/utopia lab/reading=16.73,/utopia lab/divisions=20,/utopia lab/unit=mL] (device) {lab/burette-window};"
+    },
+    {
+      "id": "cylinder-window",
+      "name": "量筒局部读数",
+      "aliases": [
+        "量筒读数",
+        "量筒局部刻度"
+      ],
+      "parameters": [
+        "start",
+        "span",
+        "reading",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "meniscus",
+        "top",
+        "base"
+      ],
+      "example": "\\pic[/utopia lab/start=20,/utopia lab/span=10,/utopia lab/reading=23.5,/utopia lab/divisions=10,/utopia lab/unit=mL] (device) {lab/cylinder-window};"
+    },
+    {
+      "id": "ruler",
+      "name": "刻度尺",
+      "aliases": [
+        "直尺",
+        "米尺",
+        "毫米刻度尺"
+      ],
+      "parameters": [
+        "maximum",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "zero",
+        "end"
+      ],
+      "example": "\\pic[/utopia lab/maximum=3,/utopia lab/divisions=3,/utopia lab/unit=cm] (device) {lab/ruler};"
+    },
+    {
+      "id": "balance",
+      "name": "托盘天平",
+      "aliases": [
+        "托盘天平",
+        "杠杆天平",
+        "天平"
+      ],
+      "parameters": [],
+      "anchors": [
+        "left",
+        "right",
+        "fulcrum"
+      ],
+      "example": "\\pic (device) {lab/balance};"
+    },
+    {
+      "id": "flat-flask",
+      "name": "平底烧瓶",
+      "aliases": [
+        "平底短颈烧瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "clamp",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/flat-flask};"
+    },
+    {
+      "id": "distilling-flask",
+      "name": "蒸馏烧瓶",
+      "aliases": [
+        "支管烧瓶",
+        "枝形烧瓶"
+      ],
+      "parameters": [
+        "neck bore"
+      ],
+      "anchors": [
+        "mouth",
+        "side",
+        "out",
+        "clamp",
+        "base",
+        "bore-edge",
+        "branch-inlet"
+      ],
+      "example": "\\pic (device) {lab/distilling-flask};"
+    },
+    {
+      "id": "three-neck-flask",
+      "name": "三口烧瓶",
+      "aliases": [
+        "三颈烧瓶",
+        "三口圆底烧瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "left",
+        "right",
+        "base",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/three-neck-flask};"
+    },
+    {
+      "id": "distillation-head",
+      "name": "三通蒸馏头",
+      "aliases": [
+        "蒸馏头",
+        "三通蒸馏接头"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "in",
+        "out",
+        "side"
+      ],
+      "example": "\\pic (device) {lab/distillation-head};"
+    },
+    {
+      "id": "takeoff-adapter",
+      "name": "牛角管",
+      "aliases": [
+        "接引管",
+        "尾接管",
+        "蒸馏接收管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "in",
+        "out",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/takeoff-adapter};"
+    },
+    {
+      "id": "fractionating-column",
+      "name": "刺形分馏柱",
+      "aliases": [
+        "分馏柱",
+        "韦氏分馏柱"
+      ],
+      "parameters": [],
+      "anchors": [
+        "in",
+        "out",
+        "mouth",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/fractionating-column};"
+    },
+    {
+      "id": "allihn-condenser",
+      "name": "球形冷凝管",
+      "aliases": [
+        "回流冷凝管",
+        "球形回流冷凝管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "in",
+        "out",
+        "mouth",
+        "water-in",
+        "water-out",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/allihn-condenser};"
+    },
+    {
+      "id": "sidearm-test-tube",
+      "name": "具支试管",
+      "aliases": [
+        "口部具支试管",
+        "支管试管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "side",
+        "out",
+        "base",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/sidearm-test-tube};"
+    },
+    {
+      "id": "combustion-tube",
+      "name": "硬质玻璃管",
+      "aliases": [
+        "硬质反应管",
+        "直形玻璃管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "left",
+        "right",
+        "in",
+        "out",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/combustion-tube};"
+    },
+    {
+      "id": "wide-mouth-bottle",
+      "name": "广口试剂瓶",
+      "aliases": [
+        "广口瓶",
+        "玻璃广口试剂瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "stopper",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/wide-mouth-bottle};"
+    },
+    {
+      "id": "amber-wide-bottle",
+      "name": "棕色广口瓶",
+      "aliases": [
+        "茶色广口瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "stopper",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/amber-wide-bottle};"
+    },
+    {
+      "id": "amber-narrow-bottle",
+      "name": "棕色细口瓶",
+      "aliases": [
+        "茶色细口瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "stopper",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/amber-narrow-bottle};"
+    },
+    {
+      "id": "dropping-bottle",
+      "name": "玻璃滴瓶",
+      "aliases": [
+        "滴瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "bulb",
+        "tip",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/dropping-bottle};"
+    },
+    {
+      "id": "amber-dropping-bottle",
+      "name": "棕色滴瓶",
+      "aliases": [
+        "茶色滴瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "bulb",
+        "tip",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/amber-dropping-bottle};"
+    },
+    {
+      "id": "weighing-bottle",
+      "name": "称量瓶",
+      "aliases": [
+        "带盖称量瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "lid",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/weighing-bottle};"
+    },
+    {
+      "id": "aspirator-bottle",
+      "name": "下口瓶",
+      "aliases": [
+        "下口试剂瓶",
+        "下口放液瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "side",
+        "out",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/aspirator-bottle};"
+    },
+    {
+      "id": "iodine-flask",
+      "name": "碘量瓶",
+      "aliases": [
+        "碘量锥形瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "stopper",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/iodine-flask};"
+    },
+    {
+      "id": "gas-jar-seal",
+      "name": "液封集气瓶",
+      "aliases": [
+        "液封除毒气集气瓶",
+        "液封瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "seal",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/gas-jar-seal};"
+    },
+    {
+      "id": "waste-bottle",
+      "name": "废液收集瓶",
+      "aliases": [
+        "废液瓶",
+        "废液桶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "label",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/waste-bottle};"
+    },
+    {
+      "id": "filter-flask",
+      "name": "抽滤瓶",
+      "aliases": [
+        "吸滤瓶",
+        "具支锥形瓶",
+        "布氏烧瓶"
+      ],
+      "parameters": [
+        "neck bore"
+      ],
+      "anchors": [
+        "mouth",
+        "side",
+        "out",
+        "clamp",
+        "base",
+        "bore-edge"
+      ],
+      "example": "\\pic (device) {lab/filter-flask};"
+    },
+    {
+      "id": "buchner-funnel",
+      "name": "布氏漏斗",
+      "aliases": [
+        "瓷质抽滤漏斗",
+        "多孔平板漏斗"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "plate",
+        "tip",
+        "out"
+      ],
+      "example": "\\pic (device) {lab/buchner-funnel};"
+    },
+    {
+      "id": "filter-paper-cone",
+      "name": "折叠滤纸锥",
+      "aliases": [
+        "锥形滤纸",
+        "过滤用滤纸"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "tip",
+        "base",
+        "fold-contact"
+      ],
+      "example": "\\pic (device) {lab/filter-paper-cone};"
+    },
+    {
+      "id": "filter-disc",
+      "name": "圆形滤纸",
+      "aliases": [
+        "抽滤圆滤纸",
+        "滤纸片"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "left",
+        "right"
+      ],
+      "example": "\\pic (device) {lab/filter-disc};"
+    },
+    {
+      "id": "desiccator",
+      "name": "实验用干燥器",
+      "aliases": [
+        "玻璃干燥器",
+        "干燥皿",
+        "干燥器"
+      ],
+      "parameters": [],
+      "anchors": [
+        "lid",
+        "plate",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/desiccator};"
+    },
+    {
+      "id": "drying-tower",
+      "name": "气体干燥塔",
+      "aliases": [
+        "干燥塔",
+        "填料干燥塔"
+      ],
+      "parameters": [],
+      "anchors": [
+        "in",
+        "out",
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/drying-tower};"
+    },
+    {
+      "id": "u-drying-tube",
+      "name": "U 形干燥管",
+      "aliases": [
+        "U形干燥管",
+        "双口U形管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "left",
+        "right",
+        "in",
+        "out",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/u-drying-tube};"
+    },
+    {
+      "id": "kipp-generator",
+      "name": "启普发生器",
+      "aliases": [
+        "气体发生器",
+        "启普式气体发生器"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "out",
+        "tap",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/kipp-generator};"
+    },
+    {
+      "id": "pressure-equalizing-funnel",
+      "name": "恒压滴液漏斗",
+      "aliases": [
+        "恒压分液漏斗",
+        "恒压漏斗",
+        "带旁通滴液漏斗"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "tip",
+        "out",
+        "tap",
+        "bypass",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/pressure-equalizing-funnel};"
+    },
+    {
+      "id": "dropping-funnel",
+      "name": "筒形滴液漏斗",
+      "aliases": [
+        "筒形分液漏斗",
+        "柱形滴液漏斗"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "tip",
+        "out",
+        "tap",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/dropping-funnel};"
+    },
+    {
+      "id": "safety-funnel",
+      "name": "双球安全漏斗",
+      "aliases": [
+        "长颈安全漏斗",
+        "双球长颈漏斗"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "tip",
+        "out"
+      ],
+      "example": "\\pic (device) {lab/safety-funnel};"
+    },
+    {
+      "id": "t-connector",
+      "name": "三通玻璃管",
+      "aliases": [
+        "三通连接管",
+        "T形管",
+        "三通管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "left",
+        "right",
+        "side",
+        "in",
+        "out"
+      ],
+      "example": "\\pic (device) {lab/t-connector};"
+    },
+    {
+      "id": "glass-stopcock",
+      "name": "玻璃活塞",
+      "aliases": [
+        "玻璃旋塞",
+        "两通活塞"
+      ],
+      "parameters": [],
+      "anchors": [
+        "in",
+        "out",
+        "tap",
+        "handle"
+      ],
+      "example": "\\pic (device) {lab/glass-stopcock};"
+    },
+    {
+      "id": "rubber-hose",
+      "name": "软质连接管",
+      "aliases": [
+        "橡胶管",
+        "乳胶管",
+        "橡皮管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "left",
+        "right",
+        "in",
+        "out"
+      ],
+      "example": "\\pic (device) {lab/rubber-hose};"
+    },
+    {
+      "id": "screw-pinchcock",
+      "name": "螺旋止水夹",
+      "aliases": [
+        "螺旋皮管夹",
+        "螺丝夹"
+      ],
+      "parameters": [],
+      "anchors": [
+        "clamp",
+        "screw"
+      ],
+      "example": "\\pic (device) {lab/screw-pinchcock};"
+    },
+    {
+      "id": "glass-stopper",
+      "name": "磨口玻璃塞",
+      "aliases": [
+        "磨砂玻璃塞",
+        "玻璃塞"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "joint",
+        "handle"
+      ],
+      "example": "\\pic (device) {lab/glass-stopper};"
+    },
+    {
+      "id": "gas-bag",
+      "name": "气体储气袋",
+      "aliases": [
+        "储气袋",
+        "取样气袋"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "in",
+        "out",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/gas-bag};"
+    },
+    {
+      "id": "squeeze-wash-bottle",
+      "name": "塑料洗瓶",
+      "aliases": [
+        "蒸馏水洗瓶",
+        "挤压洗瓶",
+        "洗涤瓶",
+        "洗瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "tip",
+        "out",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/squeeze-wash-bottle};"
+    },
+    {
+      "id": "suction-bulb",
+      "name": "洗耳球",
+      "aliases": [
+        "吸耳球",
+        "橡皮吸球"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "bulb",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/suction-bulb};"
+    },
+    {
+      "id": "double-bulb",
+      "name": "二连球",
+      "aliases": [
+        "双连球",
+        "双联橡皮球"
+      ],
+      "parameters": [],
+      "anchors": [
+        "in",
+        "out"
+      ],
+      "example": "\\pic (device) {lab/double-bulb};"
+    },
+    {
+      "id": "clay-triangle",
+      "name": "泥三角",
+      "aliases": [
+        "坩埚三角架",
+        "瓷三角"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "left",
+        "right"
+      ],
+      "example": "\\pic (device) {lab/clay-triangle};"
+    },
+    {
+      "id": "wire-gauze",
+      "name": "陶土网",
+      "aliases": [
+        "石棉网",
+        "金属加热网",
+        "隔热网"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "left",
+        "right"
+      ],
+      "example": "\\pic (device) {lab/wire-gauze};"
+    },
+    {
+      "id": "funnel-rack",
+      "name": "漏斗架",
+      "aliases": [
+        "木制漏斗架"
+      ],
+      "parameters": [],
+      "anchors": [
+        "holder",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/funnel-rack};"
+    },
+    {
+      "id": "burette-clamp",
+      "name": "滴定夹",
+      "aliases": [
+        "蝴蝶夹",
+        "双滴定管夹"
+      ],
+      "parameters": [],
+      "anchors": [
+        "post",
+        "left",
+        "right"
+      ],
+      "example": "\\pic (device) {lab/burette-clamp};"
+    },
+    {
+      "id": "lab-jack",
+      "name": "升降台",
+      "aliases": [
+        "实验升降台"
+      ],
+      "parameters": [],
+      "anchors": [
+        "top",
+        "base",
+        "knob"
+      ],
+      "example": "\\pic (device) {lab/lab-jack};"
+    },
+    {
+      "id": "pipette-rack",
+      "name": "移液管架",
+      "aliases": [
+        "吸管架"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "support"
+      ],
+      "example": "\\pic (device) {lab/pipette-rack};"
+    },
+    {
+      "id": "dropper-rack",
+      "name": "滴管架",
+      "aliases": [
+        "多用滴管架"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "holder"
+      ],
+      "example": "\\pic (device) {lab/dropper-rack};"
+    },
+    {
+      "id": "colorimeter-tube-rack",
+      "name": "比色管架",
+      "aliases": [
+        "比色管支架"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "holder"
+      ],
+      "example": "\\pic (device) {lab/colorimeter-tube-rack};"
+    },
+    {
+      "id": "crucible-tongs",
+      "name": "坩埚钳",
+      "aliases": [
+        "坩埚夹"
+      ],
+      "parameters": [],
+      "anchors": [
+        "grip",
+        "jaw"
+      ],
+      "example": "\\pic (device) {lab/crucible-tongs};"
+    },
+    {
+      "id": "beaker-tongs",
+      "name": "烧杯夹",
+      "aliases": [
+        "烧杯钳"
+      ],
+      "parameters": [],
+      "anchors": [
+        "grip",
+        "jaw"
+      ],
+      "example": "\\pic (device) {lab/beaker-tongs};"
+    },
+    {
+      "id": "test-tube-holder",
+      "name": "木制试管夹",
+      "aliases": [
+        "试管夹",
+        "木夹"
+      ],
+      "parameters": [],
+      "anchors": [
+        "grip",
+        "jaw"
+      ],
+      "example": "\\pic (device) {lab/test-tube-holder};"
+    },
+    {
+      "id": "spatula",
+      "name": "药匙",
+      "aliases": [
+        "固体药勺",
+        "取样匙"
+      ],
+      "parameters": [],
+      "anchors": [
+        "grip",
+        "bowl"
+      ],
+      "example": "\\pic (device) {lab/spatula};"
+    },
+    {
+      "id": "straight-glass-tube",
+      "name": "直玻璃管",
+      "aliases": [
+        "玻璃管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "in",
+        "out"
+      ],
+      "example": "\\pic (device) {lab/straight-glass-tube};"
+    },
+    {
+      "id": "bent-glass-tube",
+      "name": "玻璃弯管",
+      "aliases": [
+        "直角导气管",
+        "弯导管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "in",
+        "out"
+      ],
+      "example": "\\pic (device) {lab/bent-glass-tube};"
+    },
+    {
+      "id": "centrifuge-tube",
+      "name": "离心管",
+      "aliases": [
+        "锥底离心管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/centrifuge-tube};"
+    },
+    {
+      "id": "color-comparison-tube",
+      "name": "具塞比色管",
+      "aliases": [
+        "比色管",
+        "纳氏比色管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "mark",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/color-comparison-tube};"
+    },
+    {
+      "id": "round-trough",
+      "name": "圆水槽",
+      "aliases": [
+        "水槽",
+        "排水集气水槽"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "rim",
+        "base",
+        "water"
+      ],
+      "example": "\\pic (device) {lab/round-trough};"
+    },
+    {
+      "id": "crystallizing-dish",
+      "name": "结晶皿",
+      "aliases": [
+        "平底结晶皿"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/crystallizing-dish};"
+    },
+    {
+      "id": "cobalt-glass",
+      "name": "蓝色钴玻璃",
+      "aliases": [
+        "钴玻璃片",
+        "蓝玻璃"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/cobalt-glass};"
+    },
+    {
+      "id": "spot-plate",
+      "name": "白色点滴板",
+      "aliases": [
+        "反应板",
+        "点滴板"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "well"
+      ],
+      "example": "\\pic (device) {lab/spot-plate};"
+    },
+    {
+      "id": "well-plate",
+      "name": "井穴板",
+      "aliases": [
+        "多孔板",
+        "微型反应板"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "well"
+      ],
+      "example": "\\pic (device) {lab/well-plate};"
+    },
+    {
+      "id": "plastic-transfer-pipette",
+      "name": "塑料多用滴管",
+      "aliases": [
+        "一次性滴管",
+        "巴氏滴管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "bulb"
+      ],
+      "example": "\\pic (device) {lab/plastic-transfer-pipette};"
+    },
+    {
+      "id": "platinum-wire",
+      "name": "铂丝",
+      "aliases": [
+        "焰色试验铂丝",
+        "铂丝环"
+      ],
+      "parameters": [],
+      "anchors": [
+        "handle",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/platinum-wire};"
+    },
+    {
+      "id": "hotplate-stirrer",
+      "name": "磁力加热搅拌器",
+      "aliases": [
+        "磁力搅拌器",
+        "电热板"
+      ],
+      "parameters": [],
+      "anchors": [
+        "plate",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/hotplate-stirrer};"
+    },
+    {
+      "id": "heating-mantle",
+      "name": "电热套",
+      "aliases": [
+        "加热套",
+        "球形电热器"
+      ],
+      "parameters": [],
+      "anchors": [
+        "seat",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/heating-mantle};"
+    },
+    {
+      "id": "gas-burner",
+      "name": "本生灯",
+      "aliases": [
+        "煤气灯",
+        "本生燃烧器"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "inlet",
+        "flame"
+      ],
+      "example": "\\pic (device) {lab/gas-burner};"
+    },
+    {
+      "id": "alcohol-torch",
+      "name": "酒精喷灯",
+      "aliases": [
+        "座式酒精喷灯"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "flame"
+      ],
+      "example": "\\pic (device) {lab/alcohol-torch};"
+    },
+    {
+      "id": "suction-pump",
+      "name": "循环水泵",
+      "aliases": [
+        "抽气泵",
+        "循环水真空泵"
+      ],
+      "parameters": [],
+      "anchors": [
+        "in",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/suction-pump};"
+    },
+    {
+      "id": "weighing-paper",
+      "name": "称量纸",
+      "aliases": [
+        "称量纸舟",
+        "纸槽"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/weighing-paper};"
+    },
+    {
+      "id": "weights-box",
+      "name": "砝码盒",
+      "aliases": [
+        "托盘天平砝码",
+        "砝码"
+      ],
+      "parameters": [],
+      "anchors": [
+        "base",
+        "center"
+      ],
+      "example": "\\pic (device) {lab/weights-box};"
+    },
+    {
+      "id": "test-tube-brush",
+      "name": "试管刷",
+      "aliases": [
+        "毛刷"
+      ],
+      "parameters": [],
+      "anchors": [
+        "handle",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/test-tube-brush};"
+    },
+    {
+      "id": "flask-brush",
+      "name": "烧瓶刷",
+      "aliases": [],
+      "parameters": [],
+      "anchors": [
+        "handle",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/flask-brush};"
+    },
+    {
+      "id": "burette-brush",
+      "name": "滴定管刷",
+      "aliases": [],
+      "parameters": [],
+      "anchors": [
+        "handle",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/burette-brush};"
+    },
+    {
+      "id": "graduated-pipette",
+      "name": "刻度吸量管",
+      "aliases": [
+        "刻度移液管",
+        "多标线吸量管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/graduated-pipette};"
+    },
+    {
+      "id": "measuring-cup",
+      "name": "量杯",
+      "aliases": [
+        "锥形量杯"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/measuring-cup};"
+    },
+    {
+      "id": "eyedrop-bottle",
+      "name": "滴眼瓶",
+      "aliases": [
+        "小滴瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/eyedrop-bottle};"
+    },
+    {
+      "id": "rectangular-trough",
+      "name": "长方形透明水槽",
+      "aliases": [
+        "方水槽",
+        "透明塑料水槽"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "base",
+        "rim",
+        "water"
+      ],
+      "example": "\\pic (device) {lab/rectangular-trough};"
+    },
+    {
+      "id": "cork-borer",
+      "name": "打孔器",
+      "aliases": [
+        "橡胶塞打孔器"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "handle"
+      ],
+      "example": "\\pic (device) {lab/cork-borer};"
+    },
+    {
+      "id": "goggles",
+      "name": "护目镜",
+      "aliases": [
+        "实验护目镜",
+        "防护眼镜"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center"
+      ],
+      "example": "\\pic (device) {lab/goggles};"
+    },
+    {
+      "id": "power-supply",
+      "name": "学生直流电源",
+      "aliases": [
+        "稳压电源",
+        "学生电源",
+        "电源"
+      ],
+      "parameters": [],
+      "anchors": [
+        "minus",
+        "plus",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/power-supply};"
+    },
+    {
+      "id": "water-aspirator",
+      "name": "水流抽气器",
+      "aliases": [
+        "水射流泵"
+      ],
+      "parameters": [],
+      "anchors": [
+        "waterIn",
+        "waterOut",
+        "suction"
+      ],
+      "example": "\\pic (device) {lab/water-aspirator};"
+    },
+    {
+      "id": "drying-oven",
+      "name": "恒温干燥箱",
+      "aliases": [
+        "烘干箱",
+        "电热鼓风干燥箱"
+      ],
+      "parameters": [],
+      "anchors": [
+        "chamber",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/drying-oven};"
+    },
+    {
+      "id": "digital-thermometer",
+      "name": "数字温度计",
+      "aliases": [
+        "探针温度计"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "display"
+      ],
+      "example": "\\pic (device) {lab/digital-thermometer};"
+    },
+    {
+      "id": "electrolysis-cell",
+      "name": "电解槽",
+      "aliases": [
+        "电解池",
+        "双电极槽"
+      ],
+      "parameters": [
+        "level"
+      ],
+      "anchors": [
+        "left",
+        "right",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/electrolysis-cell};"
+    },
+    {
+      "id": "porous-diaphragm",
+      "name": "多孔隔膜",
+      "aliases": [
+        "离子交换膜",
+        "隔膜"
+      ],
+      "parameters": [],
+      "anchors": [
+        "top",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/porous-diaphragm};"
+    },
+    {
+      "id": "gas-syringe",
+      "name": "气体注射器",
+      "aliases": [
+        "气密注射器"
+      ],
+      "parameters": [],
+      "anchors": [
+        "tip",
+        "plunger"
+      ],
+      "example": "\\pic (device) {lab/gas-syringe};"
+    },
+    {
+      "id": "plastic-jar-hook",
+      "name": "集气瓶挂扣",
+      "aliases": [
+        "集气瓶挂扣器"
+      ],
+      "parameters": [],
+      "anchors": [
+        "jaw",
+        "hook"
+      ],
+      "example": "\\pic (device) {lab/plastic-jar-hook};"
+    },
+    {
+      "id": "digital-timer",
+      "name": "电子秒表",
+      "aliases": [
+        "电子计时器",
+        "数字秒表",
+        "计时器"
+      ],
+      "parameters": [],
+      "anchors": [
+        "display",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/digital-timer};"
+    },
+    {
+      "id": "joint",
+      "name": "玻璃管橡胶接头",
+      "aliases": [],
+      "parameters": [],
+      "anchors": [
+        "left",
+        "right",
+        "center"
+      ],
+      "example": "\\pic (device) {lab/joint};"
+    },
+    {
+      "id": "apparatus-support",
+      "name": "可调夹持支架",
+      "aliases": [
+        "滴定台",
+        "方座支架"
+      ],
+      "parameters": [
+        "support height",
+        "clamp height",
+        "arm reach",
+        "grip half width"
+      ],
+      "anchors": [
+        "grip",
+        "base",
+        "post",
+        "collar"
+      ],
+      "example": "\\pic (device) {lab/apparatus-support};"
+    },
+    {
+      "id": "porcelain-boat",
+      "name": "瓷舟",
+      "aliases": [
+        "燃烧舟",
+        "瓷质燃烧舟"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/porcelain-boat};"
+    },
+    {
+      "id": "capillary",
+      "name": "毛细管",
+      "aliases": [
+        "玻璃毛细管"
+      ],
+      "parameters": [],
+      "anchors": [
+        "top",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/capillary};"
+    },
+    {
+      "id": "iron-ring",
+      "name": "铁圈",
+      "aliases": [
+        "铁架台铁圈",
+        "铁环"
+      ],
+      "parameters": [],
+      "anchors": [
+        "post",
+        "center"
+      ],
+      "example": "\\pic (device) {lab/iron-ring};"
+    },
+    {
+      "id": "safety-bottle",
+      "name": "防倒吸安全瓶",
+      "aliases": [
+        "安全瓶",
+        "缓冲瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/safety-bottle};"
+    },
+    {
+      "id": "sample-vial",
+      "name": "样品瓶",
+      "aliases": [
+        "进样瓶",
+        "留样瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/sample-vial};"
+    },
+    {
+      "id": "sintered-funnel",
+      "name": "砂芯漏斗",
+      "aliases": [
+        "玻璃砂芯漏斗",
+        "玻璃砂板漏斗"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "filter",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/sintered-funnel};"
+    },
+    {
+      "id": "ph-electrode",
+      "name": "pH 复合电极",
+      "aliases": [
+        "pH传感器",
+        "玻璃电极"
+      ],
+      "parameters": [
+        "electrode label"
+      ],
+      "anchors": [
+        "tip",
+        "lead"
+      ],
+      "example": "\\pic (device) {lab/ph-electrode};"
+    },
+    {
+      "id": "sensor-probe",
+      "name": "温度与气体探头",
+      "aliases": [
+        "温度传感器",
+        "氧气传感器",
+        "二氧化碳传感器"
+      ],
+      "parameters": [
+        "probe label",
+        "probe head"
+      ],
+      "anchors": [
+        "tip",
+        "lead"
+      ],
+      "example": "\\pic[/utopia lab/probe head=membrane,/utopia lab/probe label={$O_2$}] (device) {lab/sensor-probe};"
+    },
+    {
+      "id": "digital-voltmeter",
+      "name": "数字电压表",
+      "aliases": [
+        "数字式电压表",
+        "数字伏特表"
+      ],
+      "parameters": [
+        "reading"
+      ],
+      "anchors": [
+        "minus",
+        "plus",
+        "display"
+      ],
+      "example": "\\pic[/utopia lab/reading=2.30] (device) {lab/digital-voltmeter};"
+    },
+    {
+      "id": "separation-bj2022-q5b",
+      "name": "分液漏斗与承接烧杯（北京2022第5题B）",
+      "aliases": [
+        "萃取分液",
+        "分液漏斗和烧杯",
+        "下层标注",
+        "北京2022第5题"
+      ],
+      "parameters": [
+        "exam markings"
+      ],
+      "anchors": [
+        "center",
+        "stopper",
+        "interface",
+        "tap",
+        "tip",
+        "beaker-rim"
+      ],
+      "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/separation-bj2022-q5b};",
+      "usage": "图中铁架台横夹位于漏斗中部、位于玻璃前；上下层纹理和指向下层的 CCl₄ 原位保留。活塞的手柄向右。下端斜切口进入承接烧杯口，左壁接近管尖；塞子按题图就位。 设 exam markings=off 可隐去印刷标注及引线。"
+    },
+    {
+      "id": "transfer-gs2024-q6c",
+      "name": "容量瓶转移操作（甘肃2024第6题C）",
+      "aliases": [
+        "玻璃棒引流",
+        "烧杯转移至容量瓶",
+        "甘肃2024第6题C"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "spout",
+        "mark",
+        "rod-tip",
+        "stopper",
+        "mouth"
+      ],
+      "example": "\\pic (device) {lab/transfer-gs2024-q6c};",
+      "usage": "上部烧杯向左侧杯嘴倾斜，与长玻璃棒相接，杯内液面和瓶内分段液体线分别保留。玻璃棒进入瓶口且棒端低于单条蓝色刻度线；悬挂的玻璃塞在瓶颈右侧。该图是转移操作。"
+    },
+    {
+      "id": "titration-gs2024-q6b",
+      "name": "滴定管量取液体与锥形瓶（甘肃2024第6题B）",
+      "aliases": [
+        "滴定管与锥形瓶",
+        "量取15.00毫升",
+        "甘肃2024第6题B"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "tap",
+        "tip",
+        "mouth",
+        "level"
+      ],
+      "example": "\\pic (device) {lab/titration-gs2024-q6b};",
+      "usage": "题干要求准确量取15.00 mL；图中为带旋塞的直玻璃管与锥形瓶，管身只画刻线及局部液体纹理。右伸旋塞柄、下方渐尖管嘴及其与瓶口间的空隙可辨；锥形瓶瓶底有五排液体短划。"
+    },
+    {
+      "id": "fountain-fs2023-q6",
+      "name": "倒置烧瓶喷泉装置（房山2023一模第6题）",
+      "aliases": [
+        "喷泉实验装置",
+        "倒置圆底烧瓶",
+        "弹簧夹",
+        "房山一模2023"
+      ],
+      "parameters": [
+        "exam markings"
+      ],
+      "anchors": [
+        "center",
+        "nozzle",
+        "plug",
+        "clip",
+        "dropper",
+        "intake",
+        "level"
+      ],
+      "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/fountain-fs2023-q6};",
+      "usage": "倒置烧瓶在上，直导管穿塞，上端伸入烧瓶，下端浸入承接烧杯的液体中。另一塞孔为短滴管。弹簧夹位于中段软管下方，a、b、c、d 分别沿原卷引线标示烧瓶内气体、滴管内液体、弹簧夹及烧杯内液体。 设 exam markings=off 可隐去印刷标注及引线。"
+    },
+    {
+      "id": "water-baths-dc2022",
+      "name": "冷热水浴中的两只烧瓶（北京东城2022一模第8题A）",
+      "aliases": [
+        "冷热水浴中的两只烧瓶",
+        "东城一模",
+        "第8题A"
+      ],
+      "parameters": [
+        "apparatus lettering"
+      ],
+      "anchors": [
+        "center",
+        "left-mouth",
+        "right-mouth",
+        "hot-level",
+        "cold-level"
+      ],
+      "example": "\\pic (device) {lab/water-baths-dc2022};",
+      "usage": "两只烧杯内各放一只带塞圆底烧瓶，瓶口由同一根导管相接。左侧标热水且填色较深，右侧标冰水且填色较浅。"
+    },
+    {
+      "id": "wash-bottle-dc2022",
+      "name": "带进出口的洗气瓶（北京东城2022一模第8题B）",
+      "aliases": [
+        "带进出口的洗气瓶",
+        "东城一模",
+        "第8题B"
+      ],
+      "parameters": [
+        "apparatus lettering"
+      ],
+      "anchors": [
+        "center",
+        "inlet",
+        "outlet",
+        "long-tip",
+        "short-tip",
+        "level"
+      ],
+      "example": "\\pic (device) {lab/wash-bottle-dc2022};",
+      "usage": "左侧箭头指入长管，长管末端位于液面下。右侧短管止于液面上方；出口箭头朝右，旁标尾气处理。"
+    },
+    {
+      "id": "paired-test-tubes-dc2022",
+      "name": "两支试管中的同一待测液（北京东城2022一模第8题C）",
+      "aliases": [
+        "两支试管中的同一待测液",
+        "东城一模",
+        "第8题C"
+      ],
+      "parameters": [
+        "apparatus lettering"
+      ],
+      "anchors": [
+        "center",
+        "left-mouth",
+        "right-mouth",
+        "left-level",
+        "right-level"
+      ],
+      "example": "\\pic (device) {lab/paired-test-tubes-dc2022};",
+      "usage": "两支开口试管、两个向下箭头和两侧液面均按整幅原题核对。「某待测液」的两根引线分别指向两管，右下方网页水印未进入重绘。"
+    },
+    {
+      "id": "graham-condenser",
+      "name": "蛇形冷凝管",
+      "aliases": [
+        "螺旋冷凝管",
+        "蛇形冷凝管"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "in",
+        "out",
+        "water-in",
+        "water-out",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/graham-condenser};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "retort",
+      "name": "曲颈甑",
+      "aliases": [
+        "曲颈瓶"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "out",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/retort};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "glass-wash-bottle",
+      "name": "玻璃洗瓶",
+      "aliases": [
+        "玻璃洗瓶",
+        "吹气洗瓶"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "nozzle",
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/glass-wash-bottle};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "straight-wash-tube",
+      "name": "试管式洗气管",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/straight-wash-tube};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "cylinder-wash-bottle",
+      "name": "筒式洗气瓶",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/cylinder-wash-bottle};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "footed-wash-bottle",
+      "name": "具座洗气瓶",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/footed-wash-bottle};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "stoppered-desiccator",
+      "name": "干燥器带多孔瓷板",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "lid",
+        "plate",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/stoppered-desiccator};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "clay-triangle-sleeves",
+      "name": "泥三角瓷管架",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "top",
+        "left",
+        "right"
+      ],
+      "example": "\\pic (device) {lab/clay-triangle-sleeves};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "bulb-funnel-round",
+      "name": "球形分液漏斗线稿",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "tap",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/bulb-funnel-round};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "bulb-funnel-pear",
+      "name": "梨形分液漏斗线稿",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "tap",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/bulb-funnel-pear};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "safety-funnel-loops",
+      "name": "双球环形安全漏斗",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/safety-funnel-loops};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "equalizing-funnel-sidearm",
+      "name": "侧管恒压滴液漏斗",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "tap",
+        "tip",
+        "sidearm"
+      ],
+      "example": "\\pic (device) {lab/equalizing-funnel-sidearm};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "allihn-upright",
+      "name": "竖式球形冷凝管",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "in",
+        "out",
+        "water-in",
+        "water-out",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/allihn-upright};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "liebig-upright",
+      "name": "竖式直形冷凝管",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "in",
+        "out",
+        "water-in",
+        "water-out",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/liebig-upright};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "desiccant-bulb-packed",
+      "name": "装填式球形干燥管",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "bulb"
+      ],
+      "example": "\\pic (device) {lab/desiccant-bulb-packed};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "desiccant-bulb-empty",
+      "name": "空球形干燥管",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "bulb"
+      ],
+      "example": "\\pic (device) {lab/desiccant-bulb-empty};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "stoppered-iodine-flask",
+      "name": "具塞碘量瓶",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/stoppered-iodine-flask};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "glass-jar-wide",
+      "name": "广口试剂瓶线稿",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/glass-jar-wide};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "glass-jar-narrow",
+      "name": "细口试剂瓶线稿",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/glass-jar-narrow};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "filter-funnel-profile",
+      "name": "短颈玻璃漏斗线稿",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/filter-funnel-profile};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "thistle-profile",
+      "name": "长颈漏斗线稿",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "tip"
+      ],
+      "example": "\\pic (device) {lab/thistle-profile};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "tripod-bare",
+      "name": "无网三脚架",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "top",
+        "front",
+        "left",
+        "right"
+      ],
+      "example": "\\pic (device) {lab/tripod-bare};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "perforated-gas-bulb",
+      "name": "多孔球泡",
+      "aliases": [
+        "多孔球泡"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "bulb"
+      ],
+      "example": "\\pic (device) {lab/perforated-gas-bulb};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "air-condenser",
+      "name": "空气冷凝管",
+      "aliases": [
+        "空气冷凝管"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "in",
+        "out",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/air-condenser};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "loop-stirring-rod",
+      "name": "环形玻璃搅拌棒",
+      "aliases": [
+        "环形玻璃搅棒"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "grip",
+        "ring"
+      ],
+      "example": "\\pic (device) {lab/loop-stirring-rod};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "shallow-watch-glass",
+      "name": "浅弧表面皿",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "rim",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/shallow-watch-glass};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "suction-guard-inverted",
+      "name": "倒扣漏斗防倒吸",
+      "aliases": [
+        "倒扣漏斗防倒吸"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "mouth",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/suction-guard-inverted};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "suction-guard-empty",
+      "name": "空瓶防倒吸",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/suction-guard-empty};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "balloon-gas-collector",
+      "name": "气球收集尾气",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/balloon-gas-collector};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "gravity-filtration-profile",
+      "name": "漏斗过滤与烧杯承接",
+      "aliases": [
+        "漏斗过滤与倾倒烧杯"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "stand",
+        "mouth",
+        "tip",
+        "receiver"
+      ],
+      "example": "\\pic (device) {lab/gravity-filtration-profile};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "evaporation-profile",
+      "name": "铁架台蒸发装置",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "base",
+        "dish",
+        "rod",
+        "flame"
+      ],
+      "example": "\\pic (device) {lab/evaporation-profile};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "gas-displacement-pair",
+      "name": "排液储气瓶与承接烧杯",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "outlet",
+        "receiver"
+      ],
+      "example": "\\pic (device) {lab/gas-displacement-pair};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "gas-volumetric-displacement",
+      "name": "排液量气瓶与量筒",
+      "aliases": [
+        "排水量气",
+        "储气与量气"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "inlet",
+        "measure",
+        "vessel"
+      ],
+      "example": "\\pic (device) {lab/gas-volumetric-displacement};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "gas-generator-thistle",
+      "name": "双孔塞锥形瓶气体发生器",
+      "aliases": [],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "funnel",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/gas-generator-thistle};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "safety-funnel-generator",
+      "name": "安全漏斗气体发生器",
+      "aliases": [
+        "安全漏斗制气"
+      ],
+      "parameters": [
+        "ink"
+      ],
+      "anchors": [
+        "mouth",
+        "outlet",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/safety-funnel-generator};",
+      "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+    },
+    {
+      "id": "two-neck-flask",
+      "name": "双颈烧瓶",
+      "aliases": [
+        "二口烧瓶",
+        "两口烧瓶"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "side",
+        "clamp",
+        "base"
+      ],
+      "example": "\\pic (device) {lab/two-neck-flask};",
+      "usage": "直颈与斜颈均连通球腹。"
+    },
+    {
+      "id": "hot-water-funnel",
+      "name": "保温漏斗",
+      "aliases": [
+        "热漏斗",
+        "热水漏斗",
+        "热过滤漏斗",
+        "保温漏斗"
+      ],
+      "parameters": [],
+      "anchors": [
+        "mouth",
+        "tip",
+        "jacket",
+        "clamp"
+      ],
+      "example": "\\pic (device) {lab/hot-water-funnel};",
+      "usage": "加热夹套侧口与漏斗内腔分开，排液接管尖。"
+    },
+    {
+      "id": "dialysis-bag",
+      "name": "悬挂透析袋",
+      "aliases": [
+        "半透膜袋",
+        "透析装置"
+      ],
+      "parameters": [],
+      "anchors": [
+        "hang",
+        "knot",
+        "bag"
+      ],
+      "example": "\\pic (device) {lab/dialysis-bag};",
+      "usage": "悬线接横杆，膜袋浸入烧杯内液体。"
+    }
+  ],
+  "meters": [],
+  "assemblies": [
+    {
+      "id": "gravity-filtration",
+      "name": "重力过滤",
+      "aliases": [
+        "过滤",
+        "过滤装置",
+        "玻璃棒引流"
+      ],
+      "description": "滤纸口略低于漏斗口，玻璃棒下端靠三层滤纸一侧，上端与倾斜烧杯杯嘴相接，漏斗管尖靠承接烧杯内壁。",
+      "components": [
+        "beaker",
+        "funnel",
+        "filter-paper-cone",
+        "glass-rod",
+        "apparatus-support"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/arm reach=1.08,/utopia lab/clamp height=2.25,/utopia lab/support height=2.63] (s) at (-.50,0) {lab/apparatus-support};\n\\pic[/utopia lab/level=.21] (receiver) at (0,0) {lab/beaker};\n\\pic[xscale=-1] (f) at ($(receiver-wall-contact)+(-.075,-.06)$) {lab/funnel};\n\\pic[xscale=.935,yscale=.83] (paper) at ($(f-mouth)+(0,-.783)$) {lab/filter-paper-cone};\n\\begin{scope}[shift={(paper-fold-contact)},rotate=24,scale=.72]\n  \\pic[transform shape] (rod) at (.043,-.04) {lab/glass-rod};\n\\end{scope}\n\\begin{scope}[shift={(rod-feed-left)},xscale=-.58,yscale=.58,rotate=50]\n  \\pic[transform shape,/utopia lab/level=.40,/utopia lab/pour angle=50] (source) at (.79,-1.66) {lab/beaker};\n\\end{scope}\n\\end{tikzpicture}"
+    },
+    {
+      "id": "liquid-separation",
+      "name": "分液与承接",
+      "aliases": [
+        "分液",
+        "分液漏斗",
+        "萃取分液"
+      ],
+      "description": "分液漏斗分层，下端沿承接杯内壁；液位、分界面和活塞均可改。",
+      "components": [
+        "separatory-funnel",
+        "beaker",
+        "apparatus-support"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/support height=3.28,/utopia lab/clamp height=2.95,/utopia lab/arm reach=1.08,/utopia lab/grip half width=.38] (s) at (-.47,0) {lab/apparatus-support};\n\\pic[/utopia lab/level=.20] (receiver) {lab/beaker};\n\\pic[xscale=-1,/utopia lab/layers=2,/utopia lab/level=.83,/utopia lab/interface=.53,/utopia lab/tap=open,/utopia lab/stopper=false] (sep) at ($(receiver-wall-contact)+(-.045,0)$) {lab/separatory-funnel};\n\\end{tikzpicture}"
+    },
+    {
+      "id": "volumetric-transfer",
+      "name": "引流转移与定容",
+      "aliases": [
+        "配液",
+        "配制溶液",
+        "容量瓶",
+        "转移液体"
+      ],
+      "description": "左图杯嘴靠玻璃棒，棒端在刻度线下贴容量瓶颈内壁；右图用滴管定容，弯月面最低点与标线相切。",
+      "components": [
+        "volumetric-flask",
+        "glass-rod",
+        "beaker",
+        "dropper"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/stopper=false,/utopia lab/level=.35,/utopia lab/capacity={100 mL}] (v) {lab/volumetric-flask};\n\\begin{scope}[shift={(v-rod-contact)},rotate=15,scale=.69]\n  \\pic[transform shape] (rod) at (-.043,-.04) {lab/glass-rod};\n\\end{scope}\n\\begin{scope}[shift={(rod-feed-left)},xscale=-.50,yscale=.50,rotate=42]\n  \\pic[transform shape,/utopia lab/level=.35,/utopia lab/pour angle=42] (b) at (.79,-1.66) {lab/beaker};\n\\end{scope}\n\\pic[/utopia lab/stopper=false,/utopia lab/level=1,/utopia lab/capacity={100 mL}] (ready) at (2.30,0) {lab/volumetric-flask};\n\\pic[scale=.6] (pip) at (2.30,2.58) {lab/dropper};\n\\draw[lab fine] (2.30,2.43) circle[radius=.022];\n\\end{tikzpicture}"
+    },
+    {
+      "id": "acid-base-titration",
+      "name": "滴定管与锥形瓶",
+      "aliases": [
+        "滴定",
+        "酸碱滴定",
+        "滴定装置"
+      ],
+      "description": "滴定管竖直夹持，管尖位于锥形瓶口上方，术者可改读数及受液器。",
+      "components": [
+        "apparatus-support",
+        "burette",
+        "erlenmeyer"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/support height=4.35,/utopia lab/clamp height=3.40,/utopia lab/arm reach=1.05,/utopia lab/grip half width=.11] (s) at (-1.05,0) {lab/apparatus-support};\n\\pic[/utopia lab/reading=12.4,/utopia lab/maximum=50,/utopia lab/divisions=50,/utopia lab/unit=mL] (tube) at (0,2.12) {lab/burette};\n\\pic[/utopia lab/level=.34] (flask) at (0,0) {lab/erlenmeyer};\n\\draw[lab fine] (0,1.73) circle[radius=.021];\n\\end{tikzpicture}"
+    },
+    {
+      "id": "simple-distillation",
+      "name": "蒸馏装置",
+      "aliases": [
+        "蒸馏",
+        "蒸馏装置",
+        "冷凝水",
+        "制取蒸馏水"
+      ],
+      "description": "温度计球部与支管入口等高，蒸气向冷凝管低端流动。冷却水从低位水嘴流入、高位水嘴流出。",
+      "components": [
+        "heating-mantle",
+        "distilling-flask",
+        "thermometer",
+        "condenser",
+        "takeoff-adapter",
+        "erlenmeyer",
+        "apparatus-support"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic (heat) at (0,.67) {lab/heating-mantle};\n\\pic[/utopia lab/neck bore=.0966] (flask) at (0,1.12) {lab/distilling-flask};\n\\pic[scale=.46,/utopia lab/reading=70,/utopia lab/maximum=100] (t) at (0,2.45) {lab/thermometer};\n\\pic[/utopia lab/support height=2.40,/utopia lab/clamp height=1.70,/utopia lab/arm reach=.72,/utopia lab/grip half width=.24] (support) at (1.63,0) {lab/apparatus-support};\n\\pic[rotate=65,xscale=-1] (c) at (3.35,1.07) {lab/condenser};\n\\path[lab glass link,/utopia lab/depart=-24,/utopia lab/arrive=155,/utopia lab/depart length=.14,/utopia lab/arrive length=.14] (flask-side) to (c-outlet);\n\\pic[scale=.62] (elbow) at (3.84,.25) {lab/takeoff-adapter};\n\\path[lab glass link,/utopia lab/depart=-25,/utopia lab/arrive=154,/utopia lab/depart length=.015,/utopia lab/arrive length=.015] (c-inlet) to (elbow-in);\n\\pic[scale=.48] (recv) at (4.06,-.49) {lab/erlenmeyer};\n\\draw[lab water flow] ($(c-waterIn)+(.43,-.42)$) -- (c-waterIn);\n\\draw[lab water flow] (c-waterOut) -- ++(-.32,.43);\n\\end{tikzpicture}"
+    },
+    {
+      "id": "gas-train",
+      "name": "气体发生、洗涤、干燥与收集",
+      "aliases": [
+        "制气",
+        "洗气",
+        "气体净化",
+        "气体干燥",
+        "制气装置"
+      ],
+      "description": "洗气瓶长管进、短管出，干燥塔下进上出，末端用气袋收集。导管连接器口，可按题目调换顺序。",
+      "components": [
+        "kipp-generator",
+        "wash-bottle",
+        "drying-tower",
+        "gas-bag"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic (generator) {lab/kipp-generator};\n\\pic[/utopia lab/level=.55] (wash) at (2.60,0) {lab/wash-bottle};\n\\pic (dry) at (5.22,0) {lab/drying-tower};\n\\pic (bag) at (7.78,0) {lab/gas-bag};\n\\path[lab glass link,/utopia lab/depart=0,/utopia lab/arrive=180] (generator-out) to (wash-inlet);\n\\path[lab glass link,/utopia lab/depart=0,/utopia lab/arrive=180] (wash-outlet) to (dry-in);\n\\path[lab hose link,/utopia lab/depart=0,/utopia lab/arrive=90,/utopia lab/depart length=.46,/utopia lab/arrive length=1.03] (dry-out) to (bag-in);\n\\draw[lab flow] (1.14,2.34)--(1.71,2.34);\n\\end{tikzpicture}"
+    },
+    {
+      "id": "vacuum-filtration",
+      "name": "布氏漏斗抽滤",
+      "aliases": [
+        "减压过滤",
+        "抽滤",
+        "布氏漏斗"
+      ],
+      "description": "滤纸平铺多孔板，带孔胶圈密封漏斗柄与抽滤瓶口，侧管经软管接负压入口。",
+      "components": [
+        "filter-flask",
+        "buchner-funnel",
+        "filter-disc",
+        "suction-pump"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/neck bore=.0656] (f) at (0,0) {lab/filter-flask};\n\\pic[scale=.82] (b) at (0,1.10) {lab/buchner-funnel};\n\\draw[lab fine] ($(b-plate)+(-.32,.024)$)--($(b-plate)+(.32,.024)$);\n\\pic[xscale=-1] (pump) at (3.04,.10) {lab/suction-pump};\n\\path[lab hose link,/utopia lab/depart=18,/utopia lab/arrive=180] (f-side) to (pump-in);\n\\end{tikzpicture}"
+    },
+    {
+      "id": "evaporation",
+      "name": "蒸发浓缩",
+      "aliases": [
+        "蒸发",
+        "蒸发结晶",
+        "蒸发皿"
+      ],
+      "description": "蒸发皿置支撑上，玻璃棒伸入皿中；可独立移动热源和皿。",
+      "components": [
+        "tripod",
+        "spirit-lamp",
+        "evaporating-dish",
+        "glass-rod"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic (support) at (0,0) {lab/tripod};\n\\pic[scale=.61] (burner) at (0,0) {lab/spirit-lamp};\n\\pic (dish) at (0,1.21) {lab/evaporating-dish};\n\\pic[rotate=-29,scale=.68] (rod) at (.03,1.32) {lab/glass-rod};\n\\end{tikzpicture}"
+    },
+    {
+      "id": "water-bath",
+      "name": "烧杯水浴",
+      "aliases": [
+        "水浴",
+        "水浴加热"
+      ],
+      "description": "试管浸入水浴液面，外侧由支架夹持，热源位于烧杯底部。",
+      "components": [
+        "hotplate-stirrer",
+        "beaker",
+        "test-tube",
+        "apparatus-support"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic (heat) {lab/hotplate-stirrer};\n\\pic[/utopia lab/arm reach=1.08,/utopia lab/clamp height=2.40,/utopia lab/support height=2.70,/utopia lab/grip half width=.18] (s) at (-1.08,0) {lab/apparatus-support};\n\\pic[/utopia lab/level=.75] (bath) at (0,.60) {lab/beaker};\n\\pic[/utopia lab/level=.32] (sample) at (0,.94) {lab/test-tube};\n\\end{tikzpicture}"
+    },
+    {
+      "id": "electrolysis",
+      "name": "双电极电解装置",
+      "aliases": [
+        "电解",
+        "电解池",
+        "电解装置"
+      ],
+      "description": "两根导线从电源分别接到浸入溶液的两极。图中保留电源极性。",
+      "components": [
+        "power-supply",
+        "electrolysis-cell"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/level=.75] (cell) {lab/electrolysis-cell};\n\\pic (supply) at (0,2.10) {lab/power-supply};\n\\draw[lab line,rounded corners=2pt] (supply-minus)--++(-.66,0)|-($(cell-left)+(0,.22)$)--(cell-left);\n\\draw[lab line,rounded corners=2pt] (supply-plus)--++(.70,0)|-($(cell-right)+(0,.22)$)--(cell-right);\n\\end{tikzpicture}"
+    },
+    {
+      "id": "dialysis",
+      "name": "烧杯与半透膜袋透析装置",
+      "aliases": [
+        "透析",
+        "渗析",
+        "胶体提纯",
+        "半透膜透析袋"
+      ],
+      "description": "玻璃棒横架杯口，细线系在棒中央。扎紧的半透膜袋浸入外液，悬空的袋底和两侧均与烧杯留有间隙。",
+      "components": [
+        "beaker",
+        "glass-rod",
+        "dialysis-bag"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/level=.86] (bath) {lab/beaker};\n\\pic[rotate=-90,scale=1.06] (rod) at (-.901,1.637) {lab/glass-rod};\n\\coordinate (tie) at ($(rod-tip)!.5!(rod-handle)$);\n\\pic[scale=.85,/utopia lab/shade=black!23] (sample) at ($(tie)+(0,-1.5045)$) {lab/dialysis-bag};\n\\draw[lab fine] ($(tie)+(-.030,-.041)$)..controls +(-.011,.045) and +(-.012,.035)..($(tie)+(.020,.042)$);\n\\end{tikzpicture}"
+    },
+    {
+      "id": "sublimation",
+      "name": "蒸发皿与倒扣漏斗升华装置",
+      "aliases": [
+        "升华",
+        "凝华",
+        "升华提纯",
+        "倒扣漏斗",
+        "多孔滤纸"
+      ],
+      "description": "蒸发皿置于三脚架网上，皿口铺有孔滤纸。漏斗倒扣在滤纸上，细管口放疏松棉花，热源位于皿下。",
+      "components": [
+        "tripod",
+        "spirit-lamp",
+        "evaporating-dish",
+        "filter-disc",
+        "funnel"
+      ],
+      "example": "\\begin{tikzpicture}\n\\pic (stand) {lab/tripod};\n\\pic[scale=.70] (heat) {lab/spirit-lamp};\n\\pic (dish) at (stand-top) {lab/evaporating-dish};\n\\coordinate (seat) at ($(dish-base)+(0,.52)$);\n\\pic[xscale=1.32,yscale=.76] (paper) at ($(seat)+(0,-.114)$) {lab/filter-disc};\n\\pic[xscale=1.065,yscale=-1] (cover) at ($(paper-center)+(0,1.42)$) {lab/funnel};\n\\foreach \\x/\\y in {-.42/.008,-.24/.031,-.06/.010,.11/.034,.32/.012,.46/-.009,-.27/-.037,.02/-.034,.24/-.030}\n  \\fill[\\UtopiaLabValue{ink}] ($(paper-center)+(\\x,\\y)$) ellipse[x radius=.015,y radius=.009];\n\\coordinate (cotton) at ($(cover-tip)+(0,-.075)$);\n\\draw[lab fine] ($(cotton)+(-.036,-.071)$)..controls +(-.034,.012) and +(-.020,-.008)..($(cotton)+(-.045,.016)$)\n  ..controls +(-.020,.033) and +(-.025,.025)..($(cotton)+(-.014,.055)$)\n  ..controls +(.016,.022) and +(.041,.017)..($(cotton)+(.037,.027)$)\n  ..controls +(.028,-.010) and +(.017,.024)..($(cotton)+(.037,-.043)$)\n  ..controls +(-.001,-.034) and +(.018,-.016)..cycle;\n\\draw[lab fine] ($(cotton)+(-.031,-.021)$)..controls +(.020,.045) and +(-.018,-.035)..($(cotton)+(.032,.015)$);\n\\end{tikzpicture}"
+    }
+  ]
+}

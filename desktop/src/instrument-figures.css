@@ -6,6 +6,8 @@
 .lab-review label { display: block; margin: .3rem 0; }
 .lab-review textarea { vertical-align: middle; margin-left: .5rem; }
 .lab-preview-strip { display: flex; flex-wrap: wrap; gap: .6rem; }
+.lab-reading figure { margin: .5rem 0; }
+.lab-reading figure img { display: block; max-width: 100%; max-height: 23rem; object-fit: contain; }
 .lab-preview-strip figure { margin: 0; text-align: center; }
 .lab-preview-strip img { max-width: 18rem; height: 9rem; object-fit: contain; background: white; }
 .lab-figure-row button[aria-pressed=true], [aria-label="项目图版"] button[aria-pressed=true] {

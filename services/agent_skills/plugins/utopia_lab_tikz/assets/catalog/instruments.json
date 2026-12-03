@@ -1,5 +1,53 @@
 [
   {
+    "id": "multimeter-front",
+    "name": "指针式多用电表整机正面",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "多用电表实物图",
+      "多用电表整机",
+      "多用电表实物外观",
+      "万用表实物图",
+      "指针式多用电表整机",
+      "万用表整机",
+      "多用电表",
+      "万用表",
+      "指针式万用表面板",
+      "A-V-Ω 三排共用刻度",
+      "带 A 机械调零、B 欧姆调零的多用表"
+    ],
+    "category": "measure",
+    "parameters": [
+      "front pointer angle",
+      "front selector angle"
+    ],
+    "anchors": [
+      "center",
+      "pointer",
+      "pointer-base",
+      "selector",
+      "selector-tip",
+      "mechanical-zero",
+      "ohm-zero",
+      "positive",
+      "negative",
+      "common",
+      "ohm-left",
+      "ohm-right",
+      "linear-left",
+      "linear-right",
+      "ac-left",
+      "ac-right"
+    ],
+    "anchor_patterns": {
+      "linear-tick-{i}": "从最左端至满偏共50格，i取0到50；三个线性量程共用这组刻线。"
+    },
+    "example": "\\pic[/utopia lab/front pointer angle=69.1,/utopia lab/front selector angle=158.8] (device) {lab/multimeter-front};",
+    "usage": "完整黑白正面净图。包括欧姆反向非匀刻度、0–250/0–50/0–10 三排共用刻度和 2.5 V 交流专尺。A 为机械调零，B 为欧姆调零。两角均从水平向右逆时针计，分别控制针身与选择开关的几何方向；初始旋柄指向直流电流 100 mA 挡。按原题选择读数刻度和单位。"
+  },
+  {
     "id": "ammeter",
     "name": "指针电流表",
     "subjects": [
@@ -510,13 +558,15 @@
     ],
     "parameters": [
       "level",
-      "capacity"
+      "capacity",
+      "pour angle"
     ],
     "anchors": [
       "base",
       "mouth",
       "spout",
-      "meniscus"
+      "meniscus",
+      "wall-contact"
     ],
     "example": "\\pic[/utopia lab/level=.55,/utopia lab/capacity={250 mL}] (device) {lab/beaker};",
     "category": "glass"
@@ -566,7 +616,8 @@
       "base",
       "mouth",
       "mark",
-      "meniscus"
+      "meniscus",
+      "rod-contact"
     ],
     "example": "\\pic[/utopia lab/level=1,/utopia lab/capacity={100 mL},/utopia lab/stopper=false] (device) {lab/volumetric-flask};",
     "category": "glass"
@@ -597,7 +648,8 @@
       "tap",
       "tip",
       "interface",
-      "surface"
+      "surface",
+      "drain-edge"
     ],
     "example": "\\pic[/utopia lab/level=.83,/utopia lab/interface=.56,/utopia lab/tap=closed,/utopia lab/layers=2] (device) {lab/separatory-funnel};",
     "category": "glass"
@@ -742,7 +794,8 @@
     "parameters": [],
     "anchors": [
       "mouth",
-      "tip"
+      "tip",
+      "drain-edge"
     ],
     "example": "\\pic (device) {lab/funnel};",
     "category": "glass"
@@ -923,7 +976,10 @@
     "parameters": [],
     "anchors": [
       "tip",
-      "handle"
+      "handle",
+      "side-left",
+      "side-right",
+      "feed-left"
     ],
     "example": "\\pic (device) {lab/glass-rod};",
     "category": "glass"
@@ -1999,13 +2055,17 @@
       "支管烧瓶",
       "枝形烧瓶"
     ],
-    "parameters": [],
+    "parameters": [
+      "neck bore"
+    ],
     "anchors": [
       "mouth",
       "side",
       "out",
       "clamp",
-      "base"
+      "base",
+      "bore-edge",
+      "branch-inlet"
     ],
     "example": "\\pic (device) {lab/distilling-flask};",
     "category": "chem-equipment"
@@ -2353,13 +2413,16 @@
       "具支锥形瓶",
       "布氏烧瓶"
     ],
-    "parameters": [],
+    "parameters": [
+      "neck bore"
+    ],
     "anchors": [
       "mouth",
       "side",
       "out",
       "clamp",
-      "base"
+      "base",
+      "bore-edge"
     ],
     "example": "\\pic (device) {lab/filter-flask};",
     "category": "chem-equipment"
@@ -2398,7 +2461,8 @@
     "anchors": [
       "mouth",
       "tip",
-      "base"
+      "base",
+      "fold-contact"
     ],
     "example": "\\pic (device) {lab/filter-paper-cone};",
     "category": "chem-equipment"
@@ -3818,5 +3882,2491 @@
     ],
     "example": "\\pic[/utopia lab/reading=2.30] (device) {lab/digital-voltmeter};",
     "category": "chem-equipment"
+  },
+  {
+    "id": "plant-cell",
+    "name": "成熟绿色植物细胞模式图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "植物细胞",
+      "叶肉细胞",
+      "中央大液泡"
+    ],
+    "parameters": [],
+    "anchors": [
+      "wall",
+      "membrane",
+      "vacuole",
+      "tonoplast",
+      "nucleus",
+      "chloroplast",
+      "cytoplasm"
+    ],
+    "example": "\\pic (device) {lab/plant-cell};",
+    "category": "biology"
+  },
+  {
+    "id": "animal-cell",
+    "name": "动物细胞模式图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "真核动物细胞",
+      "动物细胞剖面",
+      "动物细胞"
+    ],
+    "parameters": [],
+    "anchors": [
+      "membrane",
+      "nucleus",
+      "nucleolus",
+      "mitochondrion",
+      "golgi",
+      "cytoplasm"
+    ],
+    "example": "\\pic (device) {lab/animal-cell};",
+    "category": "biology"
+  },
+  {
+    "id": "plasmolysed-cell",
+    "name": "洋葱鳞片叶表皮细胞质壁分离",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "质壁分离",
+      "质壁分离复原",
+      "洋葱鳞片叶表皮细胞",
+      "原生质体收缩"
+    ],
+    "parameters": [
+      "plasmolysis"
+    ],
+    "anchors": [
+      "wall",
+      "membrane",
+      "tonoplast",
+      "vacuole",
+      "nucleus",
+      "gap"
+    ],
+    "example": "\\pic[/utopia lab/plasmolysis=.65] (device) {lab/plasmolysed-cell};",
+    "category": "biology",
+    "usage": "plasmolysis 取 0 至 1，随值增大原生质体与液泡缩小，细胞壁轮廓保持不变。示意材料为洋葱鳞片叶外表皮。"
+  },
+  {
+    "id": "chloroplast",
+    "name": "叶绿体结构模式图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "叶绿体",
+      "类囊体",
+      "基粒",
+      "基质片层",
+      "2015江苏卷叶绿体",
+      "江苏第26题叶绿体"
+    ],
+    "parameters": [
+      "plastid view"
+    ],
+    "anchors": [
+      "outer-membrane",
+      "inner-membrane",
+      "granum",
+      "thylakoid",
+      "lamella",
+      "stroma"
+    ],
+    "example": "\\pic (device) {lab/chloroplast};",
+    "category": "biology",
+    "usage": "plastid view=section 为通用双层包膜剖面；js2015 对应 2015 江苏卷第26题图⑤的小型轮廓，保留原图五组高度错落的片层。紧密轮廓中的内外膜在试题印刷尺度难以分别辨认。"
+  },
+  {
+    "id": "mitochondrion",
+    "name": "线粒体纵剖面",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "线粒体",
+      "线粒体嵴",
+      "线粒体内膜"
+    ],
+    "parameters": [],
+    "anchors": [
+      "outer-membrane",
+      "inner-membrane",
+      "crista",
+      "matrix",
+      "intermembrane-space"
+    ],
+    "example": "\\pic (device) {lab/mitochondrion};",
+    "category": "biology"
+  },
+  {
+    "id": "mitochondrion-js2024",
+    "name": "2024年江苏卷第6题线粒体轮廓",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "江苏卷第6题线粒体",
+      "2024江苏卷线粒体",
+      "带气体箭头的竖向肾形线粒体"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "outer-membrane",
+      "inner-membrane",
+      "crista",
+      "matrix",
+      "intermembrane-space"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/mitochondrion-js2024};",
+    "category": "biology",
+    "usage": "exam markings 取 on 或 off，控制原卷两组气体箭头、编号与引线。核对 2024 年江苏省普通高中学业水平选择性考试生物学卷，第 2 页第 6 题。"
+  },
+  {
+    "id": "cell-nucleus",
+    "name": "细胞核结构模式图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "细胞核",
+      "核孔",
+      "核仁",
+      "核膜",
+      "染色质"
+    ],
+    "parameters": [],
+    "anchors": [
+      "envelope",
+      "pore",
+      "nucleolus",
+      "chromatin"
+    ],
+    "example": "\\pic (device) {lab/cell-nucleus};",
+    "category": "biology"
+  },
+  {
+    "id": "membrane-bilayer",
+    "name": "细胞膜磷脂双分子层切面",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "细胞膜",
+      "生物膜",
+      "磷脂双分子层",
+      "流动镶嵌模型"
+    ],
+    "parameters": [],
+    "anchors": [
+      "head",
+      "tail",
+      "protein",
+      "outer-face",
+      "inner-face"
+    ],
+    "example": "\\pic (device) {lab/membrane-bilayer};",
+    "category": "biology"
+  },
+  {
+    "id": "stomatal-apparatus",
+    "name": "双子叶植物气孔与保卫细胞",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "保卫细胞",
+      "气孔开闭",
+      "气孔器",
+      "气孔"
+    ],
+    "parameters": [
+      "stoma opening"
+    ],
+    "anchors": [
+      "pore",
+      "ventral-wall",
+      "guard-cell",
+      "chloroplast",
+      "nucleus"
+    ],
+    "example": "\\pic[/utopia lab/stoma opening=.65] (device) {lab/stomatal-apparatus};",
+    "category": "biology",
+    "usage": "stoma opening 取 0 至 1。0 表示两侧腹壁相贴，1 表示本图最大开度。"
+  },
+  {
+    "id": "golgi-apparatus",
+    "name": "高尔基体与囊泡",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "高尔基体",
+      "高尔基复合体",
+      "高尔基体扁平膜囊"
+    ],
+    "parameters": [],
+    "anchors": [
+      "cisterna",
+      "vesicle"
+    ],
+    "example": "\\pic (device) {lab/golgi-apparatus};",
+    "category": "biology"
+  },
+  {
+    "id": "rough-endoplasmic-reticulum",
+    "name": "粗面内质网及核糖体",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "粗糙内质网",
+      "粗面内质网",
+      "附着核糖体"
+    ],
+    "parameters": [],
+    "anchors": [
+      "ribosome",
+      "cisterna"
+    ],
+    "example": "\\pic (device) {lab/rough-endoplasmic-reticulum};",
+    "category": "biology"
+  },
+  {
+    "id": "plant-mitosis",
+    "name": "植物细胞有丝分裂时相",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "植物细胞有丝分裂",
+      "洋葱根尖细胞有丝分裂",
+      "细胞周期模式图",
+      "细胞板"
+    ],
+    "parameters": [
+      "mitosis phase"
+    ],
+    "anchors": [
+      "wall",
+      "equator",
+      "upper-pole",
+      "lower-pole"
+    ],
+    "example": "\\pic[/utopia lab/mitosis phase=metaphase] (device) {lab/plant-mitosis};",
+    "category": "biology",
+    "usage": "mitosis phase 可取 interphase、prophase、metaphase、anaphase、telophase。示例为 2n=4 的纵向示意，赤道和两极为方向参照。"
+  },
+  {
+    "id": "chloroplast-hn2021",
+    "name": "2021年湖南卷第18题图a叶绿体剖开模型",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "湖南卷叶绿体剖面",
+      "叶绿体侧切",
+      "叶绿体剖开示意图"
+    ],
+    "parameters": [],
+    "anchors": [
+      "outer-membrane",
+      "inner-membrane",
+      "granum",
+      "thylakoid",
+      "lamella",
+      "stroma"
+    ],
+    "example": "\\pic (device) {lab/chloroplast-hn2021};",
+    "category": "biology",
+    "usage": "参照2021年湖南省普通高中学业水平选择性考试生物学第18题图a的外形、剖切轮廓和片层排列，四处结构引线可用锚点按题目另标。"
+  },
+  {
+    "id": "neuron-js2024",
+    "name": "2024年江苏卷第10题反射弧神经元局部",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "反射弧局部结构",
+      "神经元模式图",
+      "神经元",
+      "轴突末梢",
+      "树突",
+      "神经元胞体",
+      "2024江苏卷神经元"
+    ],
+    "parameters": [
+      "exam markings",
+      "neuron a",
+      "neuron b",
+      "neuron I"
+    ],
+    "anchors": [
+      "soma",
+      "nucleus",
+      "axon",
+      "dendrite",
+      "contact-a",
+      "contact-b",
+      "terminal-a",
+      "terminal-b"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/neuron-js2024};",
+    "category": "biology",
+    "usage": "按2024江苏卷第10题局部的原图方向绘制。a、b 表示两个传入的轴突末梢，Ⅰ位于接收神经元的轴突。exam markings=off 同时隐藏所有符号；neuron a、neuron b、neuron I 各取 on 或 off，可单独显隐。接触点与末梢分别设有锚点。"
+  },
+  {
+    "id": "wicking-slide",
+    "name": "盖玻片边缘滴液与吸水纸装片",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "临时装片换液",
+      "吸水纸引流",
+      "装片滴液图"
+    ],
+    "parameters": [
+      "wicking paper",
+      "wicking dropper"
+    ],
+    "anchors": [
+      "slide",
+      "cover",
+      "paper",
+      "tip"
+    ],
+    "example": "\\pic[/utopia lab/wicking paper=1,/utopia lab/wicking dropper=1] (device) {lab/wicking-slide};",
+    "category": "biology"
+  },
+  {
+    "id": "microscope-field",
+    "name": "圆形显微视野与指针",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "显微镜视野",
+      "显微视野",
+      "视野指针"
+    ],
+    "parameters": [
+      "field pointer",
+      "field angle"
+    ],
+    "anchors": [
+      "center",
+      "north",
+      "east",
+      "south",
+      "west",
+      "pointer"
+    ],
+    "example": "\\pic[/utopia lab/field pointer=1,/utopia lab/field angle=35] (device) {lab/microscope-field};",
+    "category": "biology"
+  },
+  {
+    "id": "ocular-reticle",
+    "name": "目镜测微尺视场",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "目镜测微尺",
+      "目镜标尺",
+      "目镜分划板"
+    ],
+    "parameters": [
+      "reticle ticks",
+      "reticle angle"
+    ],
+    "anchors": [
+      "zero",
+      "end",
+      "center"
+    ],
+    "example": "\\pic[/utopia lab/reticle ticks=40,/utopia lab/reticle angle=0] (device) {lab/ocular-reticle};",
+    "category": "biology"
+  },
+  {
+    "id": "stage-micrometer",
+    "name": "载物台测微尺",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "物镜测微尺",
+      "镜台测微尺",
+      "测微尺标定载玻片"
+    ],
+    "parameters": [
+      "label",
+      "stage ticks"
+    ],
+    "anchors": [
+      "scale",
+      "window",
+      "edge",
+      "zero",
+      "end"
+    ],
+    "example": "\\pic[/utopia lab/label={1 mm/100},/utopia lab/stage ticks=100] (device) {lab/stage-micrometer};",
+    "category": "biology"
+  },
+  {
+    "id": "counting-grid",
+    "name": "血细胞计数板中央方格放大图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "血球计数板计数区",
+      "25×16计数格",
+      "16×25计数格",
+      "计数室方格"
+    ],
+    "parameters": [
+      "grid groups",
+      "grid rules"
+    ],
+    "anchors": [
+      "center",
+      "nw",
+      "ne",
+      "sw",
+      "se"
+    ],
+    "example": "\\pic[/utopia lab/grid groups=5,/utopia lab/grid rules=2] (device) {lab/counting-grid};",
+    "category": "biology"
+  },
+  {
+    "id": "dissecting-scissors",
+    "name": "解剖剪",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "解剖剪刀",
+      "直形解剖剪",
+      "生物实验剪刀"
+    ],
+    "parameters": [
+      "scissor opening"
+    ],
+    "anchors": [
+      "pivot",
+      "upper-tip",
+      "lower-tip"
+    ],
+    "example": "\\pic[/utopia lab/scissor opening=19] (device) {lab/dissecting-scissors};",
+    "category": "biology"
+  },
+  {
+    "id": "mounted-needle",
+    "name": "解剖针",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "具柄解剖针",
+      "解剖针尖"
+    ],
+    "parameters": [],
+    "anchors": [
+      "tip",
+      "handle"
+    ],
+    "example": "\\pic (device) {lab/mounted-needle};",
+    "category": "biology"
+  },
+  {
+    "id": "hand-lens",
+    "name": "手持放大镜",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "放大镜",
+      "手持凸透镜"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "rim",
+      "handle"
+    ],
+    "example": "\\pic (device) {lab/hand-lens};",
+    "category": "biology"
+  },
+  {
+    "id": "quadrat-frame",
+    "name": "样方框",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "样方框架",
+      "植物样方",
+      "样方法调查"
+    ],
+    "parameters": [
+      "quadrat divisions"
+    ],
+    "anchors": [
+      "center",
+      "nw",
+      "se"
+    ],
+    "example": "\\pic[/utopia lab/quadrat divisions=3] (device) {lab/quadrat-frame};",
+    "category": "biology"
+  },
+  {
+    "id": "chromatography-strip",
+    "name": "色素纸层析滤纸条",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "层析滤纸条",
+      "光合色素条带",
+      "滤纸层析结果"
+    ],
+    "parameters": [
+      "pigment bands"
+    ],
+    "anchors": [
+      "baseline",
+      "base",
+      "top",
+      "left",
+      "right"
+    ],
+    "example": "\\pic[/utopia lab/pigment bands={2.303/.071,1.942/.093,1.082/.214,.842/.136}] (device) {lab/chromatography-strip};",
+    "category": "biology"
+  },
+  {
+    "id": "pigment-strip-pair",
+    "name": "两种光照下的色素层析比较图",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "正常光照与强光照",
+      "江苏2015第21题",
+      "双滤纸色素带"
+    ],
+    "parameters": [
+      "normal caption",
+      "strong caption",
+      "baseline caption"
+    ],
+    "anchors": [
+      "normal-top",
+      "strong-top",
+      "normal-baseline",
+      "strong-baseline",
+      "band-one",
+      "band-two",
+      "band-three",
+      "band-four"
+    ],
+    "example": "\\pic[/utopia lab/normal caption={正常光照},/utopia lab/strong caption={强光照},/utopia lab/baseline caption={点样线}] (device) {lab/pigment-strip-pair};",
+    "category": "biology"
+  },
+  {
+    "id": "spermatocyte-js2014",
+    "name": "非洲爪蟾精巢切片细胞分裂示意图（2014江苏）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "精巢切片不同分裂时期",
+      "江苏2014第28题",
+      "非洲爪蟾精母细胞"
+    ],
+    "parameters": [
+      "division panel",
+      "division caption"
+    ],
+    "anchors": [
+      "center",
+      "upper-pole",
+      "lower-pole",
+      "caption"
+    ],
+    "example": "\\pic[/utopia lab/division panel=ding,/utopia lab/division caption=true] (device) {lab/spermatocyte-js2014};",
+    "category": "biology",
+    "usage": "甲乙丙丁只表示原图所画的部分染色体。division caption=true 在原图下方显示面板字；默认由题目排版。"
+  },
+  {
+    "id": "funnel-osmometer",
+    "name": "半透膜长颈漏斗渗透装置",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "渗透作用装置",
+      "渗透平衡",
+      "2013江苏27",
+      "渗透作用演示器",
+      "液面差"
+    ],
+    "parameters": [
+      "bath level",
+      "osmotic head",
+      "osmosis labels"
+    ],
+    "anchors": [
+      "inside",
+      "outside",
+      "membrane",
+      "clamp",
+      "foot"
+    ],
+    "example": "\\pic[/utopia lab/bath level=.625,/utopia lab/osmotic head=.605] (device) {lab/funnel-osmometer};",
+    "category": "biology",
+    "usage": "bath level 以烧杯高度为单位（0.15–0.96）；osmotic head 是内外液面差占烧杯高度的比例，0 表示等高。液柱上端限制在管颈内。osmosis labels=false 可隐去标注。"
+  },
+  {
+    "id": "meiosis-cycle",
+    "name": "动物减数分裂八时期连续模式（2n=4，教学补图）",
+    "aliases": [
+      "四分体",
+      "同源染色体联会",
+      "减数第一次分裂",
+      "减数第二次分裂",
+      "初级精母细胞",
+      "次级精母细胞",
+      "减数分裂末期",
+      "精细胞"
+    ],
+    "parameters": [
+      "meiosis stage"
+    ],
+    "anchors": [
+      "center"
+    ],
+    "anchor_patterns": {
+      "long-a/long-b/short-a/short-b": "减Ⅰ前、中、后期各条复制染色体的着丝粒。同长度的深浅色染色体为同源染色体。",
+      "{a,b}-{long,short}": "减Ⅰ末期及减Ⅱ前、中期两个子细胞内的着丝粒。",
+      "{a,b}-{u,d}-{long,short}": "减Ⅱ后、末期各组子染色体的着丝粒。"
+    },
+    "example": "\\pic[/utopia lab/meiosis stage=anaphase-ii] (device) {lab/meiosis-cycle};",
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology"
+  },
+  {
+    "id": "zhejiang-2023-q17",
+    "name": "浙江2023年6月选考第17题染色体与基因标记（甲、乙）",
+    "aliases": [
+      "染色体组成和基因分布",
+      "浙江选考甲乙",
+      "有丝分裂中期",
+      "减数第二次分裂后期",
+      "基因标注"
+    ],
+    "parameters": [],
+    "anchors": [
+      "left",
+      "right",
+      "left-1",
+      "left-2",
+      "left-3",
+      "left-4",
+      "right-ul",
+      "right-ur",
+      "right-ll",
+      "right-lr"
+    ],
+    "example": "\\pic (device) {lab/zhejiang-2023-q17};",
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology"
+  },
+  {
+    "id": "shunyi-2019-division",
+    "name": "北京顺义2019年高三一模第10题三种分裂后期",
+    "aliases": [
+      "顺义一模",
+      "染色体分离图",
+      "减数第一次分裂后期",
+      "有丝分裂后期",
+      "减数第二次分裂后期",
+      "甲乙丙细胞"
+    ],
+    "parameters": [],
+    "anchors": [
+      "left",
+      "middle",
+      "right"
+    ],
+    "anchor_patterns": {
+      "{left,right}-{ul,ur,ll,lr}": "两侧细胞上左、上右、下左、下右四个着丝粒。",
+      "middle-{ul,uml,umr,ur,ll,lml,lmr,lr}": "中间细胞上、下两排，每排从左至右四个着丝粒。"
+    },
+    "example": "\\pic (device) {lab/shunyi-2019-division};",
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology"
+  },
+  {
+    "id": "miyun2020-meiosis",
+    "name": "减数第一次分裂后期（2020北京密云一模第5题甲）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "同源染色体分离",
+      "密云一模甲图",
+      "染色体1至4"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "upper-pole",
+      "lower-pole",
+      "waist"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/miyun2020-meiosis};",
+    "category": "biology",
+    "usage": "pdf第2页。上方1为短黑、2为长白，下方3为短白、4为长黑。甲在图下。与乙并排使用时两中心相距6.03 cm。 exam markings=off 可隐去题签、编号、基因标记与对应引线。"
+  },
+  {
+    "id": "miyun2020-mitosis",
+    "name": "动物有丝分裂后期（2020北京密云一模第5题乙）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "着丝粒分裂",
+      "染色体向两极移动",
+      "密云一模乙图",
+      "A、a、B染色体标记"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "upper-pole",
+      "lower-pole",
+      "waist"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/miyun2020-mitosis};",
+    "category": "biology",
+    "usage": "pdf第2页。一个细胞共8条子染色体，上下各4条。上排A、B、B、a，下排a、B、B、a；按扫描保留大小写及原位引线。 exam markings=off 可隐去题签、编号、基因标记与对应引线。"
+  },
+  {
+    "id": "mitotic-envelope-hainan2021",
+    "name": "有丝分裂核膜解体与重构（2021海南卷第7题）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "核膜解体",
+      "核膜重构",
+      "染色体周围核膜小泡",
+      "海南卷核膜"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "stage-I",
+      "stage-II",
+      "stage-III"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/mitotic-envelope-hainan2021};",
+    "category": "biology",
+    "usage": "第2页。Ⅰ右下、Ⅱ左下、Ⅲ上方，箭头Ⅰ→Ⅱ→Ⅲ→Ⅰ。图中黑色结构用于说明核膜重构；题干未给出核型。 exam markings=off 可隐去题签、编号、基因标记与对应引线。"
+  },
+  {
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology",
+    "id": "animal-mitosis",
+    "name": "动物有丝分裂各时期（2n=4教学模型）",
+    "aliases": [
+      "动物细胞周期",
+      "分裂沟",
+      "有丝分裂前期",
+      "有丝分裂中期",
+      "有丝分裂后期",
+      "有丝分裂末期",
+      "胞质分裂"
+    ],
+    "parameters": [
+      "animal mitosis phase"
+    ],
+    "anchors": [
+      "equator",
+      "left-pole",
+      "right-pole"
+    ],
+    "example": "\\pic[/utopia lab/animal mitosis phase=anaphase] (device) {lab/animal-mitosis};",
+    "usage": "六状态 interphase（复制后G2）、prophase、metaphase、anaphase、telophase、cytokinesis。前中期4条、8条姐妹染色单体；后期整细胞8条、每极4条，此时无姐妹染色单体。末期每子核4条，胞质分裂结束后每个子细胞4条。间期与末期图中染色质条带不可逐条计数。左右极、赤道为模型几何定位。"
+  },
+  {
+    "subjects": [
+      "biology"
+    ],
+    "category": "biology",
+    "id": "euglena-liaoning2023",
+    "name": "眼虫有丝分裂与纵向分裂（2023辽宁卷第11题）",
+    "aliases": [
+      "眼虫",
+      "闭合式有丝分裂",
+      "鞭毛",
+      "核膜保留",
+      "眼虫纵裂"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "first",
+      "second",
+      "third",
+      "fourth",
+      "fifth"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/euglena-liaoning2023};",
+    "usage": "印刷第3页题干、第4页题图，五格①至⑤。保留三个核膜引线，DNA复制在①→②，着丝粒分裂在③→④。题干只画部分染色体，不能按可见片段推算全细胞数。exam markings=off 隐去原卷文字、编号和文字引线。中文题库用 XeLaTeX；pdfLaTeX 需 CJKutf8 与 gbsn 字体。"
+  },
+  {
+    "id": "hydroponic-leaf-assay",
+    "name": "水培叶片光合作用测定装置（开放式隔板）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "叶片a",
+      "适宜的温度",
+      "完全培养液",
+      "昆明一中2018第29题甲"
+    ],
+    "parameters": [
+      "apparatus labels"
+    ],
+    "anchors": [
+      "leaf",
+      "partition",
+      "solution",
+      "roots",
+      "tank"
+    ],
+    "example": "\\pic (device) {lab/hydroponic-leaf-assay};",
+    "category": "biology",
+    "usage": "开放水槽上方固定隔板，叶片 a 在左上。源卷与乙图并列，正文依题目决定是否调用乙图。 apparatus labels=false 隐去标签和引线。"
+  },
+  {
+    "id": "belljar-leaf-manometer",
+    "name": "水培植物透明密闭小室与水平毛细管",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "透明密闭小室",
+      "二氧化碳缓冲液",
+      "水平毛细管液滴",
+      "昆明一中2018第29题乙"
+    ],
+    "parameters": [
+      "capillary position",
+      "apparatus labels"
+    ],
+    "anchors": [
+      "leaf",
+      "partition",
+      "solution",
+      "roots",
+      "tank",
+      "buffer",
+      "chamber",
+      "drop",
+      "capillary"
+    ],
+    "example": "\\pic (device) {lab/belljar-leaf-manometer};",
+    "category": "biology",
+    "usage": "密闭小室置于隔板，瓶内小杯位于茎右侧。capillary position=source 取卷上液滴的位置，也可用 0–1 设置液滴在水平管段上的位置。 apparatus labels=false 隐去标签和引线。"
+  },
+  {
+    "id": "coleoptile-auxin-assay",
+    "name": "胚芽鞘琼脂块收集与弯曲角测量装置",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "胚芽鞘尖端",
+      "单侧光",
+      "云母片",
+      "琼脂块",
+      "弯曲角α",
+      "2019全国Ⅱ29"
+    ],
+    "parameters": [
+      "apparatus labels"
+    ],
+    "anchors": [
+      "whole-agar",
+      "mica",
+      "left-agar",
+      "right-agar",
+      "angle"
+    ],
+    "example": "\\pic (device) {lab/coleoptile-auxin-assay};",
+    "category": "biology",
+    "usage": "依原卷画甲、乙与右侧弯曲测量图。云母片置于乙组中线并分开下部琼脂；单侧光均从左入射。 apparatus labels=false 隐去标签和引线。"
+  },
+  {
+    "id": "syringe-capillary-photosynthometer",
+    "name": "针筒校准式植物气体交换测量装置",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "泰安二模2023第21题",
+      "光合作用速率",
+      "针筒",
+      "位置X",
+      "水滴",
+      "碳酸氢钠溶液"
+    ],
+    "parameters": [
+      "capillary position",
+      "apparatus labels"
+    ],
+    "anchors": [
+      "syringe",
+      "left-port",
+      "right-port",
+      "drop",
+      "reference-x",
+      "plant",
+      "beaker",
+      "capillary"
+    ],
+    "example": "\\pic (device) {lab/syringe-capillary-photosynthometer};",
+    "category": "biology",
+    "usage": "双孔瓶塞内左侧接针筒、右侧接毛细管，水滴与位置 X 可分离。capillary position=source 取卷上位置，也可用 0–1 设定。泰安卷翻印件内盆栽叶部和底部部分失印；题中考查外形时须对照清晰原卷。 apparatus labels=false 隐去标签和引线。"
+  },
+  {
+    "id": "soil-fauna-aspirators",
+    "name": "土壤小动物吸虫器四组对照",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "2009宁夏理综32",
+      "跳虫甲螨采集装置",
+      "土壤动物取样",
+      "干湿棉花吸虫器",
+      "水和酒精吸虫器"
+    ],
+    "parameters": [
+      "aspirator variant",
+      "apparatus labels"
+    ],
+    "anchors": [
+      "A-intake",
+      "A-suction",
+      "A-gauze",
+      "A-chamber",
+      "B-intake",
+      "B-suction",
+      "B-gauze",
+      "B-chamber",
+      "C-intake",
+      "C-suction",
+      "C-gauze",
+      "C-chamber",
+      "D-intake",
+      "D-suction",
+      "D-gauze",
+      "D-chamber"
+    ],
+    "example": "\\pic (device) {lab/soil-fauna-aspirators};",
+    "category": "biology",
+    "usage": "默认 all 并列四图，aspirator variant=A/B/C/D 可单绘原题对应组别。A、B、C、D 的底部依次为干燥的棉花、湿润的棉花、水、酒精。单图模式只生成该组的锚点，例 B-gauze。apparatus labels=false 隐去文字和引线。"
+  },
+  {
+    "id": "chromosome-genes-js2024",
+    "name": "两对复制染色体及 M、N、T 基因标记（江苏2024第17题）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "基因标注",
+      "部分同源染色体",
+      "江苏2024第17题"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "center",
+      "long-dark",
+      "long-light",
+      "short-dark",
+      "short-light"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (cell) {lab/chromosome-genes-js2024};",
+    "category": "biology",
+    "usage": "四个锚点分别落在图中两长两短染色体的着丝粒上。图只示部分染色体，无法由4条推断整个细胞的核型。"
+  },
+  {
+    "id": "secretory-cell-js2024",
+    "name": "人体细胞的膜性结构（江苏2024第2题）",
+    "subjects": [
+      "biology"
+    ],
+    "aliases": [
+      "江苏2024第2题",
+      "溶酶体",
+      "核膜与内质网",
+      "人体细胞的不同结构"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "center",
+      "mitochondrion",
+      "envelope",
+      "golgi",
+      "vesicle",
+      "lysosome"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/secretory-cell-js2024};",
+    "category": "biology",
+    "usage": "按原图保留核膜开口、内质网、线粒体嵴、高尔基体片层与小泡的位置。exam markings=off 隐去四个圈号、溶酶体文字和五条引线。"
+  },
+  {
+    "id": "voltmeter-yi2022",
+    "name": "2022 全国乙卷第23题图 b · 电压表",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "全国乙卷2022第23题电压表",
+      "3 V 三十格"
+    ],
+    "category": "measure",
+    "parameters": [
+      "exam meter pointer"
+    ],
+    "anchors": [
+      "center",
+      "zero",
+      "full",
+      "pointer-base",
+      "pointer"
+    ],
+    "anchor_patterns": {
+      "tick-{i}": "从零到满偏的30格，序号0至30（含端点）。"
+    },
+    "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/voltmeter-yi2022};",
+    "usage": "标数 0、1、2、3；零至满偏30格，每格0.1 V。指针约在第23格，示数2.30 V。表盘截面未显示接线柱。 参数 off 隐去指针，pointer-base 为针身露出的起点。"
+  },
+  {
+    "id": "milliammeter-yi2022",
+    "name": "2022 全国乙卷第23题图 c · 毫安表",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "全国乙卷2022第23题毫安表",
+      "1 mA 五十格"
+    ],
+    "category": "measure",
+    "parameters": [
+      "exam meter pointer"
+    ],
+    "anchors": [
+      "center",
+      "zero",
+      "full",
+      "pointer-base",
+      "pointer"
+    ],
+    "anchor_patterns": {
+      "tick-{i}": "从零到满偏的50格，序号0至50（含端点）。"
+    },
+    "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/milliammeter-yi2022};",
+    "usage": "标数 0 至 1.0，每0.2 mA注数一次；全弧50格，每格0.02 mA。指针约在第42格，读作0.84 mA。表面未画接线柱。 参数 off 隐去指针，pointer-base 为针身露出的起点。"
+  },
+  {
+    "id": "milliammeter-beijing2022",
+    "name": "2022 北京东城高三一模第10题乙 · 毫安表",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "东城一模2022毫安表",
+      "5 mA 五十格"
+    ],
+    "category": "measure",
+    "parameters": [
+      "exam meter pointer"
+    ],
+    "anchors": [
+      "center",
+      "zero",
+      "full",
+      "pointer-base",
+      "pointer"
+    ],
+    "anchor_patterns": {
+      "tick-{i}": "从零到满偏的50格，序号0至50（含端点）。"
+    },
+    "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/milliammeter-beijing2022};",
+    "usage": "上方刻度弧略倾斜，0至5 mA分为50格，每格0.1 mA。指针指向3 mA大刻线，参考答案记作3.00 mA。本小图只含弧面，甲图中的表笔另画。 参数 off 隐去指针，pointer-base 为针身露出的起点。"
+  },
+  {
+    "id": "dual-ammeter-jdfz2019",
+    "name": "2019 北京交大附中高二期中第21题图16 · 电流表",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "双量程电流表",
+      "交大附中2019第21题",
+      "0.6 A及3 A"
+    ],
+    "category": "measure",
+    "parameters": [
+      "exam meter pointer"
+    ],
+    "anchors": [
+      "center",
+      "zero",
+      "full",
+      "pointer-base",
+      "pointer"
+    ],
+    "anchor_patterns": {
+      "tick-{i}": "两排共用的第0至30格。"
+    },
+    "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/dual-ammeter-jdfz2019};",
+    "usage": "两行读数共用30格。外排0、1、2、3 A，每格0.1 A；内排0、0.2、0.4、0.6 A，每格0.02 A。依据题干选择0.6 A表，指针约第25格，读0.50 A。图16仅含表面，旁边图15另画端子。 参数 off 隐去指针，pointer-base 为针身露出的起点。"
+  },
+  {
+    "id": "dual-voltmeter-jdfz2019",
+    "name": "2019 北京交大附中高二期中第21题图16 · 电压表",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "双量程电压表",
+      "交大附中2019第21题",
+      "3 V及15 V"
+    ],
+    "category": "measure",
+    "parameters": [
+      "exam meter pointer"
+    ],
+    "anchors": [
+      "center",
+      "zero",
+      "full",
+      "pointer-base",
+      "pointer"
+    ],
+    "anchor_patterns": {
+      "tick-{i}": "两排共用的第0至30格。"
+    },
+    "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/dual-voltmeter-jdfz2019};",
+    "usage": "两行读数共用30格。外排0、5、10、15 V，每格0.5 V；内排0、1、2、3 V，每格0.1 V。依据题干选择3 V表，指针约第26格，读2.60 V。图16仅含表面，旁边图15另画端子。 参数 off 隐去指针，pointer-base 为针身露出的起点。"
+  },
+  {
+    "id": "multimeter-dc-2025-q11",
+    "name": "2025 黑吉辽蒙高考物理第11题图 c · 指针多用电表",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "黑吉辽蒙2025第11题",
+      "三弧多用电表",
+      "0.5 V直流档"
+    ],
+    "category": "measure",
+    "parameters": [
+      "exam meter pointer"
+    ],
+    "anchors": [
+      "center",
+      "ohm-left",
+      "ohm-right",
+      "shared-left",
+      "shared-right",
+      "ac-left",
+      "ac-right",
+      "pointer-base",
+      "pointer"
+    ],
+    "anchor_patterns": {
+      "ohm-tick-{i}": "图面上从左向右的第0至49根可辨认欧姆刻划，左端对应∞，右端对应0。",
+      "shared-tick-{i}": "中央线性刻度，第0至50格。",
+      "ac-tick-{i}": "最下方交流刻度中可辨的43根刻划，序号从左到右为0至42。"
+    },
+    "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/multimeter-dc-2025-q11};",
+    "usage": "依次核对反向非等距Ω弧、三排共用的线性刻度和低压交流非线性弧。共用50格，三排分别为0–250、0–50、0–10。题干给定直流0.5 V挡，每格0.01 V，红针落在第37与38格之间，同卷所附解析读0.377 V。图 c 无接线柱、表笔或转换开关。 参数 off 隐去指针，pointer-base 为针身露出的起点。"
+  },
+  {
+    "id": "vernier-tj2022",
+    "name": "十等分游标卡尺局部（天津2022）",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "vernier-scale",
+      "十等分游标卡尺局部",
+      "天津2022 · 第9题（1）"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "main-zero",
+      "vernier-zero",
+      "coincidence"
+    ],
+    "example": "\\pic (device) {lab/vernier-tj2022};",
+    "category": "measurement",
+    "usage": "主尺0、1、2、3 cm，下尺0至10共10等分；游标第5线与主尺15 mm刻线对齐，读数10.5 mm。用于该原题图，其他题按实际读数选用通用图元。"
+  },
+  {
+    "id": "caliper-mentougou2020",
+    "name": "卡尺夹球及游标放大窗（北京门头沟2020一模）",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "vernier-caliper-sphere",
+      "卡尺夹球及游标放大窗",
+      "北京门头沟2020一模 · 第16题（1）"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "fixed-jaw",
+      "moving-jaw",
+      "sphere",
+      "vernier-zero",
+      "coincidence"
+    ],
+    "example": "\\pic (device) {lab/caliper-mentougou2020};",
+    "category": "measurement",
+    "usage": "下部外测量爪夹球，虚框放大局部；零线越过18 mm，第4线对准22 mm，读数18.4 mm（卷内答案1.84 cm）。用于该原题图，其他题按实际读数选用通用图元。"
+  },
+  {
+    "id": "micrometer-zero-new2023",
+    "name": "螺旋测微器合拢时的零位（新课标2023）",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "micrometer-pendulum",
+      "螺旋测微器合拢时的零位",
+      "新课标2023 · 第23题（1）图(a)"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "datum",
+      "edge",
+      "thimble-zero"
+    ],
+    "example": "\\pic (device) {lab/micrometer-zero-new2023};",
+    "category": "measurement",
+    "usage": "固定尺横线位于微分筒0刻线上方约0.7小格；正零差约0.007 mm，随后应从示数中减去。用于该原题图，其他题按实际读数选用通用图元。"
+  },
+  {
+    "id": "micrometer-ball-new2023",
+    "name": "螺旋测微器夹球示数（新课标2023）",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "micrometer-pendulum",
+      "螺旋测微器夹球示数",
+      "新课标2023 · 第23题（1）图(b)"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "datum",
+      "edge",
+      "thimble-zero"
+    ],
+    "example": "\\pic (device) {lab/micrometer-ball-new2023};",
+    "category": "measurement",
+    "usage": "固定尺露出20 mm；参考线在微分筒第3与第4线之间，示数约20.034 mm，与图(a)配对扣零差后球径约20.027 mm。用于该原题图，其他题按实际读数选用通用图元。"
+  },
+  {
+    "id": "interference-bj2025",
+    "name": "双缝干涉装置的整机与光轴（北京2025）",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "double-slit-and-measuring-head",
+      "双缝干涉装置的整机与光轴",
+      "北京2025 · 第15题（2）图1"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "lamp",
+      "lens",
+      "filter",
+      "single",
+      "double",
+      "receiver",
+      "rail"
+    ],
+    "example": "\\pic (device) {lab/interference-bj2025};",
+    "category": "optics",
+    "usage": "核对光源、透镜、滤光片、A单缝、B双缝、遮光筒、测量头的顺序。A、B各保留沿竖线的侧视断口，图中未正面画双缝；蓝色点画光轴穿过各光学元件。用于该原题图，其他题按实际读数选用通用图元。"
+  },
+  {
+    "id": "interference-head-bj2025",
+    "name": "双缝干涉仪测量头读数窗（北京2025）",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "double-slit-and-measuring-head",
+      "双缝干涉仪测量头读数窗",
+      "北京2025 · 第15题（2）图2"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "datum",
+      "edge",
+      "scale-15",
+      "scale-20"
+    ],
+    "example": "\\pic (device) {lab/interference-head-bj2025};",
+    "category": "optics",
+    "usage": "主尺0、1、2、3 mm在横线下，半毫米线在上；参考线在18与19之间。3 mm＋18.5×0.01 mm＝3.185 mm。用于该原题图，其他题按实际读数选用通用图元。"
+  },
+  {
+    "id": "ruler-liaoning2024",
+    "name": "毫米刻度尺测半圆形积木外径（辽宁2024）",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "liaoning-group",
+      "毫米刻度尺测半圆形积木外径",
+      "辽宁2024 · 第12题（1）图(b)"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "zero",
+      "object-end",
+      "magnified-end",
+      "millimetre"
+    ],
+    "example": "\\pic (device) {lab/ruler-liaoning2024};",
+    "category": "measurement",
+    "usage": "半环外缘左端对准0。右端引入放大窗，外缘落在7.5和7.6 cm间；估读7.55 cm。1 mm为一小格，读外径。用于该原题图，其他题按实际读数选用通用图元。"
+  },
+  {
+    "id": "separation-bj2022-q5b",
+    "name": "分液漏斗与承接烧杯（北京2022第5题B）",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "萃取分液",
+      "分液漏斗和烧杯",
+      "下层标注",
+      "北京2022第5题"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "center",
+      "stopper",
+      "interface",
+      "tap",
+      "tip",
+      "beaker-rim"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/separation-bj2022-q5b};",
+    "category": "chemistry",
+    "usage": "图中铁架台横夹位于漏斗中部、位于玻璃前；上下层纹理和指向下层的 CCl₄ 原位保留。活塞的手柄向右。下端斜切口进入承接烧杯口，左壁接近管尖；塞子按题图就位。 设 exam markings=off 可隐去印刷标注及引线。"
+  },
+  {
+    "id": "transfer-gs2024-q6c",
+    "name": "容量瓶转移操作（甘肃2024第6题C）",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "玻璃棒引流",
+      "烧杯转移至容量瓶",
+      "甘肃2024第6题C"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "spout",
+      "mark",
+      "rod-tip",
+      "stopper",
+      "mouth"
+    ],
+    "example": "\\pic (device) {lab/transfer-gs2024-q6c};",
+    "category": "chemistry",
+    "usage": "上部烧杯向左侧杯嘴倾斜，与长玻璃棒相接，杯内液面和瓶内分段液体线分别保留。玻璃棒进入瓶口且棒端低于单条蓝色刻度线；悬挂的玻璃塞在瓶颈右侧。该图是转移操作。"
+  },
+  {
+    "id": "titration-gs2024-q6b",
+    "name": "滴定管量取液体与锥形瓶（甘肃2024第6题B）",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "滴定管与锥形瓶",
+      "量取15.00毫升",
+      "甘肃2024第6题B"
+    ],
+    "parameters": [],
+    "anchors": [
+      "center",
+      "tap",
+      "tip",
+      "mouth",
+      "level"
+    ],
+    "example": "\\pic (device) {lab/titration-gs2024-q6b};",
+    "category": "chemistry",
+    "usage": "题干要求准确量取15.00 mL；图中为带旋塞的直玻璃管与锥形瓶，管身只画刻线及局部液体纹理。右伸旋塞柄、下方渐尖管嘴及其与瓶口间的空隙可辨；锥形瓶瓶底有五排液体短划。"
+  },
+  {
+    "id": "fountain-fs2023-q6",
+    "name": "倒置烧瓶喷泉装置（房山2023一模第6题）",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "喷泉实验装置",
+      "倒置圆底烧瓶",
+      "弹簧夹",
+      "房山一模2023"
+    ],
+    "parameters": [
+      "exam markings"
+    ],
+    "anchors": [
+      "center",
+      "nozzle",
+      "plug",
+      "clip",
+      "dropper",
+      "intake",
+      "level"
+    ],
+    "example": "\\pic[/utopia lab/exam markings=on] (device) {lab/fountain-fs2023-q6};",
+    "category": "chemistry",
+    "usage": "倒置烧瓶在上，直导管穿塞，上端伸入烧瓶，下端浸入承接烧杯的液体中。另一塞孔为短滴管。弹簧夹位于中段软管下方，a、b、c、d 分别沿原卷引线标示烧瓶内气体、滴管内液体、弹簧夹及烧杯内液体。 设 exam markings=off 可隐去印刷标注及引线。"
+  },
+  {
+    "id": "water-baths-dc2022",
+    "name": "冷热水浴中的两只烧瓶（北京东城2022一模第8题A）",
+    "subjects": [
+      "chemistry"
+    ],
+    "category": "chem-assembly",
+    "aliases": [
+      "冷热水浴中的两只烧瓶",
+      "东城一模",
+      "第8题A"
+    ],
+    "parameters": [
+      "apparatus lettering"
+    ],
+    "anchors": [
+      "center",
+      "left-mouth",
+      "right-mouth",
+      "hot-level",
+      "cold-level"
+    ],
+    "example": "\\pic (device) {lab/water-baths-dc2022};",
+    "usage": "两只烧杯内各放一只带塞圆底烧瓶，瓶口由同一根导管相接。左侧标热水且填色较深，右侧标冰水且填色较浅。"
+  },
+  {
+    "id": "wash-bottle-dc2022",
+    "name": "带进出口的洗气瓶（北京东城2022一模第8题B）",
+    "subjects": [
+      "chemistry"
+    ],
+    "category": "chem-assembly",
+    "aliases": [
+      "带进出口的洗气瓶",
+      "东城一模",
+      "第8题B"
+    ],
+    "parameters": [
+      "apparatus lettering"
+    ],
+    "anchors": [
+      "center",
+      "inlet",
+      "outlet",
+      "long-tip",
+      "short-tip",
+      "level"
+    ],
+    "example": "\\pic (device) {lab/wash-bottle-dc2022};",
+    "usage": "左侧箭头指入长管，长管末端位于液面下。右侧短管止于液面上方；出口箭头朝右，旁标尾气处理。"
+  },
+  {
+    "id": "paired-test-tubes-dc2022",
+    "name": "两支试管中的同一待测液（北京东城2022一模第8题C）",
+    "subjects": [
+      "chemistry"
+    ],
+    "category": "chem-assembly",
+    "aliases": [
+      "两支试管中的同一待测液",
+      "东城一模",
+      "第8题C"
+    ],
+    "parameters": [
+      "apparatus lettering"
+    ],
+    "anchors": [
+      "center",
+      "left-mouth",
+      "right-mouth",
+      "left-level",
+      "right-level"
+    ],
+    "example": "\\pic (device) {lab/paired-test-tubes-dc2022};",
+    "usage": "两支开口试管、两个向下箭头和两侧液面均按整幅原题核对。「某待测液」的两根引线分别指向两管，右下方网页水印未进入重绘。"
+  },
+  {
+    "id": "graham-condenser",
+    "name": "蛇形冷凝管",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "螺旋冷凝管",
+      "蛇形冷凝管"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "in",
+      "out",
+      "water-in",
+      "water-out",
+      "clamp"
+    ],
+    "example": "\\pic (device) {lab/graham-condenser};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "retort",
+    "name": "曲颈甑",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "曲颈瓶"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "out",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/retort};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "glass-wash-bottle",
+    "name": "玻璃洗瓶",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "玻璃洗瓶",
+      "吹气洗瓶"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "nozzle",
+      "mouth",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/glass-wash-bottle};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "straight-wash-tube",
+    "name": "试管式洗气管",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "outlet",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/straight-wash-tube};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "cylinder-wash-bottle",
+    "name": "筒式洗气瓶",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "outlet",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/cylinder-wash-bottle};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "footed-wash-bottle",
+    "name": "具座洗气瓶",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "outlet",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/footed-wash-bottle};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "stoppered-desiccator",
+    "name": "干燥器带多孔瓷板",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "lid",
+      "plate",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/stoppered-desiccator};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "clay-triangle-sleeves",
+    "name": "泥三角瓷管架",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "top",
+      "left",
+      "right"
+    ],
+    "example": "\\pic (device) {lab/clay-triangle-sleeves};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "bulb-funnel-round",
+    "name": "球形分液漏斗线稿",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "tap",
+      "tip"
+    ],
+    "example": "\\pic (device) {lab/bulb-funnel-round};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "bulb-funnel-pear",
+    "name": "梨形分液漏斗线稿",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "tap",
+      "tip"
+    ],
+    "example": "\\pic (device) {lab/bulb-funnel-pear};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "safety-funnel-loops",
+    "name": "双球环形安全漏斗",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "tip"
+    ],
+    "example": "\\pic (device) {lab/safety-funnel-loops};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "equalizing-funnel-sidearm",
+    "name": "侧管恒压滴液漏斗",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "tap",
+      "tip",
+      "sidearm"
+    ],
+    "example": "\\pic (device) {lab/equalizing-funnel-sidearm};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "allihn-upright",
+    "name": "竖式球形冷凝管",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "in",
+      "out",
+      "water-in",
+      "water-out",
+      "clamp"
+    ],
+    "example": "\\pic (device) {lab/allihn-upright};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "liebig-upright",
+    "name": "竖式直形冷凝管",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "in",
+      "out",
+      "water-in",
+      "water-out",
+      "clamp"
+    ],
+    "example": "\\pic (device) {lab/liebig-upright};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "desiccant-bulb-packed",
+    "name": "装填式球形干燥管",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "outlet",
+      "bulb"
+    ],
+    "example": "\\pic (device) {lab/desiccant-bulb-packed};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "desiccant-bulb-empty",
+    "name": "空球形干燥管",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "outlet",
+      "bulb"
+    ],
+    "example": "\\pic (device) {lab/desiccant-bulb-empty};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "stoppered-iodine-flask",
+    "name": "具塞碘量瓶",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/stoppered-iodine-flask};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "glass-jar-wide",
+    "name": "广口试剂瓶线稿",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/glass-jar-wide};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "glass-jar-narrow",
+    "name": "细口试剂瓶线稿",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/glass-jar-narrow};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "filter-funnel-profile",
+    "name": "短颈玻璃漏斗线稿",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "tip"
+    ],
+    "example": "\\pic (device) {lab/filter-funnel-profile};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "thistle-profile",
+    "name": "长颈漏斗线稿",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "tip"
+    ],
+    "example": "\\pic (device) {lab/thistle-profile};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "tripod-bare",
+    "name": "无网三脚架",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "top",
+      "front",
+      "left",
+      "right"
+    ],
+    "example": "\\pic (device) {lab/tripod-bare};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "perforated-gas-bulb",
+    "name": "多孔球泡",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "多孔球泡"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "bulb"
+    ],
+    "example": "\\pic (device) {lab/perforated-gas-bulb};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "air-condenser",
+    "name": "空气冷凝管",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "空气冷凝管"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "in",
+      "out",
+      "clamp"
+    ],
+    "example": "\\pic (device) {lab/air-condenser};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "loop-stirring-rod",
+    "name": "环形玻璃搅拌棒",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "环形玻璃搅棒"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "grip",
+      "ring"
+    ],
+    "example": "\\pic (device) {lab/loop-stirring-rod};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "shallow-watch-glass",
+    "name": "浅弧表面皿",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "rim",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/shallow-watch-glass};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "suction-guard-inverted",
+    "name": "倒扣漏斗防倒吸",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "倒扣漏斗防倒吸"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "mouth",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/suction-guard-inverted};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "suction-guard-empty",
+    "name": "空瓶防倒吸",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "outlet",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/suction-guard-empty};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "balloon-gas-collector",
+    "name": "气球收集尾气",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "outlet",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/balloon-gas-collector};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "gravity-filtration-profile",
+    "name": "漏斗过滤与烧杯承接",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "漏斗过滤与倾倒烧杯"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "stand",
+      "mouth",
+      "tip",
+      "receiver"
+    ],
+    "example": "\\pic (device) {lab/gravity-filtration-profile};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "evaporation-profile",
+    "name": "铁架台蒸发装置",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "base",
+      "dish",
+      "rod",
+      "flame"
+    ],
+    "example": "\\pic (device) {lab/evaporation-profile};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "gas-displacement-pair",
+    "name": "排液储气瓶与承接烧杯",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "outlet",
+      "receiver"
+    ],
+    "example": "\\pic (device) {lab/gas-displacement-pair};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "gas-volumetric-displacement",
+    "name": "排液量气瓶与量筒",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "排水量气",
+      "储气与量气"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "inlet",
+      "measure",
+      "vessel"
+    ],
+    "example": "\\pic (device) {lab/gas-volumetric-displacement};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "gas-generator-thistle",
+    "name": "双孔塞锥形瓶气体发生器",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "funnel",
+      "outlet",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/gas-generator-thistle};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "safety-funnel-generator",
+    "name": "安全漏斗气体发生器",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "安全漏斗制气"
+    ],
+    "parameters": [
+      "ink"
+    ],
+    "anchors": [
+      "mouth",
+      "outlet",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/safety-funnel-generator};",
+    "category": "chemistry",
+    "usage": "按图样外形选用；题干改变液面、开关或接法时改用可调器件组装。"
+  },
+  {
+    "id": "two-neck-flask",
+    "name": "双颈烧瓶",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "二口烧瓶",
+      "两口烧瓶"
+    ],
+    "parameters": [],
+    "anchors": [
+      "mouth",
+      "side",
+      "clamp",
+      "base"
+    ],
+    "example": "\\pic (device) {lab/two-neck-flask};",
+    "category": "chemistry",
+    "usage": "直颈与斜颈均连通球腹。"
+  },
+  {
+    "id": "hot-water-funnel",
+    "name": "保温漏斗",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "热漏斗",
+      "热水漏斗",
+      "热过滤漏斗",
+      "保温漏斗"
+    ],
+    "parameters": [],
+    "anchors": [
+      "mouth",
+      "tip",
+      "jacket",
+      "clamp"
+    ],
+    "example": "\\pic (device) {lab/hot-water-funnel};",
+    "category": "chemistry",
+    "usage": "加热夹套侧口与漏斗内腔分开，排液接管尖。"
+  },
+  {
+    "id": "dialysis-bag",
+    "name": "悬挂透析袋",
+    "subjects": [
+      "chemistry"
+    ],
+    "aliases": [
+      "半透膜袋",
+      "透析装置"
+    ],
+    "parameters": [],
+    "anchors": [
+      "hang",
+      "knot",
+      "bag"
+    ],
+    "example": "\\pic (device) {lab/dialysis-bag};",
+    "category": "chemistry",
+    "usage": "悬线接横杆，膜袋浸入烧杯内液体。"
+  },
+  {
+    "id": "resistance-drum-box",
+    "name": "转动数字盘电阻箱",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "电阻箱",
+      "电阻箱固定标尖",
+      "旋转数字盘电阻箱"
+    ],
+    "parameters": [
+      "box thousands",
+      "box hundreds",
+      "box tens",
+      "box units"
+    ],
+    "anchors": [
+      "left",
+      "right",
+      "thousands",
+      "hundreds",
+      "tens",
+      "units"
+    ],
+    "example": "\\pic (device) {lab/resistance-drum-box};",
+    "category": "measure",
+    "usage": "四个固定三角标尖分别对准可转动数字盘。参考状态为 2008 Ω。"
+  },
+  {
+    "id": "resistance-pointer-box",
+    "name": "转动指针电阻箱",
+    "subjects": [
+      "physics"
+    ],
+    "aliases": [
+      "电阻箱",
+      "电阻箱旋钮指针",
+      "活动指针电阻箱"
+    ],
+    "parameters": [
+      "box hundreds",
+      "box tens",
+      "box units",
+      "box tenths"
+    ],
+    "anchors": [
+      "upper",
+      "lower",
+      "hundreds",
+      "tens",
+      "units",
+      "tenths"
+    ],
+    "example": "\\pic (device) {lab/resistance-pointer-box};",
+    "category": "measure",
+    "usage": "数字固定，转动旋钮上的指针。参考状态为 86.3 Ω。"
+  },
+  {
+    "id": "micrometer-front-school",
+    "name": "螺旋测微器整机（0–15 mm）",
+    "aliases": [
+      "螺旋测微器整机",
+      "千分尺构造"
+    ],
+    "anchors": [
+      "anvil",
+      "spindle",
+      "lock",
+      "index",
+      "ratchet",
+      "frame"
+    ],
+    "parameters": [],
+    "usage": "机身铭牌 0.01 mm、0–15 mm；分别核对测砧、测微螺杆、锁紧、棘轮。",
+    "subjects": [
+      "physics"
+    ],
+    "category": "measure",
+    "example": "\\pic (device) {lab/micrometer-front-school};"
+  },
+  {
+    "id": "micrometer-window-school",
+    "name": "螺旋测微器示数窗（2.150 mm）",
+    "aliases": [
+      "2.150 mm",
+      "测微器局部读数"
+    ],
+    "anchors": [
+      "index",
+      "zero"
+    ],
+    "parameters": [],
+    "usage": "固定刻度 2.0 mm，基准线对可动刻度 15.0，每格 0.01 mm。",
+    "subjects": [
+      "physics"
+    ],
+    "category": "measure",
+    "example": "\\pic (device) {lab/micrometer-window-school};"
+  },
+  {
+    "id": "vernier-front-school",
+    "name": "游标卡尺整机（0.1 mm）",
+    "aliases": [
+      "游标卡尺整机",
+      "游标卡尺构造",
+      "内外测量爪"
+    ],
+    "anchors": [
+      "outer-fixed",
+      "outer-moving",
+      "inner-fixed",
+      "inner-moving",
+      "lock",
+      "depth",
+      "vernier-zero"
+    ],
+    "parameters": [],
+    "usage": "构造图；逐一核对内外爪、深度尺、紧固螺钉和游标铭牌。读数题须另核对零位和对齐格。",
+    "subjects": [
+      "physics"
+    ],
+    "category": "measure",
+    "example": "\\pic (device) {lab/vernier-front-school};"
+  },
+  {
+    "id": "ruler-wood-block-school",
+    "name": "毫米刻度尺测木块",
+    "aliases": [
+      "木块长度",
+      "木块与刻度尺",
+      "2.34 cm"
+    ],
+    "anchors": [
+      "start",
+      "end",
+      "zero",
+      "one-cm"
+    ],
+    "parameters": [],
+    "usage": "左边缘对零线，右边缘对 2.34 cm；图中 1 cm 分成十格。",
+    "subjects": [
+      "physics"
+    ],
+    "category": "measure",
+    "example": "\\pic (device) {lab/ruler-wood-block-school};"
   }
 ]

@@ -3,6 +3,7 @@ _mc_import_started = _import_clock.perf_counter()
 import streamlit as st
 import os
 from contextlib import nullcontext
+from functools import partial
 import re
 import time
 import datetime
@@ -25,6 +26,7 @@ import streamlit.components.v1 as components
 import io
 from services.ai_service import extract_json_obj_from_text
 from services.desktop_model import legacy_completion
+from services.ocr_toolkit import route_messages
 from services.file_service import atomic_write_text, backup_existing_file, file_change_token
 from services.operation_log import read_recent_operations, record_operation
 from services.question_service import (
@@ -2392,7 +2394,7 @@ def ocr_image_to_latex(images=None, max_image_size: int = 1600, spinner_text: st
         messages = [{"role": "user", "content": content_parts}]
         with st.spinner(spinner_text):
             for crop_attempt in range(2):
-                reply = _local_agent_reply(messages, timeout=180)
+                reply = route_messages(messages, partial(_local_agent_reply, timeout=180))
                 try:
                     extracted = materialize_ocr_crops(reply, originals, BASE_DIR)
                 except OcrCropError as crop_error:
@@ -2461,7 +2463,7 @@ def ocr_solution_images_to_answer_solutions(images=None) -> dict:
 
         messages = [{"role": "user", "content": content_parts}]
         for crop_attempt in range(2):
-            reply = _local_agent_reply(messages, timeout=180)
+            reply = route_messages(messages, partial(_local_agent_reply, timeout=180), solution=True)
             try:
                 data = _extract_json_obj_from_text(reply)
             except Exception:

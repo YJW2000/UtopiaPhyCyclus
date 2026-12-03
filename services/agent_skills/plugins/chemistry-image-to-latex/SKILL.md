@@ -1,5 +1,5 @@
 ---
-name: physics-image-to-latex
+name: chemistry-image-to-latex
 description: 将高中化学题截图、拍照或原卷页转写为可编辑 LaTeX。处理多栏阅读顺序、逐题分块、公式核对和原图裁取。使用本次任务提供的题库结构和返回协议。
 ---
 

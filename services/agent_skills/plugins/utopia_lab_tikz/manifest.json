@@ -1,6 +1,7 @@
 {
   "name": "utopia-lab-tikz",
-  "version": "0.1.0",
+  "version": "0.3.2",
+  "ocr_subject": "chemistry",
   "entry": "skill.py",
   "class": "LabTikzSkill",
   "enabled": true,

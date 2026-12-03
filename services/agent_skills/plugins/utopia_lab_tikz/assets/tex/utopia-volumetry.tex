@@ -20,6 +20,7 @@
 \node[lab small] at (0,.43){\UtopiaLabValue{capacity}};
 \coordinate (-mark) at (0,1.72);\coordinate (-meniscus) at (0,\yy);
 \coordinate (-mouth) at (0,2.25);\coordinate (-base) at (0,0);
+\coordinate (-rod-contact) at (.11,1.58);
 }}}
 \pgfkeys{/utopia lab/funnel shape/.initial=pear}
 \tikzset{pics/lab/separatory-funnel/.style={code={
@@ -51,6 +52,7 @@
 \ifx\state\opened \draw[lab solid] (-.047,.36) rectangle (.047,.66);
 \else \draw[lab solid] (-.17,.477) rectangle (.17,.542);\fi
 \coordinate (-mouth) at (0,2.10);\coordinate (-tap) at (0,.51);\coordinate (-tip) at (0,0);
+\coordinate (-drain-edge) at (-.045,0);
 \coordinate (-interface) at (0,\lowY);\coordinate (-surface) at (0,\highY);
 }}}
 % Optical front view of a liquid level at a single calibration ring.

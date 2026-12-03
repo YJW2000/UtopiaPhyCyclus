@@ -1,38 +1,38 @@
 """Pair editable instrument drawings with original pixels inside ordinary, portable TeX."""
 from __future__ import annotations
 
+from collections import OrderedDict
 from functools import lru_cache
 from hashlib import sha256
+from io import BytesIO
+from itertools import count
 import json
+import logging
+import os
 from pathlib import Path
 import re
+from tempfile import NamedTemporaryFile
+from threading import Lock
 from uuid import uuid4
 
 from services.file_service import atomic_write_text
 
 
-PAIR_INSTRUCTIONS = r"""
-实验仪器图须保留原题刻度、读数、接口及器件相互位置。
-题干、选项、答案和解析中的电学仪表（电流表、电压表、多用电表）、玻璃器皿（容量瓶、烧杯、分液漏斗）、
-长度测量仪器（刻度尺、游标卡尺、螺旋测微器即千分尺）和双缝干涉装置及测量目镜均应定位原图。
-依照图中轮廓、刻度与零位、接线、条纹位置及可辨认的真实读数绘制单个可编辑的原生 tikzpicture。清楚可复刻的仪器线稿默认在原位显示 TikZ，
-格式为 [[INSTRUMENT:diagram]]原协议裁图标记+完整 tikzpicture[[/INSTRUMENT]]；原图可切回。
-实物照片用 [[INSTRUMENT:photo]]，关键信息缺失、无法可靠复刻的线稿用 [[INSTRUMENT:unreproducible]]，
-同样以 [[/INSTRUMENT]] 结束，保留真实裁图。照片默认显示原图。不得把可复刻的印刷示意图归作照片。
-括住完整的那幅图，裁图区仍按原协议提供。用于附带候选的 TikZ 只用基础的 draw/path/node/fill/coordinate
-和写明的数值；匹配实物的可用 \pic (a) {lab/beaker}; 等内置仪器，常用 ID 包括 ammeter、voltmeter、
-volumetric-flask、separatory-funnel、ruler、vernier、micrometer、double-slit、fringe-eyepiece。
-不写宏定义、文件命令、循环或导言。看不清关键刻度、指针、接线或条纹时只保留框内裁图标记，
-让教师稍后补图；不得自行填写核验状态。
-"""
-_OPEN = re.compile(r'\[\[INSTRUMENT(?::(diagram|photo|unreproducible))?\]\]')
+PAIR_INSTRUCTIONS = (
+    '题干、选项、答案、解析的仪器图原位标记。每幅用下列起始标记，紧接原协议裁图标记，以 [[/INSTRUMENT]] 结束。'
+    '可复刻线稿用 [[INSTRUMENT:diagram]]，裁图标记后写单个可编辑 tikzpicture，按本库图元参数或基础路径重绘。'
+    '实物或显微照片用 [[INSTRUMENT:photo]]，关键细节无法复刻的仪器用 [[INSTRUMENT:unreproducible]]；'
+    '若原图明显模糊，分别改用 [[INSTRUMENT:photo-blurred]]、[[INSTRUMENT:unreproducible-blurred]]，'
+    '仅放裁图标记。后台另存清晰化阅读图，正文和验收用原图。核对数量、刻度读数、接线、液面、引线落点和卷面小字。'
+    '模糊线稿按原裁框画清楚，看不清处勿猜。禁写核验状态、宏定义、循环、外部文件或导言。')
+_OPEN = re.compile(r'\[\[INSTRUMENT(?::(diagram|(?:photo|unreproducible)(?:-blurred)?))?\]\]')
 _CLOSE = '[[/INSTRUMENT]]'
 PREFIX = '%<utopia-instrument '
 _BLOCK = re.compile(
     r'\\if(?:true|false)%<utopia-instrument id=(?P<id>[a-f0-9]{32}) '
     r'mode=(?P<mode>inherit|original|tikz) status=(?P<status>verified|unverified) '
     r'proof=(?P<proof>-|[0-9a-f]{64})(?: ref=(?P<ref>[0-9a-f]{64}) record=(?P<record>[0-9a-f]{64}))?'
-    r'(?: kind=(?P<kind>legacy|diagram|photo|unreproducible))?>\r?\n'
+    r'(?: kind=(?P<kind>legacy|diagram|photo|unreproducible))?(?: reading=(?P<reading>[0-9a-f]{64}))?>\r?\n'
     r'(?P<original>[^\r\n]+)%\r?\n\\else%<utopia-vector>\r?\n'
     r'(?P<tikz>.*?)\r?\n\\fi%</utopia-instrument>(?:\r?\n|$)', re.S,
 )
@@ -104,6 +104,8 @@ def read_pair_requests(source, crop_pattern):
         # A failed candidate must never suppress a valid original or reach TeX.
         candidate = candidate if _valid_candidate(candidate) else ''
         kind = token[1] or 'legacy'
+        if kind.endswith('-blurred'):
+            candidate = ''
         if kind == 'diagram' and not candidate:
             kind = 'unreproducible'
         pairs[crop.start()] = (start, closing + len(_CLOSE), candidate, kind)
@@ -157,13 +159,14 @@ def _show_candidate(mode, kind, tikz):
     return (mode == 'tikz' or (mode == 'auto' and kind == 'diagram')) and _compiled_candidate(tikz)
 
 
-def _block(ident, mode, status, original, tikz, project_mode='auto', ref='', record='', kind='legacy'):
+def _block(ident, mode, status, original, tikz, project_mode='auto', ref='', record='', kind='legacy', reading=''):
     verified = status == 'verified' and bool(tikz)
     visible = project_mode if mode == 'inherit' else mode
     switch = r'\iffalse' if _show_candidate(visible, kind, tikz) else r'\iftrue'
     proof = _digest(tikz) if verified else '-'
     evidence = f' ref={ref} record={record}' if verified and ref and record else ''
-    return (f'{switch}{PREFIX}id={ident} mode={mode} status={status} proof={proof}{evidence} kind={kind}>\n'
+    attachment = f' reading={reading}' if reading else ''
+    return (f'{switch}{PREFIX}id={ident} mode={mode} status={status} proof={proof}{evidence} kind={kind}{attachment}>\n'
             + original + '%\n' + r'\else%<utopia-vector>' + '\n' + _fit(original, tikz) + '\n'
             + r'\fi%</utopia-instrument>' + '\n')
 
@@ -178,6 +181,120 @@ def _fit(original, tikz):
     return tikz
 
 
+_READING_SOURCE = 'UtopiaReadingSource-v1'
+# Two PDF attempts use different transaction directories. Retain only small successful views across attempts.
+_READING_PNGS = OrderedDict()
+_READING_LOCK = Lock()
+
+
+def _cached_reading_copy(directory, digest):
+    """Accept only a complete PNG produced by this enhancement for these exact source bytes."""
+    from PIL import Image
+
+    stem = 'instrument-reading-' + digest
+    for path in (directory / (stem + '.png'), *directory.glob(stem + '-*.png')):
+        if path.is_symlink() or not path.is_file():
+            continue
+        try:
+            with Image.open(path) as cached:
+                if cached.format == 'PNG' and cached.info.get(_READING_SOURCE) == digest:
+                    cached.verify()
+                    return path
+        except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
+            continue
+    return None
+
+
+def find_reading_copy(original_path, figure):
+    """Find a packaged reading view for the current original, including after an outside edit."""
+    digest = figure.get('readingSha256')
+    if digest and sha256(Path(original_path).read_bytes()).hexdigest() == digest:
+        return _cached_reading_copy(Path(original_path).parent, digest)
+    return None
+
+
+def _publish_reading_copy(directory, digest, data):
+    """Publish a complete PNG, preserving any files already occupying a candidate name."""
+    temporary = None
+    try:
+        for index in count(1):
+            suffix = '' if index == 1 else f'-{index}'
+            target = directory / f'instrument-reading-{digest}{suffix}.png'
+            if target.is_symlink():
+                continue
+            if target.exists():
+                if target.is_file() and target.read_bytes() == data:
+                    return target
+                continue
+            if temporary is None:
+                with NamedTemporaryFile(prefix='.reading-', suffix='.tmp', dir=directory, delete=False) as f:
+                    temporary = Path(f.name)
+                    f.write(data)
+            try:
+                if os.name == 'nt':
+                    os.rename(temporary, target)  # Windows rename fails if the name already exists.
+                else:
+                    os.link(temporary, target)
+                return target
+            except FileExistsError:
+                if not target.is_symlink() and target.is_file() and target.read_bytes() == data:
+                    return target
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def _reading_png(digest, data):
+    from PIL import Image, PngImagePlugin
+    from services.agent_skills.plugins.utopia_lab_tikz.assets.tools.clarify_crop import enhance_crop
+
+    with _READING_LOCK:
+        if digest in _READING_PNGS:
+            _READING_PNGS.move_to_end(digest)
+            return _READING_PNGS[digest]
+    with Image.open(BytesIO(data)) as original:
+        if original.width * original.height > 48_000_000:
+            raise ValueError('原图超过 4800 万像素。')
+        preview = enhance_crop(original, kind='photo')
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add_text(_READING_SOURCE, digest)
+    out = BytesIO()
+    preview.save(out, 'PNG', pnginfo=metadata)
+    png = out.getvalue()
+    if len(png) <= 4_000_000:
+        with _READING_LOCK:
+            _READING_PNGS[digest] = png
+            if len(_READING_PNGS) > 4:
+                _READING_PNGS.popitem(last=False)
+    return png
+
+
+def _ensure_reading_copy(path, digest, data):
+    """A reading aid is optional. Failure must leave the crop and the imported question usable."""
+    try:
+        return _cached_reading_copy(path.parent, digest) or _publish_reading_copy(
+            path.parent, digest, _reading_png(digest, data))
+    except Exception:
+        logging.getLogger(__name__).warning('题图阅读副本生成失败，已保留原图 %s', path, exc_info=True)
+        return None
+
+
+def _request_reading_copy(original, resource_dir):
+    from utils.image_assets import graphics_references, resolve_image
+    try:
+        ref, = graphics_references(original)
+        path = resolve_image(ref['path'], resource_dir)
+        if not path.is_relative_to(Path(resource_dir).resolve()):
+            return ''
+        data = path.read_bytes()
+        digest = sha256(data).hexdigest()
+        _ensure_reading_copy(path, digest, data)
+        return digest
+    except (OSError, ValueError):
+        logging.getLogger(__name__).warning('未能读取题图以生成阅读副本 %s', original, exc_info=True)
+        return ''
+
+
 def substitute_crop(source, crop_pattern, pairs, reference, *, resource_dir=None):
     pieces = []
     previous_end = 0
@@ -185,7 +302,10 @@ def substitute_crop(source, crop_pattern, pairs, reference, *, resource_dir=None
         original = reference(crop)
         if crop.start() in pairs:
             start, end, tikz, kind = pairs[crop.start()]
-            result = _block(uuid4().hex, 'inherit', 'unverified', original, tikz, kind=kind)
+            blurred = kind.endswith('-blurred')
+            kind = kind.removesuffix('-blurred')
+            reading = _request_reading_copy(original, resource_dir) if blurred and resource_dir is not None else ''
+            result = _block(uuid4().hex, 'inherit', 'unverified', original, tikz, kind=kind, reading=reading)
             if resource_dir is not None and kind == 'diagram' and result.startswith(r'\iffalse'):
                 from services.instrument_comparison import auto_verify_exact
                 result = auto_verify_exact(result, resource_dir)
@@ -200,6 +320,8 @@ def substitute_crop(source, crop_pattern, pairs, reference, *, resource_dir=None
 def _data(match):
     data = {name: match[name] for name in ('id', 'mode', 'status', 'original', 'tikz')}
     data['kind'] = match['kind'] or 'legacy'
+    if match['reading']:
+        data['readingSha256'] = match['reading']
     wrapped = _FIT.fullmatch(data['tikz'])
     if wrapped:
         data['tikz'] = wrapped[1]
@@ -211,6 +333,27 @@ def _data(match):
 
 
 def figure_attachments(figure, project_dirs, original_dirs):
+    from utils.image_assets import graphics_references
+    original_dirs = tuple(Path(folder) for folder in original_dirs)
+    digest = figure.get('readingSha256')
+    if digest:
+        refs = graphics_references(figure['original'])
+        if len(refs) == 1:
+            for directory in original_dirs:
+                path = directory / Path(refs[0]['path']).name
+                try:
+                    if path.is_symlink() or not path.is_file():
+                        continue
+                    data = path.read_bytes()
+                    if sha256(data).hexdigest() != digest:
+                        continue
+                    cached = next((p for d in original_dirs if (p := _cached_reading_copy(d, digest))), None)
+                    preview = cached or _ensure_reading_copy(path, digest, data)
+                    if preview is not None:
+                        yield preview.name, preview.read_bytes()
+                    break
+                except OSError:
+                    continue
     candidate, record = figure['tikz'], figure['recordSha256']
     if candidate:
         filename = 'instrument-' + figure['id'] + '-' + _digest(candidate)[:12] + '.tex'
@@ -232,9 +375,15 @@ def save_vector_copies(source, destination, *, project_dir=None, original_dirs=(
     """Keep a standalone editable sibling next to each packaged original; the inline copy is canonical."""
     from services.file_service import atomic_write_bytes
     for figure in list_figures(source):
-        for filename, data in figure_attachments(figure, [project_dir] if project_dir else [], original_dirs):
+        for filename, data in figure_attachments(figure, [project_dir] if project_dir else [],
+                                                 (Path(destination), *original_dirs)):
             target = Path(destination) / filename
-            if not target.is_file():
+            if filename.startswith('instrument-reading-'):
+                try:
+                    _publish_reading_copy(target.parent, figure['readingSha256'], data)
+                except OSError:
+                    logging.getLogger(__name__).warning('未能复制阅读图，已保留原图 %s', target, exc_info=True)
+            elif not target.is_file():
                 atomic_write_bytes(str(target), data)
 
 
@@ -277,6 +426,25 @@ def list_figures(source, *, project_dir=None, source_dir=None):
             for match in _BLOCK.finditer(source)] if PREFIX in source else []
 
 
+def editor_figures(source, *, project_dir=None, source_dir=None):
+    """Include unwrapped images in the reading controls without changing portable TeX."""
+    from utils.image_assets import graphics_references
+
+    pairs = list(_BLOCK.finditer(source))
+    items = [(m.start(), _resolved_status(_data(m), source, project_dir, source_dir)) for m in pairs]
+    index = 0
+    for ref in graphics_references(source):
+        while index < len(pairs) and pairs[index].end() <= ref['start']:
+            index += 1
+        if index < len(pairs) and pairs[index].start() <= ref['start']:
+            continue
+        if Path(ref['path']).suffix.lower() not in ('', '.png', '.jpg', '.jpeg'):
+            continue
+        items.append((ref['start'], dict(id=f"image-{ref['start']}", original=ref['code'],
+                                        kind='photo', previewOnly=True)))
+    return [item for _, item in sorted(items, key=lambda pair: pair[0])]
+
+
 def _update(source, figure_id, **changes):
     matches = [m for m in _BLOCK.finditer(source) if m['id'] == figure_id]
     if len(matches) != 1:
@@ -287,7 +455,8 @@ def _update(source, figure_id, **changes):
     if data['status'] == 'verified' and not data['tikz'].strip():
         raise ValueError('该图尚无可核验的 TikZ。')
     updated = _block(data['id'], data['mode'], data['status'], data['original'], data['tikz'],
-                     ref=data.get('referenceSha256'), record=data.get('recordSha256'), kind=data['kind'])
+                     ref=data.get('referenceSha256'), record=data.get('recordSha256'), kind=data['kind'],
+                     reading=data.get('readingSha256'))
     return source[:match.start()] + updated + source[match.end():]
 
 
@@ -319,7 +488,7 @@ def render_figures(source, mode, *, portable=False, project_dir=None, source_dir
         data = _resolved_status(_data(match), source, project_dir, source_dir, search_dirs)
         if portable:
             return _block(data['id'], data['mode'], data['status'], data['original'], _embed(data['tikz']), mode,
-                          data['referenceSha256'], data['recordSha256'], data['kind'])
+                          data['referenceSha256'], data['recordSha256'], data['kind'], data.get('readingSha256'))
         selected = mode if data['mode'] == 'inherit' else data['mode']
         return data['tikz'] if _show_candidate(selected, data['kind'], data['tikz']) else data['original']
     return _embed(_BLOCK.sub(render, source))

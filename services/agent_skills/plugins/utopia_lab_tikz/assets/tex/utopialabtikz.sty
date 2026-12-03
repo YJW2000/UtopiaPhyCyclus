@@ -1,14 +1,32 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{utopialabtikz}[2026/12/01 v0.1.0 Utopia high-school laboratory instruments]
-\RequirePackage{tikz}
+\ProvidesPackage{utopialabtikz}[2026/12/03 v0.3.2 Utopia high-school laboratory instruments and cell models]
+\RequirePackage{tikz,iftex}
+\ifPDFTeX\IfFileExists{CJKutf8.sty}{\RequirePackage{CJKutf8}}{}\fi
 \usetikzlibrary{calc,arrows.meta,patterns,decorations.pathmorphing}
 \input{utopia-core.tex}
 \input{utopia-measure.tex}
 \input{utopia-physics.tex}
 \input{utopia-glass.tex}
 \input{utopia-biology.tex}
+\input{utopia-bio-observation.tex}
+\input{utopia-cell-models.tex}
+\input{utopia-osmosis.tex}
+\input{utopia-chromosome-js2024.tex}
+\input{utopia-secretory-cell.tex}
+\input{utopia-meiosis.tex}
+\input{utopia-mitosis-exams.tex}
+\input{utopia-bio-apparatus.tex}
 \input{utopia-tools.tex}
 \input{utopia-chem-equipment.tex}
 \input{utopia-chem-accessories.tex}
 \input{utopia-chem-assembly.tex}
+\input{utopia-exam-dongcheng.tex}
+\input{utopia-exam-meters.tex}
+\input{utopia-exam-measurements.tex}
+\input{utopia-exam-chemistry.tex}
+\input{utopia-resistance-boxes.tex}
+\input{utopia-chemistry-profiles.tex}
+\input{utopia-separation-glassware.tex}
+\input{utopia-reference-measurements.tex}
+\input{utopia-multimeter-front.tex}
 \endinput

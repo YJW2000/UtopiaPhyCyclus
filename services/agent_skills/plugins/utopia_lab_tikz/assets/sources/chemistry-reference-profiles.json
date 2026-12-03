@@ -1,0 +1,1024 @@
+{
+  "method": "原参考裁框逐幅映射为同尺度矢量 PDF。在原栅格按灰度 186 分割，双向 1 像素容差计算墨迹 F1。外部题签和干扰笔画从两图的比对区域共同排除。此分数衡量轮廓与细线，不代表逐像素灰度一致。",
+  "figures": [
+    {
+      "id": "graham-condenser",
+      "name": "蛇形冷凝管",
+      "sheet": 1,
+      "crop_px": [
+        458,
+        763,
+        506,
+        932
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "in": [
+          480,
+          768
+        ],
+        "out": [
+          478,
+          925
+        ],
+        "water-in": [
+          461,
+          900
+        ],
+        "water-out": [
+          495,
+          808
+        ],
+        "clamp": [
+          480,
+          849
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "retort",
+      "name": "曲颈甑",
+      "sheet": 1,
+      "crop_px": [
+        105,
+        761,
+        229,
+        840
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          135,
+          776
+        ],
+        "out": [
+          221,
+          828
+        ],
+        "base": [
+          135,
+          832
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "glass-wash-bottle",
+      "name": "玻璃洗瓶",
+      "sheet": 1,
+      "crop_px": [
+        298,
+        203,
+        362,
+        323
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "nozzle": [
+          304,
+          217
+        ],
+        "mouth": [
+          335,
+          229
+        ],
+        "base": [
+          333,
+          318
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "straight-wash-tube",
+      "name": "试管式洗气管",
+      "sheet": 1,
+      "crop_px": [
+        660,
+        63,
+        704,
+        190
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "inlet": [
+          664,
+          70
+        ],
+        "outlet": [
+          701,
+          70
+        ],
+        "base": [
+          688,
+          185
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "cylinder-wash-bottle",
+      "name": "筒式洗气瓶",
+      "sheet": 1,
+      "crop_px": [
+        719,
+        53,
+        763,
+        190
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "inlet": [
+          722,
+          63
+        ],
+        "outlet": [
+          756,
+          62
+        ],
+        "base": [
+          737,
+          185
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "footed-wash-bottle",
+      "name": "具座洗气瓶",
+      "sheet": 1,
+      "crop_px": [
+        772,
+        62,
+        838,
+        191
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "inlet": [
+          775,
+          75
+        ],
+        "outlet": [
+          834,
+          69
+        ],
+        "base": [
+          806,
+          185
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "stoppered-desiccator",
+      "name": "干燥器带多孔瓷板",
+      "sheet": 1,
+      "crop_px": [
+        478,
+        214,
+        579,
+        326
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "lid": [
+          528,
+          222
+        ],
+        "plate": [
+          527,
+          291
+        ],
+        "base": [
+          526,
+          317
+        ]
+      },
+      "ink_f1_1px": 0.9897,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "clay-triangle-sleeves",
+      "name": "泥三角瓷管架",
+      "sheet": 1,
+      "crop_px": [
+        854,
+        401,
+        941,
+        478
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "top": [
+          900,
+          408
+        ],
+        "left": [
+          857,
+          472
+        ],
+        "right": [
+          938,
+          472
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "bulb-funnel-round",
+      "name": "球形分液漏斗线稿",
+      "sheet": 1,
+      "crop_px": [
+        611,
+        569,
+        651,
+        711
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          630,
+          581
+        ],
+        "tap": [
+          626,
+          625
+        ],
+        "tip": [
+          630,
+          704
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "bulb-funnel-pear",
+      "name": "梨形分液漏斗线稿",
+      "sheet": 1,
+      "crop_px": [
+        654,
+        556,
+        720,
+        713
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          688,
+          571
+        ],
+        "tap": [
+          692,
+          654
+        ],
+        "tip": [
+          685,
+          705
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "safety-funnel-loops",
+      "name": "双球环形安全漏斗",
+      "sheet": 1,
+      "crop_px": [
+        742,
+        574,
+        790,
+        712
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          764,
+          581
+        ],
+        "tip": [
+          763,
+          703
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "equalizing-funnel-sidearm",
+      "name": "侧管恒压滴液漏斗",
+      "sheet": 1,
+      "crop_px": [
+        815,
+        526,
+        865,
+        709
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          834,
+          547
+        ],
+        "tap": [
+          835,
+          651
+        ],
+        "tip": [
+          833,
+          701
+        ],
+        "sidearm": [
+          855,
+          599
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "allihn-upright",
+      "name": "竖式球形冷凝管",
+      "sheet": 1,
+      "crop_px": [
+        352,
+        763,
+        395,
+        934
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "in": [
+          371,
+          769
+        ],
+        "out": [
+          371,
+          926
+        ],
+        "water-in": [
+          385,
+          890
+        ],
+        "water-out": [
+          359,
+          804
+        ],
+        "clamp": [
+          370,
+          844
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "liebig-upright",
+      "name": "竖式直形冷凝管",
+      "sheet": 1,
+      "crop_px": [
+        244,
+        763,
+        284,
+        934
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "in": [
+          264,
+          769
+        ],
+        "out": [
+          263,
+          926
+        ],
+        "water-in": [
+          278,
+          889
+        ],
+        "water-out": [
+          249,
+          804
+        ],
+        "clamp": [
+          263,
+          846
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "desiccant-bulb-packed",
+      "name": "装填式球形干燥管",
+      "sheet": 1,
+      "crop_px": [
+        359,
+        427,
+        443,
+        475
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "inlet": [
+          363,
+          455
+        ],
+        "outlet": [
+          441,
+          455
+        ],
+        "bulb": [
+          398,
+          454
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "desiccant-bulb-empty",
+      "name": "空球形干燥管",
+      "sheet": 1,
+      "crop_px": [
+        461,
+        389,
+        508,
+        477
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "inlet": [
+          486,
+          393
+        ],
+        "outlet": [
+          485,
+          473
+        ],
+        "bulb": [
+          485,
+          421
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "stoppered-iodine-flask",
+      "name": "具塞碘量瓶",
+      "sheet": 1,
+      "crop_px": [
+        277,
+        388,
+        342,
+        478
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          309,
+          406
+        ],
+        "base": [
+          308,
+          472
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "glass-jar-wide",
+      "name": "广口试剂瓶线稿",
+      "sheet": 1,
+      "crop_px": [
+        70,
+        218,
+        128,
+        316
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          99,
+          227
+        ],
+        "base": [
+          99,
+          308
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "glass-jar-narrow",
+      "name": "细口试剂瓶线稿",
+      "sheet": 1,
+      "crop_px": [
+        144,
+        218,
+        211,
+        316
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          179,
+          227
+        ],
+        "base": [
+          180,
+          308
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "filter-funnel-profile",
+      "name": "短颈玻璃漏斗线稿",
+      "sheet": 1,
+      "crop_px": [
+        438,
+        603,
+        499,
+        701
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          467,
+          611
+        ],
+        "tip": [
+          465,
+          693
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "thistle-profile",
+      "name": "长颈漏斗线稿",
+      "sheet": 1,
+      "crop_px": [
+        526,
+        598,
+        568,
+        708
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "mouth": [
+          548,
+          606
+        ],
+        "tip": [
+          546,
+          702
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "tripod-bare",
+      "name": "无网三脚架",
+      "sheet": 1,
+      "crop_px": [
+        940,
+        373,
+        1008,
+        481
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "top": [
+          970,
+          384
+        ],
+        "front": [
+          970,
+          474
+        ],
+        "left": [
+          941,
+          453
+        ],
+        "right": [
+          1005,
+          452
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "perforated-gas-bulb",
+      "name": "多孔球泡",
+      "sheet": 3,
+      "crop_px": [
+        608,
+        650,
+        674,
+        749
+      ],
+      "source_sha256": "8d9a639442de101413670f86e8497cf37590dae7fc20fdf234f1ff5290ecaa34",
+      "ports_px": {
+        "inlet": [
+          639,
+          659
+        ],
+        "bulb": [
+          639,
+          716
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "air-condenser",
+      "name": "空气冷凝管",
+      "sheet": 3,
+      "crop_px": [
+        888,
+        888,
+        920,
+        1008
+      ],
+      "source_sha256": "8d9a639442de101413670f86e8497cf37590dae7fc20fdf234f1ff5290ecaa34",
+      "ports_px": {
+        "in": [
+          906,
+          893
+        ],
+        "out": [
+          906,
+          1000
+        ],
+        "clamp": [
+          906,
+          942
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "loop-stirring-rod",
+      "name": "环形玻璃搅拌棒",
+      "sheet": 4,
+      "crop_px": [
+        713,
+        1135,
+        776,
+        1259
+      ],
+      "source_sha256": "c5960f1d384e1d39460336b25550e8424aeea62b2b5178e666e51352bea4ffcb",
+      "ports_px": {
+        "grip": [
+          770,
+          1143
+        ],
+        "ring": [
+          736,
+          1245
+        ]
+      },
+      "ink_f1_1px": 0.9975,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "shallow-watch-glass",
+      "name": "浅弧表面皿",
+      "sheet": 5,
+      "crop_px": [
+        157,
+        32,
+        280,
+        83
+      ],
+      "source_sha256": "2c79416f474ac26826b0dd288f48510bca8a82cb7887eaace0f3dffb86a96991",
+      "ports_px": {
+        "rim": [
+          224,
+          38
+        ],
+        "base": [
+          223,
+          70
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "suction-guard-inverted",
+      "name": "倒扣漏斗防倒吸",
+      "sheet": 2,
+      "crop_px": [
+        148,
+        375,
+        239,
+        503
+      ],
+      "source_sha256": "a90c712c46f3abf15e615fb9aaeaff3eb422b4a084ce330d1bd47600ccc47751",
+      "ports_px": {
+        "inlet": [
+          155,
+          386
+        ],
+        "mouth": [
+          193,
+          466
+        ],
+        "base": [
+          194,
+          505
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "suction-guard-empty",
+      "name": "空瓶防倒吸",
+      "sheet": 2,
+      "crop_px": [
+        247,
+        360,
+        355,
+        508
+      ],
+      "source_sha256": "a90c712c46f3abf15e615fb9aaeaff3eb422b4a084ce330d1bd47600ccc47751",
+      "ports_px": {
+        "inlet": [
+          279,
+          377
+        ],
+        "outlet": [
+          321,
+          377
+        ],
+        "base": [
+          301,
+          500
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "balloon-gas-collector",
+      "name": "气球收集尾气",
+      "sheet": 2,
+      "crop_px": [
+        815,
+        359,
+        925,
+        479
+      ],
+      "source_sha256": "a90c712c46f3abf15e615fb9aaeaff3eb422b4a084ce330d1bd47600ccc47751",
+      "ports_px": {
+        "inlet": [
+          839,
+          371
+        ],
+        "outlet": [
+          876,
+          372
+        ],
+        "base": [
+          873,
+          510
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "gravity-filtration-profile",
+      "name": "漏斗过滤与烧杯承接",
+      "sheet": 1,
+      "crop_px": [
+        58,
+        1033,
+        164,
+        1197
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "stand": [
+          80,
+          1097
+        ],
+        "mouth": [
+          112,
+          1099
+        ],
+        "tip": [
+          117,
+          1163
+        ],
+        "receiver": [
+          103,
+          1180
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "evaporation-profile",
+      "name": "铁架台蒸发装置",
+      "sheet": 1,
+      "crop_px": [
+        163,
+        1034,
+        275,
+        1197
+      ],
+      "source_sha256": "0a5b783825c227ca80b0ab284b4b52a101ec62c9a8b4131610d0286df3f456c7",
+      "ports_px": {
+        "base": [
+          198,
+          1188
+        ],
+        "dish": [
+          210,
+          1114
+        ],
+        "rod": [
+          268,
+          1042
+        ],
+        "flame": [
+          212,
+          1148
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "gas-displacement-pair",
+      "name": "排液储气瓶与承接烧杯",
+      "sheet": 2,
+      "crop_px": [
+        542,
+        648,
+        707,
+        768
+      ],
+      "source_sha256": "a90c712c46f3abf15e615fb9aaeaff3eb422b4a084ce330d1bd47600ccc47751",
+      "ports_px": {
+        "inlet": [
+          568,
+          662
+        ],
+        "outlet": [
+          672,
+          703
+        ],
+        "receiver": [
+          674,
+          760
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "gas-volumetric-displacement",
+      "name": "排液量气瓶与量筒",
+      "sheet": 2,
+      "crop_px": [
+        711,
+        635,
+        867,
+        769
+      ],
+      "source_sha256": "a90c712c46f3abf15e615fb9aaeaff3eb422b4a084ce330d1bd47600ccc47751",
+      "ports_px": {
+        "inlet": [
+          740,
+          650
+        ],
+        "measure": [
+          851,
+          662
+        ],
+        "vessel": [
+          770,
+          758
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "gas-generator-thistle",
+      "name": "双孔塞锥形瓶气体发生器",
+      "sheet": 2,
+      "crop_px": [
+        666,
+        131,
+        740,
+        284
+      ],
+      "source_sha256": "a90c712c46f3abf15e615fb9aaeaff3eb422b4a084ce330d1bd47600ccc47751",
+      "ports_px": {
+        "funnel": [
+          702,
+          143
+        ],
+        "outlet": [
+          730,
+          186
+        ],
+        "base": [
+          701,
+          280
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    },
+    {
+      "id": "safety-funnel-generator",
+      "name": "安全漏斗气体发生器",
+      "sheet": 2,
+      "crop_px": [
+        768,
+        132,
+        843,
+        284
+      ],
+      "source_sha256": "a90c712c46f3abf15e615fb9aaeaff3eb422b4a084ce330d1bd47600ccc47751",
+      "ports_px": {
+        "mouth": [
+          795,
+          140
+        ],
+        "outlet": [
+          834,
+          230
+        ],
+        "base": [
+          799,
+          278
+        ]
+      },
+      "ink_f1_1px": 1.0,
+      "reference_kind": "用户提供的复习资料图片",
+      "scope": "独立器皿或成套装置；裁去海报标题、题签及外部图注。"
+    }
+  ]
+}
