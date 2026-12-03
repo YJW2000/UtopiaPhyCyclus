@@ -1,5 +1,7 @@
 # 📚 乌托邦高中物理题库助手
 
+**Windows、Mac 与 iPad 经典版**　下载本学科的发布包。Windows 和 Mac 在本机运行，iPad 用 Safari 连接主机。[跨平台安装与数据迁移](docs/跨平台发布.md)
+
 UtopiaPhyCyclus（乌托邦高中物理题库助手）面向高中物理教师和教研团队，支持 LaTeX 题目录入、检索、编校和组卷。Windows 桌面版在当前文稿内集成 PDF 校订，也可通过 Streamlit 在浏览器中使用经典界面。
 
 本项目基于 **JinLingxi（槿灵兮）** 的 [MathCyclus 数学题库助手](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant) 改造，物理版由 [YJW2000](https://github.com/YJW2000) 维护。原作 MIT 许可及署名见 [LICENSE](LICENSE) 和 [NOTICE.md](NOTICE.md)。

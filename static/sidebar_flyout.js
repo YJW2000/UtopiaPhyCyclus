@@ -44,7 +44,11 @@
   }
   function over(event){const label=event.target.closest('label[data-mc-flyout]');if(label&&sidebar.contains(label))show(label);}
   function focus(event){if(!restoringFocus)over(event);}
-  function out(event){if(sidebar.contains(event.relatedTarget)||panel.contains(event.relatedTarget))return;delayHide();}
+  function out(event){
+    // A touch pointer leaves the label as soon as the finger lifts.
+    if(event.pointerType==='touch'||sidebar.contains(event.relatedTarget)||panel.contains(event.relatedTarget))return;
+    delayHide();
+  }
   function click(event){
     const label=event.target.closest('label[data-mc-flyout]');if(!label)return;
     const item=lookup(label);
@@ -64,7 +68,7 @@
   const enter=()=>host.clearTimeout(closeTimer);
   sidebar.addEventListener('pointerover',over);sidebar.addEventListener('pointerout',out);
   sidebar.addEventListener('focusin',focus);sidebar.addEventListener('click',click,true);
-  panel.addEventListener('pointerenter',enter);panel.addEventListener('pointerleave',delayHide);
+  panel.addEventListener('pointerenter',enter);panel.addEventListener('pointerleave',out);
   doc.addEventListener('keydown',key,true);doc.addEventListener('pointerdown',outside,true);doc.addEventListener('focusin',outside,true);
   host.addEventListener('resize',hide);sidebar.addEventListener('scroll',hide,true);
   const observer=new host.MutationObserver(()=>{if(!frame)frame=host.requestAnimationFrame(()=>{frame=0;bind();if(owner&&!owner.isConnected)hide();});});

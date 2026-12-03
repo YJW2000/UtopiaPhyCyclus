@@ -20,6 +20,9 @@
   img { display: block; width: 100%; user-select: none; -webkit-user-drag: none; pointer-events: none; }
   #box { position: absolute; pointer-events: none; background: rgba(40, 110, 220, .16);
     border: 2px solid #2366c7; box-shadow: inset 0 0 0 1px white; }
+  @media (pointer: coarse) {
+    button, select { min-height: 44px; font-size: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -37,7 +40,8 @@
 <script>
 const get = id => document.getElementById(id);
 const page = get("page"), sheet = get("sheet"), box = get("box"), mode = get("mode");
-let args, imageData, rect = null, drag = null, selecting = true;
+// On a tablet, let the first swipe scroll the document. The toolbar starts a selection.
+let args, imageData, rect = null, drag = null, selecting = !matchMedia("(pointer: coarse)").matches;
 
 function send(type, data) {
   window.parent.postMessage({isStreamlitMessage: true, type, ...data}, "*");

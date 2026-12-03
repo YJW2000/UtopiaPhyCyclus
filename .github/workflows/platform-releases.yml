@@ -1,0 +1,57 @@
+name: Cross-platform question bank
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, codex/math-bank, codex/chemistry-bank]
+    paths:
+      - '.github/workflows/platform-releases.yml'
+      - 'tools/build_platform_releases.py'
+      - 'tools/smoke_platform_release.py'
+      - 'tools/platform_launchers/**'
+      - 'VERSION'
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    name: ${{ matrix.platform }} / ${{ github.ref_name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            platform: windows
+          - runner: macos-latest
+            platform: macos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build and verify the subject packages
+        run: |
+          python -m unittest discover -s tests -p test_platform_releases.py
+          python tools/build_platform_releases.py --output dist/check
+          python tools/build_platform_releases.py --output dist/check --verify
+      - name: Prepare WebKit
+        if: runner.os == 'macOS'
+        run: |
+          python -m pip install playwright
+          python -m playwright install webkit
+      - name: Launch the host and open a real session
+        shell: bash
+        run: |
+          zip=(dist/check/*-${{ matrix.platform }}.zip)
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            python tools/smoke_platform_release.py "${zip[0]}" --webkit
+          else
+            python tools/smoke_platform_release.py "${zip[0]}"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
+        with:
+          name: question-bank-${{ github.sha }}
+          path: dist/check/
+          if-no-files-found: error
