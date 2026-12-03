@@ -341,7 +341,9 @@ class DesktopWorkspace:
         try:
             if tex_path:
                 document['_sourceDirectory'] = str(tex_path.parent)
-                document['source'] = self._copy_input_graphics(source, tex_path.parent, directory)
+                originals = set()
+                document['source'] = self._copy_input_graphics(source, tex_path.parent, directory, originals)
+                document['_sourceImagePaths'] = sorted(originals)
             if original_pdf is not None:
                 original_page = params.get('originalPage', 1)
                 if type(original_page) is not int or not 1 <= original_page <= page_count:
@@ -380,7 +382,7 @@ class DesktopWorkspace:
                 shutil.rmtree(directory, ignore_errors=True)
             raise
 
-    def _copy_input_graphics(self, source, original_dir, directory):
+    def _copy_input_graphics(self, source, original_dir, directory, originals=None):
         original_dirs = set()
         for ref in reversed(graphics_references(source)):
             path = None
@@ -392,6 +394,8 @@ class DesktopWorkspace:
                     continue
             if path is None:
                 continue  # Editable import retains unresolved references for repair.
+            if originals is not None:
+                originals.add(str(path))
             original_dirs.add(path.parent)
             fragment = ref['code']
             left = ref['path_start'] - ref['start']

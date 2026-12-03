@@ -26,14 +26,19 @@ def _thumbnail(image):
     return 'data:image/png;base64,' + base64.b64encode(stream.getvalue()).decode('ascii')
 
 
-def _original(figure, project_dir, source_dir):
+def _original_path(figure, project_dir, source_dir, source=""):
     refs = graphics_references(figure['original'])
     root, local = Path(project_dir).resolve(), Path(source_dir or project_dir).resolve()
     if len(refs) != 1 or refs[0]['code'] != figure['original']:
         raise ValueError('原图引用无效。')
-    path = resolve_image(refs[0]['path'], root, local)
+    path = resolve_image(refs[0]['path'], root, local, source)
     if not any(path.is_relative_to(allowed) for allowed in (root, local)):
         raise ValueError('原图须保存在题库或当前工作稿资源目录。')
+    return path
+
+
+def _original(figure, project_dir, source_dir):
+    path = _original_path(figure, project_dir, source_dir)
     payload = path.read_bytes()
     with Image.open(BytesIO(payload)) as raw:
         if raw.width * raw.height > 48_000_000:
@@ -48,6 +53,62 @@ def _original(figure, project_dir, source_dir):
         canvas = Image.new('RGB', frame.size, 'white')
         canvas.paste(rgba, mask=rgba.getchannel('A'))
         return canvas, sha256(payload).hexdigest(), path
+
+
+def _saved_reading(path, figure, raw):
+    from utils.instrument_figures import find_reading_copy
+
+    try:
+        cached = find_reading_copy(path, figure)
+        if cached is None:
+            return None
+        with Image.open(cached) as image:
+            w, h = raw.size
+            if raw.getexif().get(274, 1) in (5, 6, 7, 8):
+                w, h = h, w
+            if (image.format == 'PNG' and w <= image.width <= 2 * w and h <= image.height <= 2 * h
+                    and image.width * image.height <= max(w * h, 16_000_000)
+                    and abs(image.width * h - image.height * w) <= max(w, h)):
+                return image.copy()
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        pass
+    return None
+
+
+def reading_image(source, figure_id, project_dir, *, source_dir=None, enhanced=False):
+    """Load the original asset for the editor; enhancement affects only the returned image."""
+    from utils.instrument_figures import editor_figures
+    from services.agent_skills.plugins.utopia_lab_tikz.assets.tools.clarify_crop import enhance_crop
+
+    matches = [item for item in editor_figures(source) if item['id'] == figure_id]
+    if len(matches) != 1:
+        raise ValueError('找不到对应的题图，请重新载入。')
+    figure = matches[0]
+    path = _original_path(figure, project_dir, source_dir, source)
+    with Image.open(path) as raw:
+        if raw.width * raw.height > 48_000_000:
+            raise ValueError('原图超过 4800 万像素。')
+        if enhanced:
+            if figure.get('readingSha256'):
+                cached = _saved_reading(path, figure, raw)
+                if cached is not None:
+                    return cached, path
+            kind = 'linework' if figure['kind'] == 'diagram' else 'photo'
+            try:
+                return enhance_crop(raw, kind=kind), path
+            except ImageCms.PyCMSError as exc:
+                raise ValueError('题图的颜色配置无法读取。') from exc
+        display = ImageOps.exif_transpose(raw)
+        if display.mode == 'CMYK':
+            display = display.convert('RGB')
+            display.info.pop('icc_profile', None)
+        return display, path
+
+
+def reading_png(image):
+    stream = BytesIO()
+    image.save(stream, format='PNG')
+    return stream.getvalue()
 
 
 @lru_cache(maxsize=6)

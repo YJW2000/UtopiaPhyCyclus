@@ -18,6 +18,7 @@ from services.ocr_image_service import (
 from services.tex_compile_service import compile_tex_preview
 from services.tex_import_service import detect_tex_questions
 from utils.image_assets import graphics_references, package_question_images, resolve_image
+from utils.instrument_figures import PAIR_INSTRUCTIONS
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +58,7 @@ class OcrImageCropTests(unittest.TestCase):
         self.assertEqual([image.size for image in originals], [(2400, 1600), (600, 400)])
         self.assertEqual(self.images[0].size, (2400, 1600))
         self.assertIn(OCR_CROP_INSTRUCTIONS, parts[0]['text'])
+        self.assertEqual(parts[0]['text'].count(PAIR_INSTRUCTIONS), 1)
         self.assertIn('【原图 1】', parts[1]['text'])
         self.assertIn('【原图 2】', parts[3]['text'])
         import base64
@@ -178,13 +180,22 @@ class OcrImageCropTests(unittest.TestCase):
         self.assertNotIn('ocr_crop_failed_draft', state)
         self.assertEqual(len(captured), 1)
 
-    def test_invalid_box_is_automatically_repaired_once(self):
+    def test_lookup_context_and_original_survive_crop_repair(self):
         result, captured, _ = self._run_question_ocr([
+            '[[LAB_LOOKUP:刻度尺]]',
             r'题干\UtopiaImageCrop{9}{250,250,750,750}', r'题干\UtopiaImageCrop{1}{250,250,750,750}',
         ])
         self.assertFalse(result.startswith('❌'), result)
-        self.assertEqual(len(captured), 2)
-        self.assertIn('只有 1 张原图', captured[1]['messages'][-1]['content'])
+        self.assertEqual(len(captured), 3)
+        original = captured[0]['messages'][0]['content'][-1]
+        self.assertEqual(original['type'], 'image_url')
+        attachments = [part for msg in captured[1]['messages'] if isinstance(msg['content'], list)
+                       for part in msg['content'] if part['type'] == 'image_url']
+        self.assertEqual(attachments, [original])
+        context = [msg['content'] for msg in captured[1]['messages'] if isinstance(msg['content'], str)]
+        self.assertIn('{lab/ruler}', '\n'.join(context))
+        self.assertEqual(captured[2]['messages'][:-2], captured[1]['messages'])
+        self.assertIn('只有 1 张原图', captured[2]['messages'][-1]['content'])
         self.assertEqual(len(captured[0]['messages']), 1)
 
     def test_persistent_crop_failure_retains_draft_instead_of_publishing_broken_tex(self):
@@ -200,12 +211,16 @@ class OcrImageCropTests(unittest.TestCase):
         import utopia_phycyclus_app as app
         fields = dict(answer_tex=r'\begin{answer}答案\UtopiaImageCrop{1}{250,250,750,750}\end{answer}',
                       solutions_tex=r'\begin{solutions}解析\UtopiaImageCrop{2}{250,250,750,750}\end{solutions}')
+        lookup = {'answer_tex': '', 'solutions_tex': '[[LAB_LOOKUP:刻度尺]]'}
         with ExitStack() as stack:
             stack.enter_context(patch.object(app, 'BASE_DIR', str(self.directory)))
             stack.enter_context(patch.object(app.st, 'session_state', {}))
-            stack.enter_context(patch.object(app, 'legacy_completion', return_value=Reply(json.dumps(fields))))
+            complete = stack.enter_context(patch.object(app, 'legacy_completion', side_effect=[
+                Reply(json.dumps(lookup)), Reply(json.dumps(fields)),
+            ]))
             result = app.ocr_solution_images_to_answer_solutions([self.images[0], worksheet(color='blue')])
         self.assertNotIn('error', result, result)
+        self.assertEqual(complete.call_count, 2)
         for field in fields:
             self.assertNotIn('UtopiaImageCrop', result[field])
             self.assertEqual(len(graphics_references(result[field])), 1)

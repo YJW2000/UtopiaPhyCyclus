@@ -1,0 +1,338 @@
+% separation-bj2022-q5b. Original exam crop: 181 by 268 source pixels (y increases downward).
+\tikzset{pics/lab/separation-bj2022-q5b/.style={code={
+  \begin{scope}[x=0.3441989bp,y=-0.3441977bp,shift={(-90.5,-268)},line cap=round,line join=round]
+    \path (0,0) rectangle (181,268);
+\colorlet{ink}{\UtopiaLabValue{ink}!94}
+\tikzset{outline/.style={draw=ink,line width=0.6196bp}, metal/.style={outline,fill=white}}
+\clip (0,0) rectangle (181,268);
+% Stand: hollow vertical rod, socket and stepped foot.
+\begin{scope}[shift={(0.000,-0.250)},outline/.append style={line width=0.7572bp}]
+\path[metal] (22.8,247.4)--(22.8,13.1)..controls (22.8,8.9) and (27.7,8.6)..(27.7,13.2)--(27.7,247.4)--cycle;
+\path[metal] (17.7,250.4)--(17.7,248.9) arc[start angle=180,end angle=270,radius=2]--(30.1,246.9)
+ ..controls (31.9,246.9) and (32.4,248.2)..(32.4,250.4)--cycle;
+\path[metal] (11.8,250.5)--(137.3,250.5)--(137.3,264.1)--(123.3,264.1)--(116.4,258.9)
+ --(34.7,258.9)--(28.2,264.1)--(11.8,264.1)--cycle;
+\end{scope}
+
+% Beaker with a right-hand pouring lip, behind the funnel tip.
+\begin{scope}[shift={(0.250,0.250)},outline/.append style={line width=0.6196bp}]
+\path[outline,fill=white] (63.6,194.0)--(103.9,194.0)--(109.5,198.0)--(105.1,202.0)
+ --(105.1,247.2)..controls (105.1,249.4) and (103.9,250.0)..(102.3,250.0)
+ --(66.1,250.0)..controls (64.3,250.0) and (63.6,249.2)..(63.6,247.2)--cycle;
+\end{scope}
+
+% Funnel body and stopper. The flat boundary between the liquids stays horizontal.
+\begin{scope}[shift={(0.000,0.000)},outline/.append style={line width=0.7572bp}]
+\path[outline,fill=white] (61.7,76.1)..controls (54.0,78.4) and (43.5,84.5)..(43.2,93.1)
+ ..controls (42.3,99.0) and (44.3,104.0)..(46.0,108.0)--(47.1,113.3)
+ --(63.5,154.8)..controls (64.4,157.4) and (65.0,159.0)..(65.8,160.1)
+ --(71.1,160.1)..controls (72.5,156.8) and (73.4,153.5)..(74.9,150.4)
+ --(89.6,113.4)--(90.8,107.8)..controls (92.1,102.4) and (94.4,97.4)..(92.7,91.4)
+ ..controls (90.6,82.9) and (83.4,79.1)..(75.7,76.2)--cycle;
+\draw[outline,line width=0.6196bp] (47.9,94.6)..controls (48.8,89.9) and (51.6,86.0)..(55.0,82.5);
+\draw[outline] (63.2,96.7)--(67.1,90.0) (66.0,98.0)--(69.6,92.7);
+\path[metal] (61.4,65.2)..controls (57.2,60.1) and (62.1,58.1)..(67.6,58.0)
+ ..controls (72.8,57.7) and (78.9,60.2)..(75.3,64.8)--(73.9,68.2)--(62.9,68.2)--cycle;
+\path[metal] (62.8,68.7)--(74.5,68.7)--(74.4,72.8)--(75.4,76.5)--(61.5,76.5)--(62.9,73.2)--cycle;
+\path[fill=ink,rounded corners=0.3442bp] (58.8,67.3) rectangle (78.1,70.6);
+\draw[outline,line width=0.7228bp] (45.5,107.8)--(91.1,107.8);
+\begin{scope}
+\clip (47.8,118.2)--(88.9,118.2)--(71.1,159.0)--(65.9,159.0)--cycle;
+\fill[black!15] (54.0,140.3) rectangle (80.0,159.1);
+\draw[ink,line width=0.7572bp,line cap=butt]
+ (49.8,124.8)--(58.9,124.8) (65.6,124.8)--(81.2,124.8)
+ (54.7,129.0)--(64.6,129.0) (72.6,129.0)--(84.8,129.0)
+ (53.5,133.9)--(61.5,133.9) (63.6,133.9)--(71.3,133.9) (75.1,133.9)--(82.8,133.9)
+ (56.0,140.4)--(81.0,140.4)
+ (60.7,144.7)--(65.4,144.7) (67.3,144.7)--(70.8,144.7) (72.1,144.7)--(76.7,144.7)
+ (60.8,149.2)--(67.2,149.2) (69.1,150.1)--(73.8,150.1)
+ (63.1,153.6)--(70.0,153.6) (71.1,153.8)--(75.0,153.8);
+\end{scope}
+% Stopcock, plug handle, and bevel-ended discharge stem.
+\path[metal] (65.2,169.9)--(71.1,169.9)--(71.1,210.3)--(65.2,216.0)--cycle;
+\path[metal] (54.3,161.2) rectangle (60.4,167.7);
+\path[metal] (78.7,161.0) rectangle (86.1,168.1);
+\path[metal] (59.6,159.7) rectangle (78.0,169.6);
+\fill[ink] (68.4,164.2) circle[radius=0.6023bp];
+\path[metal] (86.4,164.6)..controls (89.8,161.1) and (93.9,160.8)..(94.3,164.7)
+ ..controls (94.3,167.8) and (90.0,168.1)..(86.4,165.0)--cycle;
+\end{scope}
+
+% The clamp crosses the lower half of the funnel bowl.
+\begin{scope}[shift={(0.000,0.250)},outline/.append style={line width=0.6196bp}]
+\path[metal] (31.5,111.9)--(90.8,111.9)..controls (95.3,111.9) and (95.2,117.9)..(91.2,117.9)
+ --(32.6,117.9)--cycle;
+\fill[black!15] (34.8,113.4) rectangle (66.9,116.6);
+\path[metal] (23.0,114.4)..controls (27.5,111.2) and (27.2,109.3)..(31.4,109.4)
+ ..controls (35.2,109.4) and (35.3,120.0)..(31.4,120.0)
+ ..controls (27.7,120.2) and (26.1,116.1)..(23.0,115.4)--cycle;
+\path[metal] (12.2,113.6)..controls (13.4,109.0) and (17.0,111.1)..(22.1,114.1)
+ --(22.1,115.1)..controls (19.1,116.6) and (11.4,121.6)..(12.2,113.6)--cycle;
+\draw[outline,line width=0.4647bp] (22.7,114.4)--(34.5,114.4);
+\end{scope}
+
+\begin{scope}[shift={(0.250,-0.550)},outline/.append style={line width=0.5507bp}]
+\ifnum\UtopiaCellExamMarks=1
+\draw[ink,line width=0.5507bp] (71.0,147.9)--(111.1,131.4);
+\node[anchor=base west,inner sep=0pt,ink,font=\usefont{T1}{qtm}{m}{n}\fontsize{10.4981bp}{10.6702bp}\selectfont]
+ at (113.0,136.55) {CCl};
+\node[anchor=base west,inner sep=0pt,ink,font=\usefont{T1}{qtm}{m}{n}\fontsize{6.5398bp}{6.5398bp}\selectfont]
+ at (161.0,140.9) {4};
+\fi
+\end{scope}
+
+    \coordinate (-center) at (90.5,134);
+    \coordinate (-stopper) at (68,60);
+    \coordinate (-interface) at (67,118);
+    \coordinate (-tap) at (68,164.3);
+    \coordinate (-tip) at (65.1,215.7);
+    \coordinate (-beaker-rim) at (84,194.2);
+  \end{scope}
+}}}
+
+% transfer-gs2024-q6c. Original exam crop: 123 by 300 source pixels (y increases downward).
+\tikzset{pics/lab/transfer-gs2024-q6c/.style={code={
+  \begin{scope}[x=0.3292682bp,y=-0.3275000bp,shift={(-61.5,-300)},line cap=round,line join=round]
+    \path (0,0) rectangle (123,300);
+\clip (0,0) rectangle (123,300);
+\colorlet{flaskline}{\UtopiaLabValue{ink}!82}
+\definecolor{markblue}{RGB}{31,99,148}
+\definecolor{stoppershade}{RGB}{152,175,188}
+% Pouring beaker. The meniscus crosses the tilted glass face.
+\begin{scope}[shift={(-0.250,-0.250)}]
+\path[shade,bottom color=white,top color=black!10,shading angle=24]
+ (31.1,76.3)..controls (32.0,68.2) and (50.3,27.7)..(57.4,19.0)
+ ..controls (58.2,17.8) and (59.3,17.3)..(60.4,19.1)--(117.7,46.1)
+ ..controls (122.9,48.5) and (112.0,72.3)..(105.3,85.7)--(94.8,97.2)
+ ..controls (93.4,98.7) and (92.3,98.5)..(90.3,97.2)--(38.1,73.4)--(33.2,77.8)--cycle;
+\path[shade,top color=white,bottom color=black!9] (38.1,74.2)--(114.3,64.2)
+ ..controls (107.2,84.5) and (96.1,96.5)..(93.4,98.3)--cycle;
+\fill[black!7] (91.8,96.8)..controls (96.5,77.8) and (105.4,61.6)..(117.9,48.6)
+ ..controls (116.5,62.9) and (102.1,89.6)..(93.7,97.6)--cycle;
+\draw[black!65,line width=0.4280bp] (39.0,74.7)--(113.8,64.7);
+\draw[black!39,line width=0.5268bp,line cap=butt] (57.2,79.1)--(64.0,78.1) (70.6,77.5)--(79.3,76.2)
+ (86.0,75.7)--(95.4,74.5) (101.3,73.9)--(108.6,72.8)
+ (70.2,85.1)--(77.3,84.0) (85.4,83.0)--(93.1,82.0) (99.7,81.4)--(104.4,80.6)
+ (83.8,91.6)--(89.2,90.8) (95.2,89.8)--(100.4,88.8);
+\draw[black,line width=0.7079bp] (31.1,76.3)..controls (32.0,68.2) and (50.3,27.7)..(57.4,19.0)
+ ..controls (58.2,17.8) and (59.3,17.3)..(60.4,19.1)--(117.7,46.1)
+ ..controls (122.9,48.5) and (111.5,74.4)..(104.3,87.3)--(95.1,97.1)
+ ..controls (94.1,98.8) and (92.4,98.8)..(90.7,97.5)--(39.1,74.1)
+ ..controls (37.1,73.0) and (36.6,73.7)..(35.2,75.0)--(32.4,77.5)--cycle;
+\end{scope}
+
+% Volumetric flask outline. The spout and the loose stopper are distinct parts.
+\begin{scope}[shift={(0.250,0.000)}]
+\draw[flaskline,line width=0.8726bp] (28.6,140.2)--(28.6,229.7)
+ ..controls (18.2,238.3) and (4.9,255.0)..(4.0,271.1)
+ ..controls (3.2,277.5) and (4.8,287.2)..(9.6,291.1)
+ ..controls (18.7,297.7) and (54.5,298.2)..(64.9,291.2)
+ ..controls (71.3,286.2) and (73.3,277.3)..(71.5,268.4)
+ ..controls (69.6,253.0) and (56.4,236.6)..(47.2,229.6)--(47.2,166.2);
+\path[draw=flaskline,line width=0.7244bp,fill=white] (27.7,134.9)--(47.4,134.9)
+ ..controls (49.2,134.9) and (49.1,136.3)..(49.2,138.6)
+ ..controls (49.1,140.1) and (48.7,140.5)..(47.5,140.5)--(27.0,140.5)
+ ..controls (25.7,140.4) and (26.2,135.4)..(27.7,134.9)--cycle;
+\draw[markblue,line width=0.7409bp,line cap=butt] (29.9,184.3)--(46.3,184.3);
+\draw[flaskline,line width=0.6750bp,line cap=butt]
+ (8.0,272.4)--(17.4,272.4) (21.4,272.4)--(30.8,272.4) (34.5,272.4)--(43.6,272.4)
+ (47.9,272.4)--(57.1,272.4) (60.8,272.4)--(70.9,272.4)
+ (4.5,279.1)--(15.1,279.1) (18.5,279.1)--(27.4,279.1) (31.4,279.1)--(40.3,279.1)
+ (45.0,279.1)--(54.0,279.1) (58.7,279.1)--(65.7,279.1)
+ (10.8,287.1)--(18.6,287.1) (23.6,287.1)--(32.2,287.1) (37.2,287.1)--(46.7,287.1)
+ (50.5,287.1)--(59.5,287.1) (62.0,287.1)--(64.8,287.1);
+\end{scope}
+
+% The loose stopper is tilted outside the neck, with the cap above its joint.
+\begin{scope}[shift={(0.250,0.000)}]
+\path[draw=flaskline,line width=0.5927bp,shade,left color=stoppershade,right color=white,shading angle=27]
+ (46.9,148.7)--(60.8,158.1)--(53.1,167.7)..controls (49.5,170.6) and (39.4,164.9)..(41.1,160.1)--cycle;
+\path[draw=flaskline,line width=0.6256bp,shade,left color=white,right color=stoppershade,shading angle=47]
+ (47.2,148.2)..controls (49.7,141.8) and (52.5,139.7)..(57.3,140.3)
+ ..controls (65.7,141.7) and (69.5,150.5)..(63.1,156.5)--(60.7,158.0)--cycle;
+\path[fill=\UtopiaLabValue{ink}!95] (28.4,141.2)--(48.0,144.8)--(52.1,146.1)
+  --(47.2,149.9)--(38.1,148.9)--(33.1,146.4)--(28.2,145.4)--cycle;
+\draw[black,line width=0.7244bp] (28.5,142.5)--(47.7,146.6)--(60.4,156.9);
+\draw[black,line width=0.5268bp] (28.6,143.9)--(47.5,148.4);
+\end{scope}
+
+% Glass rod: a hollow rounded tube entering below the single blue calibration mark.
+\begin{scope}[shift={(0.250,-0.250)}]
+\path[fill=white,fill opacity=.48,draw=black,line width=0.6091bp]
+ (16.4,6.5)..controls (16.0,2.4) and (21.4,1.5)..(22.9,5.6)
+ --(45.7,209.1)..controls (46.0,212.4) and (40.5,213.1)..(39.8,209.7)--cycle;
+\end{scope}
+
+
+    \coordinate (-center) at (61.5,150);
+    \coordinate (-spout) at (31.4,76.5);
+    \coordinate (-mark) at (38,184.3);
+    \coordinate (-rod-tip) at (42.9,211);
+    \coordinate (-stopper) at (53,152);
+    \coordinate (-mouth) at (38,137.4);
+  \end{scope}
+}}}
+
+% titration-gs2024-q6b. Original exam crop: 80 by 300 source pixels (y increases downward).
+\tikzset{pics/lab/titration-gs2024-q6b/.style={code={
+  \begin{scope}[x=0.3281250bp,y=-0.3275000bp,shift={(-40,-300)},line cap=round,line join=round]
+    \path (0,0) rectangle (80,300);
+\tikzset{vessel/.style={draw=\UtopiaLabValue{ink},line width=0.5906bp},
+  graduation/.style={draw=\UtopiaLabValue{ink}!61,line width=0.2822bp,line cap=butt},
+  liquid mark/.style={draw=\UtopiaLabValue{ink}!67,line width=0.2362bp,line cap=butt},
+  flask mark/.style={draw=\UtopiaLabValue{ink}!72,line width=0.3741bp,line cap=butt}}
+% Graduated glass barrel. The source has no printed numbers.
+\draw[vessel,fill=white] (34.8,6.1)--(43.3,6.1)--(43.3,169.4)
+  ..controls (43.0,171.6) and (40.8,172.7)..(40.7,175.6)
+  --(40.7,176.8)--(36.6,176.8)--(36.6,174.8)
+  ..controls (36.6,172.8) and (35.0,172.0)..(34.8,169.6)--cycle;
+\foreach \yy in {17.7,32.8,47.8,62.8,77.8,91.8,106.7,122.0,137.6,152.6,165.8}
+  \draw[graduation] (36.0,\yy)--(39.7,\yy);
+\foreach \yy in {25.2,40.4,55.2,69.9,84.6,99.4,114.0,129.0,144.5,160.4}
+  \draw[graduation] (36.0,\yy)--(38.1,\yy);
+% Below the visible level the short liquid marks alternate in position.
+\draw[liquid mark] (37.0,91.6)--(42.4,91.6);
+\foreach \yy in {89.9,95.5,99.5,103.7,108.4,111.6,116.4,120.4,124.6,128.8,
+  132.5,136.6,140.6,145.5,149.9,154.5,158.7,162.6}{
+  \draw[liquid mark,line width=0.3773bp] (39.2,\yy)--(42.2,\yy);}
+\foreach \yy in {93.5,97.6,101.6,105.7,110.3,113.9,118.6,123.0,127.6,130.8,
+  134.6,138.5,142.7,147.7,152.2,156.3,160.8,165.5}{
+  \draw[liquid mark,line width=0.3773bp] (38.3,\yy)--(40.8,\yy);}
+% Left inner edge has a light internal reflection, separate from the graduations.
+\draw[draw=\UtopiaLabValue{ink}!42,line width=0.2231bp] (36.4,17.8)--(36.4,169.1);
+% The lower narrow tube is visible above the mouth of the flask.
+\draw[vessel,fill=white] (36.7,181.2)--(40.8,181.2)--(40.7,191.8)
+  --(38.9,200.3)--(36.9,192.1)--cycle;
+\path[vessel,fill=white] (29.5,178.5)..controls (31.8,176.7) and (35,176.5)..(39,176.7)
+  --(48.5,176.5)--(50.2,175.5)--(50.4,181.9)--(39,181.0)
+  ..controls (34.2,181.1) and (31.6,180.7)..(29.5,179.4)--cycle;
+\draw[vessel,fill=white] (52.2,179.0) ellipse[x radius=2,y radius=4.7];
+% The receiving flask has no stopper. Its contents have five rows of marks.
+\def\examReceiverShape{(29.2,205.1)--(51.1,205.1)--(51.1,219.9)
+  --(71.3,269.7)..controls (74.2,277.5) and (76.9,288.0)..(73.0,292.4)
+  ..controls (71.9,294.0) and (69.0,294.5)..(65.5,294.5)
+  --(14,294.5)..controls (4.1,295.0) and (3.1,284.0)..(8.8,270.1)
+  --(29.1,220.1)--cycle}
+\begin{scope}\clip \examReceiverShape;
+\fill[black!7] (5,269.5) rectangle (76,295);
+\foreach \yy in {269.6,280.2,290.1}{
+  \draw[flask mark] (13,\yy)--(19,\yy) (26,\yy)--(36.5,\yy)
+   (44,\yy)--(54,\yy) (62,\yy)--(68,\yy);}
+\foreach \yy in {274.8,285.4}{
+  \draw[flask mark] (10.5,\yy)--(16.6,\yy) (25,\yy)--(36.9,\yy)
+   (46,\yy)--(57,\yy) (65.4,\yy)--(71.3,\yy);}
+\end{scope}
+\draw[vessel] \examReceiverShape;
+
+    \coordinate (-center) at (40,150);
+    \coordinate (-tap) at (39,179.5);
+    \coordinate (-tip) at (39,200.2);
+    \coordinate (-mouth) at (40,205.1);
+    \coordinate (-level) at (52,269.7);
+  \end{scope}
+}}}
+
+% fountain-fs2023-q6. Original exam crop: 169 by 341 source pixels (y increases downward).
+\tikzset{pics/lab/fountain-fs2023-q6/.style={code={
+  \begin{scope}[x=0.3274912bp,y=-0.3271261bp,shift={(-84.5,-341)},line cap=round,line join=round]
+    \path (0,0) rectangle (169,341);
+\tikzset{glass/.style={draw=\UtopiaLabValue{ink},line width=0.3930bp},
+  metal/.style={glass,fill=\UtopiaLabValue{ink}!40},
+  water/.style={draw=\UtopiaLabValue{ink},line width=0.2718bp,line cap=butt},
+  spray/.style={draw=\UtopiaLabValue{ink},line width=0.4749bp},
+  leader/.style={water,line width=0.2685bp},
+  exam letter/.style={inner sep=0pt,font=\usefont{T1}{qtm}{m}{n}\fontsize{11.2984bp}{11.2984bp}\selectfont}}
+% Iron rod and its stepped foot. Components use fixed source coordinates.
+\draw[metal] (37.0,11.6) rectangle (40.5,312.4);
+\draw[metal] (34.4,311.1)--(36.4,308.8)--(40.7,308.8)--(42.8,311.0)--(43.3,313.3)--(34.1,313.3)--cycle;
+\draw[metal] (9.6,316.2)--(15.1,312.9)--(151.5,312.9)--(156.6,316.3)--cycle;
+\draw[metal] (9.7,316.5)--(157.3,316.5)--(157.3,327.5)--(134.7,327.5)--(131.9,322.2)
+ --(39.7,322.2)--(35.7,327.5)--(9.7,327.5)--cycle;
+% Flask and pipe. Only the surfaces that are visible in the source are drawn.
+\def\examFountainFlask{(80.5,157.4)--(80.5,99.4)
+ ..controls (80.2,95.0) and (73.2,93.9)..(68.0,89.8)
+ ..controls (58.4,82.5) and (53.1,72.3)..(53.1,61.0)
+ ..controls (53.0,38.9) and (70.8,21.7)..(93.4,21.8)
+ ..controls (115.9,21.4) and (133.6,39.3)..(133.3,61.3)
+ ..controls (133.4,76.0) and (124.8,88.4)..(108.3,95.3)
+ ..controls (106.6,96.0) and (105.8,97.3)..(105.8,99.2)--(105.8,157.4)--cycle}
+\draw[glass,fill=white] \examFountainFlask;
+\begin{scope}\clip \examFountainFlask;
+\draw[water] (52,62.3)--(134,62.3);
+\foreach \yy in {69.3,83.1,96.8,110.7,124.6,138.5,152.2}{
+ \draw[water] (53,\yy)--(69,\yy) (72,\yy)--(93,\yy) (101,\yy)--(113,\yy) (116,\yy)--(134,\yy);}
+\foreach \yy in {76.1,90.0,103.8,117.7,131.6,145.4}{
+ \draw[water] (53,\yy)--(63,\yy) (65,\yy)--(90,\yy) (95,\yy)--(101,\yy) (104,\yy)--(134,\yy);}
+\end{scope}
+% Spray strokes are interrupted. The discharge tube rises through the two-hole plug.
+\draw[water] (86.4,154.6)--(86.4,42.3) (91.0,154.6)--(91.0,42.3);
+\foreach \xx/\leftx/\yy in {88.5/80.0/29.3,88.6/74.0/35.2,88.2/71.0/40.3,
+                               90.0/100.6/29.2,90.6/103.1/35.6,90.5/108.5/40.6}{
+ \draw[spray,line width=0.5731bp] (\xx,{\yy+2.9}) ..controls (\xx,\yy) and ({(\xx+\leftx)*.5},\yy-2.9)..(\leftx,{\yy+4});}
+\foreach \xx/\yy/\len in {67/53/6,71/47/4,71/57/2.1,76/48/1.6,77/55/5,81/41/8,81/56/5,99/41/7,99/55/6,103/47/1.4,103/56/4,108/47/4,108/56/3,113/53/5}
+ \draw[spray,line width=0.5731bp] (\xx,\yy)--++(0,\len);
+% Support clamp sits in front of the neck.
+\draw[metal] (12.8,110.7) rectangle (60.0,114.3);
+\draw[metal] (53.2,111.5)--(57,108.5)--(63,108.5)--(64.5,105.3)--(66,105.2)
+ --(67.0,109.2)--(71.6,109.2)--(74.2,107.1)--(110.4,107.1)
+ --(110.4,119.2)--(74.7,119.2)--(72.6,117.7)--(67.0,117.7)
+ --(66.1,119.5)--(64.5,119.7)--(63.4,117.2)--(58,117.2)--(53.2,114.8)--cycle;
+\draw[metal] (63.3,111.9) ellipse[x radius=1.6,y radius=6.2];
+\draw[metal] (39,112.3) ellipse[x radius=6.6,y radius=5.8];
+\draw[glass] (39,112.4) ellipse[x radius=3.1,y radius=3.0];
+\fill[\UtopiaLabValue{ink}] (39,112.2) circle[radius=1.35];
+% Straight pipe and short dropper occupy independent plug holes.
+\draw[water] (97.0,154.8)--(97.0,146.6)..controls (97.0,144.9) and (99.6,145.0)..(99.9,146.8)--(100.3,155);
+\def\examFountainPlug{(80.7,154.7)--(105.3,154.7)--(106.6,163.5)--(109.0,166.6)
+ --(107.0,166.6)--(108.1,174.3)--(78.6,174.3)--(79.6,166.6)--(77.0,166.6)--(79.8,163.3)--cycle}
+\begin{scope}\clip \examFountainPlug;
+\fill[white] (76,154) rectangle (110,175);
+\fill[\UtopiaLabValue{ink}!26] (85.0,154) rectangle (93.2,175);
+\fill[\UtopiaLabValue{ink}!52] (93.2,154) rectangle (99.7,175);
+\fill[\UtopiaLabValue{ink}!74] (99.7,154) rectangle (108.4,175);
+\fill[white] (77,160.7) rectangle (110,166.0);
+\end{scope}
+\draw[glass] \examFountainPlug;
+\draw[water,line width=0.4912bp] (77.7,166.7)--(108.5,166.7);
+\draw[glass,fill=white] (86.4,174.5) rectangle (91.0,305.9);
+\foreach \yy in {179,185.5,229.5,237,243,250,257,264,271,278,285,292,299,303}
+ \draw[water] (86.5,\yy)--(90.8,\yy);
+\fill[white] (85.6,189.2) rectangle (93.0,222.2);
+\fill[\UtopiaLabValue{ink}!55] (89.3,189.2) rectangle (93.0,222.2);
+\draw[glass] (85.6,189.2) rectangle (93.0,222.2);
+\draw[water] (96.3,174.7)--(96.4,189.0) (101.0,174.7)--(101,189.0)
+ (96.5,178.5)--(100.8,178.5) (96.6,185.5)--(100.9,185.5);
+\draw[metal] (96.3,189.1)--(102.5,189.1)..controls (105,193) and (99.1,196.6)..(101.1,199.4)
+ ..controls (105.5,207.1) and (100.9,209.7)..(97.6,207.8)
+ ..controls (94.5,205.8) and (98.3,201)..(98.1,198.9)
+ ..controls (98.1,195.4) and (95,194.4)..(96.3,189.1)--cycle;
+\draw[glass,fill=white] (82.3,226.6) rectangle (94.3,229);
+\draw[glass] (98.0,227.6) ellipse[x radius=4.1,y radius=3.4];
+\draw[water] (94.0,227.8)--(102.1,227.8);
+% Receiving beaker and its liquid. The delivery tube ends inside the liquid.
+\draw[glass] (60.4,243.6)..controls (60.8,241.5) and (67.3,239.0)..(73,239.0)
+ --(123.1,239.0)..controls (126.5,239.5) and (125.3,240.8)..(122.5,243.8)
+ --(121.2,247.0)--(121.2,304.0)..controls (121.2,308.7) and (120.0,311.0)..(117.0,311.0)
+ --(69.0,311.0)..controls (66.7,310.3) and (65.8,308.4)..(65.8,305.5)
+ --(65.8,248.8)..controls (65.6,245.4) and (63.1,243.9)..(60.4,243.6)--cycle;
+\draw[water] (66.1,290.8)--(121.0,290.8) (70.2,295.0)--(96.7,295.0) (100.5,295.0)--(116.7,295.0)
+ (70.2,299.5)--(92.3,299.5) (97.1,299.5)--(120.7,299.5)
+ (71.1,304.0)--(101.3,304.0) (105.6,304.0)--(120.2,304.0);
+\ifnum\UtopiaCellExamMarks=1
+ \draw[leader] (113.4,42.7)--(147.7,42.7) (102.0,184.4)--(121.3,177.9)
+   (68.0,227.3)--(82,227.3) (121.2,301.3)--(131.8,298.3);
+ \node[exam letter] at (156.2,40.0) {a};
+ \node[exam letter] at (132.0,173.6) {b};
+ \node[exam letter] at (60.1,227.0) {c};
+ \node[exam letter] at (143.1,292.9) {d};
+\fi
+
+    \coordinate (-center) at (84.5,170.5);
+    \coordinate (-nozzle) at (88.7,42.8);
+    \coordinate (-plug) at (93,166.7);
+    \coordinate (-clip) at (92.0,227.9);
+    \coordinate (-dropper) at (99,202);
+    \coordinate (-intake) at (88.8,306);
+    \coordinate (-level) at (103,290.8);
+  \end{scope}
+}}}

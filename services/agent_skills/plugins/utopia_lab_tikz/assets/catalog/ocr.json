@@ -1,0 +1,66 @@
+{
+  "subject": "math",
+  "instruments": [
+    {
+      "id": "ruler",
+      "name": "刻度尺",
+      "aliases": [
+        "直尺",
+        "米尺",
+        "毫米刻度尺"
+      ],
+      "parameters": [
+        "maximum",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "zero",
+        "end"
+      ],
+      "example": "\\pic[/utopia lab/maximum=3,/utopia lab/divisions=3,/utopia lab/unit=cm] (device) {lab/ruler};"
+    },
+    {
+      "id": "vernier",
+      "name": "游标卡尺（十分度）",
+      "aliases": [
+        "游标卡尺",
+        "游标尺",
+        "十分度卡尺",
+        "十分度游标卡尺"
+      ],
+      "parameters": [
+        "reading"
+      ],
+      "anchors": [
+        "zero",
+        "fixed",
+        "moving"
+      ],
+      "example": "\\pic[/utopia lab/reading=4.6] (device) {lab/vernier};"
+    },
+    {
+      "id": "stopwatch",
+      "name": "单圈机械秒表",
+      "aliases": [
+        "秒表",
+        "机械停表",
+        "停表"
+      ],
+      "parameters": [
+        "reading",
+        "maximum",
+        "divisions",
+        "unit"
+      ],
+      "anchors": [
+        "center",
+        "crown",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/maximum=60,/utopia lab/divisions=60,/utopia lab/reading=42,/utopia lab/unit=s] (device) {lab/stopwatch};"
+    }
+  ],
+  "meters": [],
+  "assemblies": []
+}

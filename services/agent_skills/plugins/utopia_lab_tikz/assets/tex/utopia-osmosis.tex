@@ -1,0 +1,64 @@
+% 2013 Jiangsu Biology Q27. Both levels are measured in units of beaker height.
+\pgfkeys{/utopia lab/bath level/.initial=.625,
+         /utopia lab/osmotic head/.initial=.605,
+         /utopia lab/osmosis labels/.initial=true}
+\tikzset{pics/lab/funnel-osmometer/.style={code={
+  \begin{scope}[x=.0032cm,y=-.0032cm,line width=.49pt,line join=round,line cap=round,
+                every node/.append style={font=\fontsize{5.6}{6.5}\selectfont}]
+  \pgfmathsetmacro{\bathY}{933-359*min(.96,max(.15,\UtopiaLabValue{bath level}))}
+  \pgfmathsetmacro{\columnY}{min(735,max(165,\bathY-359*\UtopiaLabValue{osmotic head}))}
+  \pgfmathsetmacro{\leaderY}{max(\columnY+8,(\columnY+707)/2)}
+  \pgfmathsetmacro{\bathLabelY}{max(781,\bathY+12)}
+  % Stand and clamp behind the glass.
+  \draw (37,1004)--(146,794)--(876,794)--(786,1004)--cycle;
+  \draw[fill=white] (219,930)--(219,28)..controls(219,16)and(230,16)..(230,28)--(230,930)--cycle;
+  \draw (216,321)..controls(187,320)and(175,314)..(165,309)
+      ..controls(150,279)and(170,272)..(187,274)..controls(199,280)and(209,303)..cycle;
+  \draw (216,351)..controls(187,351)and(173,357)..(166,363)
+      ..controls(155,390)and(164,400)..(190,398)..controls(202,391)and(212,366)..cycle;
+  \draw (189,321) rectangle (480,348);
+  % The full-width water surface is continuous up to the funnel walls.
+  \path[fill=white] (347,574)--(691,574)..controls(678,581)and(668,596)..(668,617)
+      --(668,903)..controls(668,919)and(658,931)..(641,933)--(397,933)
+      ..controls(381,930)and(370,920)..(370,904)--(370,617)..controls(370,597)and(361,581)..cycle;
+  \begin{scope}
+    \clip (370,608)--(668,608)--(668,903)..controls(668,919)and(658,931)..(641,933)
+        --(397,933)..controls(381,930)and(370,920)..(370,904)--cycle;
+    \fill[black!19] (367,\bathY) rectangle (673,937);
+    \draw (368,\bathY)--(669,\bathY);
+  \end{scope}
+  \draw[line width=.67pt] (347,574)--(691,574)..controls(678,581)and(668,596)..(668,617)
+      --(668,903)..controls(668,919)and(658,931)..(641,933)--(397,933)
+      ..controls(381,930)and(370,920)..(370,904)--(370,617)..controls(370,597)and(361,581)..cycle;
+  % Bell, stem, and the membrane across its lower opening.
+  \fill[black!19] (509,\columnY)--(534,\columnY)--(534,737)
+      ..controls(609,741)and(636,787)..(635,855)
+      ..controls(635,890)and(411,895)..(410,855)
+      ..controls(409,785)and(439,741)..(509,737)--cycle;
+  \draw (509,737)--(509,158)--(534,158)--(534,737)
+      ..controls(609,741)and(636,787)..(635,855);
+  \draw (410,855)..controls(409,785)and(439,741)..(509,737);
+  \draw (522.5,855.5) ellipse[x radius=112.5,y radius=28.5];
+  \fill (479,307) rectangle (575,361);
+  \draw (509,\columnY)--(534,\columnY);
+  \coordinate (-inside) at (522,\columnY);
+  \coordinate (-outside) at (640,\bathY);
+  \coordinate (-membrane) at (522,857);
+  \coordinate (-clamp) at (526,334);
+  \coordinate (-foot) at (410,1004);
+  \edef\LabShowLabels{\UtopiaLabValue{osmosis labels}}\def\LabYes{true}
+  \ifx\LabShowLabels\LabYes
+    \draw (27,\columnY)--(509,\columnY) (36,\bathY)--(370,\bathY);
+    \pgfmathparse{abs(\columnY-\bathY)>15}
+    \ifnum\pgfmathresult=1
+      \draw[{Stealth[length=1.0mm]}-{Stealth[length=1.0mm]}] (156,\columnY)--(156,\bathY);
+      \node[anchor=east,inner sep=1pt] at (141,{(\columnY+\bathY)/2}) {$\Delta h$};
+    \fi
+    \draw (522,\leaderY)--(903,\leaderY) (642,\bathLabelY)--(803,\bathLabelY)--(856,781)--(905,781)
+          (522,858)--(916,858);
+    \node[anchor=west,inner sep=.5pt] at (905,\leaderY) {$S_1$溶液};
+    \node[anchor=west,inner sep=.5pt] at (907,781) {$S_2$溶液};
+    \node[anchor=west,inner sep=.5pt] at (918,858) {半透膜};
+  \fi
+  \end{scope}
+}}}

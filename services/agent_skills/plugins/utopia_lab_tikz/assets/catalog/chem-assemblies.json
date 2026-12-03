@@ -7,7 +7,7 @@
       "过滤装置",
       "玻璃棒引流"
     ],
-    "description": "滤纸贴漏斗，玻璃棒末端靠在滤纸一侧，漏斗下端的斜口靠接收烧杯内壁。",
+    "description": "滤纸口略低于漏斗口，玻璃棒下端靠三层滤纸一侧，上端与倾斜烧杯杯嘴相接，漏斗管尖靠承接烧杯内壁。",
     "components": [
       "beaker",
       "funnel",
@@ -15,7 +15,7 @@
       "glass-rod",
       "apparatus-support"
     ],
-    "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/arm reach=1.08,/utopia lab/clamp height=2.25,/utopia lab/support height=2.63] (s) at (-.64,0) {lab/apparatus-support};\n\\pic[/utopia lab/level=.21] (receiver) at (0,0) {lab/beaker};\n\\pic (f) at (.51,1.35) {lab/funnel};\n\\pic[scale=.85] (paper) at (.51,2.09) {lab/filter-paper-cone};\n\\pic[rotate=37,scale=.72] (rod) at (.30,2.62) {lab/glass-rod};\n\\pic[xscale=-.58,yscale=.58,rotate=50,/utopia lab/level=.40] (source) at (-1.61,3.20) {lab/beaker};\n\\draw[lab fine] (source-spout) .. controls +(-.02,-.14) and +(-.12,.11) .. (rod-handle);\n\\end{tikzpicture}"
+    "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/arm reach=1.08,/utopia lab/clamp height=2.25,/utopia lab/support height=2.63] (s) at (-.50,0) {lab/apparatus-support};\n\\pic[/utopia lab/level=.21] (receiver) at (0,0) {lab/beaker};\n\\pic[xscale=-1] (f) at ($(receiver-wall-contact)+(-.075,-.06)$) {lab/funnel};\n\\pic[xscale=.935,yscale=.83] (paper) at ($(f-mouth)+(0,-.783)$) {lab/filter-paper-cone};\n\\begin{scope}[shift={(paper-fold-contact)},rotate=24,scale=.72]\n  \\pic[transform shape] (rod) at (.043,-.04) {lab/glass-rod};\n\\end{scope}\n\\begin{scope}[shift={(rod-feed-left)},xscale=-.58,yscale=.58,rotate=50]\n  \\pic[transform shape,/utopia lab/level=.40,/utopia lab/pour angle=50] (source) at (.79,-1.66) {lab/beaker};\n\\end{scope}\n\\end{tikzpicture}"
   },
   {
     "id": "liquid-separation",
@@ -31,7 +31,7 @@
       "beaker",
       "apparatus-support"
     ],
-    "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/support height=3.28,/utopia lab/clamp height=2.95,/utopia lab/arm reach=1.08,/utopia lab/grip half width=.38] (s) at (-.56,0) {lab/apparatus-support};\n\\pic[/utopia lab/level=.20] (receiver) {lab/beaker};\n\\pic[/utopia lab/layers=2,/utopia lab/level=.83,/utopia lab/interface=.53,/utopia lab/tap=open,/utopia lab/stopper=false] (sep) at (.54,1.35) {lab/separatory-funnel};\n\\end{tikzpicture}"
+    "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/support height=3.28,/utopia lab/clamp height=2.95,/utopia lab/arm reach=1.08,/utopia lab/grip half width=.38] (s) at (-.47,0) {lab/apparatus-support};\n\\pic[/utopia lab/level=.20] (receiver) {lab/beaker};\n\\pic[xscale=-1,/utopia lab/layers=2,/utopia lab/level=.83,/utopia lab/interface=.53,/utopia lab/tap=open,/utopia lab/stopper=false] (sep) at ($(receiver-wall-contact)+(-.045,0)$) {lab/separatory-funnel};\n\\end{tikzpicture}"
   },
   {
     "id": "volumetric-transfer",
@@ -42,14 +42,14 @@
       "容量瓶",
       "转移液体"
     ],
-    "description": "两幅连续操作：沿玻璃棒向容量瓶转移；接近标线时改用滴管。",
+    "description": "左图杯嘴靠玻璃棒，棒端在刻度线下贴容量瓶颈内壁；右图用滴管定容，弯月面最低点与标线相切。",
     "components": [
       "volumetric-flask",
       "glass-rod",
       "beaker",
       "dropper"
     ],
-    "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/stopper=false,/utopia lab/level=.35,/utopia lab/capacity={100 mL}] (v) {lab/volumetric-flask};\n\\pic[rotate=16,scale=.69] (rod) at (.015,1.89) {lab/glass-rod};\n\\pic[xscale=-.5,yscale=.5,rotate=42,/utopia lab/level=.35] (b) at (-1.24,2.34) {lab/beaker};\n\\draw[lab fine] (b-spout) .. controls +(.10,-.035) and +(-.05,.04) .. (rod-handle);\n\\pic[/utopia lab/stopper=false,/utopia lab/level=1,/utopia lab/capacity={100 mL}] (ready) at (2.30,0) {lab/volumetric-flask};\n\\pic[scale=.6] (pip) at (2.30,2.58) {lab/dropper};\n\\draw[lab fine] (2.30,2.43) circle[radius=.022];\n\\end{tikzpicture}"
+    "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/stopper=false,/utopia lab/level=.35,/utopia lab/capacity={100 mL}] (v) {lab/volumetric-flask};\n\\begin{scope}[shift={(v-rod-contact)},rotate=15,scale=.69]\n  \\pic[transform shape] (rod) at (-.043,-.04) {lab/glass-rod};\n\\end{scope}\n\\begin{scope}[shift={(rod-feed-left)},xscale=-.50,yscale=.50,rotate=42]\n  \\pic[transform shape,/utopia lab/level=.35,/utopia lab/pour angle=42] (b) at (.79,-1.66) {lab/beaker};\n\\end{scope}\n\\pic[/utopia lab/stopper=false,/utopia lab/level=1,/utopia lab/capacity={100 mL}] (ready) at (2.30,0) {lab/volumetric-flask};\n\\pic[scale=.6] (pip) at (2.30,2.58) {lab/dropper};\n\\draw[lab fine] (2.30,2.43) circle[radius=.022];\n\\end{tikzpicture}"
   },
   {
     "id": "acid-base-titration",
@@ -86,7 +86,7 @@
       "erlenmeyer",
       "apparatus-support"
     ],
-    "example": "\\begin{tikzpicture}\n\\pic (heat) at (0,.67) {lab/heating-mantle};\n\\pic (flask) at (0,1.12) {lab/distilling-flask};\n\\pic[scale=.46,/utopia lab/reading=70,/utopia lab/maximum=100] (t) at (0,2.45) {lab/thermometer};\n\\pic[/utopia lab/support height=2.40,/utopia lab/clamp height=1.70,/utopia lab/arm reach=.72,/utopia lab/grip half width=.24] (support) at (1.63,0) {lab/apparatus-support};\n\\pic[rotate=65,xscale=-1] (c) at (3.35,1.07) {lab/condenser};\n\\path[lab glass link,/utopia lab/depart=-24,/utopia lab/arrive=155,/utopia lab/depart length=.14,/utopia lab/arrive length=.14] (flask-side) to (c-outlet);\n\\pic[scale=.62] (elbow) at (3.84,.25) {lab/takeoff-adapter};\n\\path[lab glass link,/utopia lab/depart=-25,/utopia lab/arrive=154,/utopia lab/depart length=.015,/utopia lab/arrive length=.015] (c-inlet) to (elbow-in);\n\\pic[scale=.48] (recv) at (4.06,-.49) {lab/erlenmeyer};\n\\draw[lab water flow] ($(c-waterIn)+(.43,-.42)$) -- (c-waterIn);\n\\draw[lab water flow] (c-waterOut) -- ++(-.32,.43);\n\\end{tikzpicture}"
+    "example": "\\begin{tikzpicture}\n\\pic (heat) at (0,.67) {lab/heating-mantle};\n\\pic[/utopia lab/neck bore=.0966] (flask) at (0,1.12) {lab/distilling-flask};\n\\pic[scale=.46,/utopia lab/reading=70,/utopia lab/maximum=100] (t) at (0,2.45) {lab/thermometer};\n\\pic[/utopia lab/support height=2.40,/utopia lab/clamp height=1.70,/utopia lab/arm reach=.72,/utopia lab/grip half width=.24] (support) at (1.63,0) {lab/apparatus-support};\n\\pic[rotate=65,xscale=-1] (c) at (3.35,1.07) {lab/condenser};\n\\path[lab glass link,/utopia lab/depart=-24,/utopia lab/arrive=155,/utopia lab/depart length=.14,/utopia lab/arrive length=.14] (flask-side) to (c-outlet);\n\\pic[scale=.62] (elbow) at (3.84,.25) {lab/takeoff-adapter};\n\\path[lab glass link,/utopia lab/depart=-25,/utopia lab/arrive=154,/utopia lab/depart length=.015,/utopia lab/arrive length=.015] (c-inlet) to (elbow-in);\n\\pic[scale=.48] (recv) at (4.06,-.49) {lab/erlenmeyer};\n\\draw[lab water flow] ($(c-waterIn)+(.43,-.42)$) -- (c-waterIn);\n\\draw[lab water flow] (c-waterOut) -- ++(-.32,.43);\n\\end{tikzpicture}"
   },
   {
     "id": "gas-train",
@@ -115,14 +115,14 @@
       "抽滤",
       "布氏漏斗"
     ],
-    "description": "滤纸平铺多孔板，漏斗柄插入抽滤瓶，支管经软管接负压入口。",
+    "description": "滤纸平铺多孔板，带孔胶圈密封漏斗柄与抽滤瓶口，侧管经软管接负压入口。",
     "components": [
       "filter-flask",
       "buchner-funnel",
       "filter-disc",
       "suction-pump"
     ],
-    "example": "\\begin{tikzpicture}\n\\pic (f) at (0,0) {lab/filter-flask};\n\\pic[scale=.82] (b) at (0,1.10) {lab/buchner-funnel};\n\\draw[lab fine] ($(b-plate)+(-.32,.024)$)--($(b-plate)+(.32,.024)$);\n\\pic[xscale=-1] (pump) at (3.04,.10) {lab/suction-pump};\n\\path[lab hose link,/utopia lab/depart=18,/utopia lab/arrive=180] (f-side) to (pump-in);\n\\end{tikzpicture}"
+    "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/neck bore=.0656] (f) at (0,0) {lab/filter-flask};\n\\pic[scale=.82] (b) at (0,1.10) {lab/buchner-funnel};\n\\draw[lab fine] ($(b-plate)+(-.32,.024)$)--($(b-plate)+(.32,.024)$);\n\\pic[xscale=-1] (pump) at (3.04,.10) {lab/suction-pump};\n\\path[lab hose link,/utopia lab/depart=18,/utopia lab/arrive=180] (f-side) to (pump-in);\n\\end{tikzpicture}"
   },
   {
     "id": "evaporation",
@@ -171,5 +171,42 @@
       "electrolysis-cell"
     ],
     "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/level=.75] (cell) {lab/electrolysis-cell};\n\\pic (supply) at (0,2.10) {lab/power-supply};\n\\draw[lab line,rounded corners=2pt] (supply-minus)--++(-.66,0)|-($(cell-left)+(0,.22)$)--(cell-left);\n\\draw[lab line,rounded corners=2pt] (supply-plus)--++(.70,0)|-($(cell-right)+(0,.22)$)--(cell-right);\n\\end{tikzpicture}"
+  },
+  {
+    "id": "dialysis",
+    "name": "烧杯与半透膜袋透析装置",
+    "aliases": [
+      "透析",
+      "渗析",
+      "胶体提纯",
+      "半透膜透析袋"
+    ],
+    "description": "玻璃棒横架杯口，细线系在棒中央。扎紧的半透膜袋浸入外液，悬空的袋底和两侧均与烧杯留有间隙。",
+    "components": [
+      "beaker",
+      "glass-rod",
+      "dialysis-bag"
+    ],
+    "example": "\\begin{tikzpicture}\n\\pic[/utopia lab/level=.86] (bath) {lab/beaker};\n\\pic[rotate=-90,scale=1.06] (rod) at (-.901,1.637) {lab/glass-rod};\n\\coordinate (tie) at ($(rod-tip)!.5!(rod-handle)$);\n\\pic[scale=.85,/utopia lab/shade=black!23] (sample) at ($(tie)+(0,-1.5045)$) {lab/dialysis-bag};\n\\draw[lab fine] ($(tie)+(-.030,-.041)$)..controls +(-.011,.045) and +(-.012,.035)..($(tie)+(.020,.042)$);\n\\end{tikzpicture}"
+  },
+  {
+    "id": "sublimation",
+    "name": "蒸发皿与倒扣漏斗升华装置",
+    "aliases": [
+      "升华",
+      "凝华",
+      "升华提纯",
+      "倒扣漏斗",
+      "多孔滤纸"
+    ],
+    "description": "蒸发皿置于三脚架网上，皿口铺有孔滤纸。漏斗倒扣在滤纸上，细管口放疏松棉花，热源位于皿下。",
+    "components": [
+      "tripod",
+      "spirit-lamp",
+      "evaporating-dish",
+      "filter-disc",
+      "funnel"
+    ],
+    "example": "\\begin{tikzpicture}\n\\pic (stand) {lab/tripod};\n\\pic[scale=.70] (heat) {lab/spirit-lamp};\n\\pic (dish) at (stand-top) {lab/evaporating-dish};\n\\coordinate (seat) at ($(dish-base)+(0,.52)$);\n\\pic[xscale=1.32,yscale=.76] (paper) at ($(seat)+(0,-.114)$) {lab/filter-disc};\n\\pic[xscale=1.065,yscale=-1] (cover) at ($(paper-center)+(0,1.42)$) {lab/funnel};\n\\foreach \\x/\\y in {-.42/.008,-.24/.031,-.06/.010,.11/.034,.32/.012,.46/-.009,-.27/-.037,.02/-.034,.24/-.030}\n  \\fill[\\UtopiaLabValue{ink}] ($(paper-center)+(\\x,\\y)$) ellipse[x radius=.015,y radius=.009];\n\\coordinate (cotton) at ($(cover-tip)+(0,-.075)$);\n\\draw[lab fine] ($(cotton)+(-.036,-.071)$)..controls +(-.034,.012) and +(-.020,-.008)..($(cotton)+(-.045,.016)$)\n  ..controls +(-.020,.033) and +(-.025,.025)..($(cotton)+(-.014,.055)$)\n  ..controls +(.016,.022) and +(.041,.017)..($(cotton)+(.037,.027)$)\n  ..controls +(.028,-.010) and +(.017,.024)..($(cotton)+(.037,-.043)$)\n  ..controls +(-.001,-.034) and +(.018,-.016)..cycle;\n\\draw[lab fine] ($(cotton)+(-.031,-.021)$)..controls +(.020,.045) and +(-.018,-.035)..($(cotton)+(.032,.015)$);\n\\end{tikzpicture}"
   }
 ]

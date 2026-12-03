@@ -26,7 +26,7 @@ declare global {
       call<T = any>(method: string, params?: object): Promise<T>;
       openFile(kind: 'tex' | 'pdf'): Promise<string | null>;
       readClipboardImage(): Promise<ClipboardImage | null>;
-      saveFile(kind: 'tex' | 'pdf', suggestedName?: string): Promise<string | null>;
+      saveFile(kind: 'tex' | 'pdf' | 'png', suggestedName?: string): Promise<string | null>;
       chooseLibrary(): Promise<string | null>;
       asset(path: string): Promise<string>;
       detectEnvironment(): Promise<EnvironmentStatus>;

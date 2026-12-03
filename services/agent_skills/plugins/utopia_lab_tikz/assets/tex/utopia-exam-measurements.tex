@@ -1,0 +1,339 @@
+
+% vernier-tj2022: coordinates on the embedded scan; one unit = 0.34250 PDF points.
+\tikzset{pics/lab/vernier-tj2022/.style={code={
+  \begin{scope}[x=0.342500bp,y=-0.342500bp,shift={(-189.5,-60.5)},
+    line width=0.5206bp,line cap=round,line join=round,draw=\UtopiaLabValue{ink},text=\UtopiaLabValue{ink}]
+    \draw (8.6,68.6)--(371.4,68.6);
+    \foreach \i in {0,...,32}{
+    \draw ({8.6+11.14*\i},68.6)--++(0,{mod(\i,10)==0 ? -31 : (mod(\i,5)==0 ? -24:-16)});
+    }
+    \draw (124.8,68.6)--(124.8,84.2);
+    \draw (135,68.6)--(135,78.7);
+    \draw (145,68.6)--(145,78.7);
+    \draw (155.4,68.6)--(155.4,78.7);
+    \draw (165.5,68.6)--(165.5,78.7);
+    \draw (175.7,68.6)--(175.7,84.2);
+    \draw (186.2,68.6)--(186.2,78.7);
+    \draw (196.5,68.6)--(196.5,78.7);
+    \draw (206.5,68.6)--(206.5,78.7);
+    \draw (217.1,68.6)--(217.1,78.7);
+    \draw (227.6,68.6)--(227.6,84.2);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{5.823}{6.823}\selectfont] at (8.8,27.9) {0};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{5.823}{6.823}\selectfont] at (120.2,27.9) {1};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{5.823}{6.823}\selectfont] at (231.5,27.9) {2};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{5.823}{6.823}\selectfont] at (343,27.9) {3};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{5.891}{6.891}\selectfont] at (363.6,28.1) {cm};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{6.268}{7.268}\selectfont] at (97.1,11.7) {\UtopiaLabCellText{6.268}{主尺}};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{6.268}{7.268}\selectfont] at (175.3,108.1) {\UtopiaLabCellText{6.268}{游标尺}};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{5.925}{6.925}\selectfont] at (125,94) {0};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{5.925}{6.925}\selectfont] at (227.1,94) {10};
+    \coordinate (-center) at (190,61);
+    \coordinate (-main-zero) at (8.6,68.6);
+    \coordinate (-vernier-zero) at (124.8,68.6);
+    \coordinate (-coincidence) at (175.7,68.6);
+    \end{scope}
+}}}
+
+% caliper-mentougou2020: coordinates on the embedded scan; one unit = 0.49376 PDF points.
+\tikzset{pics/lab/caliper-mentougou2020/.style={code={
+  \begin{scope}[x=0.493757bp,y=-0.493757bp,shift={(-283.25,-145.25)},
+    line width=0.4839bp,line cap=round,line join=round,draw=\UtopiaLabValue{ink},text=\UtopiaLabValue{ink}]
+    \draw[fill=white] (26.4,139.4)--(51.2,139.4)--(51.2,121.0)--(46.1,121.0)--(46.1,87.0)--(70,137.4)--(469.6,137.4)--(469.6,178.6)--(53,178.6)--(53,207.5)--(61.5,207.5)--(61.5,278.8)--(50.2,273.4)--(26.4,201.8)--cycle;
+    \draw (117.3,137.3)--(117.3,130.2)--(132.6,87.1)--(132.6,120.7)--(126.8,120.7)--(126.8,128.0)--(347.4,128.0)--(347.4,137.3);
+    \draw[top color=white,bottom color=black!47] (119.1,179)--(119.1,207.4)--(114.4,207.4)--(114.4,278.9)--(126.6,270.7)--(141.1,207.4)--(324.5,207.4)--(324.5,179);
+    \draw[top color=white,bottom color=black!42] (300.3,207.4)..controls(301.1,217.5)and(318.5,218.8)..(317.9,207.4);
+    \draw (469.6,152.0)--(532,152.0)--(554.3,158.3)--(554.3,160.7)--(469.6,160.7);
+    \shade[shading=radial,inner color=white,outer color=black!70,draw=\UtopiaLabValue{ink}] (88.2,247.5) circle[radius=25.8];
+    \draw (63.6,173.0)--(70,178.5);
+    \foreach \i in {0,...,100}{
+    \draw ({70.45+3.845*\i},178.4)--++(0,{mod(\i,10)==0 ? -16.5 : (mod(\i,5)==0 ? -12:-7.4)});
+    }
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (70.5,155) {0};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (108.95,155) {1};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (147.4,155) {2};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (185.85,155) {3};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (224.3,155) {4};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (262.75,155) {5};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (301.2,155) {6};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (339.65,155) {7};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (378.1,155) {8};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (416.55,155) {9};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.011}{8.011}\selectfont] at (455,155) {10};
+    \foreach \i in {0,...,10}{
+    \draw ({141.3+3.47*\i},178.5)--++(0,{mod(\i,5)==0 ? 13:7.8});
+    }
+    \draw[rounded corners=3bp,dash pattern=on 2.7bp off 2.7bp] (128.7,142.1) rectangle (195,202.1);
+    \draw[fill=white] (262,6.2)--(453,6.2)..controls(487,6.2)and(505.8,12.7)..(505.8,24.0)--(505.8,93.8)..controls(505.8,107.3)and(489,114.1)..(453,114.3)--(334,114.3)--(196.5,142.0)--(259.5,114.4)..controls(230,114.4)and(210.5,108.8)..(210.5,96.0)--(210.5,24.3)..controls(210.5,13.4)and(230.6,6.2)..cycle;
+    \draw (211,68.8)--(502.8,68.8);
+    \draw (221,68.8)--(221,56.3);
+    \draw (236,68.8)--(236,56.3);
+    \draw (251,68.8)--(251,56.3);
+    \draw (267,68.8)--(267,49.5);
+    \draw (282,68.8)--(282,56.3);
+    \draw (297,68.8)--(297,56.3);
+    \draw (312,68.8)--(312,56.3);
+    \draw (325,68.8)--(325,56.3);
+    \draw (340,68.8)--(340,43);
+    \draw (355,68.8)--(355,56.3);
+    \draw (370,68.8)--(370,56.3);
+    \draw (385,68.8)--(385,56.3);
+    \draw (400,68.8)--(400,56.3);
+    \draw (414,68.8)--(414,49.5);
+    \draw (429,68.8)--(429,56.3);
+    \draw (444,68.8)--(444,56.3);
+    \draw (459,68.8)--(459,56.3);
+    \draw (474,68.8)--(474,56.3);
+    \draw (489,68.8)--(489,43);
+    \draw (317,68.8)--(317,95.2);
+    \draw (330,68.8)--(330,83);
+    \draw (343,68.8)--(343,83);
+    \draw (357,68.8)--(357,83);
+    \draw (370,68.8)--(370,83);
+    \draw (383,68.8)--(383,88.8);
+    \draw (396,68.8)--(396,83);
+    \draw (409,68.8)--(409,83);
+    \draw (423,68.8)--(423,83);
+    \draw (437,68.8)--(437,83);
+    \draw (451,68.8)--(451,95.2);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{8.591}{9.591}\selectfont] at (340,35.5) {2};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{8.591}{9.591}\selectfont] at (489,35.5) {3};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{8.591}{9.591}\selectfont] at (317.3,104.8) {0};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{8.591}{9.591}\selectfont] at (452,104.8) {10};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{9.283}{10.283}\selectfont] at (341,251) {\UtopiaLabCellText{9.283}{图}\kern.20em \hbox{12}};
+    \coordinate (-center) at (283.5,145.5);
+    \coordinate (-fixed-jaw) at (61.5,247.5);
+    \coordinate (-moving-jaw) at (114.4,247.5);
+    \coordinate (-sphere) at (88.2,247.5);
+    \coordinate (-vernier-zero) at (317,68.8);
+    \coordinate (-coincidence) at (370,68.8);
+    \end{scope}
+}}}
+
+% micrometer-zero-new2023: coordinates on the embedded scan; one unit = 0.36069 PDF points.
+\tikzset{pics/lab/micrometer-zero-new2023/.style={code={
+  \begin{scope}[x=0.360688bp,y=-0.360688bp,shift={(-43.75,-135.75)},
+    line width=0.3787bp,line cap=round,line join=round,draw=\UtopiaLabValue{ink},text=\UtopiaLabValue{ink}]
+    \draw (8.4,79.2)--(36.4,79.2)--(36.4,147.3)--(8.4,147.3) .. controls (1.5,137) and (1.3,121.8) .. (8.3,112.9) .. controls (1.6,103.7) and (1.9,89.9) .. (8.4,79.2)--cycle;
+    \draw (8.3,112.9) .. controls (20.3,125.5) and (20.4,135.7) .. (8.4,147.3);
+    \draw (36.4,84.1)--(44.25,84.1) (36.4,141.2)--(44.25,141.2);
+    \draw (83,75.7)--(62.3,75.7)--(44.25,82.1)--(44.25,143)--(62.2,148.3)--(83,148.3);
+    \draw (36.4,110.65)--(44.25,110.65);
+    \draw (42.2,110.65)--(42.2,116.5);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.148}{5.148}\selectfont] at (42.5,123) {0};
+    \fill[white,draw=none] (44.6,117) rectangle (49,131);
+    \draw (44.25,139.52)--(50.35,139.52);
+    \draw (44.25,135.76)--(50.35,135.76);
+    \draw (44.25,132)--(56.25,132);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.689}{5.689}\selectfont] at (64.25,132.1) {45};
+    \draw (44.25,128.24)--(50.35,128.24);
+    \draw (44.25,124.48)--(50.35,124.48);
+    \draw (44.25,120.72)--(50.35,120.72);
+    \draw (44.25,116.96)--(50.35,116.96);
+    \draw (44.25,113.2)--(56.25,113.2);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.689}{5.689}\selectfont] at (61.05,113.3) {0};
+    \draw (44.25,109.44)--(50.35,109.44);
+    \draw (44.25,105.68)--(50.35,105.68);
+    \draw (44.25,101.92)--(50.35,101.92);
+    \draw (44.25,98.16)--(50.35,98.16);
+    \draw (44.25,94.4)--(56.25,94.4);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.689}{5.689}\selectfont] at (61.05,94.5) {5};
+    \draw (44.25,90.64)--(50.35,90.64);
+    \draw (44.25,86.88)--(50.35,86.88);
+    \draw (44.25,83.12)--(50.35,83.12);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.833}{5.833}\selectfont] at (53.1,196.5) {\UtopiaLabCellText{4.833}{图}\kern.015em \hbox{(a)}};
+    \coordinate (-center) at (44,136);
+    \coordinate (-datum) at (36.4,110.65);
+    \coordinate (-edge) at (44.25,110.65);
+    \coordinate (-thimble-zero) at (44.25,113.2);
+    \end{scope}
+}}}
+
+% micrometer-ball-new2023: coordinates on the embedded scan; one unit = 0.36069 PDF points.
+\tikzset{pics/lab/micrometer-ball-new2023/.style={code={
+  \begin{scope}[x=0.360688bp,y=-0.360688bp,shift={(-192.75,-134.25)},
+    line width=0.3787bp,line cap=round,line join=round,draw=\UtopiaLabValue{ink},text=\UtopiaLabValue{ink}]
+    \draw (128.0,74.1)--(155.5,74.1)--(155.5,141.4)--(128.0,141.4) ..controls(121.3,131.8)and(120.7,117.4)..(127.9,106.3) ..controls(119.8,95.7)and(122.3,82.1)..(128,74.1)--cycle;
+    \draw (127.9,106.3)..controls(139.8,116.9)and(139.5,130.5)..(128.0,141.4);
+    \draw (155.5,78.7)--(225.4,78.7) (155.5,136.7)--(225.4,136.7);
+    \draw (264,70.4)--(243.6,70.4)--(225.4,77.1)--(225.4,138.1)--(243.6,143.0)--(264,143.0);
+    \draw (155.5,114.12)--(225.4,114.12);
+    \foreach \i in {0,...,20}{
+    \draw ({160.25+3.13*\i},114.12)--++(0,{mod(\i,5)==0 ? 7.5 : 4.7});
+    }
+    \foreach \i in {0,...,19}{
+    \draw ({161.82+3.13*\i},114.12)--++(0,-4.7);
+    }
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.058}{5.058}\selectfont] at (160.2,128.5) {0};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.058}{5.058}\selectfont] at (176.5,128.5) {5};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.058}{5.058}\selectfont] at (192.5,128.5) {\scalebox{.72}[1]{10}};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.058}{5.058}\selectfont] at (206.6,128.5) {\scalebox{.72}[1]{15}};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.058}{5.058}\selectfont] at (219.65,128.5) {\scalebox{.72}[1]{20}};
+    \draw (225.4,134.7)--(231.5,134.7);
+    \draw (225.4,130.9)--(231.5,130.9);
+    \draw (225.4,127.1)--(237.4,127.1);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.689}{5.689}\selectfont] at (242.2,127.2) {0};
+    \draw (225.4,123.3)--(231.5,123.3);
+    \draw (225.4,119.5)--(231.5,119.5);
+    \draw (225.4,115.7)--(231.5,115.7);
+    \draw (225.4,111.9)--(231.5,111.9);
+    \draw (225.4,108.1)--(237.4,108.1);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.689}{5.689}\selectfont] at (242.2,108.2) {5};
+    \draw (225.4,104.3)--(231.5,104.3);
+    \draw (225.4,100.5)--(231.5,100.5);
+    \draw (225.4,96.7)--(231.5,96.7);
+    \draw (225.4,92.9)--(231.5,92.9);
+    \draw (225.4,89.1)--(237.4,89.1);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.689}{5.689}\selectfont] at (245.4,89.2) {10};
+    \draw (225.4,85.3)--(231.5,85.3);
+    \draw (225.4,81.5)--(231.5,81.5);
+    \draw (225.4,77.7)--(231.5,77.7);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{4.833}{5.833}\selectfont] at (188.6,196.5) {\UtopiaLabCellText{4.833}{图}\kern.015em \hbox{(b)}};
+    \coordinate (-center) at (193,134.5);
+    \coordinate (-datum) at (160.25,114.12);
+    \coordinate (-edge) at (225.4,114.12);
+    \coordinate (-thimble-zero) at (225.4,127.1);
+    \end{scope}
+}}}
+
+% interference-bj2025: coordinates on the embedded scan; one unit = 0.34367 PDF points.
+\tikzset{pics/lab/interference-bj2025/.style={code={
+  \begin{scope}[x=0.343667bp,y=-0.343667bp,shift={(-450.5,-153.75)},
+    line width=0.7973bp,line cap=round,line join=round,draw=\UtopiaLabValue{ink},text=\UtopiaLabValue{ink}]
+    \draw[draw={rgb,255:red,13;green,176;blue,236},line cap=butt,dash pattern=on 6.07bp off 2.02bp on 1.35bp off 2.04bp,dash phase=2.94bp] (58,86.5)--(827,86.5);
+    \draw (12.9,188.7) rectangle (755.4,196.7);
+    \draw (19.2,196.8) rectangle (39.4,226.4);
+    \draw (730.3,196.8) rectangle (750.5,226.4);
+    \draw (8.4,226.4) rectangle (50,240.1) (724.6,226.4) rectangle (747.8,240.1);
+    \draw (23.6,179.6) rectangle (47.6,188.4);
+    \draw (32.25,179.4)--(32.25,135.6)--(35.6,127.2)--(38.95,135.6)--(38.95,179.4);
+    \draw (124.4,179.6) rectangle (148.4,188.4);
+    \draw (133.05,179.4)--(133.05,130.9)--(136.4,122.5)--(139.75,130.9)--(139.75,179.4);
+    \draw (254.2,179.6) rectangle (278.2,188.4);
+    \draw (262.84999999999997,179.4)--(262.84999999999997,130.9)--(266.2,122.5)--(269.55,130.9)--(269.55,179.4);
+    \draw (478.2,179.6) rectangle (503.59999999999997,188.4);
+    \draw (487.54999999999995,179.4)--(487.54999999999995,113.3) (494.25,113.3)--(494.25,179.4);
+    \draw (733.5,112.7)--(733.5,179.6)--(725,179.6)--(725,188.4) (739.9,112.7)--(739.9,179.6)--(747.8,179.6)--(747.8,188.4) (733.5,179.6)--(739.9,179.6);
+    \draw (29.2,108.3)..controls(29,99)and(16.5,76.5)..(26.8,68.8)..controls(33.6,64.9)and(47.9,65.8)..(50.1,75.2)..controls(52.5,82.7)and(41.4,101.1)..(41.5,108.5)--cycle;
+    \draw (32.4,108.1)--(30.8,82.2)..controls(27.7,72)and(38.2,81.8)..(36.5,84.5)..controls(36.8,80.8)and(45.7,78.9)..(43.3,82.9)--(39,86.1)--(38.7,108.2);
+    \draw[fill=white] (23,112.1)..controls(23.4,107.5)and(48.2,106.7)..(48.5,112.6)--(48.5,122.5)..controls(46.3,129.6)and(25.1,129.6)..(23,122.2)--cycle;
+    \draw (23,112)..controls(28,118.2)and(44,118.1)..(48.5,112);
+    \draw (23,117.1)..controls(28,123.3)and(44,123.19999999999999)..(48.5,117.1);
+    \draw (23,121.6)..controls(28,127.8)and(44,127.69999999999999)..(48.5,121.6);
+    \draw (26.5,110.8)--(25,125);
+    \draw (30,110.8)--(28.5,125);
+    \draw (34,110.8)--(32.5,125);
+    \draw (38,110.8)--(36.5,125);
+    \draw (42,110.8)--(40.5,125);
+    \draw (46,110.8)--(44.5,125);
+    \draw (136.5,51.9)..controls(149.2,52)and(151.5,118.1)..(136.5,121.4)..controls(122.0,118.5)and(122.0,55.4)..cycle;
+    \draw (261.4,50.7) rectangle (270.4,121.3);
+    \draw[line width=1.38bp] (346.7,54)--(346.7,80);
+    \draw[line width=1.38bp] (346.7,92)--(346.7,117);
+    \draw[line width=1.38bp] (412.7,54)--(412.7,80);
+    \draw[line width=1.38bp] (412.7,92)--(412.7,117);
+    \draw (346.7,64.2)--(412.7,64.2) (346.7,108.1)--(412.7,108.1) (412.7,57.9)--(767.3,57.9) (412.7,113.1)--(767.3,113.1);
+    \draw (767.3,52.4) rectangle (776.1,122.5) (776.1,57.9)--(828.2,57.9) (776.1,113.1)--(828.2,113.1);
+    \draw (828.3,47.2) rectangle (837.1,125.1) (837.1,74.6)--(883.2,74.6) (837.1,95.8)--(883.2,95.8);
+    \draw[fill=\UtopiaLabValue{ink}] (882,64) rectangle (889.1,106.1);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{11.135}{12.135}\selectfont] at (33.7,18.7) {\UtopiaLabCellText{11.135}{光源}};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{11.135}{12.135}\selectfont] at (134.8,19) {\UtopiaLabCellText{11.135}{透镜}};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{11.135}{12.135}\selectfont] at (272.9,19.5) {\UtopiaLabCellText{11.135}{滤光片}};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{11.135}{12.135}\selectfont] at (584.6,24.6) {\UtopiaLabCellText{11.135}{遮光筒}};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{11.135}{12.135}\selectfont] at (847.6,25.5) {\UtopiaLabCellText{11.135}{测量头}};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{12.097}{13.097}\selectfont] at (347.8,21.1) {$A$};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{12.097}{13.097}\selectfont] at (411.9,21.1) {$B$};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{10.929}{11.929}\selectfont] at (389.2,290) {\UtopiaLabCellText{10.929}{图}\kern.015em \hbox{1}};
+    \coordinate (-center) at (451,154);
+    \coordinate (-lamp) at (36,86.5);
+    \coordinate (-lens) at (136.5,86.5);
+    \coordinate (-filter) at (266,86.5);
+    \coordinate (-single) at (346.7,86.5);
+    \coordinate (-double) at (412.7,86.5);
+    \coordinate (-receiver) at (828.2,86.5);
+    \coordinate (-rail) at (13,192.8);
+    \end{scope}
+}}}
+
+% interference-head-bj2025: coordinates on the embedded scan; one unit = 0.34367 PDF points.
+\tikzset{pics/lab/interference-head-bj2025/.style={code={
+  \begin{scope}[x=0.343667bp,y=-0.343667bp,shift={(-1096,-175.75)},
+    line width=0.8145bp,line cap=round,line join=round,draw=\UtopiaLabValue{ink},text=\UtopiaLabValue{ink}]
+    \draw (1000.4,83.3) rectangle (1102.1,205.8);
+    \draw (1000.4,145.7)--(1102.1,145.7);
+    \draw (1021.8,145.7)--(1021.8,175.8);
+    \draw (1047,145.7)--(1047,166.6);
+    \draw (1072.2,145.7)--(1072.2,166.6);
+    \draw (1097.4,145.7)--(1097.4,166.6);
+    \draw (1034,145.7)--(1034,125.8);
+    \draw (1059.2,145.7)--(1059.2,125.8);
+    \draw (1084.4,145.7)--(1084.4,125.8);
+    \draw (1102.1,75.4)--(1196,52.2)--(1196,239.4)--(1102.1,215.8)--cycle;
+    \draw (1102.1,215.2)--(1126.1,215.2);
+    \draw (1102.1,202.5)--(1126.1,202.5);
+    \draw (1102.1,189.8)--(1135.5,189.8);
+    \draw (1102.1,177.1)--(1126.1,177.1);
+    \draw (1102.1,164.4)--(1126.1,164.4);
+    \draw (1102.1,151.7)--(1126.1,151.7);
+    \draw (1102.1,139)--(1126.1,139);
+    \draw (1102.1,126.3)--(1135.5,126.3);
+    \draw (1102.1,113.6)--(1126.1,113.6);
+    \draw (1102.1,100.9)--(1126.1,100.9);
+    \draw (1102.1,88.2)--(1126.1,88.2);
+    \draw (1102.1,75.5)--(1126.1,75.5);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{11.616}{12.616}\selectfont] at (1157.1,125.7) {20};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{11.616}{12.616}\selectfont] at (1157.1,187.4) {15};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{11.616}{12.616}\selectfont] at (1021.9,190.2) {0};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{10.929}{11.929}\selectfont] at (1098,290) {\UtopiaLabCellText{10.929}{图}\kern.015em \hbox{2}};
+    \coordinate (-center) at (1096,176);
+    \coordinate (-datum) at (1021.8,145.7);
+    \coordinate (-edge) at (1102.1,145.7);
+    \coordinate (-scale-15) at (1102.1,189.8);
+    \coordinate (-scale-20) at (1102.1,126.3);
+    \end{scope}
+}}}
+
+% ruler-liaoning2024: coordinates on the embedded scan; one unit = 0.32737 PDF points.
+\tikzset{pics/lab/ruler-liaoning2024/.style={code={
+  \begin{scope}[x=0.327366bp,y=-0.327366bp,shift={(-552,-142)},
+    line width=0.7693bp,line cap=round,line join=round,draw=\UtopiaLabValue{ink},text=\UtopiaLabValue{ink}]
+    \draw (340,156.8) rectangle (720.6,221.8);
+    \draw (352.2,156.8)..controls(352.2,72.1)and(419.7,4.5)..(504.5,4.5)..controls(588.7,4.5)and(656.8,72)..(656.8,156.8) (382.9,156.8)..controls(382.9,88.8)and(436.8,35)..(504.5,35)..controls(572.6,35)and(626.3,89.3)..(626.3,156.8);
+    \foreach \i in {0,...,89}{
+    \draw[line width=.53bp] ({351.47+4.045*\i},156.8)--++(0,{mod(\i,10)==0 ? 36.4 : (mod(\i,5)==0 ? 25.4 : 20.3)});
+    }
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.595}{8.595}\selectfont] at (351.5,205.3) {0};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.595}{8.595}\selectfont] at (391.95,205.3) {1};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.595}{8.595}\selectfont] at (432.4,205.3) {2};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.595}{8.595}\selectfont] at (472.85,205.3) {3};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.595}{8.595}\selectfont] at (513.3,205.3) {4};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.595}{8.595}\selectfont] at (553.75,205.3) {5};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.595}{8.595}\selectfont] at (594.2,205.3) {6};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.595}{8.595}\selectfont] at (634.65,205.3) {7};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{7.595}{8.595}\selectfont] at (675.1,205.3) {8};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{6.776}{7.776}\selectfont] at (372.5,205.7) {cm};
+    \draw[fill=white] (657.2,155.1)--(668.6,131.7)..controls(643.4,107)and(650.3,63.2)..(678.3,46.3)..controls(703.8,29.2)and(731.7,35.8)..(749.5,52.5)..controls(771.2,73.7)and(772.8,110.3)..(752.6,132.3)..controls(736,152.3)and(703.5,155.4)..(680.3,141.9)--cycle;
+    \draw (662.5,61.7)--(662.5,78.3) (717.0,37.1)..controls(719.5,52)and(720.2,64.2)..(720.4,78.1) (656.6,78.3)--(764.1,78.3);
+    \draw (662.46,78.3)--(662.46,100);
+    \draw (670.18,78.3)--(670.18,100);
+    \draw (677.9,78.3)--(677.9,113.6);
+    \draw (685.62,78.3)--(685.62,100);
+    \draw (693.34,78.3)--(693.34,100);
+    \draw (701.06,78.3)--(701.06,100);
+    \draw (708.78,78.3)--(708.78,100);
+    \draw (716.5,78.3)--(716.5,106.1);
+    \draw (724.22,78.3)--(724.22,100);
+    \draw (731.94,78.3)--(731.94,100);
+    \draw (739.66,78.3)--(739.66,100);
+    \draw (747.38,78.3)--(747.38,100);
+    \draw (755.1,78.3)--(755.1,113.6);
+    \draw (762.82,78.3)--(762.82,100);
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{9.494}{10.494}\selectfont] at (678.7,128.2) {7};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{9.494}{10.494}\selectfont] at (742.4,128.2) {8};
+    \node[draw=none,inner sep=0pt,outer sep=0pt,font=\normalfont\rmfamily\fontsize{11.032}{12.032}\selectfont] at (531.6,262.5) {\UtopiaLabCellText{11.032}{图}\kern.015em \hbox{(b)}};
+    \coordinate (-center) at (552,142);
+    \coordinate (-zero) at (351.47,156.8);
+    \coordinate (-object-end) at (656.8,156.8);
+    \coordinate (-magnified-end) at (720.4,78.3);
+    \coordinate (-millimetre) at (355.515,156.8);
+    \end{scope}
+}}}

@@ -45,8 +45,8 @@ FILES = [
     'services/agent_skills/plugins/utopia_lab_tikz/assets/LICENSE',
     'services/agent_skills/plugins/draw_solenoid_tikz/SKILL.md',
     'services/agent_skills/plugins/draw_solenoid_tikz/assets/solenoid-patterns.tex',
-    'services/agent_skills/plugins/physics-image-to-latex/SKILL.md',
-    'services/agent_skills/plugins/physics-image-to-latex/references/sources.md',
+    'services/agent_skills/plugins/math-image-to-latex/SKILL.md',
+    'services/agent_skills/plugins/math-image-to-latex/references/sources.md',
 ]
 TREES = {
     'services/agent_skills/plugins/utopia_lab_tikz/assets/tex': {'.tex', '.sty'},

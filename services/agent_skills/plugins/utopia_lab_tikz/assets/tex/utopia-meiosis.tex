@@ -1,0 +1,396 @@
+% Unlabelled, symmetric 2n=4 teaching series. Length identifies homologues,
+% fill traces each homologue and its sisters; crossing over is not illustrated.
+\pgfkeys{/utopia lab/meiosis stage/.is choice,
+  /utopia lab/meiosis stage/prophase-i/.code={\def\UtopiaMeiStage{0}},
+  /utopia lab/meiosis stage/metaphase-i/.code={\def\UtopiaMeiStage{1}},
+  /utopia lab/meiosis stage/anaphase-i/.code={\def\UtopiaMeiStage{2}},
+  /utopia lab/meiosis stage/telophase-i/.code={\def\UtopiaMeiStage{3}},
+  /utopia lab/meiosis stage/prophase-ii/.code={\def\UtopiaMeiStage{4}},
+  /utopia lab/meiosis stage/metaphase-ii/.code={\def\UtopiaMeiStage{5}},
+  /utopia lab/meiosis stage/anaphase-ii/.code={\def\UtopiaMeiStage{6}},
+  /utopia lab/meiosis stage/telophase-ii/.code={\def\UtopiaMeiStage{7}}}
+\providecommand{\UtopiaMeiStage}{0}
+% Each call represents one chromosome and exposes exactly one centromere.
+% Arguments: anchor suffix, position, length scale, fill, rotation.
+\providecommand{\UtopiaMeiRep}[5]{%
+  \begin{scope}[shift={#2},rotate=#5,scale=#3]
+    \path[lab fine,fill=#4]
+      (0,.058) .. controls (-.045,.14) and (-.105,.39) .. (-.16,.35)
+      .. controls (-.195,.32) and (-.09,.085) .. (-.043,0)
+      .. controls (-.09,-.10) and (-.22,-.34) .. (-.17,-.38)
+      .. controls (-.135,-.405) and (-.06,-.22) .. (0,-.058)
+      .. controls (.05,-.14) and (.16,-.41) .. (.195,-.37)
+      .. controls (.22,-.34) and (.10,-.10) .. (.043,0)
+      .. controls (.10,.14) and (.195,.35) .. (.159,.37)
+      .. controls (.122,.398) and (.04,.18) .. cycle;
+    \coordinate (-#1) at (0,0);
+    \filldraw[lab fine,fill=white] (0,0) circle[radius=.029];
+  \end{scope}}
+\providecommand{\UtopiaMeiSingle}[5]{%
+  \begin{scope}[shift={#2},rotate=#5,scale=#3]
+    \path[lab fine,fill=#4] (0,.032)
+      .. controls (-.03,.033) and (-.147,-.16) .. (-.21,-.31)
+      .. controls (-.245,-.405) and (-.105,-.27) .. (0,-.025)
+      .. controls (.09,-.20) and (.20,-.34) .. (.222,-.31)
+      .. controls (.242,-.27) and (.07,-.04) .. (.018,.025)--cycle;
+    \coordinate (-#1) at (0,0);
+    \filldraw[lab fine,fill=white] (0,0) circle[radius=.026];
+  \end{scope}}
+\providecommand{\UtopiaMeiCell}[2]{\draw[lab line] #1 ellipse[x radius=#2,y radius=1.0];}
+% The two products of I carry dark long + light short, or light long + dark short.
+\providecommand{\UtopiaMeiSecond}[4]{%
+  \begin{scope}[shift={#2}]
+    \ifnum\UtopiaMeiStage=7
+      \foreach \k/\dy in {u/.65,d/-.65}{
+        \draw[lab line] (0,\dy) ellipse[x radius=.67,y radius=.59];
+        \draw[lab fine] (0,\dy) ellipse[x radius=.50,y radius=.42];
+        \UtopiaMeiSingle{#1-\k-long}{(-.23,\dy+.14)}{.92}{#3}{-9}
+        \UtopiaMeiSingle{#1-\k-short}{(.23,\dy+.09)}{.62}{#4}{12}}
+    \else
+      \UtopiaMeiCell{(0,0)}{.86}
+      \ifcase\UtopiaMeiStage\or\or\or
+        \draw[lab fine] (0,0) ellipse[x radius=.65,y radius=.68];
+        \UtopiaMeiRep{#1-long}{(-.25,.08)}{1}{#3}{-12}
+        \UtopiaMeiRep{#1-short}{(.28,-.15)}{.68}{#4}{13}
+      \or
+        \draw[lab fine,dashed] (0,0) ellipse[x radius=.67,y radius=.69];
+        \UtopiaMeiRep{#1-long}{(-.24,.11)}{1}{#3}{-22}
+        \UtopiaMeiRep{#1-short}{(.28,-.12)}{.68}{#4}{19}
+      \or
+        \foreach \x in {-.24,.25}{\draw[lab fine] (0,.83)--(\x,0)--(0,-.83);}
+        \UtopiaMeiRep{#1-long}{(-.24,0)}{1}{#3}{0}
+        \UtopiaMeiRep{#1-short}{(.25,0)}{.68}{#4}{0}
+      \or
+        \foreach \k/\sgn/\rot in {u/1/0,d/-1/180}{
+          \draw[lab fine] (0,.83*\sgn)--(-.25,.48*\sgn)
+                    (0,.83*\sgn)--(.25,.48*\sgn);
+          \UtopiaMeiSingle{#1-\k-long}{(-.25,.48*\sgn)}{1}{#3}{\rot}
+          \UtopiaMeiSingle{#1-\k-short}{(.25,.48*\sgn)}{.68}{#4}{\rot}}
+      \fi
+    \fi
+  \end{scope}}
+\tikzset{pics/lab/meiosis-cycle/.style={code={
+  \coordinate (-center) at (0,0);
+  \ifnum\UtopiaMeiStage<3
+    \draw[lab line] (0,0) ellipse[x radius=1.05,y radius=1.16];
+    \ifcase\UtopiaMeiStage
+      \draw[lab fine,dashed] (0,0) ellipse[x radius=.83,y radius=.89];
+      \UtopiaMeiRep{long-a}{(-.50,.19)}{1}{black!75}{-13}
+      \UtopiaMeiRep{long-b}{(-.31,.22)}{1}{white}{-13}
+      \UtopiaMeiRep{short-a}{(.20,-.21)}{.66}{white}{21}
+      \UtopiaMeiRep{short-b}{(.38,-.26)}{.66}{black!75}{21}
+    \or
+      \foreach \x in {-.40,.40}{\draw[lab fine] (0,.95)--(\x,.15) (0,-.95)--(\x,-.15);}
+      \UtopiaMeiRep{long-a}{(-.40,.15)}{1}{black!75}{90}
+      \UtopiaMeiRep{long-b}{(-.40,-.15)}{1}{white}{90}
+      \UtopiaMeiRep{short-a}{(.40,.15)}{.66}{white}{90}
+      \UtopiaMeiRep{short-b}{(.40,-.15)}{.66}{black!75}{90}
+    \or
+      \foreach \x in {-.39,.39}{\draw[lab fine] (0,.96)--(\x,.52) (0,-.96)--(\x,-.52);}
+      \UtopiaMeiRep{long-a}{(-.39,.52)}{1}{black!75}{78}
+      \UtopiaMeiRep{short-a}{(.39,.52)}{.66}{white}{104}
+      \UtopiaMeiRep{long-b}{(-.39,-.52)}{1}{white}{104}
+      \UtopiaMeiRep{short-b}{(.39,-.52)}{.66}{black!75}{78}
+    \fi
+  \else
+    \UtopiaMeiSecond{a}{(-.94,0)}{black!75}{white}
+    \UtopiaMeiSecond{b}{(.94,0)}{white}{black!75}
+  \fi
+}}}
+
+% Zhejiang, June 2023 Q17. Coordinates follow the reviewed scan crop.
+% At each joint the two unequal axes form a single replicated chromosome.
+\providecommand{\UtopiaZJCent}[2]{\coordinate (-#1) at #2;\filldraw[lab fine,fill=white] #2 circle[radius=3.4];}
+\tikzset{pics/lab/zhejiang-2023-q17/.style={code={
+  \begin{scope}[lab line/.append style={line width=0.68pt},lab fine/.append style={line width=0.54pt},x=.009cm,y=-.009cm,shift={(-348,-177)}]
+    \coordinate (-left) at (164,181);\coordinate (-right) at (551,177);
+    \draw[lab line] (164,181) ellipse[x radius=148,y radius=147];
+    \draw[lab line] (550,20) .. controls (595,21) and (637,37) .. (664,76)
+      .. controls (686,104) and (683,148) .. (665,177)
+      .. controls (685,209) and (682,256) .. (657,284)
+      .. controls (630,317) and (591,333) .. (548,334)
+      .. controls (502,334) and (461,317) .. (433,281)
+      .. controls (410,252) and (410,206) .. (430,175)
+      .. controls (413,147) and (411,106) .. (430,79)
+      .. controls (457,39) and (502,20) .. cycle;
+    % left-1, 4 visible arms
+    \path[lab fine,fill=white] (62.5,180.2) .. controls (63.5,159.1) and (63.3,121.7) .. (66.5,122)
+      .. controls (67.9,122.1) and (68.5,147.7) .. (65.7,180.4)--cycle;
+    \path[lab fine,fill=white] (62.8,179.4) .. controls (71.6,160.1) and (92,123.4) .. (97,126.7)
+      .. controls (108.5,134.1) and (85.4,154.9) .. (65.4,181.2)--cycle;
+    \path[lab fine,fill=white] (65.7,180.4) .. controls (66.8,202.4) and (62.3,241.8) .. (57.4,241.4)
+      .. controls (48.5,240.6) and (54.8,213.5) .. (62.5,180.2)--cycle;
+    \path[lab fine,fill=white] (65.4,181.2) .. controls (57,201.6) and (33,235.7) .. (29.3,233.3)
+      .. controls (20.7,227.7) and (43,207.1) .. (62.8,179.4)--cycle;
+    \UtopiaZJCent{left-1}{(64.1,180.3)}
+    % left-2, 4 visible arms
+    \path[lab fine,fill=white] (123.7,180.2) .. controls (122.7,167.4) and (122.4,143.6) .. (127.4,144)
+      .. controls (133.5,144.6) and (130.9,161.1) .. (126.9,180.4)--cycle;
+    \path[lab fine,fill=white] (124.1,179.3) .. controls (128.8,167.6) and (142.7,148.9) .. (146.6,152.2)
+      .. controls (153.3,158) and (138.6,167.3) .. (126.5,181.3)--cycle;
+    \path[lab fine,fill=white] (126.9,180.4) .. controls (125.9,204.6) and (125.9,251.9) .. (115.8,251)
+      .. controls (106.4,250.2) and (115.4,217.2) .. (123.7,180.2)--cycle;
+    \path[lab fine,fill=white] (126.7,181.1) .. controls (118.9,204.3) and (93,243) .. (88.4,240.1)
+      .. controls (78,233.6) and (104,210.7) .. (123.9,179.5)--cycle;
+    \UtopiaZJCent{left-2}{(125.3,180.3)}
+    % left-3, 4 visible arms
+    \path[lab fine,fill=white] (183.2,181.5) .. controls (184.4,160.4) and (186,118.7) .. (191.1,119.1)
+      .. controls (201.9,120.1) and (192.8,149.3) .. (186.4,181.7)--cycle;
+    \path[lab fine,fill=white] (183.5,180.7) .. controls (195.1,163.6) and (208.9,133.2) .. (210.1,134)
+      .. controls (212.8,135.7) and (214.9,162.6) .. (186.1,182.5)--cycle;
+    \path[lab fine,fill=white] (186.4,181.7) .. controls (189.6,203.9) and (183.3,243.3) .. (178.1,242.8)
+      .. controls (167.3,241.9) and (174.9,214.8) .. (183.2,181.5)--cycle;
+    \path[lab fine,fill=white] (186.1,182.5) .. controls (177.6,202.9) and (154.7,238.7) .. (150.4,235.9)
+      .. controls (140.5,229.5) and (162.9,207.8) .. (183.5,180.7)--cycle;
+    \UtopiaZJCent{left-3}{(184.8,181.6)}
+    % left-4, 4 visible arms
+    \path[lab fine,fill=white] (250.8,180.1) .. controls (248.1,153.5) and (248.1,101.1) .. (253.2,101.2)
+      .. controls (265.3,101.4) and (257.9,138.8) .. (254,180.1)--cycle;
+    \path[lab fine,fill=white] (251,179.3) .. controls (259.9,152) and (282.9,102.7) .. (290.7,107)
+      .. controls (296.8,110.4) and (277.9,144) .. (253.8,180.9)--cycle;
+    \path[lab fine,fill=white] (254,180.1) .. controls (255.6,206.3) and (257.3,251) .. (254.8,250.9)
+      .. controls (252.7,250.9) and (234.1,220.6) .. (250.8,180.1)--cycle;
+    \path[lab fine,fill=white] (253.8,180.9) .. controls (247.3,207.2) and (224.7,254.2) .. (216.7,249.7)
+      .. controls (206.8,244.2) and (231.8,215.3) .. (251,179.3)--cycle;
+    \UtopiaZJCent{left-4}{(252.4,180.1)}
+    \draw[lab fine] (66,134)--(75,134) (87,139)--(96,144)
+      (186,135)--(195,135) (209,140)--(218,146)
+      (221,228)--(229,233) (246,239)--(256,239);
+    \foreach \x/\y/\t in {46/134/A,106/149/A,169/134/A,231/150/a,203/222/B,271/241/B}{
+      \node[inner sep=0pt,font=\small] at (\x,\y) {\t};}
+    % right-ul, 2 visible arms
+    \path[lab fine,fill=white] (485.8,80.7) .. controls (471,95.2) and (445.9,127.3) .. (441.7,123.1)
+      .. controls (434.3,115.7) and (457.2,97.8) .. (483.6,78.5)--cycle;
+    \path[lab fine,fill=white] (485.8,78.5) .. controls (501.1,91.5) and (530.4,116.6) .. (527.1,119.9)
+      .. controls (520.9,126.1) and (502.3,106.2) .. (483.6,80.7)--cycle;
+    \UtopiaZJCent{right-ul}{(484.7,79.6)}
+    % right-ur, 2 visible arms
+    \path[lab fine,fill=white] (622.8,85.8) .. controls (603.1,102.7) and (559.2,148.1) .. (564,157.7)
+      .. controls (570.3,164.0) and (599.7,120.8) .. (625.8,87.9)--cycle;
+    \path[lab fine,fill=white] (626,85.6) .. controls (635.1,96.2) and (650.6,115.3) .. (646.6,118.1)
+      .. controls (640.5,122.4) and (631.3,108.4) .. (623.4,87.4)--cycle;
+    \UtopiaZJCent{right-ur}{(624.7,86.5)}
+    % right-ll, 2 visible arms
+    \path[lab fine,fill=white] (481.5,275.3) .. controls (463.3,264.7) and (434.9,238.4) .. (439.9,233.4)
+      .. controls (444.2,229.1) and (461.1,250.8) .. (483.7,273.1)--cycle;
+    \path[lab fine,fill=white] (481.4,273.1) .. controls (494,255) and (522.4,226) .. (525.7,229.1)
+      .. controls (532.8,236) and (512,255.4) .. (483.8,275.3)--cycle;
+    \UtopiaZJCent{right-ll}{(482.6,274.2)}
+    % right-lr, 2 visible arms
+    \path[lab fine,fill=white] (623.8,279) .. controls (605.1,265.4) and (576.3,232.1) .. (581.4,227.8)
+      .. controls (589.5,221.1) and (605.5,248.7) .. (626.2,277)--cycle;
+    \path[lab fine,fill=white] (623.7,277) .. controls (629.2,263.2) and (642.4,239.7) .. (648.3,244.3)
+      .. controls (653.6,248.5) and (639.5,261.1) .. (626.3,279)--cycle;
+    \UtopiaZJCent{right-lr}{(625,278)}
+    \draw[lab fine] (451,102)--(458,111) (571,139)--(581,146) (447,245)--(455,239);
+    \foreach \x/\y/\t in {475/126/A,602/159/a,474/224/A}{
+      \node[inner sep=0pt,font=\small] at (\x,\y) {\t};}
+    \node[inner sep=0pt,font=\small] at (162,362) {甲};
+    \node[inner sep=0pt,font=\small] at (565,372) {乙};
+  \end{scope}
+}}}
+
+% Shunyi 2019 Q10: a single pinched contour in all three panels.
+% Each chromosome retains its independent paths and named centromere. Thin fibres
+% terminate at the source positions; white and solid arms retain the original contrast.
+\tikzset{pics/lab/shunyi-2019-division/.style={code={
+  \begin{scope}[lab line/.append style={line width=0.7pt},lab fine/.append style={line width=0.54pt},x=.0085cm,y=-.0085cm,shift={(-393,-154)}]
+    \coordinate (-left) at (98,154);\coordinate (-middle) at (401,151);\coordinate (-right) at (696,154);
+    \draw[lab line] (106,16) .. controls (142,17) and (174,44) .. (185,77)
+      .. controls (192,100) and (188,128) .. (180,149)
+      .. controls (188,178) and (188,212) .. (177,239)
+      .. controls (163,274) and (129,305) .. (90,306)
+      .. controls (57,305) and (28,279) .. (14,249)
+      .. controls (3,217) and (6,179) .. (17,149)
+      .. controls (13,128) and (11,103) .. (18,82)
+      .. controls (32,47) and (67,16) .. cycle;
+    \draw[lab line] (405,6) .. controls (434,7) and (464,21) .. (480,48)
+      .. controls (499,74) and (497,112) .. (487,142)
+      .. controls (499,175) and (496,217) .. (478,246)
+      .. controls (462,277) and (430,301) .. (394,302)
+      .. controls (361,301) and (328,278) .. (315,248)
+      .. controls (300,215) and (301,173) .. (315,141)
+      .. controls (305,118) and (308,86) .. (318,65)
+      .. controls (334,31) and (368,7) .. cycle;
+    \draw[lab line] (697,14) .. controls (727,11) and (753,30) .. (767,55)
+      .. controls (781,82) and (785,118) .. (776,148)
+      .. controls (780,178) and (786,215) .. (774,245)
+      .. controls (766,280) and (735,311) .. (696,309)
+      .. controls (663,306) and (632,279) .. (619,249)
+      .. controls (604,218) and (609,177) .. (619,146)
+      .. controls (613,123) and (608,92) .. (620,68)
+      .. controls (632,38) and (664,12) .. cycle;
+    \draw[lab fine]
+      (80.6,36.7) .. controls (85.8,36.4) and (91.1,36.6) .. (96.4,36.8)
+      (117.1,35.8) .. controls (128,33.5) and (137.3,39.8) .. (145,46.8)
+      (90.6,43.8) .. controls (66.8,56.1) and (46.8,77.2) .. (36.4,101.2)
+      (118.7,46.7) .. controls (138.1,59.6) and (156.1,75.6) .. (169.3,95.3)
+      (93,212.8) .. controls (94.4,226.7) and (89.3,240.8) .. (94,254.2)
+      (40.4,225.8) .. controls (49.7,242.9) and (62.2,261.9) .. (81.8,267.1)
+      (157.6,226.8) .. controls (147.5,244.5) and (135.2,263.7) .. (114.4,269.3)
+      (86.5,275.5) .. controls (79.9,281.3) and (70.5,278.1) .. (62.5,278)
+      (109.6,275.3) .. controls (117.4,279.8) and (126.8,278.6) .. (135.5,278)
+      (103.8,282.2) .. controls (108.2,285.3) and (112.1,289.8) .. (117.2,291.6)
+      (92.1,287.2) .. controls (91.3,290.4) and (88.5,292.3) .. (86.8,294.8)
+      (102.5,55) .. controls (101.6,72.6) and (99,91.6) .. (99.5,107.1)
+      (115.3,51.8) .. controls (129.6,63.1) and (133.4,82.3) .. (140.1,96.6)
+      (91.2,53.3) .. controls (80,65.2) and (59.9,82.1) .. (66.4,99.3)
+      (104.2,252.4) .. controls (115.5,243.5) and (118.9,226.1) .. (127.2,218.3)
+      (86.4,256.4) .. controls (72.3,248.1) and (59.2,230.7) .. (56.8,215.4);
+    \begin{scope}[shift={(109.9,30.5)},rotate=-145.5]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=12.46,y radius=5.16];\end{scope}
+    \begin{scope}[shift={(104.5,46.1)},rotate=-176.7]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=7.57,y radius=3.70];\end{scope}
+    \begin{scope}[shift={(94.8,263.2)},rotate=175.3]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=7.17,y radius=3.36];\end{scope}
+    \begin{scope}[shift={(94,277)},rotate=-93.7]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=6.81,y radius=3.51];\end{scope}
+    \draw[lab fine]
+      (383.8,15.4) .. controls (388.1,16.4) and (391.3,19.6) .. (393.6,23.2)
+      (426.2,15.7) .. controls (421.2,16.2) and (417,18.7) .. (413,21.4)
+      (419.8,27.7) .. controls (432.9,27.8) and (446.3,30.1) .. (456.5,39)
+      (390.2,29.4) .. controls (378.9,29.1) and (367.6,31.3) .. (357.7,37.1)
+      (345.8,257.1) .. controls (355.4,262) and (365.6,265.4) .. (376.2,266.9)
+      (446.5,258) .. controls (435.4,265.2) and (423.1,270.5) .. (409.7,270.1)
+      (380.5,273.5) .. controls (377.4,277.4) and (373,279.4) .. (369,281.8)
+      (399.4,276.2) .. controls (403.7,277.7) and (406.8,281.2) .. (411.2,282.8)
+      (390.7,33.9) .. controls (381,40.2) and (362.6,50.4) .. (362.1,61.9)
+      (415.9,35.2) .. controls (429.3,42.1) and (450.9,58.2) .. (450,67)
+      (398.4,42.6) .. controls (394.5,46.4) and (392.3,58.7) .. (393,60)
+      (412.4,44.5) .. controls (417.3,49.4) and (423,58.6) .. (421,65.4)
+      (403.8,261.7) .. controls (417.3,253.1) and (432.4,242.9) .. (442.4,232.8)
+      (377,260) .. controls (366,253.6) and (356.4,245.6) .. (350.7,234.8)
+      (401,252) .. controls (406,245.2) and (415.7,237.1) .. (412,229.2)
+      (388,254) .. controls (384.7,243.7) and (379.8,230.2) .. (384.9,229.5);
+    \begin{scope}[shift={(405.9,30.2)},rotate=-96.7]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=10.22,y radius=4.27];\end{scope}
+    \begin{scope}[shift={(393.2,267.5)},rotate=-88.4]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=10.39,y radius=4.55];\end{scope}
+    \draw[lab fine]
+      (689.2,27) .. controls (690.6,30.3) and (694.1,31.8) .. (696.6,34.2)
+      (720.2,30.4) .. controls (718.6,30.6) and (717.3,31.7) .. (715.8,32.3)
+      (719,40) .. controls (723.7,39.7) and (728,41.6) .. (732.5,42.5)
+      (691.2,42.4) .. controls (679.7,47) and (668,53) .. (657,58.8)
+      (718,51.5) .. controls (731.3,59.5) and (737.4,74.4) .. (743,88)
+      (739.5,236.5) .. controls (732.5,249.4) and (724.4,262.7) .. (710.8,269.8)
+      (649,254.3) .. controls (660.9,262.7) and (674.6,267.9) .. (685.8,277.2)
+      (711.6,280.8) .. controls (715.9,283.9) and (720.9,283.5) .. (725.8,283.5)
+      (690.6,283.8) .. controls (687.1,286.7) and (684.1,289.9) .. (679.8,291.6)
+      (708.2,289) .. controls (709.1,291.4) and (711.4,292.8) .. (713.3,294.3)
+      (700.7,53.4) .. controls (684.1,59.4) and (674.7,79.4) .. (663.5,86.7)
+      (711.5,59.5) .. controls (720.9,67.3) and (715.6,81.2) .. (723,89)
+      (702.3,262.6) .. controls (713.3,253.3) and (709.7,236.5) .. (720.8,230.9)
+      (690.9,263.2) .. controls (676.7,256.9) and (668.9,237.1) .. (659.8,229.7);
+    \begin{scope}[shift={(706.8,32.1)},rotate=-93.1]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=8.04,y radius=3.18];\end{scope}
+    \begin{scope}[shift={(706.1,47.8)},rotate=174.3]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=5.84,y radius=3.02];\end{scope}
+    \begin{scope}[shift={(698.9,271)},rotate=179.9]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=5.81,y radius=3.74];\end{scope}
+    \begin{scope}[shift={(699.6,287.9)},rotate=-92.7]\fill[\UtopiaLabValue{ink}] (0,0) ellipse[x radius=8.94,y radius=3.19];\end{scope}
+    % left-ul, 4 visible arms
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (62,98.8) .. controls (54.9,99.9) and (45.7,105.7) .. (43.5,112.3)
+      .. controls (44.1,117.4) and (54.1,110.7) .. (63.4,102.5)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (62.8,99.3) .. controls (56.7,101.8) and (51.5,109.4) .. (51.2,114.9)
+      .. controls (51.9,121.3) and (60.1,116.8) .. (64.5,101.2)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (63.2,100.2) .. controls (63.2,108.7) and (62.8,122.5) .. (68.4,126.8)
+      .. controls (74.7,129.1) and (74.5,111.8) .. (65.2,101.2)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (64.4,99.8) .. controls (73.8,103.1) and (80.7,114.6) .. (80.1,123.2)
+      .. controls (77.8,127.4) and (70.0,114.0) .. (63.1,102.4)--cycle;
+    \UtopiaZJCent{left-ul}{(63.3,100.3)}
+    % left-ur, 4 visible arms
+    \path[lab fine,fill=white] (135.5,97.8) .. controls (116.1,98.7) and (88.4,104.8) .. (87.8,120.7)
+      .. controls (89.2,131.0) and (113.3,111.4) .. (136.9,101)--cycle;
+    \path[lab fine,fill=white] (136.8,100.2) .. controls (118.6,110.1) and (90.8,122.6) .. (93.5,130.1)
+      .. controls (98.1,137.9) and (124.2,117.4) .. (139.1,101.4)--cycle;
+    \path[lab fine,fill=white] (138.3,98.7) .. controls (146.3,106) and (160.3,120.3) .. (152.3,124.7)
+      .. controls (146.6,127.9) and (141.5,115.2) .. (135.5,100.3)--cycle;
+    \path[lab fine,fill=white] (137.9,98.2) .. controls (145.2,102) and (164.3,110.3) .. (159.1,117.2)
+      .. controls (156.9,120.2) and (146.4,108) .. (135.9,100.8)--cycle;
+    \UtopiaZJCent{left-ur}{(136.9,99.5)}
+    % left-ll, 4 visible arms
+    \path[lab fine,fill=white] (53.2,215.5) .. controls (43.2,214.4) and (35.1,202.8) .. (37.6,200.3)
+      .. controls (40.3,197.7) and (47.2,204.3) .. (55.4,213.3)--cycle;
+    \path[lab fine,fill=white] (52.8,214.9) .. controls (50.2,208.6) and (41.4,198.4) .. (45.9,197)
+      .. controls (49.9,195.7) and (56.7,202.5) .. (55.8,213.9)--cycle;
+    \path[lab fine,fill=white] (52.8,213.9) .. controls (57.9,207) and (55.7,190.9) .. (58.7,191.8)
+      .. controls (60.1,192.3) and (67.6,205.2) .. (55.8,214.9)--cycle;
+    \path[lab fine,fill=white] (53.1,213.4) .. controls (61.4,207) and (70.3,189) .. (72.9,191.2)
+      .. controls (79,196.3) and (71.2,207.9) .. (55.5,215.4)--cycle;
+    \UtopiaZJCent{left-ll}{(54.3,214.4)}
+    % left-lr, 4 visible arms
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (124.7,215.6) .. controls (106.2,212.9) and (74.5,193.4) .. (78.6,187.5)
+      .. controls (88.2,173.8) and (111.2,189.6) .. (126.5,213)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (124.5,215.5) .. controls (117.3,199.4) and (98.3,182.3) .. (99.2,181.3)
+      .. controls (101.4,179) and (113.6,190.2) .. (126.7,213.1)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (124.2,213.5) .. controls (122.4,202.7) and (135.5,195.5) .. (136.7,196.2)
+      .. controls (139.4,198) and (128.2,201) .. (127,215.1)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (124.4,213.2) .. controls (129.6,203.1) and (140.2,185) .. (145.5,189.9)
+      .. controls (157.8,201.4) and (146.9,211) .. (126.8,215.4)--cycle;
+    \UtopiaZJCent{left-lr}{(125.6,214.3)}
+    % middle-ul, 2 visible arms
+    \path[lab fine,fill=white] (360.6,60.6) .. controls (354.6,74.8) and (334.3,93.4) .. (331.3,90.5)
+      .. controls (324.8,83.9) and (339.6,71) .. (358.4,58.4)--cycle;
+    \path[lab fine,fill=white] (361.1,59.4) .. controls (364.9,71.8) and (364.3,94.2) .. (362.9,94.3)
+      .. controls (359.7,94.5) and (347.3,79.8) .. (357.9,59.6)--cycle;
+    \UtopiaZJCent{middle-ul}{(359.5,59.5)}
+    % middle-uml, 2 visible arms
+    \path[lab fine,fill=white] (391.7,64.7) .. controls (389.6,76.2) and (375.2,86.5) .. (373.5,85)
+      .. controls (371.8,83.4) and (376,71.1) .. (389.3,62.5)--cycle;
+    \path[lab fine,fill=white] (392,63.1) .. controls (399.7,68.8) and (398.5,82.7) .. (396.9,83.2)
+      .. controls (393.8,84.2) and (388.6,77) .. (389,64.1)--cycle;
+    \UtopiaZJCent{middle-uml}{(390.5,63.6)}
+    % middle-umr, 2 visible arms
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (422.9,71.6) .. controls (426.9,82.9) and (414.1,95.2) .. (411.1,94.1)
+      .. controls (409.8,93.6) and (408,81.2) .. (419.9,70.4)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (422.8,70.2) .. controls (432.4,75.5) and (441.7,91.1) .. (436.6,93.8)
+      .. controls (432.9,95.8) and (424.8,85.4) .. (420,71.8)--cycle;
+    \UtopiaZJCent{middle-umr}{(421.4,71)}
+    % middle-ur, 2 visible arms
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (451.9,66.6) .. controls (458.9,80.2) and (449.5,108.4) .. (446.9,108.2)
+      .. controls (440.8,107.7) and (438,85.6) .. (448.7,66.4)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (451.5,65.4) .. controls (460.6,74.5) and (478.6,86.9) .. (476.4,88.9)
+      .. controls (475.2,90) and (452.3,92.2) .. (449.1,67.6)--cycle;
+    \UtopiaZJCent{middle-ur}{(450.3,66.5)}
+    % middle-ll, 2 visible arms
+    \path[lab fine,fill=white] (347.8,233.6) .. controls (333.6,226.7) and (319.5,205.9) .. (323.1,203)
+      .. controls (328.7,198.5) and (341.7,209.9) .. (350.2,231.6)--cycle;
+    \path[lab fine,fill=white] (347.4,232.5) .. controls (345.2,219.3) and (346.6,192.6) .. (352.2,193.1)
+      .. controls (358.5,193.6) and (359.3,213.3) .. (350.6,232.7)--cycle;
+    \UtopiaZJCent{middle-ll}{(349,232.6)}
+    % middle-lml, 2 visible arms
+    \path[lab fine,fill=white] (380.2,231.6) .. controls (372.4,227.4) and (364.6,213.3) .. (367.7,211.2)
+      .. controls (371.2,208.8) and (379.3,217.5) .. (382.8,229.8)--cycle;
+    \path[lab fine,fill=white] (380,230.3) .. controls (380.1,222.2) and (386,209) .. (388.2,209.7)
+      .. controls (393.4,211.1) and (392.1,221.1) .. (383,231.1)--cycle;
+    \UtopiaZJCent{middle-lml}{(381.5,230.7)}
+    % middle-lmr, 2 visible arms
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (411.7,225.2) .. controls (403.5,219) and (403.1,202.6) .. (405.8,201.9)
+      .. controls (407.5,201.4) and (419.8,209.9) .. (414.7,224.4)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (411.9,223.8) .. controls (410,209.8) and (430.4,200.7) .. (431.5,201.5)
+      .. controls (434,203.5) and (427.4,216.4) .. (414.5,225.8)--cycle;
+    \UtopiaZJCent{middle-lmr}{(413.2,224.8)}
+    % middle-lr, 2 visible arms
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (439.6,229.9) .. controls (433.1,220.1) and (435.0,191.6) .. (441.8,191.5)
+      .. controls (453.0,195.6) and (447.0,217.8) .. (443.1,229.2)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (440.1,228.2) .. controls (447.4,216.5) and (461.7,202.5) .. (471.2,201.3)
+      .. controls (475.3,210.8) and (453.6,224.4) .. (442.7,230.6)--cycle;
+    \UtopiaZJCent{middle-lr}{(441.5,229.4)}
+    % right-ul, 2 visible arms
+    \path[lab fine,fill=white] (667.9,90.8) .. controls (663,99) and (650,109.5) .. (646.9,105.3)
+      .. controls (643.8,100.9) and (652.4,92.9) .. (666.1,88.2)--cycle;
+    \path[lab fine,fill=white] (668.4,88.7) .. controls (677,93.8) and (686.1,108.6) .. (680.4,112.1)
+      .. controls (674.1,115.8) and (673.1,101.9) .. (665.6,90.3)--cycle;
+    \UtopiaZJCent{right-ul}{(667,89.5)}
+    % right-ur, 2 visible arms
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (722,93.2) .. controls (713.9,107.9) and (691.3,136.3) .. (682.7,126)
+      .. controls (679,121.6) and (697.4,101.8) .. (720,90.8)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (722.3,91.1) .. controls (730.1,99.9) and (741.4,116.5) .. (738.6,118.3)
+      .. controls (732,122.6) and (723.2,112) .. (719.7,92.9)--cycle;
+    \UtopiaZJCent{right-ur}{(721,92)}
+    % right-ll, 2 visible arms
+    \path[lab fine,fill=white] (661,226.4) .. controls (652.6,222.3) and (639.3,212.2) .. (643.2,208.4)
+      .. controls (648.1,203.5) and (656.4,211.6) .. (663.2,224.2)--cycle;
+    \path[lab fine,fill=white] (660.8,224.4) .. controls (666.4,216.2) and (673.4,199.8) .. (677.1,202.5)
+      .. controls (682,206.1) and (676.8,217) .. (663.4,226.2)--cycle;
+    \UtopiaZJCent{right-ll}{(662.1,225.3)}
+    % right-lr, 2 visible arms
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (714.9,230.3) .. controls (699.4,220.9) and (676,192.1) .. (679.8,189)
+      .. controls (686.9,183.2) and (707.3,202.3) .. (717.3,228.3)--cycle;
+    \path[lab fine,fill=\UtopiaLabValue{ink}] (714.9,228.3) .. controls (715.7,216.1) and (729.3,201.1) .. (734.3,205.3)
+      .. controls (740.1,210.2) and (729.8,220.7) .. (717.3,230.3)--cycle;
+    \UtopiaZJCent{right-lr}{(716.1,229.3)}
+    \foreach \x/\t in {87/甲,391/乙,703/丙}{\node[inner sep=0pt,font=\scriptsize] at (\x,352) {\t};}
+  \end{scope}
+}}}

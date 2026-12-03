@@ -1,0 +1,1379 @@
+{
+  "scope": "中国大陆高中生物。真题按使用地区检索，联考共卷登记一次。模拟卷取自有地区、学校或联考场次可核对的高三质量检测及适应性考试。PDF、卷页图片和转载排印版分别记录。",
+  "review_guide": "PDF 的 SHA-256 对应整份文件，逐页图版登记卷首页图像摘要。screening_page_hits 是 PDF 文本层关键词页，可能包含解析；可重绘图以 figure_ids 对应的逐图核对记录为准。",
+  "papers": [
+    {
+      "year": 2022,
+      "regions": [
+        "北京"
+      ],
+      "title": "北京市2022年普通高中学业水平等级性考试生物",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2022/BJ/%E7%94%9F%E7%89%A9/%E5%8C%97%E4%BA%AC%E7%94%9F%E7%89%A9-%E8%AF%95%E9%A2%98-p.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2022-a4018cbb4844",
+      "sha256": "95e322c587f97b63c4e737ab4681070b0dcb3b6eae68d07d808e8ab159b5cbdb",
+      "pages": 11,
+      "screening_page_hits": {
+        "有丝分裂": [
+          4
+        ],
+        "减数分裂": [
+          2
+        ],
+        "染色体": [
+          2
+        ]
+      },
+      "text_layer_pages": 10,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "北京"
+      ],
+      "title": "2025年北京高考生物试卷",
+      "source_url": "https://www.jhgk.cn/upload/file/20250708/1751942146341018630.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "sha256": "c013d165ae4ad1a139e008156ed061339e2c898078a4708059521a698af74bc7",
+      "pages": 10,
+      "screening_page_hits": {
+        "有丝分裂": [
+          3
+        ],
+        "减数分裂": [
+          3
+        ],
+        "染色体": [
+          3,
+          8
+        ]
+      },
+      "text_layer_pages": 10,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2017,
+      "regions": [
+        "天津"
+      ],
+      "title": "2017年高考天津卷理综试题真题",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/0b1b0c09-7e8c-46ad-ba1f-36cc8bc335a5.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2017-d2e795f076c9",
+      "sha256": "6f587745c07a4c20e8f096977f12032cf80ab0d3ed873370dcc3dd975d10dadf",
+      "pages": 26,
+      "screening_page_hits": {
+        "减数分裂": [
+          2
+        ],
+        "染色体": [
+          2,
+          3
+        ],
+        "染色单体": [
+          2
+        ]
+      },
+      "text_layer_pages": 26,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "河北"
+      ],
+      "title": "2024年普通高中学业水平选择性考试（河北卷）生物学",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2024/HE/%E7%94%9F%E7%89%A9/%E6%B2%B3%E5%8C%97%E7%94%9F%E7%89%A9-%E8%AF%95%E9%A2%98-p.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2024-3b3c16d4b168",
+      "sha256": "077c81ab9ee697d096da69d0afc39658f2dff5e7ac0086d5c732a330884f5960",
+      "pages": 9,
+      "screening_page_hits": {
+        "染色体": [
+          4,
+          9
+        ]
+      },
+      "text_layer_pages": 9,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2023,
+      "regions": [
+        "辽宁"
+      ],
+      "kind": "exam",
+      "title": "2023年辽宁省普通高等学校招生选择性考试 生物学",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/aD49QnXM",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "ln23-q11-1",
+        "ln23-q11-2",
+        "ln23-q11-3",
+        "ln23-q11-4",
+        "ln23-q11-5"
+      ]
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "黑龙江",
+        "吉林",
+        "辽宁",
+        "内蒙古"
+      ],
+      "title": "2025年高考生物试卷（黑吉辽蒙）",
+      "source_url": "https://www.jhgk.cn/upload/file/20250611/1749607089557076351.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "sha256": "bffc41c5644df6542960e1f2812c9ec6bb372088a8c58dbf2e0eb7285f236849",
+      "pages": 9,
+      "screening_page_hits": {
+        "减数分裂": [
+          4,
+          8
+        ],
+        "染色体": [
+          3,
+          5,
+          7,
+          8
+        ]
+      },
+      "text_layer_pages": 9,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "上海"
+      ],
+      "title": "2024年上海市普通高中学业水平等级性考试 生物学",
+      "source_url": "https://img.gaokaozhitongche.com/resource/pdf/paper/202512/20251226014012_KIQ4om.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "corroboration": "https://www.shmeea.edu.cn/page/02100/20240507/18413.html",
+      "sha256": "90e4b40af6a473803774483479e793b8d5b1d7a63377034fcf36f8376aa7999c",
+      "pages": 9,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2013,
+      "regions": [
+        "江苏"
+      ],
+      "kind": "exam",
+      "title": "2013年普通高等学校招生全国统一考试（江苏卷）生物",
+      "source_url": "https://swzx.yctu.edu.cn/xkkc/list.htm",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "js13-q27-osmosis"
+      ]
+    },
+    {
+      "year": 2014,
+      "regions": [
+        "江苏"
+      ],
+      "kind": "exam",
+      "title": "2014年普通高等学校招生全国统一考试 江苏卷生物",
+      "source_url": "https://swzx.yctu.edu.cn/2017/0506/c3235a30066/page.htm",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "js14-q15-slide",
+        "js14-q28-division"
+      ]
+    },
+    {
+      "year": 2015,
+      "regions": [
+        "江苏"
+      ],
+      "kind": "exam",
+      "title": "2015年普通高等学校招生全国统一考试 江苏卷生物",
+      "source_url": "https://www.jseea.cn/webfile/upload/old/contents/channel_6/2015/06/1506101049510.pdf#page=60",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "js15-q21-strips",
+        "js15-q26-organelles"
+      ]
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "江苏"
+      ],
+      "kind": "exam",
+      "title": "江苏省2024年普通高中学业水平选择性考试 生物",
+      "source_url": "https://swzx.yctu.edu.cn/2024/1121/c3235a129181/page.htm",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "js24-q2-cell",
+        "js24-q6-mitochondrion",
+        "js24-q10-neuron",
+        "js24-q17-division"
+      ]
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "江苏"
+      ],
+      "title": "2025年高考江苏生物真题",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2025/JS/%E7%94%9F%E7%89%A9/2025%E5%B9%B4%E9%AB%98%E8%80%83%E6%B1%9F%E8%8B%8F%E7%94%9F%E7%89%A9%E7%9C%9F%E9%A2%98.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2025-70875f966ddc",
+      "sha256": "1da4f4683a4eb00f0df279506aa0eb11b0dba50a8ea86fba1992533b217827d2",
+      "pages": 14,
+      "screening_page_hits": {
+        "有丝分裂": [
+          1,
+          3,
+          4
+        ],
+        "减数第一次分裂": [
+          4
+        ],
+        "染色体": [
+          4,
+          6,
+          10,
+          13,
+          14
+        ]
+      },
+      "text_layer_pages": 14,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2022,
+      "regions": [
+        "浙江"
+      ],
+      "kind": "exam",
+      "title": "2022年6月浙江省普通高校招生选考科目考试 生物",
+      "source_url": "https://www.zjzs.net/art/2022/6/13/art_31_4562.html",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "zj22-q11-field"
+      ]
+    },
+    {
+      "year": 2023,
+      "regions": [
+        "浙江"
+      ],
+      "kind": "exam",
+      "title": "2023年6月浙江省普通高校招生选考科目考试 生物学",
+      "source_url": "https://cdn.zizzs.com/zixunzhan/202310/12a1f961-8ad0-484a-a88c-7eb757843903.pdf#page=4",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "zj23-jun-q17-cell-division"
+      ]
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "浙江"
+      ],
+      "title": "浙江生物-1月-试题-p",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2024/ZJ/%E7%94%9F%E7%89%A9/%E6%B5%99%E6%B1%9F%E7%94%9F%E7%89%A9-1%E6%9C%88-%E8%AF%95%E9%A2%98-p.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2024-176a2f05d48b",
+      "sha256": "8dd29912c31eeb627b8a2dd9fe9d80a9987a48d4066cafc310d5bf5fde84211e",
+      "pages": 7,
+      "screening_page_hits": {
+        "有丝分裂": [
+          1
+        ],
+        "减数分裂": [
+          3,
+          4
+        ],
+        "染色体": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "染色单体": [
+          1
+        ]
+      },
+      "text_layer_pages": 7,
+      "review_level": "卷首页核对；题图核对见 figure_ids。",
+      "figure_ids": [
+        "zj24jan-q4-field"
+      ]
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "安徽"
+      ],
+      "title": "2024年安徽省普通高中学业水平选择性考试（安徽卷）生物学",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2024/AH/%E7%94%9F%E7%89%A9/%E5%AE%89%E5%BE%BD%E7%94%9F%E7%89%A9-%E8%AF%95%E9%A2%98-p.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2024-5cdd2a0d32b1",
+      "sha256": "fbc270ca24c03f2cc55a4a5218ac9442b3870384d073de7a4e6b2b0842880ccc",
+      "pages": 9,
+      "screening_page_hits": {
+        "染色体": [
+          3,
+          4
+        ]
+      },
+      "text_layer_pages": 9,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "安徽"
+      ],
+      "title": "2025年安徽高考生物试卷",
+      "source_url": "https://www.jhgk.cn/upload/file/20250611/1749607143451052754.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "sha256": "fcc8fdac2c3ed7c92a7028ef88b3690710462c1c3b3af46bce83eee7f87de8d3",
+      "pages": 8,
+      "screening_page_hits": {},
+      "text_layer_pages": 8,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "福建"
+      ],
+      "title": "2025年福建高考生物试题",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/PMEZr1Rw",
+      "kind": "exam",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/img/2025/1031/1761894163462184.jpeg",
+      "first_page_sha256": "cb33dbdaee633426a58c78803151d430e217505ac840ec3241ebcc089cbf80d8",
+      "first_page_pixels": [
+        1280,
+        1811
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "江西"
+      ],
+      "title": "2025年江西高考生物试题",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/Pgv6nxrg",
+      "kind": "exam",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/img/2025/1031/1761892258564809.jpeg",
+      "first_page_sha256": "e063b434c42019e6f1871bab787d2bfafdad01130863c1299fa3298a605c4d48",
+      "first_page_pixels": [
+        1280,
+        1810
+      ],
+      "corroboration": "https://www.zizzs.com/gk/shitiku/201525.html",
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "山东"
+      ],
+      "title": "2024年全省普通高中学业水平等级考试生物",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2024/SD/%E7%94%9F%E7%89%A9/%E5%B1%B1%E4%B8%9C%E7%94%9F%E7%89%A9-%E8%AF%95%E9%A2%98-p.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2024-dcbbd0f2f161",
+      "sha256": "eb49e524d63da38708f566b3de35375a055df7afb090b31b37b5d4b49fd0d6e2",
+      "pages": 11,
+      "screening_page_hits": {
+        "减数分裂": [
+          2,
+          6
+        ],
+        "染色体": [
+          2,
+          3,
+          6,
+          8,
+          9,
+          11
+        ],
+        "染色单体": [
+          2
+        ]
+      },
+      "text_layer_pages": 11,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "山东"
+      ],
+      "title": "2025年山东高考生物试卷",
+      "source_url": "https://www.jhgk.cn/upload/file/20250615/1749981257026074320.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "sha256": "7d3aaf2a620f7eb182a14f1e4e0013481c1336d8cc111f298fb88b45388a4e0a",
+      "pages": 7,
+      "screening_page_hits": {},
+      "text_layer_pages": 7,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "河南"
+      ],
+      "title": "2025年普通高中学业水平选择性考试（河南卷）生物学",
+      "source_url": "https://img.gaokaozhitongche.com/resource/pdf/paper/202509/20250925064257_ylZ7wI.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "sha256": "acb61c99ea64a21d3945b94cf783eb7442cbe159f2ba3e2081f8228411c73aa6",
+      "pages": 13,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "湖北"
+      ],
+      "title": "2024年湖北省普通高中学业水平选择性考试生物学",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2024/HB/%E7%94%9F%E7%89%A9/%E6%B9%96%E5%8C%97%E7%94%9F%E7%89%A9-%E8%AF%95%E9%A2%98-p.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2024-36689f9d886c",
+      "sha256": "829dec2575533163691caeef297531145bf02766e868952ba80a6ac87236eedf",
+      "pages": 8,
+      "screening_page_hits": {
+        "减数分裂": [
+          6,
+          8
+        ],
+        "染色体": [
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "text_layer_pages": 8,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2021,
+      "regions": [
+        "湖南"
+      ],
+      "kind": "exam",
+      "title": "湖南省2021年普通高中学业水平选择性考试 生物学",
+      "source_url": "https://gaokao.eol.cn/shiti/zhenti/202107/t20210729_2141521.shtml",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "hn21-q18-a"
+      ]
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "湖南"
+      ],
+      "title": "2025年湖南高考生物试题",
+      "source_url": "https://www.gaokzx.com/gk/shitiku/142734.html",
+      "kind": "exam",
+      "format": "page-images",
+      "first_page_url": "https://cdn.gaokzx.com/zixunzhan/1750904940901_1750904941557_1_%E9%A1%B5%E9%9D%A2_1.jpg",
+      "first_page_sha256": "00f8414153aaaa065073e641a83346eea2d5968f7cb4ea074d37c74b38bb7ab7",
+      "first_page_pixels": [
+        2240,
+        3170
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "广东"
+      ],
+      "title": "2024年广东省普通高中学业水平选择性考试生物",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2024/GD/%E7%94%9F%E7%89%A9/%E5%B9%BF%E4%B8%9C%E7%94%9F%E7%89%A9-%E8%AF%95%E9%A2%98-p.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2024-62594392d0cf",
+      "sha256": "d3bde4db925411b608fffce54d27fbdbc670b24d643fbf3ba98f1727b946dda0",
+      "pages": 11,
+      "screening_page_hits": {
+        "减数分裂": [
+          2
+        ],
+        "染色体": [
+          2
+        ]
+      },
+      "text_layer_pages": 11,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "广西"
+      ],
+      "title": "2025年广西高考生物试题",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/VgaAK02g",
+      "kind": "exam",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/img/2025/1103/1762133868920391.jpeg",
+      "first_page_sha256": "d201448973d869333fd7531d478204f554e677583f995f2e218b808fb4de1352",
+      "first_page_pixels": [
+        992,
+        1403
+      ],
+      "corroboration": "https://zujuan.21cnjy.com/paper/view/5746718",
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2021,
+      "regions": [
+        "海南"
+      ],
+      "kind": "exam",
+      "title": "海南省2021年普通高中学业水平选择性考试 生物",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/Awop5mg4",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "hn21-q7-i",
+        "hn21-q7-ii",
+        "hn21-q7-iii"
+      ]
+    },
+    {
+      "year": 2022,
+      "regions": [
+        "海南"
+      ],
+      "title": "海南省2022年普通高中学业水平选择性考试 生物学",
+      "source_url": "https://gaokao.eol.cn/shiti/sw/202211/t20221130_2258665.shtml",
+      "kind": "exam",
+      "format": "page-images",
+      "first_page_url": "https://gaokao.eol.cn/shiti/sw/202211/W020221130511055128883.jpg",
+      "first_page_sha256": "260a4f8667333f94d2e076118484c4da82d21ba197c9d42d46b91464eafadce4",
+      "first_page_pixels": [
+        1587,
+        2245
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "重庆"
+      ],
+      "title": "重庆市2025年普通高等学校招生统一考试 生物试题",
+      "source_url": "https://img.gaokaozhitongche.com/resource/pdf/paper/202507/20250723073154_fiTC5p.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "sha256": "85c1db5d172dda2dd8eba590ad7919ec1f6a57e5791ff51ae8c852372ca961ba",
+      "pages": 10,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "四川"
+      ],
+      "title": "2025年四川高考生物试卷",
+      "source_url": "https://www.jhgk.cn/upload/file/20250708/1751939794200061014.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "sha256": "19c890215a91c7bf6d452b44c0da8a953d3f456e9e7b36077f9648054ccb70fd",
+      "pages": 8,
+      "screening_page_hits": {},
+      "text_layer_pages": 8,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "贵州"
+      ],
+      "title": "2025年贵州高考生物试题",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/jMLnK5eg",
+      "kind": "exam",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/img/2025/1103/1762133064663527.jpeg",
+      "first_page_sha256": "fad474a32412a37f8f0ee5c38b94a246206e67666cd4d7c62c6b6675b1c9b078",
+      "first_page_pixels": [
+        992,
+        1403
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "云南"
+      ],
+      "title": "2025年云南高考生物试题及答案",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/17512486608672025云南高考真题生物试题及答案.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "sha256": "f10d1b3c0f51664c26b37bd9ee3ae25d3b66c3027b112d8ba67164902c756053",
+      "pages": 7,
+      "screening_page_hits": {
+        "染色体": [
+          1
+        ]
+      },
+      "text_layer_pages": 7,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "陕西",
+        "山西",
+        "宁夏",
+        "青海"
+      ],
+      "title": "2025年陕、晋、宁、青普通高中学业水平选择性考试 生物学",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202506/20250617020525_LXo3Jg.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "sha256": "df20daf05decf184552a3b8a888a6b51c32a57d8b20ebcbe454d3dcd3e08c135",
+      "pages": 16,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "甘肃"
+      ],
+      "title": "2024年甘肃省普通高校招生统一考试生物学",
+      "source_url": "https://raw.githubusercontent.com/qingshuo/China-Gaokao-Papers-Collection/main/papers/2024/GS/%E7%94%9F%E7%89%A9/%E7%94%98%E8%82%83%E7%94%9F%E7%89%A9-%E8%AF%95%E9%A2%98-p.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "paper_id": "exam-2024-6c53dcf76afc",
+      "sha256": "6346cdb6445ca6c4d69d3635e0a3e3e77d4426703e37d589662f31044ef6514b",
+      "pages": 10,
+      "screening_page_hits": {
+        "染色体": [
+          2,
+          3,
+          9
+        ]
+      },
+      "text_layer_pages": 10,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2009,
+      "regions": [
+        "宁夏"
+      ],
+      "kind": "exam",
+      "title": "2009年普通高等学校招生全国统一考试 理科综合（宁夏卷）",
+      "source_url": "https://edu.sina.com.cn/shiti/2009/0609/1152010676.html",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "nx09-q32-aspirators"
+      ]
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "新疆",
+        "西藏"
+      ],
+      "title": "2025年普通高等学校招生全国统一考试 理科综合能力测试（生物部分）",
+      "source_url": "https://img.gaokaozhitongche.com/resource/pdf/paper/202509/20250925081020_KyE5ve.pdf",
+      "kind": "exam",
+      "format": "pdf",
+      "corroboration": "https://paper.jyb.cn/zgjyb/html/2025-06/08/content_144740_18593258.htm",
+      "sha256": "01a9e2142c7b2c645bce8ef174d0202ae4ba6cb00b7bee22f0f1434dfadd8a83",
+      "pages": 20,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2019,
+      "regions": [
+        "全国卷"
+      ],
+      "kind": "exam",
+      "title": "2019年普通高等学校招生全国统一考试 理科综合能力测试（全国Ⅱ卷）",
+      "source_url": "https://file.xdf.cn/uploads/200705/1499_200705163210IVvXuzQFSsggplgh.pdf",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "national-ii-2019-q29"
+      ]
+    },
+    {
+      "year": 2019,
+      "regions": [
+        "北京"
+      ],
+      "kind": "mock",
+      "title": "2019年北京顺义区高三一模 生物",
+      "source_url": "https://www.gaokzx.com/c/201904/34142.html",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "bj-shunyi19-q10-division"
+      ]
+    },
+    {
+      "year": 2020,
+      "regions": [
+        "北京"
+      ],
+      "kind": "mock",
+      "title": "2020北京密云高三一模 生物",
+      "source_url": "https://file.xdf.cn/uploads/200424/157_200424165804pqxnUHde4NFXpE7X.pdf",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "bj-my20-q5-a",
+        "bj-my20-q5-b"
+      ]
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "北京"
+      ],
+      "kind": "mock",
+      "title": "2024北京东城高三一模 生物",
+      "source_url": "https://www.gaokzx.com/c/202402/91713.html",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "bj-dc24-q3-a",
+        "bj-dc24-q3-b",
+        "bj-dc24-q3-c",
+        "bj-dc24-q3-d"
+      ]
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "天津"
+      ],
+      "title": "2025届天津市和平区高三第一学期期末质量调查 生物",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/2DZ3Bl3M",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/img/2025/0222/1740224560621906.jpeg",
+      "first_page_sha256": "6d800a27f858bbe0da8e6ad983575b52312511f8a114df0d66afc63845bddd72",
+      "first_page_pixels": [
+        1536,
+        2151
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "河北"
+      ],
+      "title": "2025届高三部分重点中学12月联合测评（河北卷） 生物学试题",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/0gk1ZYOM",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/resource/paper/2026120110/qwHtBM32_001m.png",
+      "first_page_sha256": "0e74bab80ca88646a01e9d95462f9712a5113078b4a3c6efe8a50f180a99ce76",
+      "first_page_pixels": [
+        2480,
+        3507
+      ],
+      "edition_note": "2025届，卷面日期2024年12月13日。河北卷取自该卷发布目录。",
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "山西"
+      ],
+      "kind": "mock",
+      "title": "太原市2025年高三年级模拟考试（一）生物学",
+      "source_url": "https://img.gaokaozhitongche.com/resource/pdf/paper/202503/20250331055826_bWBtZF.pdf",
+      "publication_url": "https://app.gaokaozhitongche.com/newsexam/h/Ew5yqy7w",
+      "format": "pdf",
+      "review_level": "卷首写明太原市、模拟考试（一）、生物学。",
+      "sha256": "1e44b7ad2717804901eb0728dd27df17d6a223a57ff9fc5f416f4d627b8829ba",
+      "pages": 10,
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "内蒙古"
+      ],
+      "title": "2025年普通高等学校招生第一次模拟考试 生物学（呼和浩特）",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/7DRAa9xg",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/auto2img/20250414024716/gsNnQLZF_000.png",
+      "first_page_sha256": "58421414ca067a758fad978d64691a30195ad98d47cb17dcc27d24c73a451335",
+      "first_page_pixels": [
+        3375,
+        4497
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "辽宁"
+      ],
+      "title": "2025年沈阳市高中三年级教学质量监测（三） 生物学",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/PMEZxQGw",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/auto2img/20250520080849/vicTFIWz_000.png",
+      "first_page_sha256": "09a306c06a759e0859e707387040fdc40caa42f2594866e078bcaf0d700c6a16",
+      "first_page_pixels": [
+        2150,
+        3036
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "吉林"
+      ],
+      "kind": "mock",
+      "title": "2024年吉林省普通高等学校招生考试（适应性演练）生物学",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/4b8fb29d-bd86-4fb3-92e9-e363b6ce8db2.pdf",
+      "publication_url": "https://www.gaokzx.com/c/202401/89456.html",
+      "format": "pdf",
+      "review_level": "卷首照片写明吉林省，且第一部分为生物学选择题。",
+      "sha256": "2a4e4a1b38c072abc01400d032bf7791b5b521fc13f7f7b2dd965eb319af1ee1",
+      "pages": 6,
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "黑龙江"
+      ],
+      "kind": "mock",
+      "title": "2025届高三1月份适应性测试 生物试题",
+      "source_url": "https://img.gaokaozhitongche.com/resource/pdf/paper/202502/20250205125210_wsrNhX.pdf",
+      "publication_url": "https://app.gaokaozhitongche.com/newsexam/h/PgvnB7pg",
+      "format": "pdf",
+      "review_level": "高考直通车发布页标为黑龙江哈尔滨重点三校联考；卷首印有2025届、1月份适应性测试、生物试题。",
+      "sha256": "ced75d6d2fd3c6a9cf853ab8d45900b2a7de83d6553299a610175c5ee84bdefd",
+      "pages": 14,
+      "figure_ids": []
+    },
+    {
+      "year": 2026,
+      "regions": [
+        "上海"
+      ],
+      "kind": "mock",
+      "title": "2025学年第一学期徐汇区学习能力诊断卷 高三生物学",
+      "source_url": "https://img.gaokaozhitongche.com/resource/pdf/paper/202612/20261201125417_k1BXRb.pdf",
+      "publication_url": "https://app.gaokaozhitongche.com/newsexam/h/zwJZEL6w",
+      "format": "pdf",
+      "review_level": "卷首写明徐汇区和高三生物学，右上角印2026.01。",
+      "sha256": "828bf0f26a9d2e3fde2882ca0ec8e172f4afb64953faee359db8a979dc36802b",
+      "pages": 10,
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "江苏"
+      ],
+      "title": "南京市2024届高三年级第二次模拟考试 生物学",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202405/20240514090244_FJHGIa.pdf",
+      "kind": "mock",
+      "format": "pdf",
+      "sha256": "fa26baaff4007663fa6ba39f991b1f6776d3169c55e659de4971762660a1649a",
+      "pages": 12,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2021,
+      "regions": [
+        "浙江"
+      ],
+      "title": "2021年5月份温州市普通高中选考适应性测试生物试题",
+      "source_url": "https://www.xswjt.com/chsys/ueditor/asp/upload/file/20210514/16209975704791624.pdf",
+      "kind": "mock",
+      "format": "pdf",
+      "paper_id": "mock-2021-66a9ff710b82",
+      "sha256": "16f970c4a313fc95ca9e3ad42560554cdd25e127b6c57d4f07e459df8d0866b4",
+      "pages": 8,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "浙江"
+      ],
+      "title": "2024学年第一学期杭州市高三年级教学质量检测 生物试题卷",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/Pgvn437g",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/img/2024/1106/1730901007981205.png",
+      "first_page_sha256": "c71f92d6f1e92818d332e10823eb7d87a3c5feb0dd6ed6a71aff68d79b01abb6",
+      "first_page_pixels": [
+        1280,
+        1808
+      ],
+      "edition_note": "2025届；卷面用学年标识。",
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "安徽"
+      ],
+      "kind": "mock",
+      "title": "2024年安徽省高考适应性演练 生物学",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/7ccfed0c-c9d1-45bb-8da1-7f8dfa2c0be7.pdf",
+      "publication_url": "https://www.gaokzx.com/c/202401/89540.html",
+      "format": "pdf",
+      "review_level": "卷首写明省名、演练类型和学科。",
+      "sha256": "873f180a3b0fdc7de167cf4042e9d6d8b1207b32ce618903043baf322440bfbb",
+      "pages": 8,
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "福建"
+      ],
+      "title": "福建省部分地市校2025届高中毕业班3月质量检测 生物学",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/PgvnAvxg",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/img/2025/0318/1742292404113649.jpeg",
+      "first_page_sha256": "3dd552307c73883e40863c953540c4ca05b5154002176d8b3e052308037ff806",
+      "first_page_pixels": [
+        1280,
+        1579
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "江西"
+      ],
+      "kind": "mock",
+      "title": "江西省重点中学协作体2025届高三第一次联考生物试卷",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202502/20250210073509_GiOduv.pdf",
+      "publication_url": "https://zy.21cnjy.com/22338602",
+      "format": "pdf",
+      "review_level": "卷面第1页明确江西省重点中学协作体，2025.2，命题人署南昌二中、九江一中；考试75分钟、满分100。核对第1页卷头和第8页试题图文。",
+      "sha256": "2d707b8ada7d93f1d6d93d41f2cf1ebd46df4bade36e5803a9d818e9cf7659ef",
+      "pages": 8,
+      "figure_ids": []
+    },
+    {
+      "year": 2023,
+      "regions": [
+        "山东"
+      ],
+      "kind": "mock",
+      "title": "山东泰安市2023届高三二轮检测 生物 A卷",
+      "source_url": "https://www.zizzs.com/c/202304/96110_13.html",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "ta23-q21"
+      ]
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "河南"
+      ],
+      "title": "郑州市2025年高中毕业年级第三次质量预测 生物试题卷",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/3gqo6p0M",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/auto2img/20250513114823/rBeosFuO_000.png",
+      "first_page_sha256": "16dd5ebd1aa64d3a101a0a9911da1d4263b6cbe90b7e0776727abce677eb8cab",
+      "first_page_pixels": [
+        2479,
+        3504
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "湖北"
+      ],
+      "kind": "mock",
+      "title": "武汉市2025届高中毕业生二月调研考试 生物学试卷",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202503/20250305075433_2vqzSw.pdf",
+      "publication_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202503/20250305075433_2vqzSw.pdf",
+      "format": "pdf",
+      "review_level": "卷首写明武汉市、二月调研、生物学；印2025.2.28。",
+      "sha256": "78ebf9682bed25de36b901c934756725ab9ca7d01d36f6a90651fba20bd4111f",
+      "pages": 10,
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "湖南"
+      ],
+      "kind": "mock",
+      "title": "长沙市2025年新高考适应性考试 生物学",
+      "source_url": "https://img.gaokaozhitongche.com/resource/pdf/paper/202501/20250116082411_vAHmfN.pdf",
+      "publication_url": "https://app.gaokaozhitongche.com/newsexam/h/jwbOojGg",
+      "format": "pdf",
+      "review_level": "卷首写明长沙市、新高考适应性考试和学科。",
+      "sha256": "db56da9c422c528ab74b1bd078e9b12396c8b7510444f61fd52b71e7eb958d03",
+      "pages": 11,
+      "figure_ids": []
+    },
+    {
+      "year": 2017,
+      "regions": [
+        "广东"
+      ],
+      "title": "2016～2017学年佛山市普通高中教学质量检测（一）高三理科综合（2017年1月）",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505005259_5IblS0.pdf",
+      "kind": "mock",
+      "format": "pdf",
+      "paper_id": "mock-2017-26714b0c74f3",
+      "sha256": "a9514b2ca8071faeae3a3adb3e4372162bb8b960c072be5e0c72710366186aca",
+      "pages": 22,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "广东"
+      ],
+      "title": "2024年广州市普通高中毕业班综合测试（二）生物学",
+      "source_url": "https://cdn.zizzs.com/17140123628362024年广州二模生物试题.pdf",
+      "kind": "mock",
+      "format": "pdf",
+      "sha256": "9b797e737931c18ad3d7ada3e0977de03fa5ad00aa7122b7e5b2f5fcc1a45ad9",
+      "pages": 8,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "广西"
+      ],
+      "kind": "mock",
+      "title": "广西2025届高中毕业班4月份适应性测试 生物学",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202504/20250419125757_m3F4qT.pdf",
+      "publication_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202504/20250419125757_m3F4qT.pdf",
+      "format": "pdf",
+      "review_level": "卷首写明自治区、毕业届别和学科。",
+      "sha256": "dbd8d7bd27f0cf30eff04c5254e7439920bd5db98e7d32ed97f6c44277f4b292",
+      "pages": 12,
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "海南"
+      ],
+      "title": "2025年海南省高三学业水平诊断（三） 生物",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/0wY1aNbw",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/img/2025/0309/1741510032200946.jpeg",
+      "first_page_sha256": "78e977ed747a8dee1485e5af900889e0320a4ed4b33992b0b899c8d7c36d99df",
+      "first_page_pixels": [
+        1536,
+        2171
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "重庆"
+      ],
+      "kind": "mock",
+      "title": "重庆市高2025届高三第一次质量检测 生物试题",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202409/20240910081938_XTdEr4.pdf",
+      "publication_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202409/20240910081938_XTdEr4.pdf",
+      "format": "pdf",
+      "review_level": "卷首写明重庆市、命审单位重庆南开中学和生物试题。卷面日期2024.9。",
+      "sha256": "bd75b0e993c30fd19bb3f6ae0c8f92e1d288ad00ad176eadfaa7ab789c75f106",
+      "pages": 12,
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "四川"
+      ],
+      "title": "四川省2025届高三第二次教学质量联合测评 生物学",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202505/20250517162928_eoYqLH.pdf",
+      "kind": "mock",
+      "format": "pdf",
+      "sha256": "a612251946650ea80ea59bca296d96d61416ffa3d4cf3998dccf34c1c673b0e4",
+      "pages": 17,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "贵州"
+      ],
+      "kind": "mock",
+      "title": "贵州省2024年高考综合改革适应性测试 生物学",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/df5009ac-c62f-4a9e-b237-14fbf81d6e9c.pdf",
+      "publication_url": "https://www.gaokzx.com/c/202401/89460.html",
+      "format": "pdf",
+      "review_level": "卷首写明贵州省、高考综合改革适应性测试、生物学。",
+      "sha256": "cad0918f34e6174839e3a5aa313d9ed0197e1d2d4ac75999c44d9a6801ec67ee",
+      "pages": 6,
+      "figure_ids": []
+    },
+    {
+      "year": 2018,
+      "regions": [
+        "云南"
+      ],
+      "kind": "mock",
+      "title": "云南昆明第一中学2018届高三第八次考前适应性训练 理科综合",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202305/20230505050052_PrvIEy.pdf",
+      "format": "figure-source",
+      "review_level": "已打开并核对题图页，题图文件、页码和裁框见 figure_ids。",
+      "figure_ids": [
+        "km18-q29-a",
+        "km18-q29-b"
+      ]
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "云南"
+      ],
+      "title": "昆明市2025届“三诊一模”高三复习教学质量检测 生物学",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/Ew5yJ9jw",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/auto2img/20250330064510/kcFxBSFT_000.png",
+      "first_page_sha256": "f77e2da56474b0bad83102c8475f960b73cd1252229908b3129a05b14240ebf1",
+      "first_page_pixels": [
+        2480,
+        3508
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2026,
+      "regions": [
+        "西藏"
+      ],
+      "kind": "mock",
+      "title": "2026届西藏拉萨市高三下学期第二次联考理科综合试卷－高中生物学",
+      "source_url": "https://zy.21cnjy.com/25678129",
+      "format": "page-images",
+      "review_level": "理科综合生物分科重排题面，公开PNG预览；原整卷及印刷页码未由此条取得。",
+      "first_page_url": "https://preview.21cnjy.com/f2/2026/05/e9/e94f3a5af9e9fce2a59e4119ef316830.png",
+      "first_page_sha256": "fc5481a345446a85a33ac61a9d59bd0eee47088d04b3c55c7bdcf8e5cf5dedb2",
+      "first_page_pixels": [
+        860,
+        1216
+      ],
+      "corroboration": "https://s.dearedu.com/download?aid=7219224",
+      "reviewed_pages": [
+        {
+          "preview_page": 1,
+          "sha256": "fc5481a345446a85a33ac61a9d59bd0eee47088d04b3c55c7bdcf8e5cf5dedb2",
+          "url": "https://preview.21cnjy.com/f2/2026/05/e9/e94f3a5af9e9fce2a59e4119ef316830.png",
+          "size_px": [
+            860,
+            1216
+          ],
+          "observations": "首页印有拉萨市2026届高三第二次联考理综的生物分科题名。第1题体重管理、第2题细胞衰老；第3题为绿色植物系统进化树，叶绿体、胚、维管组织、种子标在枝上，叶端依次列被子植物、裸子植物、蕨类植物、苔藓植物、绿藻。"
+        },
+        {
+          "preview_page": 2,
+          "sha256": "411555e789ed426317715f49678a8cf59b1d23e6630337cea228d941ddd2a4bd",
+          "url": "https://preview.21cnjy.com/f2/2026/05/4a/4a469ad680c537d7188241c245f2717b.png",
+          "size_px": [
+            860,
+            1216
+          ],
+          "observations": "第5题是草地管理措施比较表。第6题有卵母细胞成熟的黑白柱形图，纵轴数量（个），图例为培养的卵母细胞与成熟的卵母细胞，比较两个温度处理。"
+        }
+      ],
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "陕西"
+      ],
+      "title": "2025年陕西省高考适应性检测（一） 生物",
+      "source_url": "https://app.gaokaozhitongche.com/newsexam/pc/KwWQ48RD",
+      "kind": "mock",
+      "format": "page-images",
+      "first_page_url": "https://img.gaokaozhitongche.com/uploads/img/2024/1112/1731412918370174.jpeg",
+      "first_page_sha256": "e8d9f4d21280c7e11acccc51cf7407300baffafc3062aa3a6edfcba278309f41",
+      "first_page_pixels": [
+        1862,
+        2894
+      ],
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    },
+    {
+      "year": 2024,
+      "regions": [
+        "甘肃"
+      ],
+      "kind": "mock",
+      "title": "2024年甘肃省普通高校招生适应性测试 生物学",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/d4c9e502-5ca6-403e-a110-4ce564b7e618.pdf",
+      "publication_url": "https://www.gaokzx.com/c/202401/89529.html",
+      "format": "pdf",
+      "review_level": "卷首写明省名、适应性测试和学科。",
+      "sha256": "86308a49d30bedbfdcba11eb94044f025b21cf33c6c87b8ea5e7e1b1252c98d0",
+      "pages": 6,
+      "figure_ids": []
+    },
+    {
+      "year": 2026,
+      "regions": [
+        "青海"
+      ],
+      "kind": "mock",
+      "title": "2026届青海西宁市高三年级复习检测（一）生物试卷",
+      "source_url": "https://zy.21cnjy.com/25580239",
+      "publication_url": "https://zy.21cnjy.com/25580239",
+      "format": "page-images",
+      "review_level": "在21世纪教育网资源预览首张图逐字核对卷头，题名内明确“青海西宁市高三年级复习检测（一）生物试卷”，第1题为母乳喂养，卷种为市级高三复习检测。sha256对应公开首张PNG，未核全卷页数。",
+      "first_page_url": "https://preview.21cnjy.com/f2/2026/04/84/8426ba0e3a8b2b0972b4a17277fe101b.png",
+      "first_page_sha256": "de3c06feac4405856a65bce1e8f69b719f11ab6d9c1b2ef06ffcb10416688e7f",
+      "first_page_pixels": [
+        860,
+        1216
+      ],
+      "figure_ids": []
+    },
+    {
+      "year": 2020,
+      "regions": [
+        "宁夏"
+      ],
+      "kind": "mock",
+      "title": "银川一中2020届高三第五次模拟考试理科综合能力测试题卷（含生物）",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202104/20210427010726_35oyhF.pdf",
+      "publication_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202104/20210427010726_35oyhF.pdf#page=1",
+      "format": "pdf",
+      "review_level": "核对原扫描PDF第1页标题下方的银川一中第五次模拟考试字样和第17页“银川一中2020届第5次模拟考试生物答案及评分标准”。第1页第1题考查病毒，生物选择题与非选择题在第17页起有评分标准。",
+      "sha256": "06e3020b085a8f5474f0260510a3cdf372edcf2182d29010525a7929c5a9edfb",
+      "pages": 22,
+      "figure_ids": []
+    },
+    {
+      "year": 2025,
+      "regions": [
+        "新疆"
+      ],
+      "title": "新疆维吾尔自治区2025年普通高考第二次适应性检测 理科综合（生物部分）",
+      "source_url": "https://imgs.app.gaokaozhitongche.com/resource/pdf/paper/202504/20250410080704_GMK1R2.pdf",
+      "kind": "mock",
+      "format": "pdf",
+      "sha256": "aba46e0193d04f19faeb366814c13e57db12dc7c64251ee3ccce4db2b390f2be",
+      "pages": 21,
+      "screening_page_hits": {},
+      "text_layer_pages": 0,
+      "review_level": "卷首页核对",
+      "figure_ids": []
+    }
+  ]
+}

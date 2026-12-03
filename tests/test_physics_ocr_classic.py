@@ -8,7 +8,7 @@ import pytest
 from services.ocr_image_service import OCR_CROP_INSTRUCTIONS
 
 
-SKILL_MARKER = '【内置技能：physics-image-to-latex】'
+SKILL_MARKER = '【内置技能：math-image-to-latex】'
 
 
 @pytest.fixture

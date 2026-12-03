@@ -1,0 +1,593 @@
+% Editable black-and-white sections. All coordinates are schematic, not a magnification scale.
+\pgfkeys{/utopia lab/.cd,plasmolysis/.initial=.58,stoma opening/.initial=.62,
+  mitosis phase/.is choice,
+  mitosis phase/interphase/.code={\def\UtopiaCellPhase{0}},
+  mitosis phase/prophase/.code={\def\UtopiaCellPhase{1}},
+  mitosis phase/metaphase/.code={\def\UtopiaCellPhase{2}},
+  mitosis phase/anaphase/.code={\def\UtopiaCellPhase{3}},
+  mitosis phase/telophase/.code={\def\UtopiaCellPhase{4}}}
+\providecommand{\UtopiaCellPhase}{2}
+% Small conventional profiles used inside whole-cell drawings.
+\providecommand{\UtopiaCellTinyPlastid}{%
+  \draw[lab fine,fill=white] (0,0) ellipse[x radius=.20,y radius=.085];
+  \foreach \x in {-.09,0,.09}{\draw[lab fine] (\x,-.044)--++(0,.088);}}
+\providecommand{\UtopiaCellTinyMito}{%
+  \draw[lab fine,fill=white] (-.24,0) .. controls (-.25,.13) and (-.09,.13) .. (.02,.08)
+    .. controls (.13,.05) and (.23,.12) .. (.25,.02)
+    .. controls (.28,-.12) and (.10,-.09) .. (.02,-.10)
+    .. controls (-.12,-.13) and (-.24,-.10) .. cycle;
+  \draw[lab fine] (-.15,.07)--(-.12,-.035)--(-.08,.065)
+    (.00,.05)--(.04,-.045)--(.08,.045) (.14,.045)--(.16,-.025);}
+\providecommand{\UtopiaCellGolgiSac}{%
+  \draw[lab fine,fill=white] (-.80,.12) .. controls (-.66,.25) and (-.76,.02) .. (-.49,-.04)
+    .. controls (-.17,-.18) and (.26,-.13) .. (.53,-.02)
+    .. controls (.68,.05) and (.75,.18) .. (.83,.13)
+    .. controls (.89,.06) and (.76,.00) .. (.61,-.055)
+    .. controls (.25,-.23) and (-.19,-.25) .. (-.56,-.10)
+    .. controls (-.68,-.04) and (-.86,.00) .. cycle;}
+\providecommand{\UtopiaCellNucl}{%
+  \draw[lab line,fill=white] (0,0) ellipse[x radius=.45,y radius=.38];
+  \draw[lab fine] (0,0) ellipse[x radius=.402,y radius=.335];
+  \draw[lab solid] (.06,.025) ellipse[x radius=.105,y radius=.095];}
+
+% Mesophyll cell: a large tonoplast and wall, with chloroplasts at the periphery.
+\tikzset{pics/lab/plant-cell/.style={code={
+  \draw[lab line,rounded corners=1.8mm,fill=white] (-1.60,-.75)--(-1.45,.78)--(-.98,1.00)
+    --(1.26,.91)--(1.60,.63)--(1.45,-.85)--(.93,-1.00)--(-1.28,-.96)--cycle;
+  \draw[lab fine,rounded corners=1.4mm] (-1.49,-.70)--(-1.35,.71)--(-.95,.90)
+    --(1.20,.81)--(1.50,.58)--(1.35,-.78)--(.91,-.90)--(-1.23,-.86)--cycle;
+  \draw[lab fine,fill=\UtopiaLabValue{shade}] (-.83,-.52)
+    .. controls (-1.00,-.45) and (-.93,-.14) .. (-.77,.05)
+    .. controls (-.58,.30) and (-.62,.42) .. (-.82,.53)
+    .. controls (-.47,.70) and (.11,.62) .. (.69,.60)
+    .. controls (1.10,.60) and (1.23,.42) .. (1.17,.14)
+    .. controls (1.10,-.18) and (1.24,-.50) .. (.80,-.60)
+    .. controls (.37,-.71) and (-.39,-.60) .. cycle;
+  \begin{scope}[shift={(-1.07,.27)},rotate=15,scale=.49]\UtopiaCellNucl\end{scope}
+  \foreach \x/\y/\a in {-.53/.75/2,.72/.72/-5,1.31/.28/72,1.20/-.57/53,
+                         .44/-.77/-3,-.62/-.73/-5,-1.29/-.36/67}{
+    \begin{scope}[shift={(\x,\y)},rotate=\a]\UtopiaCellTinyPlastid\end{scope}}
+  \coordinate (-wall) at (-.93,1.00); \coordinate (-membrane) at (-.65,.89);
+  \coordinate (-vacuole) at (.27,-.08); \coordinate (-tonoplast) at (1.17,.14);
+  \coordinate (-nucleus) at (-1.07,.27); \coordinate (-chloroplast) at (.72,.72);
+  \coordinate (-cytoplasm) at (-1.12,-.33);
+}}}
+
+% Onion bulb scale epidermis: fixed wall, retractile protoplast and vacuole.
+\tikzset{pics/lab/plasmolysed-cell/.style={code={
+  \pgfmathsetmacro{\ULShrink}{max(0,min(1,\UtopiaLabValue{plasmolysis}))}
+  \pgfmathsetmacro{\ULWidth}{1.47-.56*\ULShrink}
+  \pgfmathsetmacro{\ULHeight}{.76-.25*\ULShrink}
+  \draw[lab line,rounded corners=1.5mm,fill=white] (-1.58,-.72)--(-1.52,.65)
+    --(-1.27,.83)--(1.27,.83)--(1.56,.64)--(1.60,-.62)--(1.37,-.83)--(-1.32,-.83)--cycle;
+  \begin{scope}[xscale=\ULWidth,yscale=\ULHeight]
+    % At zero separation the plasma membrane is appressed to the wall and
+    % cannot be resolved separately in a light-microscope outline.
+    \ifdim\ULShrink pt>0pt
+    \draw[lab line,fill=white] (-.99,-.63) .. controls (-1.02,-.19) and (-1.00,.47) .. (-.94,.74)
+      .. controls (-.88,1.02) and (-.62,1.02) .. (-.34,{1-.22*\ULShrink})
+      .. controls (-.04,{1-.50*\ULShrink}) and (.31,{1-.12*\ULShrink}) .. (.54,.97)
+      .. controls (.79,1.07) and (.97,.93) .. (.99,.63)
+      .. controls (1.04,.16) and (1.02,-.41) .. (.98,-.65)
+      .. controls (.94,-.99) and (.79,-1.02) .. (.52,-.97)
+      .. controls (.26,{-1+.22*\ULShrink}) and (-.06,{-1+.33*\ULShrink}) .. (-.36,-.95)
+      .. controls (-.72,-1.05) and (-.94,-1.00) .. cycle;
+    \fi
+    \draw[lab fine,fill=\UtopiaLabValue{shade}] (-.74,-.56)
+      .. controls (-.62,-.23) and (-.58,.08) .. (-.76,.29)
+      .. controls (-.92,.49) and (-.79,.70) .. (-.57,.74)
+      .. controls (-.12,{.84-.47*\ULShrink}) and (.23,{.79-.24*\ULShrink}) .. (.53,.74)
+      .. controls (.93,.81) and (.91,.31) .. (.87,-.14)
+      .. controls (.87,-.59) and (.79,-.78) .. (.52,-.74)
+      .. controls (.09,{-.74+.30*\ULShrink}) and (-.24,{-.78+.18*\ULShrink}) .. (-.48,-.74)
+      .. controls (-.65,-.79) and (-.83,-.74) .. cycle;
+    \draw[lab fine,fill=white] (-.81,-.06) ellipse[x radius=.080,y radius=.20];
+    \coordinate (-membrane) at (.99,.63); \coordinate (-tonoplast) at (.87,-.14);
+    \coordinate (-vacuole) at (0,0); \coordinate (-nucleus) at (-.81,-.06);
+  \end{scope}
+  \coordinate (-wall) at (.55,.83);
+  \ifdim\ULShrink pt>0pt
+    \coordinate (-gap) at (0,{(.83+\ULHeight*(1-.30*\ULShrink))/2});
+  \else
+    \coordinate (-membrane) at (1.56,.64); \coordinate (-gap) at (0,.83);
+  \fi
+}}}
+
+\tikzset{pics/lab/animal-cell/.style={code={
+  \draw[lab line,fill=white] (-1.42,-.18)
+    .. controls (-1.48,.32) and (-1.12,.86) .. (-.64,.94)
+    .. controls (-.29,1.03) and (-.02,.86) .. (.24,.91)
+    .. controls (.75,1.04) and (1.18,.79) .. (1.34,.41)
+    .. controls (1.51,-.02) and (1.43,-.45) .. (1.06,-.65)
+    .. controls (.69,-.89) and (.29,-1.09) .. (-.18,-.94)
+    .. controls (-.57,-.78) and (-.95,-.94) .. (-1.23,-.65)
+    .. controls (-1.35,-.51) and (-1.40,-.34) .. cycle;
+  \begin{scope}[shift={(-.42,.03)}]\UtopiaCellNucl\end{scope}
+  \begin{scope}[shift={(-.55,.67)},rotate=-22]\UtopiaCellTinyMito\end{scope}
+  \begin{scope}[shift={(.53,-.54)},rotate=19]\UtopiaCellTinyMito\end{scope}
+  \foreach \y/\s in {.28/.58,.13/.52,-.01/.47}{
+    \begin{scope}[shift={(.62,\y)},scale=\s]\UtopiaCellGolgiSac\end{scope}}
+  \draw[lab fine] (1.08,.24) circle(.047) (1.01,-.10) circle(.035);
+  \foreach \x/\y in {-.97/.36,-.84/-.42,-.90/-.47,-.96/-.44,-.26/-.65,-.18/-.61,
+     .25/.62,.31/.65,.38/.61,1.05/-.34}{\fill[\UtopiaLabValue{ink}] (\x,\y) circle(.018);}
+  \coordinate (-membrane) at (1.34,.41); \coordinate (-nucleus) at (-.42,.03);
+  \coordinate (-nucleolus) at (-.36,.055); \coordinate (-mitochondrion) at (-.55,.67);
+  \coordinate (-golgi) at (.63,.09); \coordinate (-cytoplasm) at (.11,-.35);
+}}}
+
+% Jiangsu 2015, question 26, symbol 5: a compact longitudinal profile with
+% five stacks at unequal heights. The envelope is one thick contour at this scale.
+\pgfkeys{/utopia lab/.cd,plastid view/.is choice,
+  plastid view/section/.code={\def\UtopiaCellPlastidExam{0}},
+  plastid view/js2015/.code={\def\UtopiaCellPlastidExam{1}}}
+\providecommand{\UtopiaCellPlastidExam}{0}
+\tikzset{pics/lab/chloroplast/.style={code={
+  \ifnum\UtopiaCellPlastidExam=1
+    \begin{scope}[x=.008cm,y=-.008cm,shift={(-210,-115)}]
+      \draw[lab line,line width=.95pt,fill=\UtopiaLabValue{shade}] (40,114)
+        .. controls (38,46) and (108,23) .. (201,23)
+        .. controls (309,21) and (379,47) .. (384,112)
+        .. controls (392,179) and (318,208) .. (215,207)
+        .. controls (115,206) and (39,191) .. cycle;
+      \draw[lab line] (108,104)--(171,104) (154,134)--(186,104)
+        (197,77)--(228,70) (256,124)--(314,124);
+      \foreach \cx/\cy/\layers in {95/81/5,157/130/5,184/34/7,243/61/7,332/90/6}{
+        \begin{scope}[shift={(\cx,\cy)}]
+          \foreach \k in {0,...,\layers}{
+            \draw[lab fine,fill=\UtopiaLabValue{ink}!26] (0,{10*\k}) ellipse[x radius=.147cm,y radius=.032cm];}
+        \end{scope}}
+      \coordinate (-outer-membrane) at (208,23); \coordinate (-inner-membrane) at (208,25);
+      \coordinate (-granum) at (332,120); \coordinate (-thylakoid) at (95,91);
+      \coordinate (-lamella) at (278,124); \coordinate (-stroma) at (284,161);
+    \end{scope}
+  \else
+  \draw[lab line,fill=white] (0,0) ellipse[x radius=1.55,y radius=.68];
+  \draw[lab fine] (0,0) ellipse[x radius=1.46,y radius=.60];
+  \draw[lab fine] (-1.00,-.05).. controls (-.78,-.03) and (-.59,.19)..(-.39,.16)
+    (-.21,.12).. controls (.02,.13) and (.23,-.01)..(.43,-.045)
+    (.52,-.025).. controls (.79,-.02) and (.90,.09)..(1.09,.09);
+  \foreach \x/\y/\layers in {-.99/-.10/3,-.34/.09/4,.42/-.15/4,1.04/.025/3}{
+    \foreach \i in {1,...,\layers}{
+      \draw[lab fine,fill=white] (\x,{\y+.055*\i}) ellipse[x radius=.205,y radius=.038];}}
+  \coordinate (-outer-membrane) at (0,.68); \coordinate (-inner-membrane) at (0,.60);
+  \coordinate (-granum) at (-.34,.24); \coordinate (-thylakoid) at (.42,.108);
+  \coordinate (-lamella) at (.06,.082); \coordinate (-stroma) at (.40,.32);
+  \fi
+}}}
+
+% The cristae below are continuous infoldings of the inner membrane.
+\tikzset{pics/lab/mitochondrion/.style={code={
+  \draw[lab line,fill=white] (-1.42,.04) .. controls (-1.43,.47) and (-1.01,.69) .. (-.62,.61)
+    .. controls (-.18,.54) and (.12,.65) .. (.54,.58)
+    .. controls (1.03,.50) and (1.48,.23) .. (1.43,-.12)
+    .. controls (1.39,-.54) and (.87,-.59) .. (.47,-.51)
+    .. controls (.06,-.43) and (-.16,-.45) .. (-.64,-.55)
+    .. controls (-1.07,-.62) and (-1.42,-.40) .. cycle;
+  \draw[lab fine] (-1.31,.04) .. controls (-1.31,.35) and (-1.06,.53) .. (-.91,.52)
+    .. controls (-.82,.49) and (-.92,.20) .. (-.83,.12)
+    .. controls (-.69,.02) and (-.75,.49) .. (-.67,.49)
+    .. controls (-.53,.49) and (-.53,.18) .. (-.42,.08)
+    .. controls (-.26,-.11) and (-.40,.45) .. (-.30,.47)
+    .. controls (-.10,.48) and (.00,.48) .. (.12,.49)
+    .. controls (.23,.46) and (.18,.15) .. (.28,.06)
+    .. controls (.42,-.02) and (.31,.46) .. (.43,.46)
+    .. controls (.59,.46) and (.68,.39) .. (.76,.37)
+    .. controls (.83,.33) and (.73,.14) .. (.81,.09)
+    .. controls (.91,.05) and (.89,.30) .. (.98,.27)
+    .. controls (1.22,.20) and (1.36,.02) .. (1.31,-.13)
+    .. controls (1.25,-.37) and (.90,-.47) .. (.69,-.42)
+    .. controls (.57,-.38) and (.70,-.13) .. (.56,-.12)
+    .. controls (.46,-.14) and (.53,-.39) .. (.41,-.39)
+    .. controls (.17,-.35) and (-.04,-.30) .. (-.21,-.34)
+    .. controls (-.33,-.34) and (-.25,-.16) .. (-.37,-.14)
+    .. controls (-.49,-.14) and (-.43,-.37) .. (-.54,-.41)
+    .. controls (-.96,-.54) and (-1.31,-.36) .. cycle;
+  \coordinate (-outer-membrane) at (.54,.58); \coordinate (-inner-membrane) at (.98,.27);
+  \coordinate (-crista) at (-.42,.08); \coordinate (-matrix) at (.01,-.10);
+  \coordinate (-intermembrane-space) at (-1.36,.03);
+}}}
+
+\tikzset{pics/lab/cell-nucleus/.style={code={
+  % Break both envelope lines at the same angles and join their lips at the pores.
+  \foreach \a/\b in {6/75,84/153,162/231,240/309,318/357}{
+    \draw[lab line] ({1.04*cos(\a)},{.81*sin(\a)}) arc[start angle=\a,end angle=\b,x radius=1.04,y radius=.81];
+    \draw[lab fine] ({.95*cos(\a)},{.73*sin(\a)}) arc[start angle=\a,end angle=\b,x radius=.95,y radius=.73];
+    \foreach \e in {\a,\b}{\draw[lab fine] ({1.04*cos(\e)},{.81*sin(\e)}) -- ({.95*cos(\e)},{.73*sin(\e)});}}
+  \draw[lab solid] (.16,.02) ellipse[x radius=.23,y radius=.21];
+  \foreach \x/\y/\a in {-.54/.23/34,-.37/-.36/-21,.42/.36/-29,.56/-.27/9}{
+    \begin{scope}[shift={(\x,\y)},rotate=\a]
+      \draw[lab fine] (-.22,0).. controls (-.23,.12) and (-.04,.13).. (-.04,.02)
+      .. controls (-.03,-.10) and (-.12,-.06)..(-.055,.015)
+      .. controls (.045,.12) and (.13,-.11)..(.22,-.025);
+    \end{scope}}
+  \coordinate (-envelope) at (-1.04,0); \coordinate (-pore) at ({.99*cos(80)},{.77*sin(80)});
+  \coordinate (-nucleolus) at (.16,.02); \coordinate (-chromatin) at (-.54,.23);
+}}}
+
+% Section of a fluid-mosaic membrane. The hydrocarbon tails face inward;
+% the upper and lower heads both meet the aqueous phase.
+\tikzset{pics/lab/membrane-bilayer/.style={code={
+  \foreach \x in {-1.40,-1.20,...,1.40}{
+    \foreach \sign in {-1,1}{
+      \begin{scope}[yscale=\sign]
+        \draw[lab fine] ({\x-.024},.425)--({\x-.048},.24)--({\x-.048},.067)
+          ({\x+.024},.425)--({\x+.059},.27)--({\x+.092},.19)--({\x+.069},.059);
+        \draw[lab fine,fill=white] (\x,.48) circle(.067);
+      \end{scope}}}
+  \draw[lab line,fill=\UtopiaLabValue{shade}] (-.48,.51)
+    .. controls (-.55,.67) and (-.34,.70) .. (-.28,.57)
+    .. controls (-.20,.48) and (-.10,.50) .. (-.14,.35)
+    .. controls (-.25,.14) and (-.23,-.09) .. (-.16,-.23)
+    .. controls (.02,-.44) and (-.06,-.65) .. (-.24,-.62)
+    .. controls (-.38,-.58) and (-.46,-.70) .. (-.55,-.54)
+    .. controls (-.66,-.37) and (-.40,-.21) .. (-.45,-.05)
+    .. controls (-.53,.18) and (-.42,.31) .. cycle;
+  \coordinate (-head) at (.80,.48); \coordinate (-tail) at (.85,.20);
+  \coordinate (-protein) at (-.32,.14); \coordinate (-outer-face) at (.04,.55);
+  \coordinate (-inner-face) at (.10,-.55);
+}}}
+
+% Paired kidney-shaped guard cells. Their thick ventral walls delimit the pore.
+\tikzset{pics/lab/stomatal-apparatus/.style={code={
+  \pgfmathsetmacro{\ULOpening}{.52*max(0,min(1,\UtopiaLabValue{stoma opening}))}
+  \foreach \sign in {-1,1}{
+    \begin{scope}[xscale=\sign]
+      \draw[lab line,fill=white] (0,.92)
+        .. controls (.23,1.13) and (.56,1.00) .. (.75,.78)
+        .. controls (1.15,.30) and (1.09,-.38) .. (.73,-.75)
+        .. controls (.48,-1.03) and (.16,-1.04) .. (0,-.90)
+        .. controls (\ULOpening,-.51) and (\ULOpening,.48) .. cycle;
+      \draw[lab line,line width=.9pt] (0,-.90)
+        .. controls (\ULOpening,-.51) and (\ULOpening,.48) .. (0,.92);
+      \foreach \x/\y/\ang in {.38/.78/-25,.73/.49/-61,.73/-.30/70,.52/-.65/34}{
+        \draw[lab fine,rotate around={\ang:(\x,\y)}] (\x,\y) ellipse[x radius=.083,y radius=.044];}
+      \draw[lab fine,fill=\UtopiaLabValue{shade}] (.63,.05) ellipse[x radius=.081,y radius=.114];
+    \end{scope}}
+  \coordinate (-pore) at (0,0); \coordinate (-ventral-wall) at ({.75*\ULOpening},0);
+  \coordinate (-guard-cell) at (-.58,.33); \coordinate (-chloroplast) at (.73,.49);
+  \coordinate (-nucleus) at (.63,.05);
+}}}
+
+\tikzset{pics/lab/golgi-apparatus/.style={code={
+  \foreach \y/\w in {.47/1.00,.30/1.08,.13/1.12,-.04/.95,-.21/.82}{
+    \begin{scope}[shift={(0,\y)},xscale=\w]\UtopiaCellGolgiSac\end{scope}}
+  \foreach \x/\y/\r in {-.98/.45/.085,.96/.47/.066,1.12/.30/.085,
+      -.88/-.21/.075,-.70/-.43/.056,.83/-.16/.080,.60/-.54/.11}{
+    \draw[lab fine,fill=white] (\x,\y) circle(\r);}
+  \coordinate (-cisterna) at (0,.14); \coordinate (-vesicle) at (.60,-.54);
+}}}
+
+\tikzset{pics/lab/rough-endoplasmic-reticulum/.style={code={
+  \foreach \y in {.45,.12,-.21}{
+    \begin{scope}[shift={(0,\y)}]
+      \draw[lab line,fill=white] (-1.06,.10)
+        .. controls (-.83,.22) and (-.55,-.06) .. (-.25,-.03)
+        .. controls (.07,-.04) and (.34,.19) .. (.61,.16)
+        .. controls (.89,.12) and (.98,.31) .. (1.05,.24)
+        .. controls (1.16,.12) and (.83,.02) .. (.62,.03)
+        .. controls (.32,.05) and (.07,-.16) .. (-.23,-.16)
+        .. controls (-.66,-.19) and (-.80,.08) .. (-1.02,-.01)
+        .. controls (-1.15,-.05) and (-1.18,.07) .. cycle;
+      \foreach \x/\h in {-.87/.20,-.49/.042,-.08/.041,.33/.156,.72/.208,.91/.244}{
+        \fill[\UtopiaLabValue{ink}] (\x,\h) circle(.026);}
+    \end{scope}}
+  \coordinate (-ribosome) at (.33,.606); \coordinate (-cisterna) at (-.23,.027);
+}}}
+
+% Four duplicated chromosomes are used at prophase and metaphase.
+% In anaphase four daughter chromosomes move toward each spindle pole.
+\providecommand{\UtopiaCellChromosome}{%
+  \draw[lab line,line width=1.05pt] (-.071,-.13).. controls (-.08,-.04) and (.095,.05)..(.071,.15)
+    (.071,-.13).. controls (.08,-.04) and (-.095,.05)..(-.071,.15);}
+\tikzset{pics/lab/plant-mitosis/.style={code={
+  \draw[lab line,rounded corners=1.4mm,fill=white] (-1.21,-.94) rectangle (1.21,.94);
+  \ifcase\UtopiaCellPhase\relax
+    \begin{scope}[scale=1.35]\UtopiaCellNucl\end{scope}
+    \draw[lab fine] (-.43,.09)..controls (-.28,.30) and (-.06,.29)..(-.18,.12)
+      ..controls (-.32,.02) and (-.20,.01)..(-.07,.08);
+  \or
+    \draw[lab fine,dashed] (0,0) ellipse[x radius=.77,y radius=.65];
+    \foreach \x/\y/\a in {-.38/.21/24,.22/.28/-18,-.19/-.29/70,.39/-.16/48}{
+      \begin{scope}[shift={(\x,\y)},rotate=\a]\UtopiaCellChromosome\end{scope}}
+  \or
+    \foreach \x in {-.62,-.21,.21,.62}{
+      \draw[lab fine] (0,.79)..controls ({.66*\x},.60) and (\x,.25)..(\x,0)
+        ..controls (\x,-.25) and ({.66*\x},-.60)..(0,-.79);
+      \begin{scope}[shift={(\x,0)}]\UtopiaCellChromosome\end{scope}}
+  \or
+    \foreach \sign in {-1,1}{
+      \begin{scope}[yscale=\sign]
+        \foreach \x in {-.58,-.20,.20,.58}{
+          \draw[lab fine] (0,.79)..controls ({.45*\x},.69) and (\x,.55)..(\x,.42);
+          \draw[lab line,line width=1.05pt] ({\x-.074},.22)--(\x,.42)--({\x+.077},.22);}
+      \end{scope}}
+  \or
+    \foreach \y in {-.48,.48}{
+      \begin{scope}[shift={(0,\y)},scale=.76]\UtopiaCellNucl\end{scope}}
+    \draw[lab line] (-.78,.025).. controls (-.30,.010) and (.32,.04)..(.78,.02);
+    \draw[lab fine] (-.78,-.025).. controls (-.28,-.042) and (.32,-.02)..(.78,-.03);
+  \fi
+  \coordinate (-wall) at (1.21,0); \coordinate (-equator) at (0,0);
+  \coordinate (-upper-pole) at (0,.79); \coordinate (-lower-pole) at (0,-.79);
+}}}
+
+% Organelle outline, folds, gas arrows and numbered leaders after the 2024 Jiangsu
+% biology paper, question 6. Local coordinates follow the source crop.
+\pgfkeys{/utopia lab/.cd,exam markings/.is choice,
+  exam markings/on/.code={\def\UtopiaCellExamMarks{1}},
+  exam markings/off/.code={\def\UtopiaCellExamMarks{0}}}
+\providecommand{\UtopiaCellExamMarks}{1}
+\tikzset{pics/lab/mitochondrion-js2024/.style={code={
+  \begin{scope}[x=.008cm,y=-.008cm,shift={(-237,-205)}]
+    \colorlet{UtopiaCellEnvelopeInk}{\UtopiaLabValue{ink}}
+    \draw[lab line,line width=.88pt,fill=white] (107,198)
+      .. controls (109,148) and (127,111) .. (160,80)
+      .. controls (194,42) and (241,27) .. (274,26)
+      .. controls (324,24) and (352,55) .. (358,90)
+      .. controls (366,127) and (348,148) .. (334,166)
+      .. controls (319,193) and (330,213) .. (342,230)
+      .. controls (354,252) and (373,271) .. (370,296)
+      .. controls (368,332) and (333,358) .. (296,372)
+      .. controls (261,386) and (221,385) .. (185,366)
+      .. controls (153,350) and (135,324) .. (124,291)
+      .. controls (112,263) and (104,233) .. cycle;
+    \path[lab line,line width=1.12pt,shade,top color=white,bottom color=UtopiaCellEnvelopeInk!27,middle color=UtopiaCellEnvelopeInk!6] (140,193)
+      .. controls (143,169) and (153,151) .. (163,134)
+      .. controls (171,115) and (183,118) .. (202,119)
+      .. controls (213,120) and (205,113) .. (195,111)
+      .. controls (184,106) and (194,98) .. (205,87)
+      .. controls (233,65) and (262,61) .. (290,65)
+      .. controls (312,72) and (329,87) .. (331,99)
+      .. controls (332,104) and (320,99) .. (318,103)
+      .. controls (305,112) and (332,107) .. (332,118)
+      .. controls (330,132) and (318,143) .. (315,155)
+      .. controls (304,181) and (301,214) .. (313,234)
+      .. controls (319,247) and (335,254) .. (336,264)
+      .. controls (335,277) and (315,278) .. (311,288)
+      .. controls (312,302) and (341,283) .. (336,299)
+      .. controls (331,309) and (327,322) .. (321,327)
+      .. controls (300,333) and (233,317) .. (218,323)
+      .. controls (188,331) and (264,330) .. (293,337)
+      .. controls (322,350) and (273,359) .. (250,358)
+      .. controls (207,357) and (168,337) .. (158,303)
+      .. controls (144,275) and (147,271) .. (166,268)
+      .. controls (179,269) and (196,270) .. (189,263)
+      .. controls (189,257) and (169,263) .. (154,257)
+      .. controls (140,251) and (132,230) .. (140,221)
+      .. controls (149,215) and (163,218) .. (164,215)
+      .. controls (163,208) and (136,210) .. cycle;
+    \coordinate (-outer-membrane) at (359,85); \coordinate (-inner-membrane) at (306,194);
+    \coordinate (-crista) at (216,321); \coordinate (-matrix) at (265,305);
+    \coordinate (-intermembrane-space) at (352,125);
+    \ifnum\UtopiaCellExamMarks=1
+      \draw[lab fine,line width=.48pt] (359,85)--(416,85) (306,193)--(416,193) (265,305)--(420,305);
+      \foreach \x/\y/\n in {439/85/1,441/194/2,443/303/3}{
+        \draw[lab line,line width=.77pt,fill=white] (\x,\y) circle[radius=.148cm];
+        \node[lab text,font=\fontsize{8.4}{9}\selectfont\bfseries,inner sep=0pt] at (\x,\y){\n};}
+      \draw[lab fine,line width=.65pt,-{Stealth[length=2.1pt,width=1.7pt]}] (371,122)--(310,122);
+      \draw[lab fine,line width=.65pt,-{Stealth[length=2.1pt,width=1.7pt]}] (171,234)--(92,234);
+      \foreach \gas/\xx/\yy/\sx/\sy in {O/377/120/414/132,O/260/122/298/135,
+                                            CO/21/235/87/247,CO/175/234/244/245}{
+        \node[lab text,anchor=west,font=\fontsize{9.8}{11}\selectfont,inner sep=0pt]
+          at (\xx,\yy) {$\mathbf{\gas}$};
+        \node[lab text,font=\fontsize{5.35}{6.1}\selectfont\bfseries,inner sep=0pt]
+          at (\sx,\sy) {2};}
+    \fi
+  \end{scope}
+}}}
+
+% Cutaway profile in Hunan 2021, question 18(a), with the four public leader
+% targets remain addressable with or without the original printed labels.
+% PGF displays the central 50bp of a shape shading (25bp to 75bp).
+\pgfdeclarehorizontalshading[UtopiaCellEnvelopeInk]{UtopiaCellPlastidShell}{100bp}{
+  color(0bp)=(UtopiaCellEnvelopeInk);color(25bp)=(UtopiaCellEnvelopeInk!96);
+  color(28bp)=(UtopiaCellEnvelopeInk!55);color(32bp)=(UtopiaCellEnvelopeInk!28);
+  color(39bp)=(UtopiaCellEnvelopeInk!18);color(50bp)=(UtopiaCellEnvelopeInk!30);
+  color(60bp)=(UtopiaCellEnvelopeInk!31);color(65bp)=(UtopiaCellEnvelopeInk!48);
+  color(69bp)=(UtopiaCellEnvelopeInk!75);color(72bp)=(UtopiaCellEnvelopeInk!97);
+  color(100bp)=(UtopiaCellEnvelopeInk!97)}
+
+\tikzset{pics/lab/chloroplast-hn2021/.style={code={
+  \begin{scope}[x=.005cm,y=-.005cm,shift={(-344,-270)}]
+    \colorlet{UtopiaCellEnvelopeInk}{\UtopiaLabValue{ink}}
+    \path[lab line,draw=UtopiaCellEnvelopeInk!62,shade,shading=UtopiaCellPlastidShell]
+      (17,330) .. controls (21,266) and (75,202) .. (153,165)
+      .. controls (213,136) and (285,113) .. (351,115)
+      .. controls (452,117) and (541,153) .. (605,199)
+      .. controls (650,235) and (680,287) .. (672,345)
+      .. controls (668,388) and (650,407) .. (602,413)
+      .. controls (534,426) and (442,417) .. (356,393)
+      .. controls (324,384) and (313,380) .. (294,388)
+      .. controls (208,425) and (122,428) .. (73,410)
+      .. controls (29,397) and (17,369) .. cycle;
+    \draw[lab line,line width=.52pt,draw=UtopiaCellEnvelopeInk!54,shade,left color=UtopiaCellEnvelopeInk!11,right color=UtopiaCellEnvelopeInk!13,middle color=white] (52,349)
+      .. controls (58,277) and (139,231) .. (232,201)
+      .. controls (279,186) and (314,178) .. (348,177)
+      .. controls (442,188) and (512,213) .. (568,250)
+      .. controls (623,287) and (631,344) .. (601,387)
+      .. controls (566,429) and (484,438) .. (411,415)
+      .. controls (369,405) and (337,388) .. (313,386)
+      .. controls (283,394) and (243,414) .. (181,419)
+      .. controls (109,425) and (49,409) .. cycle;
+    % The lower right lip is pale while the left cut edge is almost black.
+    \draw[lab line,line width=.75pt] (313,386)
+      ..controls(283,394)and(243,414)..(181,419)
+      ..controls(109,425)and(49,409)..(52,349)
+      ..controls(58,277)and(139,231)..(232,201)
+      ..controls(279,186)and(314,178)..(348,177);
+    \draw[lab line,line width=.70pt,draw=UtopiaCellEnvelopeInk!80] (348,177)
+      ..controls(442,188)and(512,213)..(568,250)
+      ..controls(599,270)and(615,298)..(618,322);
+    \draw[lab fine] (68,333).. controls (126,250) and (217,220)..(300,197)
+      (415,205)..controls (472,217) and (532,241)..(568,278)
+      ..controls (603,309) and (610,352)..(585,378);
+    % The grana and their lamellae are drawn from back to front.
+    \draw[lab line,line width=.82pt] (115,290)..controls (145,285) and (154,260)..(176,258)
+      (192,259)..controls (222,266) and (222,270)..(247,260)
+      (266,236)..controls (291,214) and (300,214)..(333,211)
+      (376,237)..controls (412,250) and (419,251)..(442,251)
+      (450,254)..controls (477,251) and (479,254)..(499,264)
+      (93,351)..controls (122,345) and (132,352)..(160,356)
+      (165,341)..controls (193,332) and (219,319)..(257,324)
+      (261,358)..controls (299,350) and (320,348)..(363,365)
+      (352,296)..controls (327,307) and (310,340)..(289,343)
+      (390,329)..controls (411,321) and (418,326)..(445,333)
+      (444,367)..controls (475,371) and (481,388)..(503,393)
+      (496,318)..controls (531,314) and (542,337)..(569,342);
+    % Back-to-front grana: center, top, half-width, signed tilt, visible layer count,
+    % layer spacing, and flank tone. The bright tall front stack is distinct.
+    \foreach \cx/\cy/\rx/\tilt/\layers/\step/\tone in {
+      175/232/28/-7/4/11/77,255/232/36/-2/3/12/71,342/204/34/5/3/9/81,
+      402/224/38/6/3/11/82,131/269/28/-10/6/10/76,354/228/34/4/6/10/86,
+      501/254/32/7/6/10/80,448/272/35/0/5/10/83,
+      88/341/25/-3/3/10/61,167/331/44/1/5/10/83,262/310/35/0/5/11/75,
+      370/291/30/6/9/9/41,447/313/35/2/5/10/82,574/332/23/0/5/10/72,504/368/32/1/4/9/84}{
+      \begin{scope}[shift={(\cx,\cy)}]
+        \pgfmathtruncatemacro{\middleTone}{.55*\tone}
+        \pgfmathtruncatemacro{\ridgeTone}{min(98,\tone+12)}
+        \path[lab fine,line width=.47pt,shade,left color=UtopiaCellEnvelopeInk!\tone,
+          right color=UtopiaCellEnvelopeInk!\tone,middle color=UtopiaCellEnvelopeInk!\middleTone]
+          (-\rx,-\tilt)--(-\rx,{\step*\layers-\tilt})
+          ..controls({-.72*\rx},{\step*\layers+10-\tilt})and({.72*\rx},{\step*\layers+12+\tilt})
+          ..(\rx,{\step*\layers+\tilt})--(\rx,\tilt)--cycle;
+        \foreach \k in {1,...,\layers}{
+          \draw[lab fine,line width=.52pt,draw=UtopiaCellEnvelopeInk!\ridgeTone] (-\rx,{\step*\k-\tilt})
+            ..controls({-.73*\rx},{\step*\k+9-\tilt})and({.72*\rx},{\step*\k+11+\tilt})
+            ..(\rx,{\step*\k+\tilt});}
+        \path[lab fine,line width=.57pt,shade,left color=UtopiaCellEnvelopeInk!\tone,
+          right color=UtopiaCellEnvelopeInk!57,middle color=UtopiaCellEnvelopeInk!15]
+          (-\rx,-\tilt)..controls(-\rx,{-12-\tilt})and(\rx,{-12+\tilt})..(\rx,\tilt)
+          ..controls(\rx,{11+\tilt})and(-\rx,{11-\tilt})..cycle;
+      \end{scope}}
+    \ifnum\UtopiaCellExamMarks=1
+      \draw[lab fine,line width=.70pt] (112,96)--(112,350) (363,101)--(363,286)
+        (499,102)--(499,231) (600,102)--(600,278);
+      \foreach \xx/\yy/\caption in {123/54/基粒,360/71/类囊体膜,515/71/内膜,611/71/外膜}
+        \node[lab text,font=\sffamily\fontsize{6.8}{7.3}\selectfont,inner sep=0pt] at (\xx,\yy) {\UtopiaLabCellText{6.8}{\caption}};
+    \fi
+    \coordinate (-outer-membrane) at (600,278); \coordinate (-inner-membrane) at (499,231);
+    \coordinate (-granum) at (112,350); \coordinate (-thylakoid) at (363,286);
+    \coordinate (-lamella) at (312,352); \coordinate (-stroma) at (236,391);
+  \end{scope}
+}}}
+
+% Jiangsu 2024, question 10: a postsynaptic neuron with two marked terminals.
+% The third incoming profile is present, but unlabeled, in the printed diagram.
+\pgfkeys{/utopia lab/.cd,
+  neuron a/.is choice,neuron a/on/.code={\def\UtopiaNeuronA{1}},
+  neuron a/off/.code={\def\UtopiaNeuronA{0}},
+  neuron b/.is choice,neuron b/on/.code={\def\UtopiaNeuronB{1}},
+  neuron b/off/.code={\def\UtopiaNeuronB{0}},
+  neuron I/.is choice,neuron I/on/.code={\def\UtopiaNeuronI{1}},
+  neuron I/off/.code={\def\UtopiaNeuronI{0}}}
+\providecommand{\UtopiaNeuronA}{1}
+\providecommand{\UtopiaNeuronB}{1}
+\providecommand{\UtopiaNeuronI}{1}
+% Gradation of the printed soma, sampled radially about its pale region.
+\pgfdeclareradialshading[UtopiaCellNeuronInk]{UtopiaNeuronSomaTone}{\pgfpointorigin}{
+  color(0bp)=(white);color(7.5bp)=(UtopiaCellNeuronInk!4);
+  color(10.5bp)=(UtopiaCellNeuronInk!15);color(15bp)=(UtopiaCellNeuronInk!45);
+  color(19bp)=(UtopiaCellNeuronInk!73);color(25bp)=(UtopiaCellNeuronInk!91);
+  color(50bp)=(UtopiaCellNeuronInk!91)}
+\tikzset{pics/lab/neuron-js2024/.style={code={
+  \begin{scope}[x=.014cm,y=-.014cm,shift={(-118,-80)}]
+    \colorlet{UtopiaCellNeuronInk}{\UtopiaLabValue{ink}}
+    % The fine forked processes and their main stems lie behind the soma.
+    \draw[lab fine,line width=.48pt,draw=UtopiaCellNeuronInk!78] (108,38)..controls (114,30) and (120,29)..(125,22)
+        ..controls (122,20) and (117,15)..(115,11)
+      (125,22)..controls (130,22) and (133,24)..(138,25)
+      (114,30)..controls (111,26) and (111,22)..(109,16);
+    \draw[lab fine,line width=.48pt,draw=UtopiaCellNeuronInk!78] (57,57)..controls (48,50) and (43,49)..(39,42)
+        ..controls (36,34) and (31,32)..(25,30)
+      (45,48)..controls (38,51) and (36,47)..(32,44)--(26,40);
+    \draw[lab line,line width=.65pt,draw=UtopiaCellNeuronInk!83] (36,82)..controls (29,82) and (25,83)..(24,81)
+      ..controls (21,79) and (21,72)..(18,70)
+      ..controls (14,67) and (11,75)..(7,70);
+    \draw[lab fine,line width=.48pt,draw=UtopiaCellNeuronInk!78] (25,84)..controls (24,90) and (21,95)..(20,99)
+      ..controls (18,101) and (13,103)..(10,107)
+      (20,98)--(19,107);
+    \draw[lab line,line width=.65pt,draw=UtopiaCellNeuronInk!83] (120,104)..controls (127,107) and (134,113)..(138,118)
+      ..controls (143,125) and (141,133)..(145,136);
+    \draw[lab fine,line width=.48pt,draw=UtopiaCellNeuronInk!78] (137,116)..controls (142,115) and (146,109)..(151,110)--(157,112);
+    \draw[lab line,line width=.65pt,draw=UtopiaCellNeuronInk!83] (80,125)..controls (81,132) and (79,138)..(76,141)
+      ..controls (70,144) and (64,143)..(58,149);
+    \draw[lab fine,line width=.48pt,draw=UtopiaCellNeuronInk!78] (58,148)--(54,150) (60,147)--(58,153)
+      (78,140)..controls (80,144) and (84,145)..(92,144)
+      ..controls (96,142) and (96,137)..(100,135)
+      (92,144)..controls (95,143) and (98,144)..(100,147);
+
+    % One continuous outline includes the rightward axon and dendritic origins.
+    \def\UtopiaNeuronOutline{(56,54)
+      ..controls (62,60.5) and (76,58)..(86.5,55)
+      ..controls (97.5,54) and (102.5,49.5)..(105,44.5)
+      ..controls (108,40) and (107,36)..(111.5,32)
+      ..controls (111.5,39) and (108.5,46)..(110.5,54)
+      ..controls (111,61) and (118,65)..(124,70)
+      ..controls (128.5,76.5) and (131.5,81.5)..(140,82)
+      ..controls (161,86.5) and (209,84.5)..(231,87)
+      --(230,92)..controls (210,91) and (159,92)..(143,93)
+      ..controls (129,93) and (123,98)..(126.5,104)
+      --(139,116)..controls (127.5,112) and (122.5,104)..(116,106.5)
+      ..controls (109,110.5) and (99,115.5)..(93.5,116)
+      ..controls (87.5,117.5) and (85,123.5)..(80,137.5)
+      ..controls (78,128) and (80.5,121)..(77,118)
+      ..controls (71.5,112.5) and (67,111.5)..(62.5,111.5)
+      ..controls (57,107) and (54.5,101)..(54.5,98.5)
+      ..controls (50.5,93.5) and (46.5,87.5)..(41,85.5)
+      ..controls (34,84) and (28.5,85)..(21.5,89.5)
+      --(24,79)..controls (31,80) and (39,80)..(43,76.5)
+      ..controls (47.5,74.5) and (50.5,68.5)..(53.5,64.5)
+      ..controls (58,60) and (58,58)..cycle}
+    \begin{scope}
+      \clip \UtopiaNeuronOutline;
+      \fill[UtopiaCellNeuronInk!90] (20,30) rectangle (232,140);
+      \shade[shading=UtopiaNeuronSomaTone]
+        (85.4,75.0) ellipse[x radius=.78cm,y radius=.60cm];
+      % The outgoing right axon is gray to its tip, below the independent I label.
+      \shade[left color=UtopiaCellNeuronInk!90,right color=UtopiaCellNeuronInk!50,
+        middle color=UtopiaCellNeuronInk!76] (129,81) rectangle (233,96);
+    \end{scope}
+    \draw[lab fine,line width=.26pt,draw=UtopiaCellNeuronInk!79] \UtopiaNeuronOutline;
+    % The highlight is at the upper left of the nucleus, close to its edge.
+    \begin{scope}
+      \clip (73.3,85)..controls(73.4,79.4)and(79.7,72.2)..(86.4,71.2)
+        ..controls(94.4,68.9)and(100.0,74.5)..(100.0,81.7)
+        ..controls(100.6,89.2)and(94.1,95.8)..(85.8,96.0)
+        ..controls(78.6,97.2)and(72.2,92.5)..cycle;
+      \fill[UtopiaCellNeuronInk!93] (72,69) rectangle (101,98);
+      \shade[inner color=UtopiaCellNeuronInk!15,outer color=UtopiaCellNeuronInk!93]
+        (79.8,77.8) ellipse[x radius=.19cm,y radius=.22cm];
+    \end{scope}
+
+    % Incoming axon terminals have a visible swelling at the contact.
+    \shade[left color=UtopiaCellNeuronInk!60,right color=UtopiaCellNeuronInk!96,middle color=UtopiaCellNeuronInk!82] (11.5,16.4)
+      ..controls (32,11) and (56,13)..(76,18)
+      ..controls (89,21) and (92,24)..(101,24)
+      ..controls (109,24) and (112,31)..(108,40)
+      ..controls (105,48) and (102,38)..(96,34)
+      ..controls (81,23) and (47,19)..(35,20)
+      ..controls (24,19) and (18,21)..(12,21)..controls(9.3,21)and(9.4,18.1)..cycle;
+    \shade[left color=UtopiaCellNeuronInk!51,right color=UtopiaCellNeuronInk!95,middle color=UtopiaCellNeuronInk!87] (11.5,55.5)
+      ..controls (19,58) and (32,57)..(40,56)
+      ..controls (46,55) and (46,49)..(50,49)
+      ..controls (54,48) and (58,54)..(57,57)
+      ..controls (52,60) and (43,63)..(31,63)
+      ..controls (22,64) and (14,64)..(10.5,61.1)..controls(7.1,60.6)and(7.3,56.7)..cycle;
+    \shade[left color=UtopiaCellNeuronInk!63,right color=UtopiaCellNeuronInk!93,middle color=UtopiaCellNeuronInk!90] (11.6,123.6)
+      ..controls (20,122) and (33,122)..(42,117)
+      ..controls (48,114) and (50,109)..(52,104)
+      ..controls (54,98) and (61,99)..(65,105)
+      ..controls (69,111) and (63,113)..(57,115)
+      ..controls (44,122) and (30,129)..(15,130)
+      ..controls (6.7,130) and (6.9,125.3)..cycle;
+    \coordinate (-soma) at (101,96); \coordinate (-nucleus) at (86,84);
+    \coordinate (-axon) at (178,89); \coordinate (-dendrite) at (109,50);
+    \coordinate (-contact-a) at (108,39); \coordinate (-contact-b) at (60,102);
+    \coordinate (-terminal-a) at (102,30); \coordinate (-terminal-b) at (55,109);
+    \ifnum\UtopiaCellExamMarks=1
+      \ifnum\UtopiaNeuronA=1 \node[lab text,font=\fontsize{8.6}{9}\selectfont\bfseries,inner sep=0pt] at (88,11.5){\scalebox{.86}[1.07]{a}};\fi
+      \ifnum\UtopiaNeuronB=1 \node[lab text,font=\fontsize{10.5}{11}\selectfont\bfseries,inner sep=0pt] at (35.8,107.4){\scalebox{.78}[1.03]{b}};\fi
+      \ifnum\UtopiaNeuronI=1 \node[lab text,font=\fontsize{11.0}{11}\selectfont\bfseries,inner sep=0pt] at (190.7,69){\scalebox{.79}[1.10]{I}};\fi
+    \fi
+  \end{scope}
+}}}

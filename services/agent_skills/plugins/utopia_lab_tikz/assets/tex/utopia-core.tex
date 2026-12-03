@@ -1,4 +1,14 @@
 % Shared drawing styles and per-picture keys. Dimensions in cm.
+% Preserve the document's CJK typeface, with a TeX Live fallback in plain documents.
+\providecommand{\UtopiaLabCellText}[2]{%
+  \ifPDFTeX
+    \begin{CJK*}{UTF8}{gbsn}#2\end{CJK*}%
+  \else\ifdefined\CJKfamily #2%
+  \else\ifLuaTeX
+    {\font\UtopiaCellFallback="file:FandolSong-Regular.otf" at #1pt\UtopiaCellFallback #2}%
+  \else
+    {\font\UtopiaCellFallback="[FandolSong-Regular.otf]" at #1pt\UtopiaCellFallback #2}%
+  \fi\fi\fi}
 \pgfkeys{/utopia lab/.is family,/utopia lab,
   ink/.initial=black, shade/.initial=black!9, liquid color/.initial=black!16,
   level/.initial=.45, reading/.initial=4, maximum/.initial=10,

@@ -12,7 +12,7 @@ from PIL import Image, ImageOps
 
 from services.physics_ocr_skill import build_ocr_prompt
 from utils.image_assets import PROJECT_ROOT, graphics_references, resolve_image, save_uploaded_image
-from utils.instrument_figures import PAIR_INSTRUCTIONS, read_pair_requests, safe_ocr_body, substitute_crop
+from utils.instrument_figures import read_pair_requests, safe_ocr_body, substitute_crop
 
 
 OCR_CROP_INSTRUCTIONS = r"""
@@ -56,7 +56,7 @@ def prepare_ocr_images(images, prompt: str, max_image_size: int = 1600):
     if max_image_size < 1:
         raise ValueError('识别图片尺寸必须大于零')
     originals = []
-    task = prompt + '\n\n' + OCR_CROP_INSTRUCTIONS + '\n' + PAIR_INSTRUCTIONS
+    task = prompt + '\n\n' + OCR_CROP_INSTRUCTIONS
     parts = [{'type': 'text', 'text': build_ocr_prompt(task)}]
     for index, image in enumerate(images, 1):
         oriented = ImageOps.exif_transpose(image)

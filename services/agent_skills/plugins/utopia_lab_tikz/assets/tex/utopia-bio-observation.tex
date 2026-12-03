@@ -1,0 +1,686 @@
+% Biology observation tools. Dimensions in cm; countable marks are native paths.
+\pgfkeys{/utopia lab/.cd,
+  wicking paper/.initial=1, wicking dropper/.initial=1,
+  field pointer/.initial=0, field angle/.initial=0,
+  reticle ticks/.initial=40, reticle angle/.initial=0, stage ticks/.initial=100,
+  grid groups/.initial=5, grid rules/.initial=2,
+  scissor opening/.initial=19, quadrat divisions/.initial=1,
+  pigment bands/.initial={2.303/.071,1.942/.093,1.082/.214,.842/.136},
+  normal caption/.initial={}, strong caption/.initial={}, baseline caption/.initial={}
+}
+
+% Jiangsu 2014, Q15: a skewed slide, upright pipette and upturned blotting paper.
+\tikzset{pics/lab/wicking-slide/.style={code={
+  \draw[lab white] (-1.25,0)--(.72,0)--(1.20,.27)--(-.78,.27)--cycle;
+  \draw[lab fine] (-1.25,0)--(-1.25,-.045)--(.72,-.045)--(1.20,.23)--(1.20,.27)
+                  (.72,-.045)--(.72,0);
+  \draw[lab fine] (-.37,.05)--(.15,.05)--(.39,.20)--(-.13,.20)--cycle;
+  \draw[lab fine] (-.22,.091)..controls (-.10,.13) and (.02,.16)..(.13,.144)
+                  ..controls (.08,.11) and (-.05,.076)..(-.22,.091);
+  \ifnum\UtopiaLabValue{wicking paper}>0
+    \draw[lab white] (.02,.07)..controls (.31,.055) and (.60,.22)..(.79,.45)
+       --(.97,.50)..controls (.83,.27) and (.56,.085)..(.23,.052)--cycle;
+    \draw[lab fine] (.15,.073)..controls (.46,.09) and (.67,.25)..(.80,.38);
+  \fi
+  \ifnum\UtopiaLabValue{wicking dropper}>0
+    \draw[lab white] (-.26,.39)--(-.30,.51)--(-.30,1.11)--(-.20,1.11)
+        --(-.20,.52)--(-.24,.39)--cycle;
+    \draw[lab solid,fill=\UtopiaLabValue{ink}] (-.32,1.06)
+        ..controls (-.36,1.18) and (-.35,1.49)..(-.29,1.57)
+        ..controls (-.25,1.64) and (-.19,1.57)..(-.18,1.51)
+        ..controls (-.14,1.37) and (-.15,1.17)..(-.19,1.06)--cycle;
+    \draw[lab fine] (-.25,.55)--(-.25,.97);
+  \fi
+  \coordinate (-slide) at (0,.13);
+  \coordinate (-paper) at (.78,.40);
+  \coordinate (-cover) at (.23,.10);
+  \coordinate (-tip) at (-.25,.39);
+}}}
+
+% An empty field; named anchors allow the specimen to be composed separately.
+\tikzset{pics/lab/microscope-field/.style={code={
+  \draw[lab line] (0,0) circle[radius=1];
+  \begin{scope}[rotate=\UtopiaLabValue{field angle}]
+    \ifnum\UtopiaLabValue{field pointer}>0
+      \fill[\UtopiaLabValue{ink}] (.998,.053)--(.36,0)--(.998,-.053)--cycle;
+    \fi
+    \coordinate (-pointer) at (.36,0);
+  \end{scope}
+  \coordinate (-center) at (0,0);
+  \coordinate (-north) at (0,1);
+  \coordinate (-east) at (1,0);
+  \coordinate (-south) at (0,-1);
+  \coordinate (-west) at (-1,0);
+}}}
+
+% The reticle scale uses divisions; a physical unit depends on calibration.
+\tikzset{pics/lab/ocular-reticle/.style={code={
+  \draw[lab line] (0,0) circle[radius=1.1];
+  \pgfmathtruncatemacro{\labTicks}{min(100,max(5,round(\UtopiaLabValue{reticle ticks})))}
+  \begin{scope}[rotate=\UtopiaLabValue{reticle angle}]
+    \draw[lab fine] (-.89,0)--(.89,0);
+    \foreach \i in {0,...,\labTicks}{
+      \pgfmathsetmacro{\labPos}{-.89+1.78*\i/\labTicks}
+      \pgfmathtruncatemacro{\labMod}{mod(\i,10)}
+      \ifnum\labMod=0
+        \draw[lab line] (\labPos,0)--++(0,.15);
+        \node[lab small,below] at (\labPos,0) {\i};
+      \else
+        \pgfmathsetmacro{\labMark}{mod(\i,5)==0 ? .10 : .059}
+        \draw[lab fine] (\labPos,0)--++(0,\labMark);
+      \fi
+    }
+    \coordinate (-zero) at (-.89,0);
+    \coordinate (-end) at (.89,0);
+  \end{scope}
+  \coordinate (-center) at (0,0);
+}}}
+
+% Engraving in the slide window and a magnified view of the same scale.
+\tikzset{pics/lab/stage-micrometer/.style={code={
+  \draw[lab white,rounded corners=.35mm] (-1.5,-.51) rectangle (1.5,.51);
+  \draw[lab fine] (-.18,0) circle[radius=.38];
+  \draw[lab line] (-.23,0)--(-.13,0);
+  \node[lab small,align=center] at (.85,0) {\UtopiaLabValue{label}};
+  \draw[lab fine,densely dotted] (-.23,-.04)--(-1.34,-.81) (-.13,-.04)--(1.34,-.81);
+  \pgfmathtruncatemacro{\labTicks}{min(100,max(5,round(\UtopiaLabValue{stage ticks})))}
+  \draw[lab line] (-1.34,-1.02)--(1.34,-1.02);
+  \foreach \i in {0,...,\labTicks}{
+    \pgfmathsetmacro{\labPos}{-1.34+2.68*\i/\labTicks}
+    \pgfmathsetmacro{\labMark}{mod(\i,10)==0 ? .19 : (mod(\i,5)==0 ? .14 : .075)}
+    \draw[lab fine,line width=.23pt] (\labPos,-1.02)--++(0,\labMark);
+  }
+  \coordinate (-scale) at (-.18,0);
+  \coordinate (-zero) at (-1.34,-1.02);
+  \coordinate (-end) at (1.34,-1.02);
+  \coordinate (-window) at (-.18,.38);
+  \coordinate (-edge) at (1.50,0);
+}}}
+
+% Central square of the haemocytometer: 25 groups of 16, or 16 groups of 25.
+% Each option has exactly 20 by 20 elementary subdivisions. Border-line
+% multiplicity is independent so the engraved pattern can follow the source.
+\tikzset{pics/lab/counting-grid/.style={code={
+  \pgfmathtruncatemacro{\labGroups}{\UtopiaLabValue{grid groups}==4 ? 4 : 5}
+  \pgfmathtruncatemacro{\labStep}{20/\labGroups}
+  \pgfmathtruncatemacro{\labRules}{min(3,max(1,round(\UtopiaLabValue{grid rules})))}
+  \draw[lab line] (0,0) rectangle (2,2);
+  \foreach \i in {1,...,19}{
+    \pgfmathsetmacro{\labPos}{\i/10}
+    \pgfmathtruncatemacro{\labMod}{mod(\i,\labStep)}
+    \ifnum\labMod=0
+      \ifnum\labRules=1
+        \draw[lab line] (\labPos,0)--(\labPos,2) (0,\labPos)--(2,\labPos);
+      \else
+        \foreach \d in {-.014,.014}{
+          \draw[lab fine] ({\labPos+\d},0)--({\labPos+\d},2)
+                          (0,{\labPos+\d})--(2,{\labPos+\d});
+        }
+        \ifnum\labRules=3
+          \draw[lab fine] (\labPos,0)--(\labPos,2) (0,\labPos)--(2,\labPos);
+        \fi
+      \fi
+    \else
+      \draw[lab fine] (\labPos,0)--(\labPos,2) (0,\labPos)--(2,\labPos);
+    \fi
+  }
+  \coordinate (-center) at (1,1);
+  \coordinate (-nw) at (0,2);
+  \coordinate (-ne) at (2,2);
+  \coordinate (-sw) at (0,0);
+  \coordinate (-se) at (2,0);
+}}}
+
+% Two separate arms rotate about the same pin. Rounded finger rings remain open.
+\tikzset{pics/lab/dissecting-scissors/.style={code={
+  \pgfmathsetmacro{\labHalfAngle}{max(2,min(32,\UtopiaLabValue{scissor opening}/2))}
+  \foreach \side in {-1,1}{
+    \begin{scope}[rotate={\side*\labHalfAngle},yscale=\side]
+      \draw[lab white] (-.95,-.17)..controls (-.55,-.15) and (-.34,-.033)..(-.08,-.045)
+          --(.095,-.078)--(1.28,.018)..controls (.83,.11) and (.40,.106)..(.02,.078)
+          ..controls (-.35,.105) and (-.65,-.045)..(-.94,-.057)--cycle;
+      \draw[lab line,rotate around={-14:(-1.13,-.14)}] (-1.13,-.14) ellipse[x radius=.27,y radius=.181];
+      \draw[lab fine,rotate around={-14:(-1.13,-.14)}] (-1.13,-.14) ellipse[x radius=.217,y radius=.132];
+    \end{scope}
+  }
+  \draw[lab white] (0,0) circle[radius=.044];
+  \draw[lab fine] (-.020,-.013)--(.020,.013);
+  \coordinate (-pivot) at (0,0);
+  \coordinate (-upper-tip) at ({1.28*cos(\labHalfAngle)-.018*sin(\labHalfAngle)},{1.28*sin(\labHalfAngle)+.018*cos(\labHalfAngle)});
+  \coordinate (-lower-tip) at ({1.28*cos(\labHalfAngle)-.018*sin(\labHalfAngle)},{-1.28*sin(\labHalfAngle)-.018*cos(\labHalfAngle)});
+}}}
+
+\tikzset{pics/lab/mounted-needle/.style={code={
+  \draw[lab solid] (-1.5,-.072)..controls (-1.56,-.07) and (-1.56,.07)..(-1.50,.072)
+       --(.28,.082)--(.43,.051)--(.43,-.051)--(.28,-.082)--cycle;
+  \draw[lab white] (.30,-.060) rectangle (.49,.060);
+  \draw[lab white] (.49,-.030)--(1.50,0)--(.49,.030)--cycle;
+  \foreach \x in {-.34,-.25,-.16,-.07,.02,.11,.20}{
+    \draw[lab fine] (\x,-.055)--++(.045,.107);
+  }
+  \coordinate (-tip) at (1.50,0);
+  \coordinate (-handle) at (-.71,0);
+}}}
+
+\tikzset{pics/lab/hand-lens/.style={code={
+  \draw[lab solid,rounded corners=.6mm] (-.11,-1.43) rectangle (.11,-.62);
+  \draw[lab fine] (-.074,-1.33)--(-.074,-.81);
+  \draw[lab solid] (-.14,-.69)--(.14,-.69)--(.10,-.54)--(-.10,-.54)--cycle;
+  \draw[lab solid] (0,0) circle[radius=.58];
+  \draw[lab white] (0,0) circle[radius=.505];
+  \draw[lab fine] (-.39,.12) arc[start angle=158,end angle=116,radius=.40];
+  \coordinate (-center) at (0,0);
+  \coordinate (-rim) at (0,.58);
+  \coordinate (-handle) at (0,-1.40);
+}}}
+
+% Plan view of a quadrat frame; dividers may be omitted for a plain square.
+\tikzset{pics/lab/quadrat-frame/.style={code={
+  \pgfmathtruncatemacro{\labDiv}{max(1,min(20,round(\UtopiaLabValue{quadrat divisions})))}
+  \draw[lab line] (0,0) rectangle (1.8,1.8);
+  \draw[lab fine] (.039,.039) rectangle (1.761,1.761);
+  \ifnum\labDiv>1
+    \pgfmathtruncatemacro{\labLast}{\labDiv-1}
+    \foreach \i in {1,...,\labLast}{
+      \pgfmathsetmacro{\labPos}{.039+1.722*\i/\labDiv}
+      \draw[lab fine] (\labPos,.039)--(\labPos,1.761) (.039,\labPos)--(1.761,\labPos);
+    }
+  \fi
+  \coordinate (-center) at (.9,.9);
+  \coordinate (-nw) at (0,1.8);
+  \coordinate (-se) at (1.8,0);
+}}}
+
+% Paper chromatography in the Jiangsu 2015 biology paper, Q21. Heights and
+% widths follow the scan. Each band is entered as height/thickness in cm.
+\tikzset{pics/lab/chromatography-strip/.style={code={
+  \draw[lab white] (-.265,2.82)--(.265,2.82)--(.265,.085)
+                    --(.104,0)--(-.104,0)--(-.265,.085)--cycle;
+  \edef\labBands{\UtopiaLabValue{pigment bands}}
+  \ifx\labBands\empty\else
+    \foreach \h/\t in \labBands{
+      \begin{scope}
+        \clip (-.258,.016) rectangle (.258,2.81);
+        \fill[\UtopiaLabValue{ink}!28] (-.265,{\h-.5*\t}) rectangle (.265,{\h+.5*\t});
+        \foreach \j in {1,...,16}{
+          \draw[draw=\UtopiaLabValue{ink}!44,line width=.15pt]
+            ({-.267+.032*\j},{\h-.5*\t})--++(0,\t);
+        }
+      \end{scope}
+    }
+  \fi
+  \draw[lab fine,dash pattern=on 1.3pt off 1.05pt] (-.264,.272)--(.264,.272);
+  \coordinate (-baseline) at (0,.272);
+  \coordinate (-base) at (0,0);
+  \coordinate (-top) at (0,2.82);
+  \coordinate (-left) at (-.265,.272);
+  \coordinate (-right) at (.265,.272);
+}}}
+
+% Keep the small position offsets as well as the different band widths in the print.
+\tikzset{pics/lab/pigment-strip-pair/.style={code={
+  \pic[/utopia lab/pigment bands={2.303/.071,1.942/.093,1.082/.214,.842/.136}]
+      (-normal) at (-.85,0) {lab/chromatography-strip};
+  \pic[/utopia lab/pigment bands={2.342/.178,1.935/.164,1.042/.136,.825/.100}]
+      (-strong) at (.85,0) {lab/chromatography-strip};
+  \foreach \h/\romanband in {2.31/I,1.94/II,1.08/III,.84/IV}{
+    \node[lab text] at (0,\h) {$\mathrm{\romanband}$};
+    \draw[lab line,-latex] (-.27,\h)--(-.574,\h);
+    \draw[lab line,-latex] (.27,\h)--(.574,\h);
+  }
+  \node[lab small] at (0,.272) {\UtopiaLabValue{baseline caption}};
+  \draw[lab line,-latex] (-.40,.272)--(-.574,.272);
+  \draw[lab line,-latex] (.40,.272)--(.574,.272);
+  \node[lab text,below] at (-.85,-.015) {\UtopiaLabValue{normal caption}};
+  \node[lab text,below] at (.85,-.015) {\UtopiaLabValue{strong caption}};
+  \coordinate (-band-one) at (0,2.31);
+  \coordinate (-band-two) at (0,1.94);
+  \coordinate (-band-three) at (0,1.08);
+  \coordinate (-band-four) at (0,.84);
+}}}
+
+% Jiangsu 2014 Q28(1), panel identifiers follow the four original drawings.
+% A distal exchange is an actual part of the arm path, so it follows rotation.
+\pgfkeys{/utopia lab/.cd,
+  division panel/.is choice,
+  division panel/jia/.code={\def\UtopiaDivisionPanel{1}},
+  division panel/yi/.code={\def\UtopiaDivisionPanel{2}},
+  division panel/bing/.code={\def\UtopiaDivisionPanel{3}},
+  division panel/ding/.code={\def\UtopiaDivisionPanel{4}},
+  division panel/甲/.style={/utopia lab/division panel=jia},
+  division panel/乙/.style={/utopia lab/division panel=yi},
+  division panel/丙/.style={/utopia lab/division panel=bing},
+  division panel/丁/.style={/utopia lab/division panel=ding}}
+\providecommand{\UtopiaDivisionPanel}{1}
+\pgfkeys{/utopia lab/division caption/.initial=false}
+% Source-calibrated frog spermatocytes. Coordinates use the archived 409 x 108 crop.
+% The outer edge of each chromosome is a native rounded path; pale arm ends
+% and the inter-sister spaces are holes in that path, not additional chromosomes.
+\providecommand{\UtopiaFrogAster}[3]{%
+  \begin{scope}[shift={(#1,#2)},rotate=#3,scale=.87]
+    \foreach \x/\y/\u/\v in {-2.0/-6.0/-4.3/-7.6,1.9/-5.1/2.6/-7.1,4.1/-3.8/6.4/-5.4,
+      5.6/-1.2/8.0/-2.0,4.7/1.7/7.3/2.1,3.7/4.0/5.8/6.3,1.1/4.4/1.7/7.5,
+      -1.7/4.2/-2.4/7.1,-4.2/2.8/-6.7/4.6,-5.0/0/-7.5/1.0,-4.5/-2.5/-7.4/-3.6}{
+      \draw[lab line,line width=1.08pt] (\x,\y)--(\u,\v);}
+    \draw[lab line,line width=1.42pt] (-2.0,2.1)--(.1,-1.7) (1.1,-.1)--(2.0,1.5);
+  \end{scope}}
+\tikzset{pics/lab/spermatocyte-js2014/.style={code={
+  \ifcase\UtopiaDivisionPanel
+  \or
+    % Panel 1.
+    \begin{scope}[x=0.0277778cm,y=-0.0277778cm,shift={(-47.5,-44.5)}]
+      \draw[lab white,line width=1.13pt] (47,8.4)..controls (67,8.4) and (83.1,24.5)..(83.5,44.7)..controls (84.2,64.6) and (68.9,81.0)..(48,81.1)..controls (27.5,81.6) and (12.1,65.3)..(12.1,45.3)..controls (12.1,25) and (26.2,9.1)..cycle;
+      \UtopiaFrogAster{47}{23.3}{-8}
+      \UtopiaFrogAster{47}{65.3}{26}
+      \draw[lab fine,line width=.62pt] (47,29)--(47,38);
+      \draw[lab fine,line width=.62pt] (48,59)--(47,44);
+      % paired homologues
+      \path[fill=\UtopiaLabValue{ink},even odd rule]
+        (64.9,27.9)..controls (64.8,27.1) and (64.5,26.5)..(64.2,26.2)
+        ..controls (63.8,26) and (63.5,25.8)..(63.1,25.8)..controls (62.7,25.7) and (62.3,25.7)..(61.9,25.8)
+        ..controls (61.5,25.9) and (60.9,26.3)..(60.1,27)..controls (59.2,27.7) and (58.6,28)..(58.2,28)
+        ..controls (57.9,28) and (57.5,27.8)..(57.1,27.5)..controls (56.7,27.2) and (56.1,26.9)..(55.2,26.6)
+        ..controls (54.4,26.3) and (54.1,26.4)..(54.2,26.8)..controls (54.4,27.1) and (54.9,27.6)..(55.7,28.1)
+        ..controls (56.4,28.6) and (56.8,29)..(56.8,29.4)..controls (56.8,29.8) and (56.8,30.1)..(56.6,30.2)
+        ..controls (56.4,30.4) and (56.1,30.5)..(55.8,30.5)..controls (55.4,30.5) and (54.8,30.2)..(54.2,29.5)
+        ..controls (53.5,28.8) and (53.1,28.5)..(52.8,28.5)..controls (52.6,28.5) and (52.5,28.7)..(52.5,29.1)
+        ..controls (52.5,29.5) and (52.7,29.9)..(53.2,30.2)..controls (53.6,30.6) and (53.9,31)..(53.9,31.3)
+        ..controls (54,31.7) and (53.9,31.9)..(53.8,32.2)..controls (53.6,32.4) and (53.3,32.5)..(52.9,32.6)
+        ..controls (52.5,32.6) and (52.1,32.6)..(51.8,32.3)..controls (51.4,32.1) and (51,31.7)..(50.8,31)
+        ..controls (50.5,30.3) and (50.2,29.9)..(49.9,29.8)..controls (49.6,29.7) and (49.5,29.9)..(49.5,30.3)
+        ..controls (49.5,30.8) and (49.7,31.3)..(50.2,31.8)..controls (50.6,32.4) and (50.8,32.8)..(50.8,33.1)
+        ..controls (50.8,33.4) and (50.4,33.8)..(49.6,34.4)..controls (48.8,35) and (48.1,35.2)..(47.8,35.1)
+        ..controls (47.4,34.9) and (47.2,34.1)..(47.2,32.7)..controls (47.2,31.2) and (47.1,30.5)..(47,30.5)
+        ..controls (46.9,30.5) and (46.7,30.7)..(46.4,31)..controls (46.1,31.3) and (46,32.1)..(46.1,33.2)
+        ..controls (46.1,34.3) and (46,35)..(45.8,35.3)..controls (45.5,35.7) and (44.8,35.7)..(43.7,35.4)
+        ..controls (42.6,35.1) and (41.9,34.9)..(41.7,34.7)..controls (41.4,34.4) and (41.3,34.2)..(41.3,33.9)
+        ..controls (41.3,33.6) and (40.8,33.6)..(39.7,33.8)..controls (38.6,34.1) and (36.5,33.9)..(33.5,33.3)
+        ..controls (30.5,32.8) and (28.6,32.5)..(27.8,32.5)..controls (26.9,32.5) and (26.2,32.6)..(25.5,32.9)
+        ..controls (24.8,33.2) and (24.4,33.5)..(24.2,33.8)..controls (23.9,34.2) and (23.9,34.7)..(24.1,35.5)
+        ..controls (24.2,36.3) and (24.8,36.9)..(25.6,37.3)..controls (26.4,37.8) and (26.5,38.5)..(25.8,39.6)
+        ..controls (25,40.6) and (24.7,41.3)..(24.7,41.7)..controls (24.7,42) and (24.9,42.4)..(25.3,43)
+        ..controls (25.8,43.6) and (25.8,44.1)..(25.4,44.8)..controls (25,45.4) and (24.9,46)..(25,46.7)
+        ..controls (25.1,47.3) and (25.4,47.9)..(26,48.2)..controls (26.6,48.6) and (27,48.8)..(27.2,48.8)
+        ..controls (27.5,48.8) and (27.9,48.6)..(28.5,48.2)..controls (29.1,47.9) and (29.5,47.7)..(29.8,47.7)
+        ..controls (30.2,47.7) and (30.4,47.8)..(30.6,48.1)..controls (30.8,48.4) and (30.8,48.6)..(30.6,48.9)
+        ..controls (30.4,49.2) and (30.2,49.4)..(29.9,49.4)..controls (29.6,49.5) and (29.2,49.8)..(28.6,50.3)
+        ..controls (28,50.9) and (27.6,51.4)..(27.6,51.8)..controls (27.5,52.3) and (27.6,52.8)..(27.8,53.4)
+        ..controls (28.1,54) and (28.4,54.5)..(28.8,54.8)..controls (29.1,55) and (29.7,55.1)..(30.4,55.1)
+        ..controls (31.1,55) and (32.6,54.2)..(34.7,52.6)..controls (36.8,51) and (38.5,49.8)..(39.9,49.1)
+        ..controls (41.3,48.4) and (42.3,47.9)..(42.9,47.8)..controls (43.5,47.7) and (44,47.5)..(44.4,47.2)
+        ..controls (44.8,46.8) and (45.2,46.8)..(45.7,47)..controls (46.1,47.2) and (46.3,47.7)..(46.2,48.3)
+        ..controls (46.2,49) and (46.3,49.3)..(46.6,49.3)..controls (46.9,49.3) and (47.1,48.9)..(47.2,48.2)
+        ..controls (47.4,47.4) and (47.7,46.9)..(48.2,46.7)..controls (48.6,46.4) and (50.1,46.6)..(52.8,47.2)
+        ..controls (55.4,47.7) and (57.9,48.6)..(60.5,49.8)..controls (63.1,50.9) and (64.8,51.5)..(65.8,51.5)
+        ..controls (66.8,51.5) and (67.6,51.2)..(68.1,50.7)..controls (68.6,50.1) and (68.7,49.1)..(68.4,47.8)
+        ..controls (68.1,46.4) and (68.3,45.5)..(68.8,45.2)..controls (69.4,45) and (69.7,44.6)..(69.8,44.2)
+        ..controls (69.9,43.7) and (69.9,43.3)..(69.8,43)..controls (69.7,42.7) and (69.4,42.4)..(69,42.2)
+        ..controls (68.6,42.1) and (68.4,41.9)..(68.4,41.8)..controls (68.5,41.6) and (68,41.5)..(67.1,41.5)
+        ..controls (66.1,41.5) and (65.5,41.3)..(65.2,40.8)..controls (64.8,40.4) and (65.1,39.8)..(66,39.1)
+        ..controls (66.9,38.4) and (67.4,37.8)..(67.4,37.5)..controls (67.5,37.2) and (67.4,36.7)..(67.2,36.2)
+        ..controls (66.9,35.6) and (66.6,35.2)..(66.1,34.9)..controls (65.6,34.6) and (65,34.5)..(64.3,34.5)
+        ..controls (63.7,34.5) and (62.7,34.7)..(61.4,35.2)..controls (60.1,35.6) and (59.3,35.8)..(58.9,35.8)
+        ..controls (58.5,35.8) and (58.2,35.7)..(58,35.5)..controls (57.8,35.3) and (57.8,35)..(57.9,34.7)
+        ..controls (58.1,34.3) and (58.7,33.9)..(59.7,33.5)..controls (60.7,33.1) and (61.8,32.2)..(63.2,31)
+        ..controls (64.5,29.8) and (65.1,28.8)..(64.9,27.9)--cycle
+        (50.7,45)..controls (50.7,44.8) and (50.8,44.6)..(51.1,44.3)
+        ..controls (51.4,44.1) and (52.6,44.1)..(54.7,44.2)..controls (56.8,44.4) and (59.2,44.9)..(61.9,45.8)
+        ..controls (64.6,46.7) and (66.2,47.4)..(66.6,47.8)..controls (67,48.1) and (67.2,48.5)..(67.2,48.8)
+        ..controls (67.3,49.2) and (67.2,49.5)..(67.1,49.8)..controls (66.9,50) and (66.5,50.2)..(65.8,50.2)
+        ..controls (65,50.3) and (63.6,49.8)..(61.3,48.8)..controls (59.1,47.8) and (57,47.1)..(54.9,46.8)
+        ..controls (52.9,46.4) and (51.6,46)..(51.2,45.8)..controls (50.9,45.5) and (50.7,45.2)..(50.7,45)--cycle
+        (44.2,44.2)..controls (44.4,44.4) and (44.5,44.6)..(44.6,44.8)
+        ..controls (44.6,45.1) and (44.6,45.3)..(44.3,45.6)..controls (44.1,45.9) and (42.8,46.5)..(40.5,47.5)
+        ..controls (38.2,48.5) and (36.1,49.7)..(34.4,51.1)..controls (32.7,52.5) and (31.5,53.2)..(30.8,53.3)
+        ..controls (30.2,53.4) and (29.7,53.4)..(29.4,53.2)..controls (29.1,53.1) and (29,52.7)..(29.1,52.1)
+        ..controls (29.1,51.5) and (29.8,50.6)..(31,49.5)..controls (32.2,48.4) and (33.8,47.3)..(35.8,46.2)
+        ..controls (37.8,45.2) and (39.7,44.6)..(41.3,44.3)..controls (43,44.1) and (43.9,44.1)..(44.2,44.2)--cycle
+        (38.8,43.5)..controls (39.1,43.7) and (39.1,44)..(38.9,44.2)
+        ..controls (38.8,44.5) and (38.2,44.7)..(37.3,44.8)..controls (36.4,44.8) and (35.6,45)..(34.9,45.3)
+        ..controls (34.2,45.7) and (33.5,45.9)..(32.8,45.9)..controls (32,46) and (31.6,45.9)..(31.3,45.7)
+        ..controls (31.1,45.4) and (31,45.2)..(31.1,44.8)..controls (31.1,44.5) and (31.4,44.1)..(32,43.8)
+        ..controls (32.6,43.4) and (33.6,43.1)..(35,43.1)..controls (36.4,43) and (37.4,43)..(37.8,43.1)
+        ..controls (38.3,43.1) and (38.6,43.3)..(38.8,43.5)--cycle
+        (46.1,43.3)..controls (46.2,42.9) and (46.6,42.7)..(47.2,42.7)
+        ..controls (47.7,42.7) and (48.1,42.8)..(48.2,42.9)..controls (48.4,43.1) and (48.5,43.3)..(48.5,43.7)
+        ..controls (48.5,44) and (48.4,44.3)..(48.2,44.5)..controls (47.9,44.7) and (47.6,44.8)..(47.1,44.7)
+        ..controls (46.6,44.6) and (46.2,44.4)..(46.1,44.2)..controls (45.9,44.1) and (45.9,43.8)..(46.1,43.3)--cycle
+        (50.2,42)..controls (50.1,41.7) and (50.2,41.4)..(50.7,41.1)
+        ..controls (51.1,40.8) and (51.6,40.7)..(52.2,40.8)..controls (52.7,40.9) and (54.4,40.9)..(57.3,40.8)
+        ..controls (60.2,40.7) and (61.9,40.8)..(62.2,41.1)..controls (62.6,41.4) and (63.5,41.6)..(64.9,41.8)
+        ..controls (66.3,42.1) and (67.1,42.3)..(67.4,42.5)..controls (67.7,42.7) and (67.8,43)..(67.8,43.2)
+        ..controls (67.8,43.5) and (67.7,43.9)..(67.4,44.3)..controls (67.1,44.8) and (66.7,45)..(66.1,45.1)
+        ..controls (65.5,45.1) and (64.4,44.9)..(62.8,44.4)..controls (61.1,43.9) and (59.4,43.7)..(57.5,43.7)
+        ..controls (55.6,43.7) and (54.2,43.6)..(53.2,43.4)..controls (52.3,43.2) and (51.6,43.1)..(51.1,42.8)
+        ..controls (50.6,42.6) and (50.3,42.3)..(50.2,42)--cycle
+        (30.3,40)..controls (30.7,40.2) and (30.9,40.5)..(30.9,40.9)
+        ..controls (31,41.3) and (30.8,41.7)..(30.5,42)..controls (30.2,42.3) and (29.6,42.6)..(28.9,42.7)
+        ..controls (28.2,42.8) and (27.6,42.7)..(27.2,42.3)..controls (26.7,42) and (26.5,41.7)..(26.5,41.3)
+        ..controls (26.5,41) and (26.6,40.7)..(26.8,40.4)..controls (27.1,40.1) and (27.6,39.9)..(28.5,39.8)
+        ..controls (29.4,39.7) and (30,39.8)..(30.3,40)--cycle
+        (45.7,37.7)..controls (46,37.4) and (46.4,37.4)..(46.8,37.5)
+        ..controls (47.3,37.6) and (47.6,37.8)..(47.8,38.1)..controls (48.1,38.4) and (48,38.8)..(47.6,39.2)
+        ..controls (47.2,39.8) and (46.8,40)..(46.4,40)..controls (46,40) and (45.7,39.9)..(45.4,39.7)
+        ..controls (45.1,39.4) and (45,39.1)..(45.1,38.7)..controls (45.1,38.2) and (45.3,37.9)..(45.7,37.7)--cycle;
+      \coordinate (-center) at (47.5,44.5);
+      \coordinate (-upper-pole) at (47,23.3); \coordinate (-lower-pole) at (47,65.3);
+      \coordinate (-caption) at (47,94);
+    \end{scope}
+  \or
+    % Panel 2.
+    \begin{scope}[x=0.0285714cm,y=-0.0285714cm,shift={(-157.5,-42.5)}]
+      \draw[lab white,line width=1.13pt] (156,4.7)..controls (173.8,3.2) and (189.6,14.0)..(190.4,27.1)..controls (190.9,35.0) and (184.6,39.4)..(180.9,43.4)..controls (186.8,48) and (190.2,54.6)..(190.0,62.5)..controls (187.9,74.1) and (174.1,81.5)..(156.6,81.1)..controls (138.0,81.3) and (123.8,72.7)..(125.4,58.7)..controls (125.9,52.1) and (131.4,46.0)..(134.1,43.8)..controls (127.6,39.7) and (124.5,35.3)..(124.8,27.0)..controls (124.8,14.2) and (139.6,5.3)..cycle;
+      \UtopiaFrogAster{157}{12.7}{17}
+      \UtopiaFrogAster{156}{72}{-21}
+      \draw[lab fine,line width=.62pt] (157,17)--(156,24);
+      \draw[lab fine,line width=.62pt] (156,68)--(156,65);
+      \draw[lab line,line width=2.9pt] (164,52.4)..controls(163,57)and(159,62.4)..(156.2,65.0) ..controls(153,62.6)and(150.6,56.2)..(149.5,53.1);
+      % upper V
+      \path[fill=\UtopiaLabValue{ink},even odd rule]
+        (155.9,19.5)..controls (155.6,19.5) and (155.4,19.7)..(155.2,20.1)
+        ..controls (155.1,20.5) and (154.6,20.9)..(153.9,21.3)..controls (153.2,21.8) and (152.2,22.8)..(150.8,24.3)
+        ..controls (149.5,25.9) and (148.2,27.7)..(147.1,29.7)..controls (145.9,31.7) and (145.1,33.1)..(144.8,34)
+        ..controls (144.4,34.9) and (144.2,35.6)..(144.2,36.1)..controls (144.3,36.6) and (144.8,37.1)..(145.7,37.6)
+        ..controls (146.6,38.1) and (147.3,38.3)..(147.8,38.2)..controls (148.4,38.2) and (149,38)..(149.7,37.6)
+        ..controls (150.3,37.2) and (150.9,36.6)..(151.2,35.9)..controls (151.6,35.2) and (151.9,34.4)..(151.9,33.6)
+        ..controls (152,32.8) and (152.3,31.2)..(153,28.8)..controls (153.7,26.5) and (154.3,25.3)..(154.8,25.2)
+        ..controls (155.4,25.1) and (155.8,25.1)..(156.1,25.2)..controls (156.4,25.3) and (156.8,25.7)..(157.3,26.4)
+        ..controls (157.9,27.1) and (158.4,28.4)..(158.8,30.2)..controls (159.1,32.1) and (159.6,33.9)..(160.2,35.8)
+        ..controls (160.9,37.7) and (161.4,38.8)..(161.8,39.2)..controls (162.1,39.5) and (162.8,39.7)..(163.8,39.7)
+        ..controls (164.8,39.7) and (165.5,39.4)..(165.9,39)..controls (166.3,38.6) and (166.5,38)..(166.5,37.3)
+        ..controls (166.5,36.7) and (166.4,35.8)..(166.1,34.8)..controls (165.8,33.7) and (165.2,32.1)..(164.2,30.1)
+        ..controls (163.3,28) and (162.5,26.5)..(161.8,25.6)..controls (161,24.6) and (160.1,23.6)..(158.8,22.5)
+        ..controls (157.6,21.4) and (156.9,20.6)..(156.7,20.2)..controls (156.4,19.7) and (156.2,19.5)..(155.9,19.5)--cycle
+        (155.2,23)..controls (154.9,22.7) and (155.1,22.4)..(155.5,22.2)
+        ..controls (155.9,22.1) and (156.3,22.2)..(156.6,22.5)..controls (156.9,22.8) and (156.9,23.1)..(156.8,23.2)
+        ..controls (156.6,23.4) and (156.3,23.5)..(156,23.5)..controls (155.7,23.5) and (155.4,23.3)..(155.2,23)--cycle;
+      % lower V with unfilled left tip
+      \path[fill=\UtopiaLabValue{ink},even odd rule]
+        (146,52.4)..controls (145.8,52.2) and (145.6,52.6)..(145.6,53.4)
+        ..controls (145.5,54.2) and (145.6,54.7)..(145.8,54.8)..controls (145.9,54.9) and (146.1,54.6)..(146.2,53.8)
+        ..controls (146.3,53.1) and (146.2,52.6)..(146,52.4)--cycle
+        (151.2,50.5)..controls (150.9,50.3) and (150.6,50.3)..(150.2,50.5)
+        ..controls (149.9,50.7) and (149.7,51.3)..(149.7,52.3)..controls (149.7,53.3) and (149.2,54.2)..(148.4,55)
+        ..controls (147.6,55.8) and (147.1,56.6)..(147,57.4)..controls (146.9,58.2) and (147.4,59.5)..(148.7,61.2)
+        ..controls (149.9,62.8) and (150.5,64.1)..(150.5,65.1)..controls (150.5,66) and (150.7,66.8)..(151.2,67.4)
+        ..controls (151.6,68) and (151.9,68.3)..(152,68.2)..controls (152.1,68.2) and (152,67.9)..(151.8,67.3)
+        ..controls (151.5,66.8) and (151.4,66.3)..(151.6,66)..controls (151.8,65.7) and (152.1,65.6)..(152.7,65.8)
+        ..controls (153.2,66.1) and (153.7,66.5)..(154.2,67.2)..controls (154.6,67.8) and (155,68.1)..(155.3,67.9)
+        ..controls (155.7,67.8) and (156.1,67.7)..(156.5,67.8)..controls (156.9,67.8) and (158.2,66.4)..(160.4,63.4)
+        ..controls (162.6,60.5) and (163.7,58.4)..(163.8,57.1)..controls (163.9,55.8) and (163.9,54.5)..(163.8,53.1)
+        ..controls (163.6,51.7) and (163.4,50.9)..(163.2,50.7)..controls (163.1,50.4) and (162.9,50.4)..(162.8,50.5)
+        ..controls (162.6,50.6) and (162.3,51.2)..(161.9,52.2)..controls (161.5,53.3) and (160.6,55.2)..(159.2,57.8)
+        ..controls (157.7,60.5) and (156.8,62)..(156.5,62.2)..controls (156.2,62.5) and (155.8,62.7)..(155.3,62.7)
+        ..controls (154.9,62.7) and (154.4,62.3)..(153.8,61.7)..controls (153.1,61) and (152.6,59)..(152.2,55.8)
+        ..controls (151.7,52.5) and (151.4,50.7)..(151.2,50.5)--cycle
+        (154.2,65.4)..controls (154.1,65) and (154.2,64.7)..(154.7,64.4)
+        ..controls (155.1,64.1) and (155.6,64.2)..(156,64.6)..controls (156.4,65) and (156.5,65.3)..(156.2,65.6)
+        ..controls (156,65.9) and (155.6,66)..(155.2,66)..controls (154.7,66) and (154.4,65.8)..(154.2,65.4)--cycle
+        (166,49.8)..controls (165.7,49.6) and (165.4,49.9)..(165.3,50.6)
+        ..controls (165.2,51.3) and (165.3,52)..(165.6,52.8)..controls (165.9,53.5) and (166.1,53.4)..(166.3,52.4)
+        ..controls (166.6,51.5) and (166.6,50.8)..(166.6,50.5)..controls (166.5,50.2) and (166.3,49.9)..(166,49.8)--cycle
+        (145.9,48.8)..controls (145.4,49.1) and (145.2,49.4)..(145.2,49.8)
+        ..controls (145.3,50.3) and (145.8,50.4)..(146.8,50.2)..controls (147.7,50.1) and (148.2,49.9)..(148.2,49.8)
+        ..controls (148.2,49.6) and (147.9,49.3)..(147.4,49)..controls (146.9,48.7) and (146.4,48.6)..(145.9,48.8)--cycle;
+      \draw[lab line,line width=.74pt,fill=white] (147.5,52.2)..controls(147,50.6)and(148,50)..(149.2,50.3)..controls(150,50.4)and(150.9,52.1)..(151.6,53.3)--(148.6,54.7)--cycle;
+      \coordinate (-center) at (157.5,42.5);
+      \coordinate (-upper-pole) at (157,12.7); \coordinate (-lower-pole) at (156,72);
+      \coordinate (-caption) at (156,95);
+    \end{scope}
+  \or
+    % Panel 3.
+    \begin{scope}[x=0.0285714cm,y=-0.0285714cm,shift={(-265,-44.5)}]
+      \draw[lab white,line width=1.13pt] (265.6,6.3)..controls (285.8,6.2) and (298.8,16.2)..(298.1,29.5)..controls (298.1,36.7) and (291.5,41.8)..(286.5,45.1)..controls (291,48.3) and (298.9,55.2)..(297.7,64.3)..controls (296.4,76.1) and (284.1,82.5)..(267.1,82.9)..controls (247.1,83.2) and (234.0,74.5)..(234.1,62.4)..controls (234.4,54.9) and (240.5,48.1)..(245.4,45.3)..controls (237.6,41.5) and (233.7,35.3)..(234.0,28.1)..controls (234.2,16.5) and (247.3,8.1)..cycle;
+      \UtopiaFrogAster{265}{14.8}{-19}
+      \UtopiaFrogAster{265}{75.6}{15}
+      \draw[lab fine,line width=.62pt] (262,20)--(253,24);
+      \draw[lab fine,line width=.62pt] (269,20)--(277,23);
+      \draw[lab fine,line width=.62pt] (261,70)--(253,66);
+      \draw[lab fine,line width=.62pt] (269,70)--(277,66);
+      \draw[lab line,line width=2.5pt] (242.1,54.5)..controls(243.8,60)and(248.1,64.8)..(252.4,66.2);
+      % upper dark
+      \path[fill=\UtopiaLabValue{ink},even odd rule]
+        (236.8,36.9)..controls (235.9,35.6) and (235.5,35.3)..(235.5,36)
+        ..controls (235.5,36.7) and (235.7,37.1)..(236,37.4)..controls (236.3,37.7) and (236.5,38)..(236.6,38.3)
+        ..controls (236.6,38.7) and (236.9,39.1)..(237.3,39.6)..controls (237.8,40.1) and (238.3,40.3)..(239,40.3)
+        ..controls (239.7,40.3) and (239.7,40.1)..(239,39.6)..controls (238.3,39.1) and (237.6,38.2)..(236.8,36.9)--cycle
+        (255.3,21.2)..controls (255.6,20.8) and (254.9,20.7)..(253.2,21.1)
+        ..controls (251.6,21.5) and (249.7,22.6)..(247.5,24.3)..controls (245.3,26.1) and (243.2,28)..(241.4,30.1)
+        ..controls (239.6,32.1) and (238.6,33.4)..(238.3,33.8)..controls (238.1,34.3) and (238.1,34.8)..(238.3,35.4)
+        ..controls (238.6,36) and (238.9,36.5)..(239.5,36.8)..controls (240.1,37.2) and (240.8,37.2)..(241.7,37.1)
+        ..controls (242.6,36.9) and (243.5,36.3)..(244.4,35.2)..controls (245.4,34.2) and (246.2,33)..(247.1,31.7)
+        ..controls (247.9,30.3) and (248.6,29.1)..(249.1,27.9)..controls (249.6,26.8) and (250.1,26)..(250.6,25.8)
+        ..controls (251.1,25.5) and (251.5,25.3)..(251.8,25.3)..controls (252.2,25.3) and (252.6,25.6)..(253.2,26.2)
+        ..controls (253.7,26.7) and (254,27.8)..(254,29.2)..controls (254,30.8) and (253.8,32.3)..(253.5,33.8)
+        ..controls (253.2,35.4) and (253,36.7)..(253.1,37.7)..controls (253.1,38.7) and (253.3,39.3)..(253.6,39.6)
+        ..controls (253.9,39.9) and (254.3,40.1)..(254.9,40.3)..controls (255.5,40.6) and (256.3,40.5)..(257.2,40.2)
+        ..controls (258.2,39.8) and (258.8,39.4)..(259.2,38.8)..controls (259.5,38.3) and (259.5,36.6)..(259.2,33.7)
+        ..controls (259,30.8) and (258.6,28.6)..(258.2,27.2)..controls (257.7,25.9) and (257.1,24.6)..(256.2,23.6)
+        ..controls (255.4,22.5) and (255.1,21.8)..(255.3,21.2)--cycle
+        (251.7,22.7)..controls (252,22.4) and (252.3,22.4)..(252.7,22.7)
+        ..controls (253,22.9) and (253.2,23.1)..(253.2,23.3)..controls (253.2,23.6) and (253.1,23.8)..(252.9,24)
+        ..controls (252.8,24.2) and (252.5,24.4)..(252.2,24.4)..controls (252,24.5) and (251.7,24.4)..(251.5,24.2)
+        ..controls (251.3,23.9) and (251.2,23.7)..(251.2,23.4)..controls (251.2,23.1) and (251.3,22.9)..(251.7,22.7)--cycle;
+      % upper light
+      \path[fill=\UtopiaLabValue{ink},even odd rule]
+        (293.3,36.8)..controls (293.3,36.1) and (292.8,36.4)..(291.7,37.7)
+        ..controls (290.6,38.9) and (289.6,39.8)..(288.8,40.4)..controls (288.1,41) and (288,41.3)..(288.7,41.3)
+        ..controls (289.3,41.3) and (289.8,41.2)..(290.1,41.1)..controls (290.4,40.9) and (291,40.3)..(291.9,39.2)
+        ..controls (292.9,38.2) and (293.3,37.4)..(293.3,36.8)--cycle
+        (274,20.2)..controls (273,19.5) and (272.4,19.4)..(272.3,19.8)
+        ..controls (272.2,20.3) and (272.4,20.6)..(272.8,20.8)..controls (273.3,21.1) and (273.5,21.4)..(273.5,21.8)
+        ..controls (273.5,22.1) and (273.3,22.5)..(272.8,22.9)..controls (272.4,23.3) and (272,23.4)..(271.8,23.3)
+        ..controls (271.5,23.2) and (271.2,23.3)..(270.9,23.5)..controls (270.6,23.7) and (270.7,24.3)..(271,25.2)
+        ..controls (271.3,26.2) and (271.1,27.7)..(270.2,29.8)..controls (269.4,31.9) and (268.9,33.7)..(268.8,35)
+        ..controls (268.6,36.3) and (268.6,37.3)..(268.7,37.8)..controls (268.8,38.4) and (269,38.8)..(269.4,39.2)
+        ..controls (269.8,39.5) and (270.2,39.7)..(270.8,39.8)..controls (271.2,39.9) and (271.8,40)..(272.4,39.9)
+        ..controls (273,39.9) and (273.5,39.7)..(273.9,39.4)..controls (274.3,39.1) and (274.7,38.5)..(275.2,37.4)
+        ..controls (275.6,36.4) and (275.8,34.4)..(275.8,31.5)..controls (275.7,28.6) and (275.8,26.8)..(276.1,26)
+        ..controls (276.4,25.2) and (276.6,24.8)..(276.8,24.6)..controls (277.1,24.4) and (277.4,24.4)..(277.8,24.6)
+        ..controls (278.3,24.8) and (279.4,26.8)..(281.1,30.6)..controls (282.8,34.4) and (283.9,36.5)..(284.4,36.9)
+        ..controls (284.9,37.3) and (285.6,37.6)..(286.3,37.7)..controls (287.1,37.8) and (287.9,37.7)..(288.6,37.3)
+        ..controls (289.3,37) and (289.8,36.6)..(290,36.2)..controls (290.2,35.9) and (290.3,35.4)..(290.3,35)
+        ..controls (290.3,34.6) and (290.2,33.9)..(289.8,33)..controls (289.5,32.1) and (288.9,31.1)..(288.1,29.8)
+        ..controls (287.2,28.6) and (286,27.2)..(284.2,25.6)..controls (282.5,24) and (281.1,22.8)..(279.8,22)
+        ..controls (278.6,21.2) and (277.8,20.9)..(277.5,20.9)..controls (277.2,21) and (277.1,21.3)..(277.3,22)
+        ..controls (277.6,22.7) and (277.6,23.1)..(277.4,23.2)..controls (277.2,23.4) and (277,23.5)..(276.6,23.4)
+        ..controls (276.2,23.4) and (275.9,23.2)..(275.8,23)..controls (275.6,22.8) and (275.5,22.4)..(275.5,21.9)
+        ..controls (275.5,21.4) and (275,20.8)..(274,20.2)--cycle
+        (280.2,25.2)..controls (280.4,24.9) and (280.6,24.8)..(280.9,24.8)
+        ..controls (281.2,24.8) and (281.6,25)..(282.1,25.3)..controls (282.6,25.7) and (283.4,26.6)..(284.7,28)
+        ..controls (285.9,29.4) and (286.9,30.9)..(287.8,32.3)..controls (288.6,33.8) and (289,34.6)..(289,34.8)
+        ..controls (289,35.1) and (288.8,35.3)..(288.5,35.7)..controls (288.2,36) and (287.6,36.2)..(286.9,36.2)
+        ..controls (286.2,36.2) and (285.5,35.8)..(284.8,34.9)..controls (284.2,34.1) and (283.4,32.6)..(282.6,30.6)
+        ..controls (281.8,28.5) and (281.1,27.3)..(280.8,26.8)..controls (280.4,26.4) and (280.1,26.1)..(280.1,25.8)
+        ..controls (280,25.6) and (280.1,25.4)..(280.2,25.2)--cycle
+        (273.8,24.8)..controls (274.2,24.7) and (274.4,24.9)..(274.7,25.2)
+        ..controls (274.9,25.6) and (274.9,26.4)..(274.8,27.5)..controls (274.6,28.6) and (274.5,30.3)..(274.6,32.5)
+        ..controls (274.6,34.7) and (274.4,36.2)..(274,36.9)..controls (273.6,37.6) and (273,38.1)..(272.3,38.2)
+        ..controls (271.7,38.4) and (271.2,38.4)..(270.8,38.2)..controls (270.5,37.9) and (270.2,37.4)..(270.1,36.7)
+        ..controls (269.9,35.9) and (270.2,34)..(271.1,30.9)..controls (271.9,27.9) and (272.5,26.1)..(272.8,25.6)
+        ..controls (273.2,25.1) and (273.5,24.8)..(273.8,24.8)--cycle;
+      % lower dark
+      \path[fill=\UtopiaLabValue{ink},even odd rule]
+        (245.5,56.2)..controls (245.1,55.9) and (244.7,56.6)..(244.3,58.1)
+        ..controls (244,59.6) and (243.9,60.7)..(244,61.4)..controls (244.1,62.1) and (244.4,62.7)..(245,63.2)
+        ..controls (245.6,63.6) and (246.2,63.9)..(246.8,63.9)..controls (247.5,64) and (248.1,63.7)..(248.7,63.2)
+        ..controls (249.2,62.6) and (249.5,62.2)..(249.5,61.8)..controls (249.5,61.5) and (249.2,61.1)..(248.7,60.5)
+        ..controls (248.1,59.9) and (247.6,59.1)..(247,58.1)..controls (246.4,57) and (245.9,56.4)..(245.5,56.2)--cycle
+        (241.7,52.1)..controls (241,51.9) and (240.3,52.1)..(239.6,52.6)
+        ..controls (238.9,53.1) and (238.5,53.8)..(238.5,54.6)..controls (238.5,55.4) and (238.9,56.4)..(239.8,57.4)
+        ..controls (240.6,58.5) and (241.1,59)..(241.4,59)..controls (241.7,59) and (241.9,58.9)..(242.1,58.8)
+        ..controls (242.2,58.6) and (242.4,57.9)..(242.5,56.8)..controls (242.6,55.7) and (242.9,55)..(243.2,54.7)
+        ..controls (243.6,54.3) and (243.8,54.1)..(243.8,53.8)..controls (243.8,53.6) and (243.6,53.3)..(243.2,52.9)
+        ..controls (242.9,52.5) and (242.3,52.2)..(241.7,52.1)--cycle
+        (257,48.4)..controls (256.6,48.2) and (256.1,48.4)..(255.7,48.8)
+        ..controls (255.2,49.3) and (254.8,49.5)..(254.4,49.5)..controls (254,49.5) and (253.6,49.7)..(253.2,50.1)
+        ..controls (252.9,50.5) and (252.9,52)..(253.3,54.8)..controls (253.8,57.5) and (254,59.4)..(253.9,60.6)
+        ..controls (253.9,61.8) and (253.6,62.6)..(253.2,63)..controls (252.9,63.4) and (252.2,63.8)..(251.3,64)
+        ..controls (250.4,64.2) and (249.8,64.6)..(249.4,65)..controls (249,65.4) and (248.9,65.8)..(249,66.1)
+        ..controls (249.1,66.4) and (249.8,66.8)..(250.9,67.2)..controls (252.1,67.8) and (253,67.9)..(253.8,67.8)
+        ..controls (254.5,67.7) and (255.1,67.4)..(255.7,66.8)..controls (256.2,66.1) and (256.8,65.2)..(257.5,63.8)
+        ..controls (258.2,62.5) and (258.6,61.2)..(258.9,59.9)..controls (259.2,58.6) and (259.4,57.3)..(259.5,56)
+        ..controls (259.6,54.7) and (259.5,53.4)..(259.2,52.1)..controls (258.8,50.8) and (258.5,49.9)..(258.2,49.4)
+        ..controls (257.8,48.9) and (257.4,48.6)..(257,48.4)--cycle
+        (252.7,65.8)..controls (252.8,65.5) and (253,65.3)..(253.3,65.3)
+        ..controls (253.7,65.3) and (253.9,65.4)..(254.1,65.7)..controls (254.2,65.9) and (254.1,66.1)..(253.7,66.3)
+        ..controls (253.2,66.6) and (252.9,66.6)..(252.8,66.4)..controls (252.6,66.2) and (252.6,66)..(252.7,65.8)--cycle;
+      % lower light
+      \path[fill=\UtopiaLabValue{ink},even odd rule]
+        (289.7,51.3)..controls (289.2,50.9) and (288.3,50.6)..(287,50.6)
+        ..controls (285.7,50.5) and (284.9,50.6)..(284.6,50.8)..controls (284.3,51.1) and (283.9,51.5)..(283.5,52.2)
+        ..controls (283.1,52.8) and (282.5,53.9)..(281.9,55.5)..controls (281.3,57.1) and (280.5,58.5)..(279.6,59.9)
+        ..controls (278.6,61.3) and (278.1,62.2)..(278.1,62.5)..controls (278,62.8) and (277.8,63.2)..(277.2,63.5)
+        ..controls (276.8,63.8) and (276.2,63.8)..(275.8,63.4)..controls (275.2,63) and (275.2,62.4)..(275.5,61.6)
+        ..controls (275.8,60.8) and (275.9,58.8)..(275.8,55.8)..controls (275.7,52.7) and (275.3,50.8)..(274.6,50.1)
+        ..controls (273.9,49.4) and (273.1,49)..(272.2,48.9)..controls (271.3,48.9) and (270.6,48.9)..(270.2,49.2)
+        ..controls (269.9,49.4) and (269.5,49.8)..(269.2,50.2)..controls (269,50.8) and (268.8,51.6)..(268.7,52.9)
+        ..controls (268.6,54.2) and (268.9,56.2)..(269.8,58.9)..controls (270.6,61.6) and (271.5,63.7)..(272.5,65)
+        ..controls (273.5,66.3) and (274,67.2)..(274,67.7)..controls (274,68.1) and (273.8,68.5)..(273.4,68.8)
+        ..controls (273,69.2) and (272.9,69.4)..(273.1,69.5)..controls (273.2,69.6) and (273.6,69.4)..(274,69)
+        ..controls (274.4,68.6) and (275,68.2)..(275.7,67.8)..controls (276.3,67.5) and (277.1,67.2)..(278.1,67.1)
+        ..controls (279,66.9) and (280.9,65.4)..(283.7,62.4)..controls (286.4,59.5) and (288.1,57.6)..(288.8,56.8)
+        ..controls (289.4,55.9) and (289.8,55.1)..(290.1,54.3)..controls (290.4,53.6) and (290.5,53)..(290.4,52.6)
+        ..controls (290.4,52.2) and (290.1,51.8)..(289.7,51.3)--cycle
+        (276,66.2)..controls (275.8,65.8) and (275.9,65.6)..(276.3,65.3)
+        ..controls (276.8,65.1) and (277.1,65.2)..(277.4,65.5)..controls (277.7,65.8) and (277.7,66.1)..(277.5,66.3)
+        ..controls (277.3,66.6) and (277,66.7)..(276.8,66.7)..controls (276.5,66.7) and (276.2,66.5)..(276,66.2)--cycle
+        (286.9,51.4)..controls (287.3,51.5) and (287.7,51.9)..(288.1,52.6)
+        ..controls (288.5,53.3) and (288.6,53.9)..(288.4,54.5)..controls (288.2,55.1) and (287.1,56.6)..(285,59.2)
+        ..controls (282.9,61.7) and (281.6,63.1)..(281,63.4)..controls (280.4,63.7) and (280.1,63.6)..(279.8,63.2)
+        ..controls (279.6,62.7) and (279.9,61.8)..(280.8,60.5)..controls (281.7,59.2) and (282.2,58.2)..(282.4,57.5)
+        ..controls (282.6,56.8) and (283.2,55.7)..(284.2,54.2)..controls (285.2,52.6) and (285.8,51.8)..(286,51.6)
+        ..controls (286.2,51.4) and (286.5,51.4)..(286.9,51.4)--cycle
+        (271.5,50.7)..controls (271.8,50.6) and (272.3,50.6)..(272.8,50.8)
+        ..controls (273.4,50.9) and (273.8,51.5)..(274.2,52.4)..controls (274.5,53.4) and (274.6,54.8)..(274.6,56.7)
+        ..controls (274.5,58.6) and (274.6,60)..(274.8,61.1)..controls (274.9,62.1) and (274.9,62.8)..(274.6,63.1)
+        ..controls (274.3,63.4) and (274,63.5)..(273.6,63.4)..controls (273.2,63.4) and (272.9,63.2)..(272.7,62.9)
+        ..controls (272.4,62.6) and (271.9,61.2)..(271.2,58.8)..controls (270.4,56.2) and (270.1,54.5)..(270.2,53.4)
+        ..controls (270.3,52.4) and (270.4,51.7)..(270.7,51.3)..controls (270.9,51) and (271.2,50.8)..(271.5,50.7)--cycle;
+      \coordinate (-center) at (265,44.5);
+      \coordinate (-upper-pole) at (265,14.8); \coordinate (-lower-pole) at (265,75.6);
+      \coordinate (-caption) at (265,96);
+    \end{scope}
+  \or
+    % Panel 4.
+    \begin{scope}[x=0.0288184cm,y=-0.0288184cm,shift={(-366.4,-40)}]
+      \draw[lab white,line width=1.13pt] (365.4,1.3)..controls (384.5,1) and (398.0,9.7)..(398.6,22.9)..controls (399.1,30.5) and (392.7,36.4)..(386.6,39.7)..controls (394.4,44.8) and (399.0,50.5)..(398.7,59.6)..controls (397.9,70.4) and (383.5,78.9)..(367.0,79.3)..controls (349.5,79.7) and (334.7,70.4)..(334.0,58.7)..controls (333.9,50.3) and (339.3,44.3)..(345.9,40.2)..controls (337.5,36.0) and (333.8,30.2)..(333.8,23.2)..controls (333.7,11.7) and (350.1,2)..cycle;
+      \UtopiaFrogAster{366.3}{10.8}{8}
+      \UtopiaFrogAster{366.4}{71.1}{-7}
+      \draw[lab fine,line width=.62pt] (366,15)--(365,21);
+      \draw[lab fine,line width=.62pt] (366,66)--(366,64);
+      \draw[lab line,line width=.86pt] (368.6,62.1)..controls(369.8,55.7)and(371.6,48.1)..(373.2,46.8)..controls(375.2,45.9)and(376.0,47.3)..(375.7,49.8);
+      % upper replicated homologue
+      \path[fill=\UtopiaLabValue{ink},even odd rule]
+        (383,31.6)..controls (383.3,30.8) and (383.2,29.8)..(382.8,28.6)
+        ..controls (382.2,27.4) and (381.6,26.2)..(380.7,25)..controls (379.8,23.8) and (378.8,22.8)..(377.7,21.9)
+        ..controls (376.6,21.1) and (376,20.4)..(375.9,19.8)..controls (375.9,19.3) and (375.4,18.6)..(374.4,17.8)
+        ..controls (373.5,16.9) and (372.9,16.5)..(372.6,16.5)..controls (372.3,16.5) and (372.2,16.6)..(372.2,16.7)
+        ..controls (372.2,16.8) and (372.5,17.1)..(373.1,17.8)..controls (373.7,18.4) and (373.9,18.8)..(373.8,19.2)
+        ..controls (373.6,19.5) and (373,19.5)..(372.1,19.2)..controls (371.1,18.8) and (370.4,18.4)..(369.8,17.9)
+        ..controls (369.3,17.4) and (368.6,17.8)..(367.7,19.1)..controls (366.8,20.4) and (366.1,21)..(365.7,21)
+        ..controls (365.2,21) and (364.8,20.8)..(364.5,20.5)..controls (364.2,20.2) and (364,19.9)..(364.1,19.6)
+        ..controls (364.1,19.3) and (364.4,19)..(365,18.8)..controls (365.6,18.5) and (365.9,18.2)..(365.9,17.9)
+        ..controls (366,17.6) and (365.8,17.5)..(365.2,17.5)..controls (364.8,17.5) and (364.4,17.7)..(364.2,18)
+        ..controls (363.9,18.3) and (363.7,18.5)..(363.3,18.5)..controls (363,18.5) and (362.7,18.3)..(362.3,18)
+        ..controls (362,17.7) and (361.4,17.9)..(360.4,18.7)..controls (359.5,19.4) and (358,20.3)..(356.1,21.2)
+        ..controls (354.1,22.2) and (352.1,23.6)..(350.1,25.3)..controls (348,27.1) and (346.9,28.2)..(346.8,28.6)
+        ..controls (346.6,29) and (346.6,29.5)..(346.8,30.2)..controls (347.1,30.8) and (347.7,31.2)..(348.8,31.3)
+        ..controls (349.8,31.4) and (350.8,31.2)..(351.6,30.7)..controls (352.4,30.1) and (353.2,29.2)..(354.1,28.1)
+        ..controls (354.9,26.9) and (355.5,26.3)..(355.9,26.3)..controls (356.3,26.3) and (356.6,26.5)..(356.8,26.9)
+        ..controls (356.9,27.3) and (356.8,27.8)..(356.5,28.3)..controls (356.2,28.9) and (356,29.5)..(355.9,30.1)
+        ..controls (355.9,30.7) and (355.6,31.2)..(355.2,31.7)..controls (354.7,32.1) and (354.4,32.6)..(354.3,33.2)
+        ..controls (354.2,33.9) and (354.4,34.4)..(354.9,35)..controls (355.4,35.6) and (356.2,35.8)..(357.3,35.8)
+        ..controls (358.4,35.7) and (359.3,35.3)..(360,34.6)..controls (360.7,33.9) and (361.3,31.8)..(361.9,28.3)
+        ..controls (362.5,24.9) and (362.9,23)..(363.2,22.8)..controls (363.4,22.5) and (363.8,22.3)..(364.2,22.2)
+        ..controls (364.8,22.1) and (365.3,22.2)..(365.9,22.8)..controls (366.5,23.2) and (367.2,25.2)..(368.1,28.6)
+        ..controls (368.9,32) and (369.6,34)..(370.2,34.8)..controls (370.9,35.5) and (371.3,35.9)..(371.7,36.1)
+        ..controls (372,36.2) and (372.4,36.3)..(372.8,36.2)..controls (373.1,36.1) and (373.6,35.7)..(374.1,35.2)
+        ..controls (374.6,34.6) and (374.8,34.1)..(374.8,33.6)..controls (374.8,33.1) and (374.5,31.8)..(373.9,29.8)
+        ..controls (373.3,27.8) and (372.7,26.4)..(372.2,25.7)..controls (371.6,24.9) and (371.3,24.3)..(371.3,24)
+        ..controls (371.3,23.7) and (371.4,23.4)..(371.6,23.2)..controls (371.8,23.1) and (372,23)..(372.3,23)
+        ..controls (372.7,23) and (373.1,23.2)..(373.5,23.6)..controls (373.9,24) and (374.8,25.4)..(376,28)
+        ..controls (377.2,30.6) and (378,32)..(378.3,32.3)..controls (378.7,32.7) and (379,32.9)..(379.3,33)
+        ..controls (379.7,33.1) and (380.3,33.1)..(381.2,33)..controls (382.1,32.9) and (382.7,32.4)..(383,31.6)--cycle
+        (357.2,30.6)..controls (358.2,30.3) and (358.9,30.4)..(359.3,30.8)
+        ..controls (359.8,31.1) and (359.9,31.8)..(359.7,32.7)..controls (359.4,33.6) and (359,34.1)..(358.4,34.4)
+        ..controls (357.8,34.7) and (357.2,34.8)..(356.8,34.6)..controls (356.2,34.4) and (355.9,34.1)..(355.7,33.8)
+        ..controls (355.4,33.4) and (355.4,32.8)..(355.6,32.1)..controls (355.8,31.4) and (356.3,30.9)..(357.2,30.6)--cycle;
+      % lower replicated homologue
+      \path[fill=\UtopiaLabValue{ink},even odd rule]
+        (384.2,50.2)..controls (383.9,49.8) and (383.4,49.4)..(382.7,49)
+        ..controls (381.9,48.6) and (381.3,48.4)..(380.9,48.4)..controls (380.5,48.5) and (380.1,48.7)..(379.6,49.1)
+        ..controls (379.1,49.5) and (378.6,50)..(378.2,50.7)..controls (377.7,51.3) and (377.2,52.5)..(376.7,54.1)
+        ..controls (376.1,55.7) and (376,56.4)..(376.4,56.1)..controls (376.8,55.8) and (377.2,55.3)..(377.6,54.7)
+        ..controls (378,54) and (378.3,53.2)..(378.6,52.3)..controls (378.9,51.4) and (379.4,50.8)..(380.2,50.3)
+        ..controls (380.9,49.9) and (381.5,49.7)..(381.8,49.8)..controls (382.2,49.9) and (382.4,50.1)..(382.7,50.4)
+        ..controls (382.9,50.7) and (382.9,51.4)..(382.7,52.5)..controls (382.4,53.6) and (382.1,54.6)..(381.6,55.3)
+        ..controls (381.1,56.1) and (380.3,57.1)..(379.2,58.2)..controls (378.1,59.3) and (376.9,60.2)..(375.6,61.1)
+        ..controls (374.3,61.9) and (373.5,62.7)..(373.2,63.3)..controls (373,64) and (373,64.3)..(373.4,64.3)
+        ..controls (373.8,64.3) and (374.7,63.7)..(376.1,62.3)..controls (377.5,61) and (378.4,60.2)..(378.9,60.1)
+        ..controls (379.4,59.9) and (379.7,59.7)..(379.8,59.4)..controls (379.8,59.1) and (380.2,58.6)..(381,57.7)
+        ..controls (381.8,56.8) and (382.5,55.8)..(383.2,54.7)..controls (383.8,53.6) and (384.2,52.6)..(384.3,51.8)
+        ..controls (384.4,51.1) and (384.4,50.5)..(384.2,50.2)--cycle
+        (376.4,48.9)..controls (376.5,48.2) and (376.2,47.5)..(375.7,46.8)
+        ..controls (375.1,46.2) and (374.6,45.8)..(374.2,45.6)..controls (373.9,45.4) and (373.2,45.5)..(372.2,45.8)
+        ..controls (371.2,46) and (370.5,46.5)..(370.2,47.2)..controls (369.8,47.8) and (369.5,49.2)..(369.1,51.2)
+        ..controls (368.7,53.2) and (368.4,54.5)..(368.1,55.1)..controls (367.8,55.7) and (367.7,56.3)..(367.7,57)
+        ..controls (367.7,57.7) and (367.4,58.4)..(366.8,59.2)..controls (366.1,59.9) and (365.7,60.3)..(365.4,60.2)
+        ..controls (365.1,60.2) and (364.9,60)..(364.7,59.8)..controls (364.4,59.5) and (364.1,58.3)..(363.8,56.3)
+        ..controls (363.4,54.3) and (362.9,52.5)..(362.2,50.8)..controls (361.6,49.2) and (361.1,48.1)..(360.5,47.7)
+        ..controls (359.9,47.2) and (359.3,47)..(358.5,46.9)..controls (357.7,46.9) and (357.2,46.9)..(356.9,47.1)
+        ..controls (356.6,47.2) and (356.5,47.4)..(356.5,47.7)..controls (356.5,47.9) and (356.7,48.1)..(357,48.4)
+        ..controls (357.3,48.7) and (357.5,49)..(357.5,49.4)..controls (357.5,49.8) and (357.7,50.1)..(358,50.4)
+        ..controls (358.3,50.7) and (358.4,50.9)..(358.2,51.2)..controls (358.1,51.4) and (357.8,51.5)..(357.4,51.5)
+        ..controls (357,51.5) and (356.7,51.3)..(356.4,51)..controls (356.1,50.7) and (355.9,50.5)..(355.8,50.5)
+        ..controls (355.6,50.5) and (355.7,51.1)..(356.2,52.2)..controls (356.6,53.4) and (357,54.2)..(357.4,54.7)
+        ..controls (357.8,55.1) and (357.8,55.4)..(357.4,55.7)..controls (357,55.9) and (356.2,55.4)..(355,54.2)
+        ..controls (353.8,52.9) and (352.8,52.1)..(352.1,51.8)..controls (351.4,51.4) and (350.5,51.3)..(349.6,51.6)
+        ..controls (348.6,51.9) and (348,52.2)..(347.8,52.6)..controls (347.5,53) and (347.3,53.4)..(347.2,53.8)
+        ..controls (347.2,54.3) and (347.2,54.7)..(347.4,55.1)..controls (347.6,55.5) and (348.2,56.2)..(349.3,57.2)
+        ..controls (350.4,58.2) and (351.7,59)..(353.1,59.8)..controls (354.5,60.5) and (355.6,61.1)..(356.3,61.8)
+        ..controls (357.1,62.4) and (357.6,62.9)..(357.7,63.5)..controls (357.8,64.1) and (358,64.4)..(358.4,64.6)
+        ..controls (358.8,64.8) and (359.3,65.1)..(359.8,65.8)..controls (360.4,66.4) and (360.8,66.7)..(361,66.7)
+        ..controls (361.2,66.7) and (361.3,66.5)..(361.3,66.2)..controls (361.3,65.8) and (361,65.5)..(360.4,65.1)
+        ..controls (359.8,64.7) and (359.5,64.3)..(359.4,63.9)..controls (359.4,63.5) and (359.4,63.3)..(359.5,63.2)
+        ..controls (359.6,63.1) and (360,63.1)..(360.6,63.2)..controls (361.2,63.3) and (361.8,63.8)..(362.4,64.6)
+        ..controls (363,65.4) and (363.3,66)..(363.3,66.4)..controls (363.3,66.8) and (363.4,66.9)..(363.6,66.7)
+        ..controls (363.8,66.4) and (363.9,66.3)..(364.2,66.3)..controls (364.4,66.3) and (364.4,66.1)..(364.2,65.8)
+        ..controls (364.1,65.4) and (364.1,65.1)..(364.3,64.8)..controls (364.6,64.6) and (365.4,64.6)..(366.8,64.8)
+        ..controls (368.3,65.1) and (369.1,65.1)..(369.4,65)..controls (369.7,64.9) and (370,64.6)..(370.2,64.2)
+        ..controls (370.5,63.7) and (370.9,63.4)..(371.4,63.2)..controls (371.9,62.9) and (372.2,62.7)..(372.3,62.5)
+        ..controls (372.4,62.3) and (372.4,62)..(372.3,61.7)..controls (372.2,61.3) and (372.5,60.8)..(373.1,60)
+        ..controls (373.7,59.2) and (373.9,58.7)..(373.7,58.4)..controls (373.4,58.1) and (373.4,57.6)..(373.5,56.8)
+        ..controls (373.6,55.9) and (373.6,55.4)..(373.5,55.3)..controls (373.4,55.2) and (372.8,55.8)..(371.8,57.2)
+        ..controls (370.8,58.5) and (370.1,59.2)..(369.8,59.2)..controls (369.4,59.3) and (369.1,59.2)..(368.9,59.1)
+        ..controls (368.8,58.9) and (368.9,57.7)..(369.5,55.3)..controls (370.1,53) and (370.3,51.5)..(370.3,50.8)
+        ..controls (370.3,50.2) and (370.6,49.4)..(371.2,48.5)..controls (371.7,47.6) and (372.4,47.2)..(373.1,47.2)
+        ..controls (373.8,47.3) and (374.3,47.5)..(374.5,47.8)..controls (374.7,48.2) and (374.8,48.8)..(374.8,49.6)
+        ..controls (374.8,50.4) and (374.7,51.1)..(374.4,51.8)..controls (374.1,52.4) and (374.1,52.8)..(374.2,53)
+        ..controls (374.3,53.2) and (374.4,53.2)..(374.7,53.1)..controls (374.9,52.9) and (375.1,52.5)..(375.2,51.9)
+        ..controls (375.3,51.3) and (375.5,50.8)..(375.8,50.5)..controls (376.2,50.2) and (376.4,49.6)..(376.4,48.9)--cycle
+        (364.8,61.9)..controls (364.8,61.6) and (365.1,61.4)..(365.6,61.1)
+        ..controls (366.1,60.8) and (366.6,60.8)..(367.1,61.2)..controls (367.6,61.5) and (367.8,61.8)..(367.8,62.1)
+        ..controls (367.8,62.4) and (367.7,62.6)..(367.5,62.8)..controls (367.3,63.1) and (366.9,63.1)..(366.2,63.1)
+        ..controls (365.6,63) and (365.2,62.9)..(365,62.7)..controls (364.8,62.4) and (364.7,62.2)..(364.8,61.9)--cycle
+        (349.1,53.8)..controls (349.1,53.4) and (349.2,53.1)..(349.4,52.9)
+        ..controls (349.6,52.8) and (350,52.7)..(350.8,52.8)..controls (351.5,52.9) and (352.8,53.8)..(354.7,55.4)
+        ..controls (356.6,57) and (357.8,58.2)..(358.5,58.9)..controls (359.2,59.6) and (359.6,60.2)..(359.7,60.6)
+        ..controls (359.8,61) and (359.6,61.2)..(359.2,61.4)..controls (358.9,61.6) and (357.4,60.8)..(354.8,59.2)
+        ..controls (352.1,57.5) and (350.5,56.3)..(349.9,55.5)..controls (349.3,54.7) and (349,54.1)..(349.1,53.8)--cycle
+        (358.5,52.1)..controls (358.8,51.8) and (359.2,51.7)..(359.6,51.7)
+        ..controls (360,51.7) and (360.4,51.9)..(360.8,52.3)..controls (361.1,52.8) and (361.7,54.1)..(362.4,56.2)
+        ..controls (363.1,58.4) and (363.4,59.6)..(363.2,59.9)..controls (362.9,60.2) and (362.7,60.3)..(362.3,60.3)
+        ..controls (362,60.3) and (361.7,60.2)..(361.3,59.8)..controls (361,59.5) and (360.5,58.8)..(359.8,57.6)
+        ..controls (359,56.4) and (358.6,55.3)..(358.3,54.2)..controls (358.1,53.1) and (358.2,52.4)..(358.5,52.1)--cycle;
+      \coordinate (-center) at (366.4,40);
+      \coordinate (-upper-pole) at (366.3,10.8); \coordinate (-lower-pole) at (366.4,71.1);
+      \coordinate (-caption) at (362,93);
+    \end{scope}
+  \fi
+  \edef\labCaptionFlag{\UtopiaLabValue{division caption}}\def\labCaptionOn{true}
+  \ifx\labCaptionFlag\labCaptionOn
+    \node[inner sep=0pt,font=\fontsize{10.8}{11}\selectfont\bfseries] at (-caption)
+      {\UtopiaLabCellText{10.8}{\ifcase\UtopiaDivisionPanel\or 甲\or 乙\or 丙\or 丁\fi}};
+  \fi
+}}}
