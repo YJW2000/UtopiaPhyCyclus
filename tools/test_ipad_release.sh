@@ -8,7 +8,14 @@ trap 'rm -rf "$work"' EXIT
 unzip -q "$archive" -d "$work"
 cd "$work/$(basename "$archive" .zip)"
 playground=(Utopia-*.swiftpm)
-diff -qr "$repo/ios/App" "${playground[0]}/App"
+version=$(cat VERSION)
+diff -qr -x BankConfig.json "$repo/ios/App" "${playground[0]}/App"
+python3 - "$repo/ios/App/BankConfig.json" "${playground[0]}/App/BankConfig.json" "$version" <<'PY'
+import json, sys
+from pathlib import Path
+source, package = (json.loads(Path(path).read_text()) for path in sys.argv[1:3])
+assert package == dict(source, version=sys.argv[3]), 'Unexpected packaged subject configuration'
+PY
 project="$repo/ios/UtopiaBank.xcodeproj"
 simulator=$(xcrun simctl list devices available -j | python3 -c '
 import json, sys
@@ -19,10 +26,10 @@ ipads = [(tuple(map(int, runtime.rsplit("iOS-", 1)[1].split("-"))), device["udid
 if not ipads: sys.exit("No iPad simulator runtime installed")
 print(max(ipads)[1])')
 xcodebuild -project "$project" -scheme UtopiaBank -configuration Release \
-    -destination 'generic/platform=iOS' -derivedDataPath "$work/device" CODE_SIGNING_ALLOWED=NO build
+    -destination 'generic/platform=iOS' -derivedDataPath "$work/device" MARKETING_VERSION="$version" CODE_SIGNING_ALLOWED=NO build
 du -sk "$work/device/Build/Products/Release-iphoneos/UtopiaBank.app"
 xcodebuild -project "$project" -scheme UtopiaBank -destination "id=$simulator" \
-    -derivedDataPath "$work/simulator" -parallel-testing-enabled NO test
+    -derivedDataPath "$work/simulator" MARKETING_VERSION="$version" -parallel-testing-enabled NO test
 
 cd Utopia-*.swiftpm
 scheme=$(xcodebuild -list -json | python3 -c '
@@ -38,6 +45,7 @@ app=("$work/playground-sim/Build/Products/Release-iphonesimulator/"*.app)
 bundle=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "${app[0]}/Info.plist")
 subject=$(python3 -c 'import json; print(json.load(open("App/BankConfig.json"))["subject"])')
 test "$bundle" = "org.utopiacyclus.bank.$subject"
+test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "${app[0]}/Info.plist")" = "$version"
 cmp App/BankConfig.json "${app[0]}/BankConfig.json"
 xcrun simctl bootstatus "$simulator" -b
 if xcrun simctl get_app_container "$simulator" "$bundle" data >/dev/null 2>&1; then

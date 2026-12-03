@@ -5,6 +5,7 @@ import ImageIO
 import UIKit
 
 struct BankConfig: Codable, Equatable {
+    let version: String
     let subject: String
     let displayName: String
     let chapters: [String]

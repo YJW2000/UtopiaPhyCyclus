@@ -6,6 +6,7 @@ import type {
 } from './settingsContract';
 import type { EditorDocument } from './editorContract';
 import type { QuickNote } from './MagicPenSettings';
+import type { VersionStatus } from './VersionUpdates';
 
 export interface PapilotBounds {
   x: number;
@@ -32,6 +33,10 @@ declare global {
       detectEnvironment(): Promise<EnvironmentStatus>;
       installEnvironmentTool(id: EnvironmentToolId): Promise<EnvironmentInstallResult>;
       openEnvironmentHelp(id: EnvironmentToolId): Promise<void>;
+      checkUpdate(startup?: boolean): Promise<VersionStatus>;
+      downloadUpdate(): Promise<void>;
+      restartForUpdate(): Promise<void>;
+      onUpdateProgress(listener: (percent: number) => void): () => void;
       tintWindowControls(color: string): Promise<void>;
       papilotTheme(tokens: Record<string, string>): Promise<void>;
       papilotShow(bounds: PapilotBounds): Promise<void>;

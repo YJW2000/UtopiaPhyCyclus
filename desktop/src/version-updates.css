@@ -1,0 +1,27 @@
+.version-update-notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.version-update-progress {
+  display: grid;
+  gap: 0.4rem;
+  margin-block: 0.5rem;
+}
+
+.version-update-notice {
+  position: fixed;
+  z-index: 50;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: min(25rem, 85vw);
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--mc-border);
+  border-radius: 0.65rem;
+  background: var(--mc-surface);
+  color: var(--mc-text);
+}
+
+.version-update-notice button {
+  margin-inline-start: 0.5rem;
+}

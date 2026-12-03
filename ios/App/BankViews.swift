@@ -11,7 +11,7 @@ struct BankHomeView: View {
     var body: some View {
         Group {
             if let store = session.store {
-                LibraryView(store: store)
+                LibraryView(store: store, updates: session.updates)
             } else if let startupError = session.errorMessage {
                 VStack(spacing: 16) {
                     Image(systemName: "externaldrive.badge.exclamationmark").font(.largeTitle)
@@ -65,13 +65,13 @@ private struct BankExport: Identifiable {
 
 private struct ExportPicker: UIViewControllerRepresentable {
     let file: BankExport
-    let finished: () -> Void
+    let finished: (Bool) -> Void
     final class Coordinator: NSObject, UIDocumentPickerDelegate {
         let file: BankExport
-        let finished: () -> Void
+        let finished: (Bool) -> Void
         init(_ parent: ExportPicker) { file = parent.file; finished = parent.finished }
-        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) { finished() }
-        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { finished() }
+        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) { finished(!urls.isEmpty) }
+        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) { finished(false) }
     }
     func makeCoordinator() -> Coordinator { Coordinator(self) }
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
@@ -88,6 +88,8 @@ private struct ExportPicker: UIViewControllerRepresentable {
 @MainActor
 private struct LibraryView: View {
     @ObservedObject var store: BankStore
+    @ObservedObject var updates: BankUpdates
+    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var visibility = NavigationSplitViewVisibility.all
     @State private var search = ""
@@ -98,9 +100,20 @@ private struct LibraryView: View {
     @State private var deletion: BankQuestion?
     @State private var basket: [UUID] = []
     @State private var showingPaper = false
+    @State private var showingUpdates = false
     @State private var importing = false
     @State private var outgoing: BankExport?
     @State private var notice: BankNotice?
+
+    private var canOfferUpdate: Bool {
+        scenePhase == .active && updates.startupPrompt && !showingUpdates && editing == nil &&
+            !showingPaper && !importing && outgoing == nil && deletion == nil && notice == nil
+    }
+
+    private func showUpdates() {
+        updates.openedSettings()
+        showingUpdates = true
+    }
 
     var chapters: [String] {
         store.config.chapters
@@ -220,6 +233,10 @@ private struct LibraryView: View {
                     .accessibilityIdentifier("addQuestion")
             }
             ToolbarItem(placement: .secondaryAction) {
+                Button(action: showUpdates) { Label("设置", systemImage: "gearshape") }
+                    .accessibilityIdentifier("updateSettings")
+            }
+            ToolbarItem(placement: .secondaryAction) {
                 Menu {
                     Button("导入 JSON 备份") { importing = true }
                     Button("导出 JSON 备份", action: exportBackup)
@@ -278,6 +295,11 @@ private struct LibraryView: View {
     var body: some View {
         NavigationSplitView(columnVisibility: $visibility) { sidebar } detail: { detail }
         .navigationSplitViewStyle(.balanced)
+        .onAppear { if canOfferUpdate { showUpdates() } }
+        .onChange(of: canOfferUpdate) { ready in
+            if ready && canOfferUpdate { showUpdates() }
+        }
+        .sheet(isPresented: $showingUpdates) { BankUpdateSettings(store: store, updates: updates) }
         .onReceive(store.$questions) { questions in
             let ids = Set(questions.map(\.id))
             basket.removeAll { !ids.contains($0) }
@@ -298,7 +320,7 @@ private struct LibraryView: View {
         .sheet(isPresented: $showingPaper) {
             PaperComposer(store: store, basket: $basket)
         }
-        .sheet(item: $outgoing) { file in ExportPicker(file: file) { outgoing = nil } }
+        .sheet(item: $outgoing) { file in ExportPicker(file: file) { _ in outgoing = nil } }
         .confirmationDialog("删除此题？", isPresented: Binding(
             get: { deletion != nil }, set: { if !$0 { deletion = nil } }
         ), titleVisibility: .visible, presenting: deletion) { question in
@@ -347,6 +369,101 @@ private struct LibraryView: View {
                 try text.write(to: url, atomically: true, encoding: .utf8)
             }
         } catch { notice = BankNotice(message: error.localizedDescription) }
+    }
+}
+
+@MainActor
+private struct BankUpdateSettings: View {
+    let store: BankStore
+    @ObservedObject var updates: BankUpdates
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
+    @State private var backup: BankExport?
+    @State private var pendingRelease: BankRelease?
+    @State private var backedUpRelease: BankRelease?
+    @State private var downloadAfterDismiss = false
+    @State private var message: String?
+
+    private var available: BankRelease? {
+        guard let current = BankVersion(store.config.version), let latest = updates.latest,
+              latest.number > current else { return nil }
+        return latest
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("版本更新") {
+                    LabeledContent("当前版本", value: store.config.version)
+                    if let latest = updates.latest {
+                        LabeledContent("最新发行版", value: latest.version)
+                        LabeledContent("发布日期") { Text(latest.published, style: .date) }
+                        if available == nil { Text("当前版本已是最新或更高版本。") }
+                    } else if updates.checked {
+                        Text("尚无适用于本学科 iPad 的正式发行版。")
+                    }
+                    Button(updates.checking ? "正在检查…" : "检查更新") {
+                        Task { await updates.check(store.config) }
+                    }
+                    .disabled(updates.checking)
+                    .accessibilityIdentifier("checkForUpdates")
+                    if let error = updates.error { Text(error).foregroundStyle(.secondary) }
+                }
+                if let latest = updates.latest, !latest.notes.isEmpty {
+                    Section("更新说明") { Text(verbatim: latest.notes).textSelection(.enabled) }
+                }
+                if let release = available {
+                    Section {
+                        Text("先将整库 JSON 备份存到“文件”。下载后轻点 ZIP 解压，用 Swift Playground 打开新版 .swiftpm 并运行。如果题目未显示，请在“题库备份”中导入刚保存的 JSON。")
+                        Button("备份并获取 \(release.version)") { exportForUpdate(release) }
+                            .accessibilityIdentifier("backupAndUpdate")
+                        if let saved = backedUpRelease, saved.version == release.version {
+                            Button("再次打开下载链接") { openDownload(saved) }
+                            ShareLink(item: saved.download) { Label("分享下载链接", systemImage: "square.and.arrow.up") }
+                        }
+                    } header: { Text("发现新版本") }
+                }
+                if let message { Section { Text(message) } }
+            }
+            .navigationTitle("设置")
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(available == nil ? "完成" : "稍后") { dismiss() }
+                        .accessibilityIdentifier("closeUpdateSettings")
+                }
+            }
+        }
+        .sheet(item: $backup, onDismiss: {
+            if downloadAfterDismiss, let release = backedUpRelease { openDownload(release) }
+            downloadAfterDismiss = false
+            pendingRelease = nil
+        }) { file in
+            ExportPicker(file: file) { saved in
+                if saved {
+                    backedUpRelease = pendingRelease
+                    downloadAfterDismiss = true
+                }
+                backup = nil
+            }
+        }
+    }
+
+    private func exportForUpdate(_ release: BankRelease) {
+        message = nil
+        do {
+            let file = try BankExport(name: "\(store.config.displayName)-备份", ext: "json") {
+                try store.exportJSON(to: $0)
+            }
+            pendingRelease = release
+            backup = file
+        } catch { message = "未能导出题库备份。\(error.localizedDescription)" }
+    }
+
+    private func openDownload(_ release: BankRelease) {
+        openURL(release.download) { accepted in
+            message = accepted ? "备份已保存。下载完成后，请在 Swift Playground 中打开新版项目。"
+                : "备份已保存。请重试或分享下载链接，在浏览器中打开。"
+        }
     }
 }
 
@@ -442,7 +559,7 @@ private struct PaperComposer: View {
                 ToolbarItem(placement: .primaryAction) { EditButton().disabled(questions.isEmpty) }
             }
         }
-        .sheet(item: $outgoing) { file in ExportPicker(file: file) { outgoing = nil } }
+        .sheet(item: $outgoing) { file in ExportPicker(file: file) { _ in outgoing = nil } }
         .alert(item: $notice) { Alert(title: Text("组卷"), message: Text($0.message)) }
     }
 }

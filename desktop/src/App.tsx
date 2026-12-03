@@ -1,4 +1,3 @@
-import { version as desktopVersion } from '../package.json'
 import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from 'react'
 import logo from '../../static/sidebar.webp'
 import { BasketButton, Browse, DeleteQuestionsDialog, emptySummary, loadBrowseMode, Paper, questionTitle, Statistics } from './Bank'
@@ -16,6 +15,7 @@ import type { EditorDocument } from './editorContract'
 import { normalizedPath, useSolutionBatch } from './useSolutionBatch'
 import type { BatchResultRow } from './useSolutionBatch'
 import { animateBasketAddition } from './basketAnimation'
+import { useVersionUpdates, VersionUpdateNotice, VersionUpdateSettings } from './VersionUpdates'
 
 const WORKBENCH_MIN = 400
 const BROWSE_MIN = 170
@@ -157,6 +157,14 @@ export default function App() {
     return () => clearTimeout(timer)
   }, [workbenchWidth])
   const showingSettings = page === 'settings' && !editing
+  const versionUpdates = useVersionUpdates(async () => {
+    if (busy || imageIntakeBusy || projectActionBusy || deletingQuestions || fileInfo || solutionBatch.run?.status === 'running') {
+      throw new Error('题库正在处理任务，请在任务完成后重试安装。')
+    }
+    await editorRef.current?.prepareForUpdate()
+    const { hasUnsentChatDraft } = await import('./Editor')
+    if (hasUnsentChatDraft()) throw new Error('还有尚未发送的聊天草稿，请处理后重试更新。')
+  })
   useEffect(() => {
     if (!showingSettings) return
     let active = true
@@ -424,7 +432,7 @@ export default function App() {
   }
   return (
     <div className={'app-shell' + (collapsed ? ' compact' : '')}>
-      <aside className="app-nav">
+      <aside className="app-nav" inert={versionUpdates.stage === 'restarting'}>
         <div className="brand">
           <img src={logo} alt="乌托邦西西弗斯图标" />
           <div>
@@ -469,7 +477,7 @@ export default function App() {
           {collapsed ? '›' : '‹ 收起'}
         </button>
       </aside>
-      <main className="workspace">
+      <main className="workspace" inert={versionUpdates.stage === 'restarting'}>
         {browseWorkbench ? <header className="browse-filter-slot" aria-label="全局浏览" ref={setBrowseFilters} /> : !editing && (
           <header className="top-strip">
             <span>
@@ -623,7 +631,7 @@ export default function App() {
                 {page === 'settings' && (
                   <>
                     <h1>⚙️ 设置</h1>
-                    <p>桌面版 {desktopVersion}</p>
+                    <VersionUpdateSettings updates={versionUpdates} />
                     <section className="mc-card">
                       <h2>🎨 界面外观</h2>
                       <div className="skin-grid">
@@ -890,6 +898,7 @@ export default function App() {
         {deleteTargets && <DeleteQuestionsDialog questions={deleteTargets} deleting={deletingQuestions}
           cancel={() => setDeleteTargets(undefined)} confirm={deleteQuestions} />}
       </main>
+      <VersionUpdateNotice updates={versionUpdates} showingSettings={showingSettings} />
     </div>
   )
 }
