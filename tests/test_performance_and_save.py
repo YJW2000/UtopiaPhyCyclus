@@ -73,7 +73,7 @@ path=st.session_state['fixture_path']
 original=st.session_state['original']
 def header(*a,**k): st.markdown('### Test question')
 def index_update(*a): st.session_state['index_updates']=st.session_state.get('index_updates',0)+1
-with patch.object(app,'render_question_header',side_effect=header), patch.object(app,'render_ai_solution_panel'), patch.object(app,'render_ai_solution_image_ocr_section'), patch.object(app,'_duplicate_save_confirmation',return_value=True), patch.object(app,'record_operation'), patch.object(app,'_update_csv_index_for_content_change',side_effect=index_update):
+with patch.object(app,'render_question_header',side_effect=header), patch.object(app,'render_ai_solution_panel'), patch.object(app,'render_ai_solution_image_ocr_section'), patch.object(app,'find_duplicate_matches',return_value=[]), patch.object(app,'record_operation'), patch.object(app,'_update_csv_index_for_content_change',side_effect=index_update):
     app.render_browse_question_editor_card('Question', original, path, 'save_test')
 '''
 
@@ -96,8 +96,10 @@ class SaveUITests(unittest.TestCase):
             textkey='save_test_edit_'+app._question_key('text',str(path))
             updated=original.replace('Old content','Updated content')
             at.text_area(key=textkey).set_value(updated).run()
-            with patch.object(app,'_update_csv_index_for_content_change') as update_index, patch.object(app,'record_operation'), patch.object(app,'_duplicate_save_confirmation',return_value=True):
+            with patch.object(app,'_update_csv_index_for_content_change') as update_index, patch.object(app,'record_operation'), patch.object(app,'find_duplicate_matches',return_value=[]):
                 at.button(key=f'save_test_tex_edit_{key}').click().run()
+                update_index.assert_not_called()
+                at.button(key=textkey + '_confirm').click().run()
                 update_index.assert_called_once()
             self.assertFalse(at.exception)
             self.assertIn('Updated content',path.read_text(encoding='utf-8'))

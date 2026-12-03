@@ -99,6 +99,30 @@ class QuestionTagUITests(unittest.TestCase):
                 self.assertIn('% 题型: 填空题', at.session_state['batch_content'])
                 self.assertIn('% 题型: 多项选择题', at.session_state['batch_content'])
 
+    def test_single_confirmation_tracks_the_reviewed_content(self):
+        from unittest.mock import patch
+        import utopia_phycyclus_app as app
+        from utils.core_config import SUBJECTS
+        from services.question_type_service import QUESTION_TYPES
+
+        with tempfile.TemporaryDirectory() as bank, patch.object(app, 'CHAPTERS_DIR', bank), \
+                patch.object(app, 'find_duplicate_matches', return_value=[]), \
+                patch.object(app, 'create_question_file', return_value=42) as write, \
+                patch('utils.csv_ops.get_next_id', return_value=42):
+            at = AppTest.from_string(ENTRY_SCRIPT).run(timeout=30)
+            source = r'\begin{problem}{2026}{M}{复核卷}{5}' + '{' + SUBJECTS[0] + r'}原题干。\end{problem}'
+            at.text_area(key='entry_content').set_value(source).run()
+            at.selectbox(key='entry_question_type').set_value(QUESTION_TYPES[-1]).run()
+            next(b for b in at.button if b.label == '💾 保存题目').click().run()
+            write.assert_not_called()
+            at.text_area(key='entry_content').set_value(source.replace('原题干', '新题干')).run()
+            at.button(key='entry_save_confirm').click().run()
+            write.assert_not_called()
+            at.button(key='entry_save_confirm').click().run()
+            self.assertFalse(at.exception)
+            write.assert_called_once()
+            self.assertIn('新题干', write.call_args.args[1])
+
 
 if __name__ == '__main__':
     unittest.main()

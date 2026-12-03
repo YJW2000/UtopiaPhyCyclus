@@ -122,6 +122,13 @@ class PdfImportUiTest(unittest.TestCase):
         app.button(key="test_accept").click().run()
         self.assertNotIn("saved", app.session_state)
         app.button(key=key + "_save").click().run()
+        self.assertNotIn("saved", app.session_state)
+        columns = app.table[0].value.columns.tolist()
+        self.assertEqual(columns, ["年份", "试卷类别", "试卷名称", "原卷题号", "知识板块", "题型", "标签"])
+        app.button(key=key + "_save_cancel").click().run()
+        self.assertNotIn("saved", app.session_state)
+        app.button(key=key + "_save").click().run()
+        app.button(key=key + "_save_confirm").click().run()
         self.assertEqual(app.session_state["saved"][0][0], "accepted source")
         app.run()
         self.assertEqual(len(app.session_state["saved"]), 1)
@@ -163,6 +170,8 @@ class PdfImportUiTest(unittest.TestCase):
         self.assertEqual(app.text_area(key=key + "_source").value, updated)
         self.assertNotIn("saved", app.session_state)
         app.button(key=key + "_save").click().run()
+        self.assertNotIn("saved", app.session_state)
+        app.button(key=key + "_save_confirm").click().run()
         self.assertEqual(app.session_state["saved"][0][0], updated)
 
 
