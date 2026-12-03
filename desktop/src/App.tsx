@@ -1,3 +1,4 @@
+import { version as desktopVersion } from '../package.json'
 import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from 'react'
 import logo from '../../static/sidebar.webp'
 import { BasketButton, Browse, BrowseModeSelector, DeleteQuestionsDialog, emptySummary, loadBrowseMode, Paper, questionTitle, Statistics } from './Bank'
@@ -613,6 +614,7 @@ export default function App() {
                 {page === 'settings' && (
                   <>
                     <h1>⚙️ 设置</h1>
+                    <p>桌面版 {desktopVersion}</p>
                     <section className="mc-card">
                       <h2>🎨 界面外观</h2>
                       <div className="skin-grid">

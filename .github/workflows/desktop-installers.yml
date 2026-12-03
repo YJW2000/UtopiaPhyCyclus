@@ -1,0 +1,106 @@
+name: Windows desktop installers
+on:
+  workflow_dispatch:
+    inputs:
+      physics:
+        description: Physics release commit (full SHA)
+        required: true
+      math:
+        description: Math release commit (full SHA)
+        required: true
+      chemistry:
+        description: Chemistry release commit (full SHA)
+        required: true
+      tag:
+        description: Existing draft desktop release tag
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        subject: [physics, math, chemistry]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs[matrix.subject] }}
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Restore verified public offline resources
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $name = 'UtopiaPhyCyclus-Desktop-Preview-1.2.0-desktop.17-windows-x64.exe'
+          gh release download v1.2.0-desktop.17 --repo $env:GITHUB_REPOSITORY --pattern $name --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'Baseline download failed' }
+          $base = Join-Path $env:RUNNER_TEMP $name
+          if ((Get-FileHash -LiteralPath $base -Algorithm SHA256).Hash -ne '4b04ce89fc833692cc7f251e1545e927446e318fb20da579b227a3e093b801c9') { throw 'Unexpected baseline hash' }
+          $stage = Join-Path $env:GITHUB_WORKSPACE '.release-work/desktop-preview'
+          $extract = Join-Path $env:RUNNER_TEMP 'public-desktop-runtime'
+          & 7z x -t7z -y "-o$extract" $base 'resources/python/*' 'resources/runtimes/*' 'resources/papilot/*' 'resources/runtime-manifest.json'
+          if ($LASTEXITCODE) { throw 'Unable to extract desktop runtimes' }
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          foreach ($item in 'python','papilot','runtimes','runtime-manifest.json') {
+            $source = (Resolve-Path -LiteralPath (Join-Path $extract "resources/$item")).Path
+            if (!$source.StartsWith("$extract\resources\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Unexpected extraction path' }
+            Move-Item -LiteralPath $source -Destination (Join-Path $stage $item) -ErrorAction Stop
+          }
+      - name: Build the selected subject installer
+        env:
+          ELECTRON_BUILDER_COMPRESSION_LEVEL: '1'
+        run: |
+          npm.cmd --prefix desktop ci --no-audit --no-fund
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -c "import sys; sys.path.insert(0,'tools'); import build_desktop_preview as b; b.stage_source(); b.build_installer()"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $installer = @(Get-ChildItem dist/desktop-preview/installer/*.exe)
+          if ($installer.Count -ne 1) { throw 'Expected one installer' }
+          & 7z t -t7z $installer[0].FullName
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer-${{ matrix.subject }}
+          path: dist/desktop-preview/installer/*.exe
+          compression-level: 0
+          retention-days: 1
+  attach:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: installer-*
+          path: installers
+          merge-multiple: true
+      - name: Verify names and attach installers to the draft
+        working-directory: installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-desktop\.[0-9]+$ ]]
+          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)" = true
+          for app in UtopiaPhyCyclus UtopiaMath UtopiaChem; do
+            test -s "$app-Desktop-Preview-${TAG#v}-windows-x64.exe"
+          done
+          cp ../desktop/THIRD_PARTY_NOTICES.txt .
+          sha256sum *.exe THIRD_PARTY_NOTICES.txt > SHA256SUMS.txt
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" *.exe THIRD_PARTY_NOTICES.txt SHA256SUMS.txt
