@@ -603,6 +603,7 @@ function openWindow() {
     ...(process.platform === 'win32' ? { titleBarStyle: 'hidden', titleBarOverlay: WINDOW_CONTROLS } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
+      additionalArguments: process.platform === 'win32' ? [`--utopia-titlebar-height=${WINDOW_CONTROLS.height}`] : [],
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

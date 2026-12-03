@@ -30,14 +30,20 @@ body {
   overflow: hidden;
 }
 #root {
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
 }
 .window-titlebar {
-  block-size: env(titlebar-area-height, 0px);
+  block-size: max(env(titlebar-area-height, 0px), var(--utopia-titlebar-height, 0px));
   background: var(--mc-bg-base);
   overflow: hidden;
+}
+@media (display-mode: fullscreen) {
+  .window-titlebar {
+    block-size: 0;
+  }
 }
 .window-drag-area {
   -webkit-app-region: drag;

@@ -1,4 +1,16 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webFrame } = require('electron');
+
+const titlebarHeightArg = process.argv.find(arg => arg.startsWith('--utopia-titlebar-height='));
+if (titlebarHeightArg) {
+  // Electron sizes the native caption buttons in DIP, even when the page is zoomed.
+  const heightDip = Number(titlebarHeightArg.split('=')[1]);
+  const syncTitlebarHeight = () => {
+    const cssHeight = Math.ceil(heightDip / webFrame.getZoomFactor());
+    document.documentElement.style.setProperty('--utopia-titlebar-height', `${cssHeight}px`);
+  };
+  window.addEventListener('DOMContentLoaded', syncTitlebarHeight, { once: true });
+  window.addEventListener('resize', syncTitlebarHeight);
+}
 
 contextBridge.exposeInMainWorld('utopia', {
   call: (method, params) => ipcRenderer.invoke('utopia:call', method, params),
