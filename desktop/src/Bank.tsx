@@ -77,9 +77,9 @@ type BrowseBatch = ReturnType<typeof useSolutionBatch> & {
   deleting: boolean
 }
 const browseModes = [
-  { value: 'module', label: '按知识板块浏览' },
-  { value: 'paper', label: '按试卷浏览' },
-  { value: 'entry', label: '按录入顺序浏览' },
+  { value: 'module', label: '按知识板块浏览', shortLabel: '知识板块' },
+  { value: 'paper', label: '按试卷浏览', shortLabel: '试卷' },
+  { value: 'entry', label: '按录入顺序浏览', shortLabel: '录入顺序' },
 ] as const
 export type BrowseMode = typeof browseModes[number]['value']
 type SearchResult = { rows: Question[]; total: number; page: number; pages: number }
@@ -90,12 +90,12 @@ export function loadBrowseMode(): BrowseMode {
   return browseModes.find(({ value }) => value === saved)?.value ?? 'module'
 }
 
-export function BrowseModeSelector({ mode, onChange }: { mode: BrowseMode; onChange: (mode: BrowseMode) => void }) {
+function BrowseModeSelector({ mode, onChange }: { mode: BrowseMode; onChange: (mode: BrowseMode) => void }) {
   return <div className="browse-modes" role="radiogroup" aria-label="浏览方式">
-    {browseModes.map(({ value, label }) => (
-      <label key={value}>
-        <input type="radio" name="browse-mode" value={value} checked={mode === value} onChange={() => onChange(value)} />
-        {label}
+    {browseModes.map(({ value, label, shortLabel }) => (
+      <label key={value} title={label}>
+        <input type="radio" name="browse-mode" value={value} aria-label={label} checked={mode === value} onChange={() => onChange(value)} />
+        {shortLabel}
       </label>
     ))}
   </div>
@@ -112,12 +112,17 @@ function groupQuestionsByModule(rows: Question[]) {
   return Array.from(groups)
 }
 
-export function BasketButton({ row, basket, add, remove, actionsDisabled }: { row: Question } & Omit<RowActions, 'open'>) {
+export function BasketButton({ row, basket, add, remove, actionsDisabled, compact }: { row: Question; compact?: boolean } & Omit<RowActions, 'open'>) {
   const path = normalizedPath(row.path)
   const inBasket = basket.some(item => normalizedPath(item.path) === path)
-  return <button type="button" className="quiet basket-action" data-in-basket={inBasket}
+  const label = inBasket ? '移出试题篮' : '加入试题篮'
+  return <button type="button" className="quiet basket-action" data-in-basket={inBasket} aria-label={label} title={label}
     disabled={actionsDisabled} onClick={event => inBasket ? remove(row) : add(row, event.currentTarget)}>
-    {inBasket ? '移出试题篮' : '加入试题篮'}
+    {compact && <svg className="basket-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 9h18l-2 11H5L3 9Zm4 0 4-6m6 6-4-6" />
+      <path d={inBasket ? 'm8.5 14 2.2 2 4.6-4.7' : 'M9 14h6m-3-3v6'} />
+    </svg>}
+    <span>{label}</span>
   </button>
 }
 
@@ -145,8 +150,11 @@ export function QuestionList({
           />}
           <button className="question-link" disabled={actionsDisabled} aria-current={previewPath !== undefined && normalizedPath(previewPath) === normalizedPath(row.path) || undefined}
             aria-label={showPaperNumber ? questionTitle(row) : undefined} onClick={() => open(row)}>
-            <strong title={showPaperNumber ? questionTitle(row) : undefined}>
-              {showPaperNumber && row.number ? `第 ${row.number} 题` : questionTitle(row)}
+            <strong title={questionTitle(row)}>
+              {(selection || showPaperNumber) && row.number ? <>
+                {!showPaperNumber && (row.year || row.paper) && <span>{[row.year, row.paper].filter(Boolean).join(' · ')} · </span>}
+                <span className="question-number">第 {row.number} 题</span>
+              </> : questionTitle(row)}
             </strong>
             <span>{row.stem || row.path}</span>
             <small>
@@ -154,7 +162,7 @@ export function QuestionList({
             </small>
             {row.entered && <small>录入于 {row.entered}</small>}
           </button>
-          <BasketButton {...{ row, basket, add, remove, actionsDisabled }} />
+          <BasketButton compact={Boolean(selection)} {...{ row, basket, add, remove, actionsDisabled }} />
         </article>
       ))}
     </div>
@@ -251,6 +259,7 @@ export function Browse({
   setQuery,
   search,
   browseMode,
+  onBrowseModeChange,
   filtersHost,
   onRows,
   revision,
@@ -263,6 +272,7 @@ export function Browse({
   setQuery: (q: string) => void
   search: boolean
   browseMode: BrowseMode
+  onBrowseModeChange: (mode: BrowseMode) => void
   filtersHost?: HTMLElement | null
   onRows: (rows: Question[]) => void
   revision: number
@@ -359,6 +369,7 @@ export function Browse({
 
   const filters = (
       <section className={search ? 'mc-card' : 'browse-filter-bar'} aria-label={search ? undefined : '全局浏览筛选'}>
+        {!search && <BrowseModeSelector mode={browseMode} onChange={onBrowseModeChange} />}
         <input
           className="search-field"
           aria-label="搜索题库"
@@ -411,15 +422,15 @@ export function Browse({
         </div>}
         {entryBrowse && <div className="browse-settings" role="group" aria-label="录入顺序设置">
           <label>
-            排序方式
-            <select value={entryOrder} onChange={event => setEntryOrder(event.target.value)}>
+            <span>排序方式</span>
+            <select aria-label="排序方式" value={entryOrder} onChange={event => setEntryOrder(event.target.value)}>
               <option value="desc">最新录入在最前</option>
               <option value="asc">最早录入在最前</option>
             </select>
           </label>
           <label>
-            每页题数
-            <select value={entryPageSize} onChange={event => setEntryPageSize(Number(event.target.value))}>
+            <span>每页题数</span>
+            <select aria-label="每页题数" value={entryPageSize} onChange={event => setEntryPageSize(Number(event.target.value))}>
               {[5, 10, 15, 20].map(size => <option key={size} value={size}>{size} 题</option>)}
             </select>
           </label>
@@ -472,17 +483,17 @@ export function Browse({
         {error && <p role="alert">{error}</p>}
         {batch && <div className="solution-batch-actions">
           <label>
-            <input type="checkbox" checked={allSelected} disabled={selectionDisabled || !resultRows.length}
+            <input type="checkbox" aria-label="选择本页题目" checked={allSelected} disabled={selectionDisabled || !resultRows.length}
               ref={input => { if (input) input.indeterminate = pageSelection > 0 && !allSelected }}
               onChange={event => batch.select(resultRows, event.target.checked)} />
-            选择本页题目
+            选择本页
           </label>
           <span aria-live="polite">已勾选 {batch.selected.length} 题</span>
-          <button className="text-action" disabled={batchLocked || !batch.selected.length} onClick={() => batch.select(batch.selected, false)}>清空选择</button>
-          <button className="primary" disabled={batchLocked || !batch.selected.length} onClick={() => void batch.start()}>批量补充答案与解析</button>
-          <button type="button" className="delete-questions-button" aria-haspopup="dialog"
+          <button className="text-action" title="清空选择" aria-label="清空选择" disabled={batchLocked || !batch.selected.length} onClick={() => batch.select(batch.selected, false)}>清空</button>
+          <button className="primary" title="批量补充答案与解析" aria-label="批量补充答案与解析" disabled={batchLocked || !batch.selected.length} onClick={() => void batch.start()}>补充答案与解析</button>
+          <button type="button" className="delete-questions-button" aria-haspopup="dialog" title="删除所选题目" aria-label="删除所选题目"
             disabled={!batch.canDelete || !batch.selected.length}
-            onClick={() => batch.requestDelete(batch.selected)}>删除所选题目</button>
+            onClick={() => batch.requestDelete(batch.selected)}>删除所选</button>
         </div>}
         {batch?.run && <SolutionBatchResults batch={batch} disabled={deleting} />}
         {groupedRows ? groupedRows.map(([module, groupedQuestions]) => (

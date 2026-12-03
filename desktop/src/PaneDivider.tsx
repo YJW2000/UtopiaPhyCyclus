@@ -6,7 +6,7 @@ interface Props {
   open: boolean
   panelId: string
   label: string
-  width: number
+  width?: number
   minWidth: number
   maxWidth?: number
   maxFraction: number
@@ -55,7 +55,7 @@ export default function PaneDivider({
   const minimum = Math.min(minWidth, maximum)
   const clamp = (value: number) =>
     Math.min(maximum, Math.max(minimum, Math.round(value)))
-  const actualWidth = open ? clamp(width) : 0
+  const actualWidth = open ? clamp(width ?? maximum) : 0
   const toggleLabel = (open ? '收起' : '展开') + label
 
   function start(event: PointerEvent<HTMLDivElement>) {

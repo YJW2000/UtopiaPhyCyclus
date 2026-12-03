@@ -27,6 +27,7 @@
 }
 body {
   margin: 0;
+  overflow: hidden;
 }
 #root {
   height: 100dvh;
@@ -86,28 +87,27 @@ summary:focus-visible {
   background: var(--mc-bg);
 }
 .app-nav {
-  flex: 0 0 clamp(158px, 13vw, 208px);
+  flex: 0 0 134px;
   display: flex;
   flex-direction: column;
   background: var(--mc-sidebar);
   backdrop-filter: var(--mc-sidebar-backdrop);
   border-right: 1px solid var(--mc-border);
-  padding: 20px 12px 10px;
+  padding: 8px 6px;
   min-height: 0;
 }
 .brand {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  text-align: center;
-  padding: 4px 2px 16px;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 0 10px;
   border-bottom: 1px solid var(--mc-border);
 }
 .brand img {
-  width: 58px;
-  height: 58px;
-  border-radius: 17px;
+  width: 33px;
+  height: 33px;
+  border-radius: 9px;
   object-fit: cover;
   border: 1px solid var(--mc-border);
   box-shadow: var(--mc-shadow);
@@ -116,11 +116,11 @@ summary:focus-visible {
   display: block;
 }
 .brand b {
-  font-size: 22px;
+  font-size: 16px;
   letter-spacing: 0.13em;
 }
 .brand strong {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--mc-muted);
   letter-spacing: 0.12em;
@@ -128,7 +128,7 @@ summary:focus-visible {
 .app-nav nav {
   flex: 1;
   overflow: auto;
-  padding: 13px 0;
+  padding: 8px 0;
   scrollbar-width: thin;
 }
 .app-nav button {
@@ -139,11 +139,11 @@ summary:focus-visible {
 .app-nav nav button {
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 6px;
   text-align: left;
-  border-radius: 12px;
-  padding: 8px 15px;
-  min-height: 36px;
+  border-radius: 8px;
+  padding: 5px 7px;
+  min-height: 32px;
   width: 100%;
   font-size: 14px;
   margin-bottom: 2px;
@@ -164,17 +164,18 @@ summary:focus-visible {
   text-align: center;
 }
 .collapse-nav {
-  padding: 8px;
+  padding: 5px 0;
+  font-size: 13px;
   border-top: 1px solid var(--mc-border) !important;
 }
 .compact .app-nav {
-  flex: 0 0 58px;
-  padding: 12px 5px;
+  flex: 0 0 48px;
+  padding: 8px 4px;
 }
 .compact .brand img {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
 }
 .compact .brand div,
 .compact nav button span + span {
@@ -182,7 +183,7 @@ summary:focus-visible {
 }
 .compact .app-nav nav button {
   justify-content: center;
-  padding: 8px 0;
+  padding: 5px 0;
 }
 .workspace {
   min-width: 0;
@@ -228,7 +229,7 @@ summary:focus-visible {
   align-items: center;
   flex-wrap: wrap;
   gap: 3px 5px;
-  padding: 4px 9px;
+  padding: 2px 8px;
   border-bottom: 1px solid var(--mc-border);
   background: var(--mc-surface);
 }
@@ -243,7 +244,8 @@ summary:focus-visible {
   font-weight: 600;
 }
 .document-actions button {
-  padding: 4px 7px;
+  padding: 2px 7px;
+  min-height: 25px;
   border: 1px solid var(--mc-border);
   border-radius: 7px;
   background: transparent;
@@ -816,14 +818,6 @@ summary:focus-visible {
   cursor: pointer;
 }
 @media (max-width: 1050px) {
-  .app-nav {
-    flex-basis: 144px;
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-  .app-nav nav button {
-    padding: 7px 9px;
-  }
   .page-content {
     padding: 16px;
   }
@@ -832,24 +826,6 @@ summary:focus-visible {
   }
 }
 @media (max-width: 780px) {
-  .app-nav {
-    flex-basis: 55px;
-    padding: 8px 4px;
-  }
-  .brand div,
-  .app-nav nav button span + span {
-    display: none;
-  }
-  .brand img {
-    width: 35px;
-    height: 35px;
-  }
-  .app-nav nav button {
-    justify-content: center;
-  }
-  .collapse-nav {
-    font-size: 0;
-  }
   .page-head {
     flex-wrap: wrap;
   }
