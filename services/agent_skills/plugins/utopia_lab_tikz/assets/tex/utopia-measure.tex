@@ -5,6 +5,9 @@
 \UtopiaLabScale
 \pgfmathsetmacro{\f}{max(-1,min(1,\UtopiaLabValue{reading}/\labM))}
 \pgfmathtruncatemacro{\maj}{2*max(1,round(\UtopiaLabValue{major intervals}/2))}
+% Signed three-digit labels need more arc length around the central zero.
+\pgfmathsetmacro{\dialZoom}{\maj>=6 && \labM>=100 ? 1.65 : 1}
+\begin{scope}[scale=\dialZoom]
 \draw[lab solid,rounded corners=.8mm] (-1.35,-.08) rectangle (1.35,1.46);
 \draw[lab white,rounded corners=.8mm] (-1.24,.19) rectangle (1.24,1.36);
 \begin{scope}[shift={(0,.16)}]
@@ -12,7 +15,7 @@
 \foreach \i in {0,...,\labN}{\pgfmathsetmacro{\a}{145-110*(\i/\labN)}
   \pgfmathsetmacro{\r}{mod(\i,max(1,round(\labN/\maj)))==0?.94:1.005}
   \draw[lab fine] (\a:\r)--(\a:1.06);\coordinate (-tick-\i) at (\a:1.06);}
-\foreach \i in {0,...,\maj}{\pgfmathsetmacro{\v}{\labM*(2*(\i/\maj)-1)}
+\foreach \i in {0,...,\maj}{\edef\v{\fpeval{\labM*(2*\i/\maj-1)}}
   \node[lab small] at ({145-110*(\i/\maj)}:.845){\UtopiaLabNum{\v}};}
 \node[lab small] at (.65,.23){\UtopiaLabValue{unit}};
 \draw[lab line] (0,0)--({90-55*\f}:1.05);\draw[lab solid] (0,0) circle(.044);
@@ -20,6 +23,7 @@
 \end{scope}
 \foreach \x/\lab in {-.88/{\(-\)},.88/{\(+\)}}{\draw[lab white] (\x,.053) circle(.073);\node[lab small] at (\x+.18,.05){\lab};}
 \coordinate (-minus) at (-.88,.053);\coordinate (-plus) at (.88,.053);
+\end{scope}
 }}}
 
 
@@ -60,6 +64,6 @@
 \fill[\UtopiaLabValue{ink}] (-.023,.20) rectangle (.023,\yy);
 \foreach \i in {0,...,\labN}{\draw[lab fine] (.092,{.37+2.08*\i/\labN})--(.19,{.37+2.08*\i/\labN});}
 \foreach \i in {0,.25,.5,.75,1}{\pgfmathsetmacro{\v}{\labM*\i}\node[lab small,anchor=west] at (.21,{.37+2.08*\i}){\UtopiaLabNum{\v}};}
-\node[lab small] at (.40,2.65){\({}^{\circ}\mathrm C\)};
+\node[lab small,anchor=south west,yshift=2pt] at (.21,2.70){\({}^{\circ}\mathrm C\)};
 \coordinate (-bulb) at (0,.13);\coordinate (-stem) at (0,2.70);\coordinate (-meniscus) at (0,\yy);
 }}}

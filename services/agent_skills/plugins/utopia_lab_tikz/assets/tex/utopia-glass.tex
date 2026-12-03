@@ -11,7 +11,7 @@
 \foreach \i in {0,...,\labN}{\pgfmathsetmacro{\yy}{.22+2*\i/\labN}
  \draw[lab fine] (.12,\yy)--(.24,\yy);}
 \foreach \i in {0,.5,1}{\pgfmathsetmacro{\v}{\i*\labM}\node[lab small,anchor=west] at (.28,{.22+2*\i}){\UtopiaLabNum{\v}};}
-\node[lab small,anchor=west] at (.28,2.37){\UtopiaLabValue{unit}};
+\node[lab small,anchor=south west] at (.28,2.42){\UtopiaLabValue{unit}};
 \coordinate (-mouth) at (0,2.40);\coordinate (-base) at (0,-.09);\coordinate (-meniscus) at (0,{.22+2*\labF});
 }}}
 
@@ -88,7 +88,7 @@
 \tikzset{pics/lab/funnel/.style={code={
 \draw[lab white] (-.63,1.42)--(-.075,.73)--(-.075,.06)--(.075,.14)--(.075,.73)--(.63,1.42);
 \draw[lab white] (0,1.42) ellipse[x radius=.63,y radius=.09];
-\coordinate (-mouth) at (0,1.42);\coordinate (-tip) at (0,.10);
+\coordinate (-mouth) at (0,1.42);\coordinate (-tip) at (0,.10);\coordinate (-drain-edge) at (-.075,.06);
 }}}
 
 % 长颈漏斗
@@ -163,6 +163,8 @@
 \draw[lab white,rounded corners=.4mm] (-.043,0) rectangle (.043,1.7);
 \draw[lab fine] (-.014,.10)--(-.014,1.60);
 \coordinate (-tip) at (0,0);\coordinate (-handle) at (0,1.7);
+\coordinate (-side-left) at (-.043,.04);\coordinate (-side-right) at (.043,.04);
+\coordinate (-feed-left) at (-.043,1.40);
 }}}
 
 % U 形液柱压强计

@@ -1,0 +1,34 @@
+% Two separate ground joints open into the same round flask.
+\tikzset{pics/lab/two-neck-flask/.style={code={
+ \draw[lab line] (-.17,1.72)--(-.14,1.24)..controls (-.27,1.23) and (-.32,1.20)..(-.35,1.17)
+ --(-.52,1.46)--(-.72,1.35)--(-.54,1.04)
+ ..controls (-.88,.62) and (-.58,.05)..(-.04,.04)
+ ..controls (.59,.02) and (.86,.67)..(.45,1.06)
+ ..controls (.34,1.17) and (.19,1.19)..(.15,1.23)--(.18,1.72);
+ \draw[lab fine] (0,1.72) ellipse[x radius=.18,y radius=.042];
+ \draw[lab fine] (-.72,1.35)--(-.52,1.46) (-.65,1.25)--(-.47,1.35) (-.16,1.51)--(.16,1.51);
+ \coordinate (-mouth) at (0,1.72); \coordinate (-side) at (-.62,1.405);
+ \coordinate (-clamp) at (0,1.34); \coordinate (-base) at (0,.04);
+}}}
+% The jacket and central filter are distinct passages. The side port opens into the jacket.
+\tikzset{pics/lab/hot-water-funnel/.style={code={
+ \draw[lab line] (-.72,1.56)--(-.17,.51)--(-.17,.31)--(-.082,.31)
+ (.72,1.56)--(.44,1.02)--(.93,.58)--(.83,.46)--(.35,.87)--(.17,.51)--(.17,.31)--(.082,.31);
+ \draw[lab fine] (-.72,1.56)--(-.59,1.56) (.59,1.56)--(.72,1.56);
+ \draw[lab line] (-.61,1.56)--(-.077,.52)--(-.077,.05)--(.075,.10)--(.075,.52)--(.61,1.56);
+ \draw[lab fine] (-.61,1.56)--(.61,1.56) (.83,.46)--(.93,.58);
+ \foreach \h/\l/\r in {.69/.267/.16,.83/.342/.23,.97/.416/.3,1.11/.49/.37,1.25/.56/.445,1.39/.635/.52}
+ {\draw[lab fine] (-\l,\h)--(-\r,\h) (\l,\h)--(\r,\h);}
+ \coordinate (-mouth) at (0,1.56); \coordinate (-tip) at (0,.075);
+ \coordinate (-jacket) at (.88,.52); \coordinate (-clamp) at (0,.40);
+}}}
+% The knot and the hanging thread are separate from the semipermeable membrane.
+\tikzset{pics/lab/dialysis-bag/.style={code={
+ \draw[lab fine] (0,1.77)--(0,1.17);
+ \draw[lab line,fill=\UtopiaLabValue{shade}] (-.032,1.10)
+ ..controls (-.02,1) and (-.315,.79)..(-.31,.55)
+ ..controls (-.31,.11) and (.29,.11)..(.30,.55)
+ ..controls (.305,.81) and (.04,1.0)..(.039,1.11)--cycle;
+ \draw[lab line] (-.065,1.115)--(.061,1.115) (-.047,1.13)--(-.10,1.22)--(.096,1.22)--(.037,1.13);
+ \coordinate (-hang) at (0,1.77); \coordinate (-knot) at (0,1.12); \coordinate (-bag) at (0,.63);
+}}}

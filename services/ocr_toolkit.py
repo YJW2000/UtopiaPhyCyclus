@@ -38,6 +38,7 @@ def dispatch_hint():
     return (f"【{name}仪器调度·UtopiaLabTikZ/{subject()}】逐幅辨认题干、选项、答案和解析。"
             "遇到仪器仪表或组合装置，使用本库资料按原图绘制。尚缺资料时先返回 [[LAB_LOOKUP:器材名、量程格数或操作名]]；"
             "纯文本只返回标记，分页 JSON 放入唯一 stem 的 latex，答案 JSON 放入 answer_tex。"
+            "整机多用电表先核对 multimeter-front 的面板，局部表盘按原图量程与分度。电阻箱区分固定标尖与转动指针。独立器材图只留本体、刻度及铭牌。"
             "后台提供资料后再交完整原格式。无仪器直接转录。")
 
 
@@ -111,6 +112,8 @@ def reference(text, *, requested=False):
     for row in parts:
         keys = "、".join(row["parameters"]) or "无"
         lines.append(f"{row['name']} | 参数 {keys} | 锚点 {','.join(row['anchors'])} | {row['example']}")
+        if row.get("usage"):
+            lines.append(row["usage"])
     for row in meters:
         scale = f"{row['minimum']}…{row['maximum']} {row['unit']}" if row['maximum'] is not None else row['unit']
         grid = f"，{row['divisions']} 格" if row['divisions'] else "，按原图核对非均匀刻度"

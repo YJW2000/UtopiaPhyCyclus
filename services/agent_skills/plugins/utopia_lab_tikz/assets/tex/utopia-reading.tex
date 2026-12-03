@@ -31,16 +31,29 @@ pics/lab/cylinder-window/.style={code={\UtopiaLabWindow{0}}}}
 \coordinate (-mouth) at (0,2.78);\coordinate (-bead) at (0,.53);
 \coordinate (-tip) at (0,-.11);\coordinate (-meniscus) at (0,\yy);
 }}}
+% Angle (degrees) through which an actively pouring beaker is rotated.
+\pgfkeys{/utopia lab/pour angle/.initial=0}
 \tikzset{pics/lab/beaker/.style={code={
 \UtopiaLabFluid
 \def\body{(-.79,1.66)--(-.66,1.51)--(-.61,.12)..controls (-.60,.02) and (-.50,0)..(-.39,0)--(.39,0)..controls (.50,0) and (.60,.02)..(.61,.12)--(.66,1.59)}
 \pgfmathsetmacro{\yy}{.08+1.43*\labU}
+\pgfmathsetmacro{\pourAngle}{\UtopiaLabValue{pour angle}}
 \ifdim\labU pt>0pt\begin{scope}\clip \body--cycle;
+ \ifdim\pourAngle pt=0pt
  \fill[lab liquid] (-.70,0)--(-.70,{\yy+.021})..controls (-.45,{\yy-.009}) and (.45,{\yy-.009})..(.70,{\yy+.021})--(.70,0)--cycle;
- \draw[lab fine] (-.70,{\yy+.021})..controls (-.45,{\yy-.009}) and (.45,{\yy-.009})..(.70,{\yy+.021});\end{scope}\fi
+ \draw[lab fine] (-.70,{\yy+.021})..controls (-.45,{\yy-.009}) and (.45,{\yy-.009})..(.70,{\yy+.021});
+ \else
+  % Applying the picture's rotation to this slope gives a horizontal surface through the spout.
+  \pgfmathsetmacro{\slope}{tan(\pourAngle)}
+  \fill[lab liquid] (-.8,-3)--(-.8,{1.66+.01*\slope})--(.7,{1.66-1.49*\slope})--(.7,-3)--cycle;
+  \draw[lab fine] (-.79,1.66)--(.7,{1.66-1.49*\slope});
+ \fi\end{scope}\fi
+\ifdim\pourAngle pt=0pt\else\pgfmathsetmacro{\yy}{1.66-.79*tan(\pourAngle)}\fi
 \draw[lab line] \body;\draw[lab fine] (-.79,1.66)..controls (-.75,1.62) and (-.69,1.59)..(-.60,1.57)..controls(-.26,1.49) and (.59,1.48)..(.66,1.59)..controls (.54,1.69) and (-.39,1.71)..(-.63,1.63)--cycle;
 \foreach \i in {1,...,5}{\pgfmathsetmacro{\xx}{.56+.010*\i}\draw[lab fine] (\xx,{.14+.22*\i})--++(-.17,0);}
 \node[lab small] at (-.10,1.10){\UtopiaLabValue{capacity}};
+% Contact on the sloping right wall, 1.40 cm above the base.
+\coordinate (-wall-contact) at ({.61+(.66-.61)*(1.40-.12)/(1.59-.12)},1.40);
 \coordinate (-base) at (0,0);\coordinate (-mouth) at (0,1.60);\coordinate (-spout) at (-.79,1.66);
 \coordinate (-meniscus) at (0,\yy);
 }}}

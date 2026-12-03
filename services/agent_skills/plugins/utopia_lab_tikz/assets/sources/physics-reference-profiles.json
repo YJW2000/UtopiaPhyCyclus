@@ -1,0 +1,766 @@
+{
+  "figures": [
+    {
+      "id": "micrometer-front-school",
+      "source_kind": "用户提供的讲义插图",
+      "source_sheet_sha256": "219ba3989c1c0091ab5de5c036ad99252bf5e33d25d2585c71705ada63b36e4f",
+      "reference_box_px": [
+        286,
+        405,
+        647,
+        558
+      ],
+      "review": "核对测砧、螺杆、测微套筒、微调旋钮、锁紧与机身上的分度和量程。",
+      "native_paths": 46
+    },
+    {
+      "id": "micrometer-window-school",
+      "source_kind": "用户提供的讲义插图",
+      "source_sheet_sha256": "219ba3989c1c0091ab5de5c036ad99252bf5e33d25d2585c71705ada63b36e4f",
+      "reference_box_px": [
+        406,
+        806,
+        583,
+        933
+      ],
+      "review": "固定刻度 2.0 mm，基准线对 15，2.5 mm 刻线未露出，示数 2.150 mm。",
+      "native_paths": 27
+    },
+    {
+      "id": "vernier-front-school",
+      "source_kind": "用户提供的讲义插图",
+      "source_sheet_sha256": "219ba3989c1c0091ab5de5c036ad99252bf5e33d25d2585c71705ada63b36e4f",
+      "reference_box_px": [
+        238,
+        1049,
+        788,
+        1249
+      ],
+      "review": "结构示意。保留两组量爪、主尺、游标、深度尺与紧固螺钉；原图主尺只对 0–13 cm 标数。",
+      "native_paths": 219
+    },
+    {
+      "id": "ruler-wood-block-school",
+      "source_kind": "用户提供的讲义插图",
+      "source_sheet_sha256": "10fd8dd63099af3c1a19c85900b2d89f0aee0a01b5a884e1ae185c8a6e939bc0",
+      "reference_box_px": [
+        277,
+        494,
+        611,
+        647
+      ],
+      "review": "左边缘对零，1 cm 十分格，右边缘在 2.3 和 2.4 cm 之间，示数 2.34 cm。",
+      "native_paths": 40,
+      "measured_length_cm": 2.34
+    },
+    {
+      "id": "resistance-drum-box",
+      "source_kind": "用户提供的讲义插图",
+      "source_sheet_sha256": "10fd8dd63099af3c1a19c85900b2d89f0aee0a01b5a884e1ae185c8a6e939bc0",
+      "reference_box_px": [
+        131,
+        839,
+        344,
+        1128
+      ],
+      "review": "四个固定标尖读千、百、十、个位置 2、0、0、8，合计 2008 Ω。",
+      "native_paths": 18
+    },
+    {
+      "id": "resistance-pointer-box",
+      "source_kind": "用户提供的讲义插图",
+      "source_sheet_sha256": "10fd8dd63099af3c1a19c85900b2d89f0aee0a01b5a884e1ae185c8a6e939bc0",
+      "reference_box_px": [
+        478,
+        842,
+        854,
+        1131
+      ],
+      "review": "上排为 0.1 Ω、1 Ω，下排为 100 Ω、10 Ω。四个指针按画面次序读 3、6、0、8，合计 86.3 Ω。",
+      "native_paths": 96
+    },
+    {
+      "id": "multimeter-front",
+      "source_kind": "用户提供的讲义插图",
+      "source_sheet_sha256": "99e1e57a33bcdcf53b61857cbd1c122b5f66d2d5103fcf75e9ac982739e9f31c",
+      "reference_box_px": [
+        168,
+        5,
+        444,
+        347
+      ],
+      "review": "三道表弧、线性共用格、欧姆反向刻度、低交流专尺及两只插孔。仅保留表面铭文。",
+      "native_paths": 231,
+      "rounds": [
+        "拟合圆形三尺。",
+        "各弧独立微调，以源刻线测量非匀间距，保留51个共用线性刻线。",
+        "收窄选择柄尖端并取圆尾，调整字重、A螺钉灰底、机壳线宽和20欧姆长刻线。"
+      ],
+      "metrics": {
+        "round1": {
+          "width_mm": 69.13033570183649,
+          "height_mm": 85.6615025838216,
+          "pdf_images": 0,
+          "pdf_paths": 234,
+          "regions": {
+            "whole": {
+              "0": {
+                "precision": 0.6017,
+                "recall": 0.7475,
+                "f1": 0.6667
+              },
+              "1": {
+                "precision": 0.9048,
+                "recall": 0.9501,
+                "f1": 0.9269
+              },
+              "2": {
+                "precision": 0.9653,
+                "recall": 0.988,
+                "f1": 0.9765
+              },
+              "3": {
+                "precision": 0.9878,
+                "recall": 0.9958,
+                "f1": 0.9918
+              }
+            },
+            "glass-and-scales": {
+              "0": {
+                "precision": 0.6952,
+                "recall": 0.7033,
+                "f1": 0.6992
+              },
+              "1": {
+                "precision": 0.9341,
+                "recall": 0.9468,
+                "f1": 0.9404
+              },
+              "2": {
+                "precision": 0.9704,
+                "recall": 0.9897,
+                "f1": 0.98
+              },
+              "3": {
+                "precision": 0.9794,
+                "recall": 0.9958,
+                "f1": 0.9875
+              }
+            },
+            "linear-scale": {
+              "0": {
+                "precision": 0.7728,
+                "recall": 0.7311,
+                "f1": 0.7514
+              },
+              "1": {
+                "precision": 0.9734,
+                "recall": 0.9612,
+                "f1": 0.9673
+              },
+              "2": {
+                "precision": 0.9992,
+                "recall": 0.9957,
+                "f1": 0.9975
+              },
+              "3": {
+                "precision": 1.0,
+                "recall": 0.9993,
+                "f1": 0.9996
+              }
+            },
+            "ohms-scale": {
+              "0": {
+                "precision": 0.7871,
+                "recall": 0.7393,
+                "f1": 0.7624
+              },
+              "1": {
+                "precision": 0.9735,
+                "recall": 0.9593,
+                "f1": 0.9664
+              },
+              "2": {
+                "precision": 0.9954,
+                "recall": 0.9919,
+                "f1": 0.9936
+              },
+              "3": {
+                "precision": 0.9994,
+                "recall": 0.9989,
+                "f1": 0.9992
+              }
+            },
+            "lower-ac-scale": {
+              "0": {
+                "precision": 0.7734,
+                "recall": 0.7529,
+                "f1": 0.763
+              },
+              "1": {
+                "precision": 0.9557,
+                "recall": 0.937,
+                "f1": 0.9463
+              },
+              "2": {
+                "precision": 0.9898,
+                "recall": 0.9784,
+                "f1": 0.9841
+              },
+              "3": {
+                "precision": 0.9983,
+                "recall": 0.9884,
+                "f1": 0.9933
+              }
+            },
+            "selector": {
+              "0": {
+                "precision": 0.5378,
+                "recall": 0.8063,
+                "f1": 0.6452
+              },
+              "1": {
+                "precision": 0.7671,
+                "recall": 0.9331,
+                "f1": 0.842
+              },
+              "2": {
+                "precision": 0.899,
+                "recall": 0.9894,
+                "f1": 0.9421
+              },
+              "3": {
+                "precision": 0.9683,
+                "recall": 0.9994,
+                "f1": 0.9836
+              }
+            },
+            "terminals-and-ohm-adjust": {
+              "0": {
+                "precision": 0.6931,
+                "recall": 0.7094,
+                "f1": 0.7012
+              },
+              "1": {
+                "precision": 0.9647,
+                "recall": 0.9621,
+                "f1": 0.9634
+              },
+              "2": {
+                "precision": 0.9912,
+                "recall": 0.9982,
+                "f1": 0.9947
+              },
+              "3": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "scale-zero-assembly": {
+              "0": {
+                "precision": 0.8286,
+                "recall": 0.694,
+                "f1": 0.7553
+              },
+              "1": {
+                "precision": 0.9789,
+                "recall": 0.8703,
+                "f1": 0.9214
+              },
+              "2": {
+                "precision": 0.997,
+                "recall": 0.9332,
+                "f1": 0.9641
+              },
+              "3": {
+                "precision": 1.0,
+                "recall": 0.971,
+                "f1": 0.9853
+              }
+            },
+            "range-legends": {
+              "0": {
+                "precision": 0.5958,
+                "recall": 0.69,
+                "f1": 0.6394
+              },
+              "1": {
+                "precision": 0.8397,
+                "recall": 0.9231,
+                "f1": 0.8794
+              },
+              "2": {
+                "precision": 0.9405,
+                "recall": 0.9846,
+                "f1": 0.962
+              },
+              "3": {
+                "precision": 0.9833,
+                "recall": 0.9961,
+                "f1": 0.9897
+              }
+            }
+          }
+        },
+        "round2": {
+          "width_mm": 69.13033570183649,
+          "height_mm": 85.6615025838216,
+          "pdf_images": 0,
+          "pdf_paths": 234,
+          "regions": {
+            "whole": {
+              "0": {
+                "precision": 0.6076,
+                "recall": 0.755,
+                "f1": 0.6733
+              },
+              "1": {
+                "precision": 0.906,
+                "recall": 0.9522,
+                "f1": 0.9285
+              },
+              "2": {
+                "precision": 0.9657,
+                "recall": 0.9882,
+                "f1": 0.9768
+              },
+              "3": {
+                "precision": 0.9878,
+                "recall": 0.9956,
+                "f1": 0.9917
+              }
+            },
+            "glass-and-scales": {
+              "0": {
+                "precision": 0.7161,
+                "recall": 0.7249,
+                "f1": 0.7204
+              },
+              "1": {
+                "precision": 0.9385,
+                "recall": 0.9527,
+                "f1": 0.9455
+              },
+              "2": {
+                "precision": 0.9716,
+                "recall": 0.9903,
+                "f1": 0.9809
+              },
+              "3": {
+                "precision": 0.9794,
+                "recall": 0.9951,
+                "f1": 0.9872
+              }
+            },
+            "linear-scale": {
+              "0": {
+                "precision": 0.8109,
+                "recall": 0.7678,
+                "f1": 0.7888
+              },
+              "1": {
+                "precision": 0.9787,
+                "recall": 0.9655,
+                "f1": 0.9721
+              },
+              "2": {
+                "precision": 1.0,
+                "recall": 0.9957,
+                "f1": 0.9978
+              },
+              "3": {
+                "precision": 1.0,
+                "recall": 0.9993,
+                "f1": 0.9996
+              }
+            },
+            "ohms-scale": {
+              "0": {
+                "precision": 0.823,
+                "recall": 0.7762,
+                "f1": 0.7989
+              },
+              "1": {
+                "precision": 0.9805,
+                "recall": 0.9707,
+                "f1": 0.9756
+              },
+              "2": {
+                "precision": 0.9977,
+                "recall": 0.9962,
+                "f1": 0.997
+              },
+              "3": {
+                "precision": 0.9994,
+                "recall": 0.9989,
+                "f1": 0.9992
+              }
+            },
+            "lower-ac-scale": {
+              "0": {
+                "precision": 0.8109,
+                "recall": 0.7894,
+                "f1": 0.8
+              },
+              "1": {
+                "precision": 0.9676,
+                "recall": 0.9486,
+                "f1": 0.958
+              },
+              "2": {
+                "precision": 0.9932,
+                "recall": 0.9735,
+                "f1": 0.9832
+              },
+              "3": {
+                "precision": 0.9983,
+                "recall": 0.9834,
+                "f1": 0.9908
+              }
+            },
+            "selector": {
+              "0": {
+                "precision": 0.5378,
+                "recall": 0.8063,
+                "f1": 0.6452
+              },
+              "1": {
+                "precision": 0.7671,
+                "recall": 0.9331,
+                "f1": 0.842
+              },
+              "2": {
+                "precision": 0.899,
+                "recall": 0.9894,
+                "f1": 0.9421
+              },
+              "3": {
+                "precision": 0.9683,
+                "recall": 0.9994,
+                "f1": 0.9836
+              }
+            },
+            "terminals-and-ohm-adjust": {
+              "0": {
+                "precision": 0.6931,
+                "recall": 0.7094,
+                "f1": 0.7012
+              },
+              "1": {
+                "precision": 0.9647,
+                "recall": 0.9621,
+                "f1": 0.9634
+              },
+              "2": {
+                "precision": 0.9912,
+                "recall": 0.9982,
+                "f1": 0.9947
+              },
+              "3": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "scale-zero-assembly": {
+              "0": {
+                "precision": 0.8286,
+                "recall": 0.694,
+                "f1": 0.7553
+              },
+              "1": {
+                "precision": 0.9789,
+                "recall": 0.8703,
+                "f1": 0.9214
+              },
+              "2": {
+                "precision": 0.997,
+                "recall": 0.9332,
+                "f1": 0.9641
+              },
+              "3": {
+                "precision": 1.0,
+                "recall": 0.971,
+                "f1": 0.9853
+              }
+            },
+            "range-legends": {
+              "0": {
+                "precision": 0.5958,
+                "recall": 0.69,
+                "f1": 0.6394
+              },
+              "1": {
+                "precision": 0.8397,
+                "recall": 0.9231,
+                "f1": 0.8794
+              },
+              "2": {
+                "precision": 0.9405,
+                "recall": 0.9846,
+                "f1": 0.962
+              },
+              "3": {
+                "precision": 0.9833,
+                "recall": 0.9961,
+                "f1": 0.9897
+              }
+            }
+          }
+        },
+        "final": {
+          "width_mm": 69.13033570183649,
+          "height_mm": 85.6615025838216,
+          "pdf_images": 0,
+          "pdf_paths": 231,
+          "regions": {
+            "whole": {
+              "0": {
+                "precision": 0.6505,
+                "recall": 0.7568,
+                "f1": 0.6996
+              },
+              "1": {
+                "precision": 0.931,
+                "recall": 0.9669,
+                "f1": 0.9486
+              },
+              "2": {
+                "precision": 0.9766,
+                "recall": 0.9938,
+                "f1": 0.9852
+              },
+              "3": {
+                "precision": 0.9923,
+                "recall": 0.9984,
+                "f1": 0.9953
+              }
+            },
+            "glass-and-scales": {
+              "0": {
+                "precision": 0.7013,
+                "recall": 0.7609,
+                "f1": 0.7299
+              },
+              "1": {
+                "precision": 0.9355,
+                "recall": 0.9683,
+                "f1": 0.9516
+              },
+              "2": {
+                "precision": 0.9706,
+                "recall": 0.9954,
+                "f1": 0.9828
+              },
+              "3": {
+                "precision": 0.9817,
+                "recall": 0.998,
+                "f1": 0.9898
+              }
+            },
+            "linear-scale": {
+              "0": {
+                "precision": 0.7825,
+                "recall": 0.7994,
+                "f1": 0.7909
+              },
+              "1": {
+                "precision": 0.9796,
+                "recall": 0.9856,
+                "f1": 0.9826
+              },
+              "2": {
+                "precision": 1.0,
+                "recall": 0.9993,
+                "f1": 0.9996
+              },
+              "3": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "ohms-scale": {
+              "0": {
+                "precision": 0.7932,
+                "recall": 0.813,
+                "f1": 0.803
+              },
+              "1": {
+                "precision": 0.9773,
+                "recall": 0.9881,
+                "f1": 0.9826
+              },
+              "2": {
+                "precision": 0.9963,
+                "recall": 1.0,
+                "f1": 0.9981
+              },
+              "3": {
+                "precision": 0.9995,
+                "recall": 1.0,
+                "f1": 0.9997
+              }
+            },
+            "lower-ac-scale": {
+              "0": {
+                "precision": 0.782,
+                "recall": 0.8209,
+                "f1": 0.801
+              },
+              "1": {
+                "precision": 0.9479,
+                "recall": 0.9619,
+                "f1": 0.9548
+              },
+              "2": {
+                "precision": 0.981,
+                "recall": 0.9751,
+                "f1": 0.9781
+              },
+              "3": {
+                "precision": 0.9968,
+                "recall": 0.9834,
+                "f1": 0.9901
+              }
+            },
+            "selector": {
+              "0": {
+                "precision": 0.6407,
+                "recall": 0.7565,
+                "f1": 0.6938
+              },
+              "1": {
+                "precision": 0.8668,
+                "recall": 0.9085,
+                "f1": 0.8871
+              },
+              "2": {
+                "precision": 0.9687,
+                "recall": 0.9842,
+                "f1": 0.9764
+              },
+              "3": {
+                "precision": 0.9985,
+                "recall": 0.9994,
+                "f1": 0.999
+              }
+            },
+            "terminals-and-ohm-adjust": {
+              "0": {
+                "precision": 0.6987,
+                "recall": 0.7491,
+                "f1": 0.723
+              },
+              "1": {
+                "precision": 0.9646,
+                "recall": 0.9801,
+                "f1": 0.9723
+              },
+              "2": {
+                "precision": 0.9916,
+                "recall": 1.0,
+                "f1": 0.9958
+              },
+              "3": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "scale-zero-assembly": {
+              "0": {
+                "precision": 0.8537,
+                "recall": 0.8816,
+                "f1": 0.8674
+              },
+              "1": {
+                "precision": 0.9817,
+                "recall": 0.9899,
+                "f1": 0.9858
+              },
+              "2": {
+                "precision": 0.9976,
+                "recall": 1.0,
+                "f1": 0.9988
+              },
+              "3": {
+                "precision": 1.0,
+                "recall": 1.0,
+                "f1": 1.0
+              }
+            },
+            "range-legends": {
+              "0": {
+                "precision": 0.6494,
+                "recall": 0.7061,
+                "f1": 0.6766
+              },
+              "1": {
+                "precision": 0.8965,
+                "recall": 0.9267,
+                "f1": 0.9113
+              },
+              "2": {
+                "precision": 0.9787,
+                "recall": 0.9851,
+                "f1": 0.9819
+              },
+              "3": {
+                "precision": 0.9993,
+                "recall": 0.9966,
+                "f1": 0.998
+              }
+            }
+          }
+        }
+      },
+      "limitations": [
+        "扫描的纸纹、噪点与印刷字形差异依然可见。",
+        "针在欧姆与低交流弧交叉处遮挡的小刻线无法独立计数。",
+        "两个几何参数不提供角度至读数的换算。"
+      ],
+      "tested_width_mm": [
+        69.13,
+        55
+      ]
+    }
+  ],
+  "text_only_scales": {
+    "source": "物理参考第二页上方文字；本页未展示甲、乙表盘原图。",
+    "division_count": 30,
+    "scale_examples": [
+      {
+        "unit": "A",
+        "maxima": [
+          0.6,
+          3
+        ],
+        "division_values": [
+          0.02,
+          0.1
+        ],
+        "readings": [
+          0.34,
+          1.7
+        ]
+      },
+      {
+        "unit": "V",
+        "maxima": [
+          3,
+          15
+        ],
+        "division_values": [
+          0.1,
+          0.5
+        ],
+        "readings": [
+          2.2,
+          11.0
+        ]
+      }
+    ]
+  }
+}

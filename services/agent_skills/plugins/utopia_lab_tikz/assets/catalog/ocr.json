@@ -2,6 +2,50 @@
   "subject": "physics",
   "instruments": [
     {
+      "id": "multimeter-front",
+      "name": "指针式多用电表整机正面",
+      "aliases": [
+        "多用电表实物图",
+        "多用电表整机",
+        "多用电表实物外观",
+        "万用表实物图",
+        "指针式多用电表整机",
+        "万用表整机",
+        "多用电表",
+        "万用表",
+        "指针式万用表面板",
+        "A-V-Ω 三排共用刻度",
+        "带 A 机械调零、B 欧姆调零的多用表"
+      ],
+      "parameters": [
+        "front pointer angle",
+        "front selector angle"
+      ],
+      "anchors": [
+        "center",
+        "pointer",
+        "pointer-base",
+        "selector",
+        "selector-tip",
+        "mechanical-zero",
+        "ohm-zero",
+        "positive",
+        "negative",
+        "common",
+        "ohm-left",
+        "ohm-right",
+        "linear-left",
+        "linear-right",
+        "ac-left",
+        "ac-right"
+      ],
+      "example": "\\pic[/utopia lab/front pointer angle=69.1,/utopia lab/front selector angle=158.8] (device) {lab/multimeter-front};",
+      "usage": "完整黑白正面净图。包括欧姆反向非匀刻度、0–250/0–50/0–10 三排共用刻度和 2.5 V 交流专尺。A 为机械调零，B 为欧姆调零。两角均从水平向右逆时针计，分别控制针身与选择开关的几何方向；初始旋柄指向直流电流 100 mA 挡。按原题选择读数刻度和单位。",
+      "anchor_patterns": {
+        "linear-tick-{i}": "从最左端至满偏共50格，i取0到50；三个线性量程共用这组刻线。"
+      }
+    },
+    {
       "id": "ammeter",
       "name": "指针电流表",
       "aliases": [
@@ -23,7 +67,10 @@
         "pivot",
         "pointer"
       ],
-      "example": "\\pic[/utopia lab/maximum=3,/utopia lab/divisions=30,/utopia lab/reading=1.8] (device) {lab/ammeter};"
+      "example": "\\pic[/utopia lab/maximum=3,/utopia lab/divisions=30,/utopia lab/reading=1.8] (device) {lab/ammeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。"
+      }
     },
     {
       "id": "voltmeter",
@@ -47,7 +94,10 @@
         "pivot",
         "pointer"
       ],
-      "example": "\\pic[/utopia lab/maximum=15,/utopia lab/divisions=30,/utopia lab/reading=4.5] (device) {lab/voltmeter};"
+      "example": "\\pic[/utopia lab/maximum=15,/utopia lab/divisions=30,/utopia lab/reading=4.5] (device) {lab/voltmeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。"
+      }
     },
     {
       "id": "millivoltmeter",
@@ -71,7 +121,10 @@
         "pivot",
         "pointer"
       ],
-      "example": "\\pic[/utopia lab/preset=mv-100-50] (device) {lab/millivoltmeter};"
+      "example": "\\pic[/utopia lab/preset=mv-100-50] (device) {lab/millivoltmeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。"
+      }
     },
     {
       "id": "galvanometer",
@@ -92,7 +145,10 @@
         "pivot",
         "pointer"
       ],
-      "example": "\\pic[/utopia lab/maximum=300,/utopia lab/divisions=60,/utopia lab/major intervals=6,/utopia lab/unit={\\(\\mu\\mathrm A\\)},/utopia lab/reading=-120] (device) {lab/galvanometer};"
+      "example": "\\pic[/utopia lab/maximum=300,/utopia lab/divisions=60,/utopia lab/major intervals=6,/utopia lab/unit={\\(\\mu\\mathrm A\\)},/utopia lab/reading=-120] (device) {lab/galvanometer};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。"
+      }
     },
     {
       "id": "multimeter",
@@ -122,7 +178,12 @@
         "pointer",
         "selector-tip"
       ],
-      "example": "\\pic[/utopia lab/mode=OHM,/utopia lab/ohm center=20,/utopia lab/multiplier=10,/utopia lab/reading=200,/utopia lab/divisions=25,/utopia lab/maximum=50] (device) {lab/multimeter};"
+      "example": "\\pic[/utopia lab/mode=OHM,/utopia lab/ohm center=20,/utopia lab/multiplier=10,/utopia lab/reading=200,/utopia lab/divisions=25,/utopia lab/maximum=50] (device) {lab/multimeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。",
+        "ohm-{mark}": "表盘印刷的电阻值，inf 表示无穷大。",
+        "ac-tick-{i}": "shared face=true 时最内圈低电压交流示例弧，0 至 25。"
+      }
     },
     {
       "id": "resistance-box",
@@ -168,7 +229,11 @@
         "pivot",
         "pointer"
       ],
-      "example": "\\pic[/utopia lab/preset=c65-ma-1-100] (device) {lab/dual-milliammeter};"
+      "example": "\\pic[/utopia lab/preset=c65-ma-1-100] (device) {lab/dual-milliammeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。",
+        "secondary-tick-{i}": "副弧对应刻度。"
+      }
     },
     {
       "id": "triple-voltmeter",
@@ -201,7 +266,12 @@
         "pointer",
         "tertiary"
       ],
-      "example": "\\pic[/utopia lab/preset=triple-v-6-30] (device) {lab/triple-voltmeter};"
+      "example": "\\pic[/utopia lab/preset=triple-v-6-30] (device) {lab/triple-voltmeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。",
+        "secondary-tick-{i}": "副弧对应刻度。",
+        "tertiary-tick-{i}": "第三套刻度，对应中量程端子。"
+      }
     },
     {
       "id": "triple-ammeter",
@@ -234,7 +304,12 @@
         "pointer",
         "tertiary"
       ],
-      "example": "\\pic[/utopia lab/preset=triple-a-1p5-30] (device) {lab/triple-ammeter};"
+      "example": "\\pic[/utopia lab/preset=triple-a-1p5-30] (device) {lab/triple-ammeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。",
+        "secondary-tick-{i}": "副弧对应刻度。",
+        "tertiary-tick-{i}": "第三套刻度，对应中量程端子。"
+      }
     },
     {
       "id": "electronic-balance",
@@ -379,13 +454,15 @@
       ],
       "parameters": [
         "level",
-        "capacity"
+        "capacity",
+        "pour angle"
       ],
       "anchors": [
         "base",
         "mouth",
         "spout",
-        "meniscus"
+        "meniscus",
+        "wall-contact"
       ],
       "example": "\\pic[/utopia lab/level=.55,/utopia lab/capacity={250 mL}] (device) {lab/beaker};"
     },
@@ -599,7 +676,10 @@
         "pivot",
         "pointer"
       ],
-      "example": "\\pic[/utopia lab/maximum=50,/utopia lab/divisions=25,/utopia lab/reading=32] (device) {lab/milliammeter};"
+      "example": "\\pic[/utopia lab/maximum=50,/utopia lab/divisions=25,/utopia lab/reading=32] (device) {lab/milliammeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。"
+      }
     },
     {
       "id": "microammeter",
@@ -622,7 +702,10 @@
         "pivot",
         "pointer"
       ],
-      "example": "\\pic[/utopia lab/maximum=100,/utopia lab/divisions=50,/utopia lab/reading=65] (device) {lab/microammeter};"
+      "example": "\\pic[/utopia lab/maximum=100,/utopia lab/divisions=50,/utopia lab/reading=65] (device) {lab/microammeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。"
+      }
     },
     {
       "id": "dual-ammeter",
@@ -653,7 +736,11 @@
         "pivot",
         "pointer"
       ],
-      "example": "\\pic[/utopia lab/maximum=3,/utopia lab/secondary maximum=.6,/utopia lab/active range=secondary,/utopia lab/divisions=30,/utopia lab/reading=.42] (device) {lab/dual-ammeter};"
+      "example": "\\pic[/utopia lab/maximum=3,/utopia lab/secondary maximum=.6,/utopia lab/active range=secondary,/utopia lab/divisions=30,/utopia lab/reading=.42] (device) {lab/dual-ammeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。",
+        "secondary-tick-{i}": "副弧对应刻度。"
+      }
     },
     {
       "id": "dual-voltmeter",
@@ -684,7 +771,11 @@
         "pivot",
         "pointer"
       ],
-      "example": "\\pic[/utopia lab/maximum=15,/utopia lab/secondary maximum=3,/utopia lab/active range=primary,/utopia lab/divisions=30,/utopia lab/reading=9] (device) {lab/dual-voltmeter};"
+      "example": "\\pic[/utopia lab/maximum=15,/utopia lab/secondary maximum=3,/utopia lab/active range=primary,/utopia lab/divisions=30,/utopia lab/reading=9] (device) {lab/dual-voltmeter};",
+      "anchor_patterns": {
+        "tick-{i}": "线性刻度，第 0 格至总格数（含两端）。",
+        "secondary-tick-{i}": "副弧对应刻度。"
+      }
     },
     {
       "id": "probes",
@@ -996,6 +1087,410 @@
         "display"
       ],
       "example": "\\pic[/utopia lab/reading=2.30] (device) {lab/digital-voltmeter};"
+    },
+    {
+      "id": "voltmeter-yi2022",
+      "name": "2022 全国乙卷第23题图 b · 电压表",
+      "aliases": [
+        "全国乙卷2022第23题电压表",
+        "3 V 三十格"
+      ],
+      "parameters": [
+        "exam meter pointer"
+      ],
+      "anchors": [
+        "center",
+        "zero",
+        "full",
+        "pointer-base",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/voltmeter-yi2022};",
+      "usage": "标数 0、1、2、3；零至满偏30格，每格0.1 V。指针约在第23格，示数2.30 V。表盘截面未显示接线柱。 参数 off 隐去指针，pointer-base 为针身露出的起点。",
+      "anchor_patterns": {
+        "tick-{i}": "从零到满偏的30格，序号0至30（含端点）。"
+      }
+    },
+    {
+      "id": "milliammeter-yi2022",
+      "name": "2022 全国乙卷第23题图 c · 毫安表",
+      "aliases": [
+        "全国乙卷2022第23题毫安表",
+        "1 mA 五十格"
+      ],
+      "parameters": [
+        "exam meter pointer"
+      ],
+      "anchors": [
+        "center",
+        "zero",
+        "full",
+        "pointer-base",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/milliammeter-yi2022};",
+      "usage": "标数 0 至 1.0，每0.2 mA注数一次；全弧50格，每格0.02 mA。指针约在第42格，读作0.84 mA。表面未画接线柱。 参数 off 隐去指针，pointer-base 为针身露出的起点。",
+      "anchor_patterns": {
+        "tick-{i}": "从零到满偏的50格，序号0至50（含端点）。"
+      }
+    },
+    {
+      "id": "milliammeter-beijing2022",
+      "name": "2022 北京东城高三一模第10题乙 · 毫安表",
+      "aliases": [
+        "东城一模2022毫安表",
+        "5 mA 五十格"
+      ],
+      "parameters": [
+        "exam meter pointer"
+      ],
+      "anchors": [
+        "center",
+        "zero",
+        "full",
+        "pointer-base",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/milliammeter-beijing2022};",
+      "usage": "上方刻度弧略倾斜，0至5 mA分为50格，每格0.1 mA。指针指向3 mA大刻线，参考答案记作3.00 mA。本小图只含弧面，甲图中的表笔另画。 参数 off 隐去指针，pointer-base 为针身露出的起点。",
+      "anchor_patterns": {
+        "tick-{i}": "从零到满偏的50格，序号0至50（含端点）。"
+      }
+    },
+    {
+      "id": "dual-ammeter-jdfz2019",
+      "name": "2019 北京交大附中高二期中第21题图16 · 电流表",
+      "aliases": [
+        "双量程电流表",
+        "交大附中2019第21题",
+        "0.6 A及3 A"
+      ],
+      "parameters": [
+        "exam meter pointer"
+      ],
+      "anchors": [
+        "center",
+        "zero",
+        "full",
+        "pointer-base",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/dual-ammeter-jdfz2019};",
+      "usage": "两行读数共用30格。外排0、1、2、3 A，每格0.1 A；内排0、0.2、0.4、0.6 A，每格0.02 A。依据题干选择0.6 A表，指针约第25格，读0.50 A。图16仅含表面，旁边图15另画端子。 参数 off 隐去指针，pointer-base 为针身露出的起点。",
+      "anchor_patterns": {
+        "tick-{i}": "两排共用的第0至30格。"
+      }
+    },
+    {
+      "id": "dual-voltmeter-jdfz2019",
+      "name": "2019 北京交大附中高二期中第21题图16 · 电压表",
+      "aliases": [
+        "双量程电压表",
+        "交大附中2019第21题",
+        "3 V及15 V"
+      ],
+      "parameters": [
+        "exam meter pointer"
+      ],
+      "anchors": [
+        "center",
+        "zero",
+        "full",
+        "pointer-base",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/dual-voltmeter-jdfz2019};",
+      "usage": "两行读数共用30格。外排0、5、10、15 V，每格0.5 V；内排0、1、2、3 V，每格0.1 V。依据题干选择3 V表，指针约第26格，读2.60 V。图16仅含表面，旁边图15另画端子。 参数 off 隐去指针，pointer-base 为针身露出的起点。",
+      "anchor_patterns": {
+        "tick-{i}": "两排共用的第0至30格。"
+      }
+    },
+    {
+      "id": "multimeter-dc-2025-q11",
+      "name": "2025 黑吉辽蒙高考物理第11题图 c · 指针多用电表",
+      "aliases": [
+        "黑吉辽蒙2025第11题",
+        "三弧多用电表",
+        "0.5 V直流档"
+      ],
+      "parameters": [
+        "exam meter pointer"
+      ],
+      "anchors": [
+        "center",
+        "ohm-left",
+        "ohm-right",
+        "shared-left",
+        "shared-right",
+        "ac-left",
+        "ac-right",
+        "pointer-base",
+        "pointer"
+      ],
+      "example": "\\pic[/utopia lab/exam meter pointer=on] (device) {lab/multimeter-dc-2025-q11};",
+      "usage": "依次核对反向非等距Ω弧、三排共用的线性刻度和低压交流非线性弧。共用50格，三排分别为0–250、0–50、0–10。题干给定直流0.5 V挡，每格0.01 V，红针落在第37与38格之间，同卷所附解析读0.377 V。图 c 无接线柱、表笔或转换开关。 参数 off 隐去指针，pointer-base 为针身露出的起点。",
+      "anchor_patterns": {
+        "ohm-tick-{i}": "图面上从左向右的第0至49根可辨认欧姆刻划，左端对应∞，右端对应0。",
+        "shared-tick-{i}": "中央线性刻度，第0至50格。",
+        "ac-tick-{i}": "最下方交流刻度中可辨的43根刻划，序号从左到右为0至42。"
+      }
+    },
+    {
+      "id": "vernier-tj2022",
+      "name": "十等分游标卡尺局部（天津2022）",
+      "aliases": [
+        "vernier-scale",
+        "十等分游标卡尺局部",
+        "天津2022 · 第9题（1）"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "main-zero",
+        "vernier-zero",
+        "coincidence"
+      ],
+      "example": "\\pic (device) {lab/vernier-tj2022};",
+      "usage": "主尺0、1、2、3 cm，下尺0至10共10等分；游标第5线与主尺15 mm刻线对齐，读数10.5 mm。用于该原题图，其他题按实际读数选用通用图元。"
+    },
+    {
+      "id": "caliper-mentougou2020",
+      "name": "卡尺夹球及游标放大窗（北京门头沟2020一模）",
+      "aliases": [
+        "vernier-caliper-sphere",
+        "卡尺夹球及游标放大窗",
+        "北京门头沟2020一模 · 第16题（1）"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "fixed-jaw",
+        "moving-jaw",
+        "sphere",
+        "vernier-zero",
+        "coincidence"
+      ],
+      "example": "\\pic (device) {lab/caliper-mentougou2020};",
+      "usage": "下部外测量爪夹球，虚框放大局部；零线越过18 mm，第4线对准22 mm，读数18.4 mm（卷内答案1.84 cm）。用于该原题图，其他题按实际读数选用通用图元。"
+    },
+    {
+      "id": "micrometer-zero-new2023",
+      "name": "螺旋测微器合拢时的零位（新课标2023）",
+      "aliases": [
+        "micrometer-pendulum",
+        "螺旋测微器合拢时的零位",
+        "新课标2023 · 第23题（1）图(a)"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "datum",
+        "edge",
+        "thimble-zero"
+      ],
+      "example": "\\pic (device) {lab/micrometer-zero-new2023};",
+      "usage": "固定尺横线位于微分筒0刻线上方约0.7小格；正零差约0.007 mm，随后应从示数中减去。用于该原题图，其他题按实际读数选用通用图元。"
+    },
+    {
+      "id": "micrometer-ball-new2023",
+      "name": "螺旋测微器夹球示数（新课标2023）",
+      "aliases": [
+        "micrometer-pendulum",
+        "螺旋测微器夹球示数",
+        "新课标2023 · 第23题（1）图(b)"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "datum",
+        "edge",
+        "thimble-zero"
+      ],
+      "example": "\\pic (device) {lab/micrometer-ball-new2023};",
+      "usage": "固定尺露出20 mm；参考线在微分筒第3与第4线之间，示数约20.034 mm，与图(a)配对扣零差后球径约20.027 mm。用于该原题图，其他题按实际读数选用通用图元。"
+    },
+    {
+      "id": "interference-bj2025",
+      "name": "双缝干涉装置的整机与光轴（北京2025）",
+      "aliases": [
+        "double-slit-and-measuring-head",
+        "双缝干涉装置的整机与光轴",
+        "北京2025 · 第15题（2）图1"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "lamp",
+        "lens",
+        "filter",
+        "single",
+        "double",
+        "receiver",
+        "rail"
+      ],
+      "example": "\\pic (device) {lab/interference-bj2025};",
+      "usage": "核对光源、透镜、滤光片、A单缝、B双缝、遮光筒、测量头的顺序。A、B各保留沿竖线的侧视断口，图中未正面画双缝；蓝色点画光轴穿过各光学元件。用于该原题图，其他题按实际读数选用通用图元。"
+    },
+    {
+      "id": "interference-head-bj2025",
+      "name": "双缝干涉仪测量头读数窗（北京2025）",
+      "aliases": [
+        "double-slit-and-measuring-head",
+        "双缝干涉仪测量头读数窗",
+        "北京2025 · 第15题（2）图2"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "datum",
+        "edge",
+        "scale-15",
+        "scale-20"
+      ],
+      "example": "\\pic (device) {lab/interference-head-bj2025};",
+      "usage": "主尺0、1、2、3 mm在横线下，半毫米线在上；参考线在18与19之间。3 mm＋18.5×0.01 mm＝3.185 mm。用于该原题图，其他题按实际读数选用通用图元。"
+    },
+    {
+      "id": "ruler-liaoning2024",
+      "name": "毫米刻度尺测半圆形积木外径（辽宁2024）",
+      "aliases": [
+        "liaoning-group",
+        "毫米刻度尺测半圆形积木外径",
+        "辽宁2024 · 第12题（1）图(b)"
+      ],
+      "parameters": [],
+      "anchors": [
+        "center",
+        "zero",
+        "object-end",
+        "magnified-end",
+        "millimetre"
+      ],
+      "example": "\\pic (device) {lab/ruler-liaoning2024};",
+      "usage": "半环外缘左端对准0。右端引入放大窗，外缘落在7.5和7.6 cm间；估读7.55 cm。1 mm为一小格，读外径。用于该原题图，其他题按实际读数选用通用图元。"
+    },
+    {
+      "id": "resistance-drum-box",
+      "name": "转动数字盘电阻箱",
+      "aliases": [
+        "电阻箱",
+        "电阻箱固定标尖",
+        "旋转数字盘电阻箱"
+      ],
+      "parameters": [
+        "box thousands",
+        "box hundreds",
+        "box tens",
+        "box units"
+      ],
+      "anchors": [
+        "left",
+        "right",
+        "thousands",
+        "hundreds",
+        "tens",
+        "units"
+      ],
+      "example": "\\pic (device) {lab/resistance-drum-box};",
+      "usage": "四个固定三角标尖分别对准可转动数字盘。参考状态为 2008 Ω。"
+    },
+    {
+      "id": "resistance-pointer-box",
+      "name": "转动指针电阻箱",
+      "aliases": [
+        "电阻箱",
+        "电阻箱旋钮指针",
+        "活动指针电阻箱"
+      ],
+      "parameters": [
+        "box hundreds",
+        "box tens",
+        "box units",
+        "box tenths"
+      ],
+      "anchors": [
+        "upper",
+        "lower",
+        "hundreds",
+        "tens",
+        "units",
+        "tenths"
+      ],
+      "example": "\\pic (device) {lab/resistance-pointer-box};",
+      "usage": "数字固定，转动旋钮上的指针。参考状态为 86.3 Ω。"
+    },
+    {
+      "id": "micrometer-front-school",
+      "name": "螺旋测微器整机（0–15 mm）",
+      "aliases": [
+        "螺旋测微器整机",
+        "千分尺构造"
+      ],
+      "parameters": [],
+      "anchors": [
+        "anvil",
+        "spindle",
+        "lock",
+        "index",
+        "ratchet",
+        "frame"
+      ],
+      "example": "\\pic (device) {lab/micrometer-front-school};",
+      "usage": "机身铭牌 0.01 mm、0–15 mm；分别核对测砧、测微螺杆、锁紧、棘轮。"
+    },
+    {
+      "id": "micrometer-window-school",
+      "name": "螺旋测微器示数窗（2.150 mm）",
+      "aliases": [
+        "2.150 mm",
+        "测微器局部读数"
+      ],
+      "parameters": [],
+      "anchors": [
+        "index",
+        "zero"
+      ],
+      "example": "\\pic (device) {lab/micrometer-window-school};",
+      "usage": "固定刻度 2.0 mm，基准线对可动刻度 15.0，每格 0.01 mm。"
+    },
+    {
+      "id": "vernier-front-school",
+      "name": "游标卡尺整机（0.1 mm）",
+      "aliases": [
+        "游标卡尺整机",
+        "游标卡尺构造",
+        "内外测量爪"
+      ],
+      "parameters": [],
+      "anchors": [
+        "outer-fixed",
+        "outer-moving",
+        "inner-fixed",
+        "inner-moving",
+        "lock",
+        "depth",
+        "vernier-zero"
+      ],
+      "example": "\\pic (device) {lab/vernier-front-school};",
+      "usage": "构造图；逐一核对内外爪、深度尺、紧固螺钉和游标铭牌。读数题须另核对零位和对齐格。"
+    },
+    {
+      "id": "ruler-wood-block-school",
+      "name": "毫米刻度尺测木块",
+      "aliases": [
+        "木块长度",
+        "木块与刻度尺",
+        "2.34 cm"
+      ],
+      "parameters": [],
+      "anchors": [
+        "start",
+        "end",
+        "zero",
+        "one-cm"
+      ],
+      "example": "\\pic (device) {lab/ruler-wood-block-school};",
+      "usage": "左边缘对零线，右边缘对 2.34 cm；图中 1 cm 分成十格。"
     }
   ],
   "meters": [

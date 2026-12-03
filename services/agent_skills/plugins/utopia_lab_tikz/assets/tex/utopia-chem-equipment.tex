@@ -7,6 +7,21 @@
 \coordinate (-base) at (0,.02);
 }}}
 
+% Radius of the single central bore for an inserted stem, in centimetres.
+% Zero keeps the original open neck. Only the two sides of the mounted
+% collar are opaque; the instrument passing through the bore remains visible.
+\pgfkeys{/utopia lab/neck bore/.initial=0}
+\providecommand{\UtopiaLabNeckSeal}[2]{%
+  \pgfmathsetmacro{\bore}{min(#2,max(0,\UtopiaLabValue{neck bore}))}
+  \begin{scope}[shift={(0,#1)}]
+    \ifdim\bore pt>0pt
+      \foreach \side in {-1,1}{
+        \path[lab solid] ({\side*\bore},-.11)--({\side*(#2-.01)},-.11)
+          --({\side*(#2+.035)},.085)--({\side*\bore},.085)--cycle;}
+    \fi
+    \coordinate (-bore-edge) at (\bore,0);
+  \end{scope}}
+
 % 蒸馏烧瓶
 \tikzset{pics/lab/distilling-flask/.style={code={
 \draw[lab line] (-.15,1.65)--(-.15,1.05)..controls (-.17,.89) and (-.66,.80)..(-.65,.46)..controls (-.64,.14) and (-.48,.02)..(0,0)..controls (.48,.02) and (.64,.14)..(.65,.46)..controls (.66,.80) and (.17,.89)..(.15,1.05)--(.15,1.65);
@@ -14,6 +29,8 @@
 \draw[lab line] (.149,1.42)--(.83,1.13) (.149,1.34)--(.80,1.06);
 \draw[white,line width=1.5pt] (.155,1.355)--(.155,1.409);
 \coordinate (-mouth) at (0,1.65);
+\UtopiaLabNeckSeal{1.65}{.15}
+\coordinate (-branch-inlet) at (.15,1.38);
 \coordinate (-side) at (.815,1.095);
 \coordinate (-out) at (.815,1.095);
 \coordinate (-clamp) at (0,1.51);
@@ -226,6 +243,7 @@
 \draw[lab fine] (0,1.51) ellipse[x radius=0.19,y radius=0.045];
 \draw[lab fine] (.54,1.26)--(.56,1.35) (.59,1.27)--(.61,1.36);
 \coordinate (-mouth) at (0,1.51);
+\UtopiaLabNeckSeal{1.51}{.17}
 \coordinate (-side) at (.665,1.33);
 \coordinate (-out) at (.665,1.33);
 \coordinate (-clamp) at (0,1.42);
@@ -252,6 +270,8 @@
 \coordinate (-mouth) at (0,.80);
 \coordinate (-tip) at (0,0);
 \coordinate (-base) at (0,0);
+% The left side carries the folds; the contact is 70 percent up its wall.
+\coordinate (-fold-contact) at (-.399,.56);
 }}}
 
 % 圆形滤纸

@@ -16,20 +16,24 @@
   \ifx\selected\secondaryname\UtopiaLabFraction{(\UtopiaLabValue{reading}-\secondaryMin)/(\secondary-\secondaryMin)}\fi
   \pgfmathsetmacro{\thirdMax}{\UtopiaLabValue{tertiary maximum}}\def\thirdName{tertiary}
   \ifx\selected\thirdName\UtopiaLabFraction{\UtopiaLabValue{reading}/\thirdMax}\fi
+  % Leave enough room for adjacent decimal labels on the inner arc.
+  \ifnum#2>1 \ifnum\minorMaj>4 \ifdim\secondary pt<3.01pt
+    \pgftransformscale{1.55}%
+  \fi\fi\fi
   \draw[lab solid,rounded corners=1mm] (-1.58,-.34) rectangle (1.58,1.55);
   \draw[lab white,rounded corners=.75mm] (-1.44,.06) rectangle (1.44,1.44);
   \draw[lab fine] (34:1.28) arc[start angle=34,end angle=146,radius=1.28];
   \foreach \i in {0,...,\labN}{\pgfmathsetmacro{\a}{146-112*(\i/\labN)}
     \pgfmathtruncatemacro{\step}{max(1,round(\labN/\maj))}
     \pgfmathsetmacro{\r}{mod(\i,\step)==0?1.14:1.21}\draw[lab fine] (\a:\r)--(\a:1.28);\coordinate (-tick-\i) at (\a:1.28);}
-  \foreach \i in {0,...,\maj}{\pgfmathsetmacro{\a}{146-112*(\i/\maj)}\pgfmathsetmacro{\v}{\primaryMin+(\labM-\primaryMin)*(\i/\maj)}
+  \foreach \i in {0,...,\maj}{\pgfmathsetmacro{\a}{146-112*(\i/\maj)}\edef\v{\fpeval{\primaryMin+(\labM-\primaryMin)*\i/\maj}}
     \ifx\primaryText\empty\node[lab small] at (\a:1.075){\UtopiaLabNum{\v}};\else
       \foreach \printed [count=\pos from 0] in \primaryText{\ifnum\pos=\i\node[lab small] at (\a:1.075){\printed};\fi}\fi}
   \ifnum#2>1
     \draw[lab fine] (34:.945) arc[start angle=34,end angle=146,radius=.945];
     \foreach \i in {0,...,\labN}{\pgfmathsetmacro{\a}{146-112*(\i/\labN)}
       \pgfmathsetmacro{\ri}{mod(\i,max(1,round(\labN/\minorMaj)))==0?.85:.90}\draw[lab fine] (\a:\ri)--(\a:.945);\coordinate (-secondary-tick-\i) at (\a:.945);}
-    \foreach \i in {0,...,\minorMaj}{\pgfmathsetmacro{\a}{146-112*(\i/\minorMaj)}\pgfmathsetmacro{\v}{\secondaryMin+(\secondary-\secondaryMin)*(\i/\minorMaj)}
+    \foreach \i in {0,...,\minorMaj}{\pgfmathsetmacro{\a}{146-112*(\i/\minorMaj)}\edef\v{\fpeval{\secondaryMin+(\secondary-\secondaryMin)*\i/\minorMaj}}
       \ifx\secondaryText\empty\node[lab small] at (\a:.765){\UtopiaLabNum{\v}};\else
       \foreach \printed [count=\pos from 0] in \secondaryText{\ifnum\pos=\i\node[lab small] at (\a:.765){\printed};\fi}\fi}
   \fi
@@ -38,7 +42,7 @@
     \foreach \i in {0,...,\labN}{\pgfmathsetmacro{\a}{146-112*(\i/\labN)}
       \draw[lab fine] (\a:.63)--(\a:.67);\coordinate (-tertiary-tick-\i) at (\a:.67);}
     \pgfmathtruncatemacro{\jThird}{\UtopiaLabValue{tertiary intervals}}
-    \foreach \i in {0,...,\jThird}{\pgfmathsetmacro{\v}{\thirdMax*(\i/\jThird)}
+    \foreach \i in {0,...,\jThird}{\edef\v{\fpeval{\thirdMax*\i/\jThird}}
       \node[lab small] at ({146-112*(\i/\jThird)}:.548){\UtopiaLabNum{\v}};}
   \fi
   \pgfkeysgetvalue{/utopia lab/unit}{\meterUnit}\ifx\meterUnit\empty\def\meterUnit{#1}\fi
@@ -119,7 +123,7 @@ pics/lab/dual-voltmeter/.style={code={\UtopiaLabGauge{V}{2}}}}
         \pgfmathsetmacro{\vv}{\i/10}\node[lab small,font=\fontsize{4}{4.1}\selectfont] at (\ang:.66){\UtopiaLabNum{\vv}};\fi}
   \else
     \foreach \i in {0,...,5}{\pgfmathsetmacro{\ang}{146-22.4*\i}
-      \pgfmathsetmacro{\vv}{\labM*(\i/5)}\node[lab small] at (\ang:1.06){\UtopiaLabNum{\vv}};}
+      \edef\vv{\fpeval{\labM*\i/5}}\node[lab small] at (\ang:1.06){\UtopiaLabNum{\vv}};}
   \fi
   \node[lab small] at (-1.22,.50){\(\Omega\)};\node[lab small] at (1.16,.44){V/mA};
   \draw[lab line] (0,0)--({146-112*\labF}:1.51);\draw[lab solid] (0,0) circle(.065);

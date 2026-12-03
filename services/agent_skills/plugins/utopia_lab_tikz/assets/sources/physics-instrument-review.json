@@ -1,0 +1,1182 @@
+{
+  "subject": "physics",
+  "figures": [
+    {
+      "id": "voltmeter-yi2022",
+      "subject": "physics",
+      "title": "2022 全国乙卷第23题图 b · 电压表",
+      "name": "2022 全国乙卷第23题图 b · 电压表",
+      "question": "23",
+      "source_kind": "exam",
+      "source_url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+      "source_pdf_sha256": "c88bcf87e1a6c7c996d7b7076c256fb4041d718ef5b4d6e0b9627f4d3e043da4",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        90.0,
+        683.4049682617188,
+        354.29998779296875,
+        766.4400024414062
+      ],
+      "source_crop_sha256": "279a1a579519a9c3f485705d273cb69cb721caa6acb87a0905ed2d264df1659b",
+      "crop_pixels": [
+        352,
+        192
+      ],
+      "print_width_mm": 44.71,
+      "semantic_checks": "标数 0、1、2、3；零至满偏30格，每格0.1 V。指针约在第23格，示数2.30 V。表盘截面未显示接线柱。",
+      "readability": "300 dpi 新图按原卷宽度观看，刻线间白隙、指针的交点和数字能够分辨。",
+      "limitations": "数字和盘框经重新排印，线宽及抗锯齿与原位图略有差异。",
+      "method": "以各原生裁图的固定像素网格和同一阈值155，分别计算1、2像素欧氏距离内的双向暗墨F1。通用图元基线按比例居中放入同一裁框。后续各轮按原卷坐标分别校正弧、针和标字。",
+      "rounds": [
+        {
+          "pass": 0,
+          "f1_1px": 0.0827,
+          "f1_2px": 0.1693
+        },
+        {
+          "pass": 1,
+          "f1_1px": 0.9974,
+          "f1_2px": 0.9995
+        },
+        {
+          "pass": 2,
+          "f1_1px": 0.9974,
+          "f1_2px": 0.9995
+        },
+        {
+          "pass": 3,
+          "f1_1px": 0.9974,
+          "f1_2px": 0.9995
+        },
+        {
+          "pass": 4,
+          "f1_1px": 0.9974,
+          "f1_2px": 0.9995
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "71743a4ea76e95238a4949cb5a3244739c7373dd0ff99ced514ad0d583321b2e",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 15332,
+          "matching_pixels": 8473,
+          "fraction": 0.5526350117401513,
+          "displaced_edge_pixels": 47,
+          "passed": false
+        },
+        {
+          "name": "pointer",
+          "pixels": 1446,
+          "matching_pixels": 867,
+          "fraction": 0.5995850622406639,
+          "displaced_edge_pixels": 0,
+          "passed": false
+        },
+        {
+          "name": "unit",
+          "pixels": 226,
+          "matching_pixels": 111,
+          "fraction": 0.4911504424778761,
+          "displaced_edge_pixels": 2,
+          "passed": false
+        },
+        {
+          "name": "graduations",
+          "pixels": 2956,
+          "matching_pixels": 2082,
+          "fraction": 0.7043301759133965,
+          "displaced_edge_pixels": 13,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        0,
+        0,
+        352,
+        192
+      ]
+    },
+    {
+      "id": "milliammeter-yi2022",
+      "subject": "physics",
+      "title": "2022 全国乙卷第23题图 c · 毫安表",
+      "name": "2022 全国乙卷第23题图 c · 毫安表",
+      "question": "23",
+      "source_kind": "exam",
+      "source_url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+      "source_pdf_sha256": "c88bcf87e1a6c7c996d7b7076c256fb4041d718ef5b4d6e0b9627f4d3e043da4",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        90.0,
+        683.4049682617188,
+        354.29998779296875,
+        766.4400024414062
+      ],
+      "source_crop_sha256": "ea1112831de6189b6098771f55a70d9cdc86ff0452d4330c28e8abea0d145654",
+      "crop_pixels": [
+        369,
+        192
+      ],
+      "print_width_mm": 46.87,
+      "semantic_checks": "标数 0 至 1.0，每0.2 mA注数一次；全弧50格，每格0.02 mA。指针约在第42格，读作0.84 mA。表面未画接线柱。",
+      "readability": "300 dpi 新图按原卷宽度观看，刻线间白隙、指针的交点和数字能够分辨。",
+      "limitations": "数字经重新排印，弧旁小字和双层表框的边缘与源图有局部差异。",
+      "method": "以各原生裁图的固定像素网格和同一阈值155，分别计算1、2像素欧氏距离内的双向暗墨F1。通用图元基线按比例居中放入同一裁框。后续各轮按原卷坐标分别校正弧、针和标字。",
+      "rounds": [
+        {
+          "pass": 0,
+          "f1_1px": 0.0958,
+          "f1_2px": 0.2308
+        },
+        {
+          "pass": 1,
+          "f1_1px": 0.8537,
+          "f1_2px": 0.9471
+        },
+        {
+          "pass": 2,
+          "f1_1px": 0.8538,
+          "f1_2px": 0.9472
+        },
+        {
+          "pass": 3,
+          "f1_1px": 0.9888,
+          "f1_2px": 0.9953
+        },
+        {
+          "pass": 4,
+          "f1_1px": 0.9888,
+          "f1_2px": 0.9953
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "8fb673feedc0886e5e195723a0ca119cc36edfde3ac5f3318d927231b0280e9d",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 17862,
+          "matching_pixels": 10123,
+          "fraction": 0.566733848393237,
+          "displaced_edge_pixels": 216,
+          "passed": false
+        },
+        {
+          "name": "pointer",
+          "pixels": 1708,
+          "matching_pixels": 938,
+          "fraction": 0.5491803278688525,
+          "displaced_edge_pixels": 16,
+          "passed": false
+        },
+        {
+          "name": "unit",
+          "pixels": 538,
+          "matching_pixels": 187,
+          "fraction": 0.3475836431226766,
+          "displaced_edge_pixels": 40,
+          "passed": false
+        },
+        {
+          "name": "graduations",
+          "pixels": 4279,
+          "matching_pixels": 2859,
+          "fraction": 0.6681467632624445,
+          "displaced_edge_pixels": 26,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        365,
+        0,
+        734,
+        192
+      ]
+    },
+    {
+      "id": "milliammeter-beijing2022",
+      "subject": "physics",
+      "title": "2022 北京东城高三一模第10题乙 · 毫安表",
+      "name": "2022 北京东城高三一模第10题乙 · 毫安表",
+      "question": "10",
+      "source_kind": "mock",
+      "source_url": "https://www.gaokzx.com/c/202203/59406.html",
+      "source_pdf_sha256": "1d757be816a0cfe922c51523cfcd988fad0015e25361c927da2493bd0945e704",
+      "pdf_page": 3,
+      "source_placement_pdf_pt": [
+        318.0,
+        419.4499816894531,
+        553.7999877929688,
+        561.0999755859375
+      ],
+      "source_crop_sha256": "6360ecc843072129ec31b7abdcee62e2e6bcea2a29fcd143ff1cd665aa10871d",
+      "crop_pixels": [
+        427,
+        237
+      ],
+      "print_width_mm": 49.26,
+      "semantic_checks": "上方刻度弧略倾斜，0至5 mA分为50格，每格0.1 mA。指针指向3 mA大刻线，参考答案记作3.00 mA。本小图只含弧面，甲图中的表笔另画。",
+      "readability": "300 dpi 新图按原卷宽度观看，刻线间白隙、指针的交点和数字能够分辨。",
+      "limitations": "扫描网点没有画入新图。按原针尖和刻度中心确定读数，标数字体更清楚。",
+      "method": "以各原生裁图的固定像素网格和同一阈值155，分别计算1、2像素欧氏距离内的双向暗墨F1。通用图元基线按比例居中放入同一裁框。后续各轮按原卷坐标分别校正弧、针和标字。",
+      "rounds": [
+        {
+          "pass": 0,
+          "f1_1px": 0.0759,
+          "f1_2px": 0.1152
+        },
+        {
+          "pass": 1,
+          "f1_1px": 0.9398,
+          "f1_2px": 0.9794
+        },
+        {
+          "pass": 2,
+          "f1_1px": 0.9438,
+          "f1_2px": 0.9806
+        },
+        {
+          "pass": 3,
+          "f1_1px": 0.9438,
+          "f1_2px": 0.9806
+        },
+        {
+          "pass": 4,
+          "f1_1px": 0.9438,
+          "f1_2px": 0.9806
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "ce1f2cfb212d643ab264dd1f5094781d56c81da4185ab9d1fb51171e47904211",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 70511,
+          "matching_pixels": 52172,
+          "fraction": 0.7399129213881522,
+          "displaced_edge_pixels": 10211,
+          "passed": false
+        },
+        {
+          "name": "pointer",
+          "pixels": 5179,
+          "matching_pixels": 3646,
+          "fraction": 0.7039969106005021,
+          "displaced_edge_pixels": 363,
+          "passed": false
+        },
+        {
+          "name": "unit",
+          "pixels": 1706,
+          "matching_pixels": 1001,
+          "fraction": 0.5867526377491208,
+          "displaced_edge_pixels": 231,
+          "passed": false
+        },
+        {
+          "name": "graduations",
+          "pixels": 33429,
+          "matching_pixels": 23594,
+          "fraction": 0.7057943701576476,
+          "displaced_edge_pixels": 4421,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        293,
+        147,
+        720,
+        384
+      ]
+    },
+    {
+      "id": "dual-ammeter-jdfz2019",
+      "subject": "physics",
+      "title": "2019 北京交大附中高二期中第21题图16 · 电流表",
+      "name": "2019 北京交大附中高二期中第21题图16 · 电流表",
+      "question": "21(3) 图16",
+      "source_kind": "mock",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/42e2e156-f8ba-4c6e-984e-c3a24ab86214.pdf#page=4",
+      "source_pdf_sha256": "96571cb2fbb1f8d6669fa9cda5c576ad0310ba3d54ef46cc4bf61472b5651954",
+      "pdf_page": 4,
+      "source_placement_pdf_pt": [
+        35.75,
+        115.6,
+        318.05,
+        204.4
+      ],
+      "source_crop_sha256": "0231f0fa7c0cbeed1e9cf0ee748dbc49ec3ec580868ba57e9fee440f5da53348",
+      "crop_pixels": [
+        256,
+        97
+      ],
+      "print_width_mm": 43.36,
+      "semantic_checks": "两行读数共用30格。外排0、1、2、3 A，每格0.1 A；内排0、0.2、0.4、0.6 A，每格0.02 A。依据题干选择0.6 A表，指针约第25格，读0.50 A。图16仅含表面，旁边图15另画端子。",
+      "readability": "300 dpi 新图按原卷宽度观看，刻线间白隙、指针的交点和数字能够分辨。",
+      "limitations": "源PDF横纵缩放不同。按卷面比例恢复外形；右端3的字块向内调整，避免与内框粘连。",
+      "method": "以各原生裁图的固定像素网格和同一阈值155，分别计算1、2像素欧氏距离内的双向暗墨F1。通用图元基线按比例居中放入同一裁框。后续各轮按原卷坐标分别校正弧、针和标字。",
+      "rounds": [
+        {
+          "pass": 0,
+          "f1_1px": 0.2447,
+          "f1_2px": 0.3586
+        },
+        {
+          "pass": 1,
+          "f1_1px": 0.8963,
+          "f1_2px": 0.9525
+        },
+        {
+          "pass": 2,
+          "f1_1px": 0.8958,
+          "f1_2px": 0.9534
+        },
+        {
+          "pass": 3,
+          "f1_1px": 0.8942,
+          "f1_2px": 0.9523
+        },
+        {
+          "pass": 4,
+          "f1_1px": 0.9193,
+          "f1_2px": 0.9597
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "2c53b5a0c8d54580213e6afc1c9bb95940e8617abefd66fd7cdcf03af3d9164f",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 15979,
+          "matching_pixels": 7165,
+          "fraction": 0.44840102634708057,
+          "displaced_edge_pixels": 225,
+          "passed": false
+        },
+        {
+          "name": "pointer",
+          "pixels": 834,
+          "matching_pixels": 346,
+          "fraction": 0.4148681055155875,
+          "displaced_edge_pixels": 30,
+          "passed": false
+        },
+        {
+          "name": "unit",
+          "pixels": 303,
+          "matching_pixels": 125,
+          "fraction": 0.41254125412541254,
+          "displaced_edge_pixels": 9,
+          "passed": false
+        },
+        {
+          "name": "graduations",
+          "pixels": 4589,
+          "matching_pixels": 1741,
+          "fraction": 0.37938548703421227,
+          "displaced_edge_pixels": 94,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        13,
+        6,
+        269,
+        103
+      ]
+    },
+    {
+      "id": "dual-voltmeter-jdfz2019",
+      "subject": "physics",
+      "title": "2019 北京交大附中高二期中第21题图16 · 电压表",
+      "name": "2019 北京交大附中高二期中第21题图16 · 电压表",
+      "question": "21(3) 图16",
+      "source_kind": "mock",
+      "source_url": "https://cdn.gaokzx.com/zixunzhan/202403/42e2e156-f8ba-4c6e-984e-c3a24ab86214.pdf#page=4",
+      "source_pdf_sha256": "96571cb2fbb1f8d6669fa9cda5c576ad0310ba3d54ef46cc4bf61472b5651954",
+      "pdf_page": 4,
+      "source_placement_pdf_pt": [
+        35.75,
+        115.6,
+        318.05,
+        204.4
+      ],
+      "source_crop_sha256": "fed66d15585ae12657fe9c1f17ef9424fafd6b543a203dae4260481dd231be94",
+      "crop_pixels": [
+        261,
+        97
+      ],
+      "print_width_mm": 44.21,
+      "semantic_checks": "两行读数共用30格。外排0、5、10、15 V，每格0.5 V；内排0、1、2、3 V，每格0.1 V。依据题干选择3 V表，指针约第26格，读2.60 V。图16仅含表面，旁边图15另画端子。",
+      "readability": "300 dpi 新图按原卷宽度观看，刻线间白隙、指针的交点和数字能够分辨。",
+      "limitations": "源PDF横纵缩放不同。按卷面比例恢复外形，右端15和3略作避让；端子接法不能从这一小图推定。",
+      "method": "以各原生裁图的固定像素网格和同一阈值155，分别计算1、2像素欧氏距离内的双向暗墨F1。通用图元基线按比例居中放入同一裁框。后续各轮按原卷坐标分别校正弧、针和标字。",
+      "rounds": [
+        {
+          "pass": 0,
+          "f1_1px": 0.2239,
+          "f1_2px": 0.3215
+        },
+        {
+          "pass": 1,
+          "f1_1px": 0.8812,
+          "f1_2px": 0.9437
+        },
+        {
+          "pass": 2,
+          "f1_1px": 0.8806,
+          "f1_2px": 0.945
+        },
+        {
+          "pass": 3,
+          "f1_1px": 0.8757,
+          "f1_2px": 0.9429
+        },
+        {
+          "pass": 4,
+          "f1_1px": 0.9115,
+          "f1_2px": 0.9501
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "f2b349db6960c3d6c00efdef02551a1efe15361a4a7dfb82e629f4a438d69dd1",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 15685,
+          "matching_pixels": 7300,
+          "fraction": 0.4654128147912018,
+          "displaced_edge_pixels": 212,
+          "passed": false
+        },
+        {
+          "name": "pointer",
+          "pixels": 703,
+          "matching_pixels": 297,
+          "fraction": 0.422475106685633,
+          "displaced_edge_pixels": 21,
+          "passed": false
+        },
+        {
+          "name": "unit",
+          "pixels": 326,
+          "matching_pixels": 137,
+          "fraction": 0.42024539877300615,
+          "displaced_edge_pixels": 16,
+          "passed": false
+        },
+        {
+          "name": "graduations",
+          "pixels": 4152,
+          "matching_pixels": 1538,
+          "fraction": 0.37042389210019266,
+          "displaced_edge_pixels": 102,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        313,
+        6,
+        574,
+        103
+      ]
+    },
+    {
+      "id": "multimeter-dc-2025-q11",
+      "subject": "physics",
+      "title": "2025 黑吉辽蒙高考物理第11题图 c · 指针多用电表",
+      "name": "2025 黑吉辽蒙高考物理第11题图 c · 指针多用电表",
+      "question": "11 (2)",
+      "source_kind": "exam",
+      "source_url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/2025%E9%BB%91%E5%90%89%E8%BE%BD%E8%92%99.pdf",
+      "source_pdf_sha256": "4fb5a21f046934040c6373ba885bd3e77a5e3bf2791fef46c2f8f272e14f57a8",
+      "pdf_page": 6,
+      "source_placement_pdf_pt": [
+        201.64999389648438,
+        449.53997802734375,
+        393.54998779296875,
+        568.0399780273438
+      ],
+      "source_crop_sha256": "95a4940169fb2cf30fdfe8c1998c81f260128219c48c5c59f33f1f7aa348aa00",
+      "crop_pixels": [
+        800,
+        415
+      ],
+      "print_width_mm": 67.7,
+      "semantic_checks": "依次核对反向非等距Ω弧、三排共用的线性刻度和低压交流非线性弧。共用50格，三排分别为0–250、0–50、0–10。题干给定直流0.5 V挡，每格0.01 V，红针落在第37与38格之间，同卷所附解析读0.377 V。图 c 无接线柱、表笔或转换开关。",
+      "readability": "300 dpi 新图按原卷宽度观看，刻线间白隙、指针的交点和数字能够分辨。密排欧姆刻线和三排共用数字同时在放大图中单独复核。",
+      "limitations": "保留三条互不等距的印刷弧、彩色指针及其遮挡。最密的欧姆标记缩小时需放大判读。仅采用本题表面，图号由外层排版。",
+      "method": "以各原生裁图的固定像素网格和同一阈值155，分别计算1、2像素欧氏距离内的双向暗墨F1。通用图元基线按比例居中放入同一裁框。后续各轮按原卷坐标分别校正弧、针和标字。",
+      "rounds": [
+        {
+          "pass": 0,
+          "f1_1px": 0.1065,
+          "f1_2px": 0.1506
+        },
+        {
+          "pass": 1,
+          "f1_1px": 0.9628,
+          "f1_2px": 0.9851
+        },
+        {
+          "pass": 2,
+          "f1_1px": 0.9735,
+          "f1_2px": 0.9909
+        },
+        {
+          "pass": 3,
+          "f1_1px": 0.9767,
+          "f1_2px": 0.9942
+        },
+        {
+          "pass": 4,
+          "f1_1px": 0.9767,
+          "f1_2px": 0.9942
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "345bbb0c20eea598b7f88fea3941eff5e3ed3f2f357f543c579355a8d65dd7e8",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 60561,
+          "matching_pixels": 28880,
+          "fraction": 0.4768745562325589,
+          "displaced_edge_pixels": 1432,
+          "passed": false
+        },
+        {
+          "name": "ohms",
+          "pixels": 25771,
+          "matching_pixels": 11997,
+          "fraction": 0.46552326258197196,
+          "displaced_edge_pixels": 756,
+          "passed": false
+        },
+        {
+          "name": "linear",
+          "pixels": 24812,
+          "matching_pixels": 11669,
+          "fraction": 0.47029663066258265,
+          "displaced_edge_pixels": 509,
+          "passed": false
+        },
+        {
+          "name": "low-ac",
+          "pixels": 13170,
+          "matching_pixels": 6031,
+          "fraction": 0.4579347000759301,
+          "displaced_edge_pixels": 477,
+          "passed": false
+        },
+        {
+          "name": "red-pointer",
+          "pixels": 11036,
+          "matching_pixels": 5038,
+          "fraction": 0.4565059804276912,
+          "displaced_edge_pixels": 221,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        0,
+        0,
+        800,
+        415
+      ]
+    },
+    {
+      "id": "vernier-tj2022",
+      "subject": "physics",
+      "title": "天津2022 · 第9题（1）",
+      "name": "十等分游标卡尺局部",
+      "question": "9题（1）",
+      "source_kind": "exam",
+      "source_url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+      "source_pdf_sha256": "fa982d27ee5d500ff112047e18eee8c10b4fab0242f7545386a411ea5303c6d1",
+      "pdf_page": 2,
+      "source_placement_pdf_pt": [
+        374.95001220703125,
+        186.8000030517578,
+        505.1000061035156,
+        228.75
+      ],
+      "source_crop_sha256": "facbd84fe00fc2f8a6e40d48ef7074c0cc658f1d76ad444027d79d8de9f91399",
+      "crop_pixels": [
+        380,
+        122
+      ],
+      "print_width_mm": 45.91,
+      "semantic_checks": "主尺0、1、2、3 cm，下尺0至10共10等分；游标第5线与主尺15 mm刻线对齐，读数10.5 mm。",
+      "readability": "卷面原尺寸保留各条刻线，小字密集。阅读/单图预览建议按所列宽度放大，并用原始题图核对末位估读。 建议阅读宽度 58 mm。",
+      "limitations": "原印各线坐标按整数像素取整；仅读游标零点的图上横坐标会误判。",
+      "method": "阈值145的原生裁图与矢量PDF在固定栅格上以1/2原像素容差计算双向墨迹F1，并给出零容差的墨迹交并比；通用基线保宽高比适配原器材外接框。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.1659,
+          "f1_2px": 0.2512,
+          "exact_ink_iou": 0.0322
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.9615,
+          "f1_2px": 0.9874,
+          "exact_ink_iou": 0.4784
+        },
+        {
+          "pass": "round2",
+          "f1_1px": 0.9617,
+          "f1_2px": 0.9874,
+          "exact_ink_iou": 0.4829
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9642,
+          "f1_2px": 0.9904,
+          "exact_ink_iou": 0.7439
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "08604e0e2f92277f82e3022a1c8524a209321ae2dc06c6f76757710a0d563069",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 7090,
+          "matching_pixels": 3706,
+          "fraction": 0.5227080394922426,
+          "displaced_edge_pixels": 213,
+          "passed": false
+        },
+        {
+          "name": "关键局部1",
+          "pixels": 2015,
+          "matching_pixels": 1133,
+          "fraction": 0.5622828784119107,
+          "displaced_edge_pixels": 7,
+          "passed": false
+        },
+        {
+          "name": "关键局部2",
+          "pixels": 432,
+          "matching_pixels": 211,
+          "fraction": 0.48842592592592593,
+          "displaced_edge_pixels": 13,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        0,
+        0,
+        380,
+        122
+      ]
+    },
+    {
+      "id": "caliper-mentougou2020",
+      "subject": "physics",
+      "title": "北京门头沟2020一模 · 第16题（1）",
+      "name": "卡尺夹球及游标放大窗",
+      "question": "16题（1）",
+      "source_kind": "mock",
+      "source_url": "https://www.gaokzx.com/c/202003/42495.html",
+      "source_pdf_sha256": "85576411c54d522b3acf23916b3de801499b90b1f89b0009ca26c0008938957e",
+      "pdf_page": 4,
+      "source_placement_pdf_pt": [
+        168.1199951171875,
+        526.0800170898438,
+        448.0799865722656,
+        669.8400268554688
+      ],
+      "source_crop_sha256": "4332b8c961f2a9a10ecaa82da99d719a3aaa80d89e58c77c6210ed3a078e0e82",
+      "crop_pixels": [
+        567,
+        291
+      ],
+      "print_width_mm": 98.76,
+      "semantic_checks": "下部外测量爪夹球，虚框放大局部；零线越过18 mm，第4线对准22 mm，读数18.4 mm（卷内答案1.84 cm）。",
+      "readability": "300 dpi原卷尺寸下人工复核器件轮廓、关键刻线或标注及放大窗；原图规定的估读精度仍适用。 建议阅读宽度 98.76 mm。",
+      "limitations": "放大窗中格距不完全均匀；保留源图第4线与主尺同列。",
+      "method": "阈值145的原生裁图与矢量PDF在固定栅格上以1/2原像素容差计算双向墨迹F1，并给出零容差的墨迹交并比；通用基线保宽高比适配原器材外接框。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.1673,
+          "f1_2px": 0.2259,
+          "exact_ink_iou": 0.0444
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.9401,
+          "f1_2px": 0.9688,
+          "exact_ink_iou": 0.5839
+        },
+        {
+          "pass": "round2",
+          "f1_1px": 0.9401,
+          "f1_2px": 0.9688,
+          "exact_ink_iou": 0.5839
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9453,
+          "f1_2px": 0.9752,
+          "exact_ink_iou": 0.6846
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "430bb562ad908a68dd7315b19b139af4194dd324f09db4b3e358d8ace3b49f30",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 34563,
+          "matching_pixels": 14497,
+          "fraction": 0.4194369701704134,
+          "displaced_edge_pixels": 680,
+          "passed": false
+        },
+        {
+          "name": "关键局部1",
+          "pixels": 5894,
+          "matching_pixels": 3418,
+          "fraction": 0.5799117746861214,
+          "displaced_edge_pixels": 45,
+          "passed": false
+        },
+        {
+          "name": "关键局部2",
+          "pixels": 4670,
+          "matching_pixels": 763,
+          "fraction": 0.16338329764453963,
+          "displaced_edge_pixels": 85,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        0,
+        0,
+        567,
+        291
+      ]
+    },
+    {
+      "id": "micrometer-zero-new2023",
+      "subject": "physics",
+      "title": "新课标2023 · 第23题（1）图(a)",
+      "name": "螺旋测微器合拢时的零位",
+      "question": "23题（1）图(a)",
+      "source_kind": "exam",
+      "source_url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+      "source_pdf_sha256": "fdd0a823810d87139a93ddf3a851e793b1a9247c70e8c4f64a9f6d5032676a55",
+      "pdf_page": 3,
+      "source_placement_pdf_pt": [
+        357.95001220703125,
+        72.0,
+        504.75,
+        146.3499755859375
+      ],
+      "source_crop_sha256": "3b4bf56cb0c0d17abbbb6fdba5fc19aeb8a546b45043f412c15b02b870358b83",
+      "crop_pixels": [
+        88,
+        136
+      ],
+      "print_width_mm": 11.2,
+      "semantic_checks": "固定尺横线位于微分筒0刻线上方约0.7小格；正零差约0.007 mm，随后应从示数中减去。",
+      "readability": "卷面原尺寸保留各条刻线，小字密集。阅读/单图预览建议按所列宽度放大，并用原始题图核对末位估读。 建议阅读宽度 18 mm。",
+      "limitations": "该出版社节选的原生读数窗宽88像素，微分筒每格仅约3.8像素；原卷可接受0.006～0.008 mm。",
+      "method": "阈值145的原生裁图与矢量PDF在固定栅格上以1/2原像素容差计算双向墨迹F1，并给出零容差的墨迹交并比；通用基线保宽高比适配原器材外接框。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.0752,
+          "f1_2px": 0.126,
+          "exact_ink_iou": 0.0137
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.8985,
+          "f1_2px": 0.9525,
+          "exact_ink_iou": 0.4359
+        },
+        {
+          "pass": "round2",
+          "f1_1px": 0.8986,
+          "f1_2px": 0.9526,
+          "exact_ink_iou": 0.4297
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9165,
+          "f1_2px": 0.9703,
+          "exact_ink_iou": 0.4971
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "d6df2a74a3bafba2d46f7b95d9537a6365d6047f452d64c2b7ad692c4f322b17",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 2982,
+          "matching_pixels": 1396,
+          "fraction": 0.4681421864520456,
+          "displaced_edge_pixels": 175,
+          "passed": false
+        },
+        {
+          "name": "关键局部1",
+          "pixels": 1200,
+          "matching_pixels": 580,
+          "fraction": 0.48333333333333334,
+          "displaced_edge_pixels": 18,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        0,
+        68,
+        88,
+        204
+      ]
+    },
+    {
+      "id": "micrometer-ball-new2023",
+      "subject": "physics",
+      "title": "新课标2023 · 第23题（1）图(b)",
+      "name": "螺旋测微器夹球示数",
+      "question": "23题（1）图(b)",
+      "source_kind": "exam",
+      "source_url": "https://press.ustc.edu.cn/2024/0927/c29310a655240/page.htm",
+      "source_pdf_sha256": "fdd0a823810d87139a93ddf3a851e793b1a9247c70e8c4f64a9f6d5032676a55",
+      "pdf_page": 3,
+      "source_placement_pdf_pt": [
+        357.95001220703125,
+        72.0,
+        504.75,
+        146.3499755859375
+      ],
+      "source_crop_sha256": "53040463f50c2ab15d429dc006730ab205c4450127ea96be69e7ac7e0cee0135",
+      "crop_pixels": [
+        152,
+        139
+      ],
+      "print_width_mm": 19.34,
+      "semantic_checks": "固定尺露出20 mm；参考线在微分筒第3与第4线之间，示数约20.034 mm，与图(a)配对扣零差后球径约20.027 mm。",
+      "readability": "卷面原尺寸保留各条刻线，小字密集。阅读/单图预览建议按所列宽度放大，并用原始题图核对末位估读。 建议阅读宽度 31 mm。",
+      "limitations": "原生图可动刻度每格约3.8像素；卷内图(b)估读可接受20.032～20.035 mm，不能把0.001 mm当成刻线分度。",
+      "method": "阈值145的原生裁图与矢量PDF在固定栅格上以1/2原像素容差计算双向墨迹F1，并给出零容差的墨迹交并比；通用基线保宽高比适配原器材外接框。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.1961,
+          "f1_2px": 0.2907,
+          "exact_ink_iou": 0.0251
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.927,
+          "f1_2px": 0.967,
+          "exact_ink_iou": 0.4714
+        },
+        {
+          "pass": "round2",
+          "f1_1px": 0.9245,
+          "f1_2px": 0.9671,
+          "exact_ink_iou": 0.469
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9358,
+          "f1_2px": 0.9749,
+          "exact_ink_iou": 0.5107
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "37f46b7753cb614de61e2462826c1ddfc59df6d215230260ad47cb828e79f5e4",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 4783,
+          "matching_pixels": 1893,
+          "fraction": 0.39577670917833996,
+          "displaced_edge_pixels": 226,
+          "passed": false
+        },
+        {
+          "name": "关键局部1",
+          "pixels": 2158,
+          "matching_pixels": 727,
+          "fraction": 0.33688600556070436,
+          "displaced_edge_pixels": 37,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        117,
+        65,
+        269,
+        204
+      ]
+    },
+    {
+      "id": "interference-bj2025",
+      "subject": "physics",
+      "title": "北京2025 · 第15题（2）图1",
+      "name": "双缝干涉装置的整机与光轴",
+      "question": "15题（2）图1",
+      "source_kind": "exam",
+      "source_url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/BJ/%E7%89%A9%E7%90%86/2025%E5%8C%97%E4%BA%AC.pdf",
+      "source_pdf_sha256": "b5349a1eff3d908dccf36d11eda8dd409eaace294799c4d30ee8b3484fba036b",
+      "pdf_page": 7,
+      "source_placement_pdf_pt": [
+        90.0,
+        218.75,
+        502.3999938964844,
+        324.5999755859375
+      ],
+      "source_crop_sha256": "8cfc0b2683ae97b3c5ec170efb05fab0d0cf6208883250a0130c37a868780a5c",
+      "crop_pixels": [
+        902,
+        308
+      ],
+      "print_width_mm": 109.36,
+      "semantic_checks": "核对光源、透镜、滤光片、A单缝、B双缝、遮光筒、测量头的顺序。A、B各保留沿竖线的侧视断口，图中未正面画双缝；蓝色点画光轴穿过各光学元件。",
+      "readability": "300 dpi原卷尺寸下人工复核器件轮廓、关键刻线或标注及放大窗；原图规定的估读精度仍适用。 建议阅读宽度 109.36 mm。",
+      "limitations": "保留原图侧视画法。光轴原色和细小灯丝更易受到压缩及印刷网点影响。",
+      "method": "阈值145的原生裁图与矢量PDF在固定栅格上以1/2原像素容差计算双向墨迹F1，并给出零容差的墨迹交并比；通用基线保宽高比适配原器材外接框。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.1193,
+          "f1_2px": 0.1712,
+          "exact_ink_iou": 0.0375
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.9136,
+          "f1_2px": 0.9524,
+          "exact_ink_iou": 0.6409
+        },
+        {
+          "pass": "round2",
+          "f1_1px": 0.9482,
+          "f1_2px": 0.9815,
+          "exact_ink_iou": 0.6647
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9732,
+          "f1_2px": 0.9932,
+          "exact_ink_iou": 0.6217
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "37c95fd90f9b0a4dbd77325206d9800b2695df55e1c5f6c4ea8e78d19152a968",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 42021,
+          "matching_pixels": 19534,
+          "fraction": 0.46486280669189217,
+          "displaced_edge_pixels": 906,
+          "passed": false
+        },
+        {
+          "name": "关键局部1",
+          "pixels": 2949,
+          "matching_pixels": 1252,
+          "fraction": 0.4245506951508986,
+          "displaced_edge_pixels": 51,
+          "passed": false
+        },
+        {
+          "name": "关键局部2",
+          "pixels": 3237,
+          "matching_pixels": 1639,
+          "fraction": 0.5063330244053136,
+          "displaced_edge_pixels": 6,
+          "passed": false
+        },
+        {
+          "name": "关键局部3",
+          "pixels": 3816,
+          "matching_pixels": 2090,
+          "fraction": 0.5476939203354297,
+          "displaced_edge_pixels": 11,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        0,
+        0,
+        902,
+        308
+      ]
+    },
+    {
+      "id": "interference-head-bj2025",
+      "subject": "physics",
+      "title": "北京2025 · 第15题（2）图2",
+      "name": "双缝干涉仪测量头读数窗",
+      "question": "15题（2）图2",
+      "source_kind": "exam",
+      "source_url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2025/BJ/%E7%89%A9%E7%90%86/2025%E5%8C%97%E4%BA%AC.pdf",
+      "source_pdf_sha256": "b5349a1eff3d908dccf36d11eda8dd409eaace294799c4d30ee8b3484fba036b",
+      "pdf_page": 7,
+      "source_placement_pdf_pt": [
+        90.0,
+        218.75,
+        502.3999938964844,
+        324.5999755859375
+      ],
+      "source_crop_sha256": "79ad510e629ee050c2af2b491b19eedf2e4e6ad55d834efd1e80b9fbb4ff2f05",
+      "crop_pixels": [
+        208,
+        264
+      ],
+      "print_width_mm": 25.22,
+      "semantic_checks": "主尺0、1、2、3 mm在横线下，半毫米线在上；参考线在18与19之间。3 mm＋18.5×0.01 mm＝3.185 mm。",
+      "readability": "300 dpi原卷尺寸下人工复核器件轮廓、关键刻线或标注及放大窗；原图规定的估读精度仍适用。 建议阅读宽度 25.22 mm。",
+      "limitations": "末位是原图的估读；截面只出现15和20两个标数。",
+      "method": "阈值145的原生裁图与矢量PDF在固定栅格上以1/2原像素容差计算双向墨迹F1，并给出零容差的墨迹交并比；通用基线保宽高比适配原器材外接框。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.1831,
+          "f1_2px": 0.2363,
+          "exact_ink_iou": 0.0634
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.9422,
+          "f1_2px": 0.9639,
+          "exact_ink_iou": 0.7086
+        },
+        {
+          "pass": "round2",
+          "f1_1px": 0.9422,
+          "f1_2px": 0.9639,
+          "exact_ink_iou": 0.7086
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9855,
+          "f1_2px": 0.9972,
+          "exact_ink_iou": 0.7669
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "7e86e97bf021a7b9d98cdda1c0bfdd0b89f35d9719c93bb05ede51c3a87d251d",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 10494,
+          "matching_pixels": 5605,
+          "fraction": 0.5341147322279398,
+          "displaced_edge_pixels": 185,
+          "passed": false
+        },
+        {
+          "name": "关键局部1",
+          "pixels": 2753,
+          "matching_pixels": 1543,
+          "fraction": 0.5604794769342536,
+          "displaced_edge_pixels": 0,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        992,
+        44,
+        1200,
+        308
+      ]
+    },
+    {
+      "id": "ruler-liaoning2024",
+      "subject": "physics",
+      "title": "辽宁2024 · 第12题（1）图(b)",
+      "name": "毫米刻度尺测半圆形积木外径",
+      "question": "12题（1）图(b)",
+      "source_kind": "exam",
+      "source_url": "https://github.com/qingshuo/China-Gaokao-Papers-Collection/blob/main/papers/2024/%E5%85%A8%E5%9B%BD/%E7%89%A9%E7%90%86/%E8%BE%BD%E5%AE%81%E7%89%A9%E7%90%86-%E8%AF%95%E9%A2%98-p.pdf",
+      "source_pdf_sha256": "85388ff8cf285df7ac491a456eca5e1b0962cab8349698ee2d902ccad0c5e43b",
+      "pdf_page": 4,
+      "source_placement_pdf_pt": [
+        36.0,
+        239.09796142578125,
+        419.9999694824219,
+        332.09759521484375
+      ],
+      "source_crop_sha256": "8d8c50236faf5d3209c1ea43090d95dc75223bd87bf8066e7d4881d1229b4f30",
+      "crop_pixels": [
+        440,
+        284
+      ],
+      "print_width_mm": 50.81,
+      "semantic_checks": "半环外缘左端对准0。右端引入放大窗，外缘落在7.5和7.6 cm间；估读7.55 cm。1 mm为一小格，读外径。",
+      "readability": "300 dpi原卷尺寸下人工复核器件轮廓、关键刻线或标注及放大窗；原图规定的估读精度仍适用。 建议阅读宽度 50.81 mm。",
+      "limitations": "圆形放大窗沿印刷轮廓局部截去；7、8的字位按原卷保留。",
+      "method": "阈值145的原生裁图与矢量PDF在固定栅格上以1/2原像素容差计算双向墨迹F1，并给出零容差的墨迹交并比；通用基线保宽高比适配原器材外接框。",
+      "rounds": [
+        {
+          "pass": "baseline",
+          "f1_1px": 0.1608,
+          "f1_2px": 0.2194,
+          "exact_ink_iou": 0.0428
+        },
+        {
+          "pass": "round1",
+          "f1_1px": 0.9531,
+          "f1_2px": 0.9708,
+          "exact_ink_iou": 0.6755
+        },
+        {
+          "pass": "round2",
+          "f1_1px": 0.9559,
+          "f1_2px": 0.9719,
+          "exact_ink_iou": 0.6802
+        },
+        {
+          "pass": "final",
+          "f1_1px": 0.9657,
+          "f1_2px": 0.9856,
+          "exact_ink_iou": 0.6883
+        }
+      ],
+      "strict_status": "unverified",
+      "strict_candidate_sha256": "d5e127c8eccf84ce85fb1234ddc0308a4f75d8a79a0d13c1a043d0840aeedfc7",
+      "strict_regions": [
+        {
+          "name": "仪器前景",
+          "pixels": 26843,
+          "matching_pixels": 13444,
+          "fraction": 0.5008382073538725,
+          "displaced_edge_pixels": 840,
+          "passed": false
+        },
+        {
+          "name": "关键局部1",
+          "pixels": 5480,
+          "matching_pixels": 2713,
+          "fraction": 0.4950729927007299,
+          "displaced_edge_pixels": 56,
+          "passed": false
+        },
+        {
+          "name": "关键局部2",
+          "pixels": 13860,
+          "matching_pixels": 6123,
+          "fraction": 0.44177489177489176,
+          "displaced_edge_pixels": 212,
+          "passed": false
+        }
+      ],
+      "source_subcrop_px": [
+        332,
+        0,
+        772,
+        284
+      ]
+    }
+  ]
+}

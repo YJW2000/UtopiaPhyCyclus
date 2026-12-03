@@ -1,0 +1,53 @@
+% School decade boxes. Each option is the digit shown at that decade.
+\pgfkeys{/utopia lab/.cd,box thousands/.initial={},box hundreds/.initial={},
+ box tens/.initial={},box units/.initial={},box tenths/.initial={}}
+\providecommand{\UtopiaBoxDigit}[2]{%
+ \edef\labSelected{\UtopiaLabValue{box #1}}%
+ \ifx\labSelected\empty\def\labSelected{#2}\fi}
+\tikzset{pics/lab/resistance-drum-box/.style={code={
+ \draw[lab white,line width=1.05pt,rounded corners=5mm] (0,0) rectangle (3.30,4.55);
+ \draw[lab fine,line width=.58pt,rounded corners=4mm] (.1,.10) rectangle (3.20,4.43);
+ \foreach \x in {.86,2.40}{
+   \draw[lab line,line width=.7pt] (\x,4.10) circle (.177);
+   \draw[lab line,line width=.66pt] (\x,4.10) circle (.074);}
+ \foreach \x/\y/\decade/\initial/\multiple in {.86/3.17/thousands/2/1000,2.40/3.17/hundreds/0/100,.86/1.34/tens/0/10,2.40/1.34/units/8/1}{
+   \UtopiaBoxDigit{\decade}{\initial}
+   \begin{scope}[shift={(\x,\y)}]
+   \draw[lab white,line width=1pt] (0,0) circle (.566);
+   \draw[lab line] (0,0) circle (.222) (0,0) circle (.174);
+   \foreach \d in {0,...,9}{
+     \pgfmathsetmacro{\labPlace}{-90+36*(\d-\labSelected)}
+     \node[lab text,inner sep=0pt,font=\fontsize{6.4}{7}\selectfont,rotate={\labPlace+90}] at (\labPlace:.397) {\d};}
+   \draw[lab white,line width=.72pt] (0,-.569)--(-.083,-.735)--(.083,-.735)--cycle;
+   \node[lab text,inner sep=0pt] at (0,-.96) {$\times\multiple$};
+   \coordinate (-\decade) at (0,0);
+   \end{scope}}
+ \coordinate (-left) at (.86,4.10);
+ \coordinate (-right) at (2.40,4.10);
+}}}
+\tikzset{pics/lab/resistance-pointer-box/.style={code={
+ \draw[lab white,line width=.67pt,rounded corners=2.9mm] (0,0) rectangle (5.95,4.56);
+ \draw[lab fine,rounded corners=2mm] (.085,.082) rectangle (5.865,4.48);
+ \foreach \y in {1.39,3.11}{
+   \draw[lab line] (.84,\y) circle (.313);
+   \draw[lab line,fill=black!76] (.84,\y) circle (.184);
+   \draw[white!86,line width=.43pt] (.74,\y)--(.93,{\y+.05});}
+ \foreach \x/\y/\decade/\initial/\multiple in {2.35/3.16/tenths/3/0.1,4.66/3.16/units/6/1,2.35/1.105/hundreds/0/100,4.66/1.105/tens/8/10}{
+   \UtopiaBoxDigit{\decade}{\initial}
+   \begin{scope}[shift={(\x,\y)}]
+   \node[lab text,inner sep=0pt] at (0,.96) {$\times\,\multiple\ \Omega$};
+   \foreach \d in {0,...,9}{
+     \draw[lab line] ({90-36*\d}:.445)--({90-36*\d}:.553);
+     \node[lab text,inner sep=0pt,font=\fontsize{7.2}{8}\selectfont] at ({90-36*\d}:.68) {\d};}
+   \draw[lab white,line width=.76pt] (0,0) circle (.42);
+   \begin{scope}[rotate={90-36*\labSelected}]
+     \fill[\UtopiaLabValue{ink}] (.415,0)--(.148,.087)--(.148,-.085)--cycle;
+   \end{scope}
+   \foreach \j in {0,...,7}{\fill[\UtopiaLabValue{ink}] ({45*\j}:.105) circle (.077);}
+   \draw[lab solid] (0,0) circle (.10);
+   \draw[lab fine] (-.067,-.018)--(.067,.018);
+   \coordinate (-\decade) at (0,0);
+   \end{scope}}
+ \coordinate (-upper) at (.84,3.11);
+ \coordinate (-lower) at (.84,1.39);
+}}}
