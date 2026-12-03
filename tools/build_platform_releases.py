@@ -1,4 +1,4 @@
-"""Build the desktop workbenches and native iPad Xcode project from Git HEAD."""
+"""Build the desktop workbenches and offline iPad app playground from Git HEAD."""
 from __future__ import annotations
 
 import argparse
@@ -28,14 +28,10 @@ PLATFORMS = ('windows', 'macos', 'ipad')
 SUBJECTS = {'physics': '物理', 'math': '数学', 'chemistry': '化学'}
 GUIDE = 'docs/跨平台发布.md'
 EMPTY_BANK = '# 本地题库\n\n请在工作台导入自己的题目。\n'.encode()
-IOS_PROJECT = 'ios/UtopiaBank.xcodeproj/project.pbxproj'
 PLAYGROUND_MANIFEST = 'ios/PlaygroundManifest.swift'
-IOS_FILES = {IOS_PROJECT, 'ios/UtopiaBank.xcodeproj/xcshareddata/xcschemes/UtopiaBank.xcscheme',
-             'ios/App/UtopiaBankApp.swift', 'ios/App/BankViews.swift', 'ios/App/BankStore.swift',
+IOS_FILES = {'ios/App/UtopiaBankApp.swift', 'ios/App/BankViews.swift', 'ios/App/BankStore.swift',
              'ios/App/QuestionEditor.swift', 'ios/App/LocalPaper.swift', 'ios/App/BankBackup.swift',
-             'ios/App/OfflineIntake.swift', 'ios/Tests/BankTests.swift', 'ios/UITests/BankUITests.swift',
-             'ios/Assets.xcassets/Contents.json', 'ios/Assets.xcassets/AppIcon.appiconset/Contents.json',
-             'ios/Assets.xcassets/AppIcon.appiconset/AppIcon.png'}
+             'ios/App/OfflineIntake.swift'}
 HOST_PATHS = {GUIDE, '.streamlit/config.toml', 'LICENSE', 'NOTICE.md', 'COPYING-AGPL-3.0',
               'THIRD_PARTY_NOTICES.md', 'dependency-sources.json', 'VERSION', 'env.example',
               'requirements.txt', 'utopia_phycyclus_app.py', 'UtopiaPhyCyclus_book.cls', 'ocr_prompt.txt',
@@ -119,20 +115,11 @@ def read_chapters(sources):
 
 
 def ipad_files(subject, sources):
-    files = {name: sources[name] for name in IOS_FILES | {GUIDE, 'LICENSE', 'NOTICE.md', 'VERSION'}}
+    files = {name: sources[name] for name in (GUIDE, 'LICENSE', 'NOTICE.md', 'VERSION')}
     display_name = f'乌托邦高中{SUBJECTS[subject]}题库助手'
     config = {'subject': subject, 'displayName': display_name, 'chapters': read_chapters(sources)}
-    files['ios/App/BankConfig.json'] = (json.dumps(config, ensure_ascii=False, indent=2) + '\n').encode()
-    # The Xcode template uses this setting in the app and test bundle identifiers.
-    setting = rb'UTOPIA_SUBJECT = (?:physics|math|chemistry);'
-    project, matches = re.subn(setting, f'UTOPIA_SUBJECT = {subject};'.encode(), files[IOS_PROJECT])
-    if not matches:
-        raise ValueError(f'Missing subject build setting in {IOS_PROJECT}')
-    files[IOS_PROJECT] = project
-
-    # Files.app unpacks real source files under the app playground on the iPad.
-    # The Xcode project and playground share the exact same app and bundled catalog.
     package = f'Utopia-{subject}.swiftpm/'
+    files[package + 'App/BankConfig.json'] = (json.dumps(config, ensure_ascii=False, indent=2) + '\n').encode()
     manifest = sources[PLAYGROUND_MANIFEST].decode()
     if re.search(r'\.\s*(?:package|binaryTarget)\s*\(', manifest):
         raise ValueError('The offline app playground must have no external package or binary dependencies')
@@ -141,10 +128,9 @@ def ipad_files(subject, sources):
     manifest, titles = re.subn(r'乌托邦高中(?:物理|数学|化学)题库助手', display_name, manifest)
     if not ids or not titles:
         raise ValueError(f'Missing app identifier or title in {PLAYGROUND_MANIFEST}')
-    playground = {package + name.removeprefix('ios/'): data for name, data in files.items()
-                  if name.startswith('ios/App/')}
-    playground[package + 'Package.swift'] = manifest.encode()
-    files.update(playground)
+    for name in IOS_FILES:
+        files[package + name.removeprefix('ios/')] = sources[name]
+    files[package + 'Package.swift'] = manifest.encode()
     return files
 
 
