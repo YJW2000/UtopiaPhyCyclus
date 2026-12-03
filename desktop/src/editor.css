@@ -211,8 +211,8 @@
 .wb-docked .wb-empty { min-height: 0; }
 
 @container editor-workbench (width < 640px) {
-  .wb-body { flex-direction: column; padding-inline-start: 38px; }
-  .wb-body > .wb-chrome-rail { position: absolute; inset-block: 0; inset-inline-start: 0; width: 38px; }
+  .wb-body { flex-direction: column; padding-inline-start: 32px; }
+  .wb-body > .wb-chrome-rail { position: absolute; inset-block: 0; inset-inline-start: 0; width: 32px; }
   .wb-body > .pane-divider { display: none; }
   .wb-document:not([hidden]) { flex: 3 1 0; }
   .wb-document .wb-empty { min-height: 0; }
@@ -221,6 +221,9 @@
     flex: 2 1 0;
     border-top: 1px solid var(--mc-border, #ded3c5);
   }
+  .wb-chat-pane .wb-chat { overflow-y: auto; }
+  .wb-workbench .wb-chat-pane .wb-chat-composer { margin: auto 6px 5px; width: calc(100% - 12px); }
+  .wb-workbench .wb-chat-pane .wb-chat-composer textarea { min-height: 42px; }
 }
 
 @container editor-document (width < 520px) {

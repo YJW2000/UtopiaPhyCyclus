@@ -1,7 +1,7 @@
 import { version as desktopVersion } from '../package.json'
 import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState } from 'react'
 import logo from '../../static/sidebar.webp'
-import { BasketButton, Browse, BrowseModeSelector, DeleteQuestionsDialog, emptySummary, loadBrowseMode, Paper, questionTitle, Statistics } from './Bank'
+import { BasketButton, Browse, DeleteQuestionsDialog, emptySummary, loadBrowseMode, Paper, questionTitle, Statistics } from './Bank'
 import type { DeleteQuestionsResult, Question, Summary } from './Bank'
 import ContextChat from './ContextChat'
 import FileInfoDialog from './FileInfoDialog'
@@ -19,8 +19,8 @@ import { animateBasketAddition } from './basketAnimation'
 
 const WORKBENCH_MIN = 400
 const BROWSE_MIN = 170
-const MODULE_BROWSER_MIN = 260
-const WORKBENCH_FRACTION = 0.82
+const MODULE_BROWSER_MIN = 230
+const WORKBENCH_FRACTION = 0.86
 const Editor = lazy(() => import('./Editor'))
 const ArchitectureGuide = lazy(() => import('./ArchitectureGuide'))
 const PapilotWorkspace = lazy(() => import('./PapilotWorkspace'))
@@ -71,14 +71,17 @@ export default function App() {
   const [imageIntakeBusy, setImageIntakeBusy] = useState(false)
   const [workbenchQuestion, setWorkbenchQuestion] = useState<Question>()
   const [workbenchOpen, setWorkbenchOpen] = useState(false)
-  const [workbenchWidth, setWorkbenchWidth] = useState(() => {
+  const [workbenchWidth, setWorkbenchWidth] = useState<number | undefined>(() => {
+    const preferred = Number(localStorage.getItem('browse.workbench.preferredWidth'))
+    if (preferred > 0 && Number.isFinite(preferred)) return preferred
     const stored = Number(localStorage.getItem('browse.workbench.width'))
-    return stored > 0 && Number.isFinite(stored) ? stored : 780
+    // Previous versions persisted the fixed 780px default on every launch.
+    return stored > 0 && stored !== 780 && Number.isFinite(stored) ? stored : undefined
   })
   const [fileInfo, setFileInfo] = useState<{ path: string; document: EditorDocument }>()
   const [browseRevision, setBrowseRevision] = useState(0)
   const [browseMode, setBrowseMode] = useState(loadBrowseMode)
-  const [browseFilters, setBrowseFilters] = useState<HTMLDivElement | null>(null)
+  const [browseFilters, setBrowseFilters] = useState<HTMLElement | null>(null)
   const [documentView, setDocumentView] = useState<DocumentView>('draft')
   const [openProjectId, setOpenProjectId] = useState<string>()
   const [projectActionBusy, setProjectActionBusy] = useState(false)
@@ -89,10 +92,16 @@ export default function App() {
   const [deleteTargets, setDeleteTargets] = useState<Question[]>()
   const [deleteResult, setDeleteResult] = useState<DeleteQuestionsResult>()
   const [busy, setBusy] = useState(''),
-    [error, setError] = useState(''),
-    [collapsed, setCollapsed] = useState(
-      () => localStorage.getItem('nav.compact') === 'yes'
-    )
+    [error, setError] = useState('')
+  const [navChoice, setNavChoice] = useState(() => localStorage.getItem('nav.compact'))
+  const [narrowWindow, setNarrowWindow] = useState(() => window.matchMedia('(max-width: 1100px)').matches)
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 1100px)')
+    const resize = () => setNarrowWindow(query.matches)
+    query.addEventListener('change', resize)
+    return () => query.removeEventListener('change', resize)
+  }, [])
+  const collapsed = navChoice === null ? narrowWindow : navChoice === 'yes'
   const [query, setQuery] = useState(''),
     [rows, setRows] = useState<Question[]>([]),
     [basket, setBasket] = useState<Question[]>([])
@@ -151,7 +160,8 @@ export default function App() {
     if (['tex', 'pdf', 'entry'].includes(page) && !editing) void drafts()
   }, [page, editing, drafts])
   useEffect(() => {
-    const timer = setTimeout(() => localStorage.setItem('browse.workbench.width', String(workbenchWidth)), 150)
+    if (workbenchWidth === undefined) return
+    const timer = setTimeout(() => localStorage.setItem('browse.workbench.preferredWidth', String(workbenchWidth)), 150)
     return () => clearTimeout(timer)
   }, [workbenchWidth])
   const showingSettings = page === 'settings' && !editing
@@ -396,7 +406,9 @@ export default function App() {
   }), [documentVisible, projectReady])
   const remainingWidth = browseWorkbench ? MODULE_BROWSER_MIN : BROWSE_MIN
   const maximumDock = `min(${WORKBENCH_FRACTION * 100}%, calc(100% - ${remainingWidth}px))`
-  const dockSize = `clamp(min(${WORKBENCH_MIN}px, ${maximumDock}), ${workbenchWidth}px, ${maximumDock})`
+  const preferredDock = workbenchWidth ?? (browseWorkbench ? undefined : 780)
+  const dockSize = preferredDock === undefined ? maximumDock
+    : `clamp(min(${WORKBENCH_MIN}px, ${maximumDock}), ${preferredDock}px, ${maximumDock})`
   async function openDocumentAction(action: ProjectDocumentAction) {
     const editor = editorRef.current
     if (!editor || projectActionBusy) return
@@ -451,25 +463,22 @@ export default function App() {
         <button
           className="collapse-nav"
           aria-label={collapsed ? '展开导航' : '收起导航'}
+          title={collapsed ? '展开导航' : '收起导航'}
           onClick={() => {
-            setCollapsed(!collapsed)
-            localStorage.setItem('nav.compact', collapsed ? 'no' : 'yes')
+            const choice = collapsed ? 'no' : 'yes'
+            setNavChoice(choice)
+            localStorage.setItem('nav.compact', choice)
           }}
         >
           {collapsed ? '›' : '‹　收起导航'}
         </button>
       </aside>
       <main className="workspace">
-        {!editing && (
-          <header className={'top-strip' + (browseWorkbench ? ' browse-top-strip' : '')}>
+        {browseWorkbench ? <header className="browse-filter-slot" aria-label="全局浏览" ref={setBrowseFilters} /> : !editing && (
+          <header className="top-strip">
             <span>
               高中数学题库 <b> / </b> {pages[page][1]}
             </span>
-            {browseWorkbench && <BrowseModeSelector mode={browseMode} onChange={mode => {
-              setBrowseMode(mode)
-              localStorage.setItem('browse.mode', mode)
-              mainScroll.current?.scrollTo(0, 0)
-            }} />}
             <div>
               {doc && page !== 'stats' && page !== 'exam' && !browseWorkbench && (
                 <button
@@ -482,7 +491,6 @@ export default function App() {
             </div>
           </header>
         )}
-        {browseWorkbench && <div className="browse-filter-slot" ref={setBrowseFilters} />}
         {error && (
           <div className="error-strip" role="alert">
             {error}
@@ -511,6 +519,11 @@ export default function App() {
                     key={page}
                     {...actionProps}
                     {...{ summary, query, setQuery, browseMode }}
+                    onBrowseModeChange={mode => {
+                      setBrowseMode(mode)
+                      localStorage.setItem('browse.mode', mode)
+                      mainScroll.current?.scrollTo(0, 0)
+                    }}
                     filtersHost={browseWorkbench ? browseFilters : undefined}
                     search={page === 'search'}
                     onRows={page === 'browse' ? showBrowseRows : setRows}
@@ -735,7 +748,7 @@ export default function App() {
                 open={workbenchOpen}
                 panelId={workbenchId}
                 label="题目工作台"
-                width={workbenchWidth}
+                width={preferredDock}
                 minWidth={WORKBENCH_MIN}
                 maxFraction={WORKBENCH_FRACTION}
                 remainingWidth={remainingWidth}

@@ -579,24 +579,46 @@ def inject_custom_css():
         }
         /* Time-order browsing uses a full-width container. The time-left/right
            anchors below are reserved for the real two-column exam/delete view. */
-        /* 标题行内联的浏览设置：小字号、单行、均匀分布 */
-        div[data-testid="stHorizontalBlock"]:has(.mc-browse-settings-anchor) {
-            align-items: center !important;
-            gap: 0.55rem !important;
+        /* Grid tracks follow the space left by the navigation rail. */
+        div[data-testid="stVerticalBlock"]:has(> [data-testid="stHorizontalBlock"] #mc-browse-heading) {
+            gap: 0.375rem !important;
         }
-        div[data-testid="stHorizontalBlock"]:has(.mc-browse-settings-anchor) h2 {
-            margin: 0 !important;
+        div[data-testid="stHorizontalBlock"]:has(#mc-browse-heading) {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+            align-items: center;
+            gap: 0.25rem 0.8rem !important;
+        }
+        div[data-testid="stHorizontalBlock"] #mc-browse-heading {
             padding: 0 !important;
-            font-size: 1.85rem !important;
-            line-height: 1.1 !important;
-            white-space: nowrap !important;
-            color: var(--mc-text) !important;
+            margin: 0 !important;
+            font-size: 1.25rem !important;
+        }
+        div[data-testid="stHorizontalBlock"]:has(.mc-browse-settings-anchor) {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+            align-items: center !important;
+            gap: 0.25rem 0.55rem !important;
+        }
+        @media (min-width: 1200px) {
+            div[data-testid="stHorizontalBlock"]:has(.mc-browse-settings-anchor) {
+                grid-template-columns: minmax(20rem, 1.5fr) minmax(14rem, 1.15fr) minmax(8rem, .65fr) minmax(11rem, .9fr);
+            }
+        }
+        div[data-testid="stHorizontalBlock"]:has(.mc-browse-settings-anchor) div[data-testid="stHorizontalBlock"] {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.35rem !important;
+        }
+        div[data-testid="stHorizontalBlock"]:is(:has(.mc-browse-settings-anchor), :has(#mc-browse-heading)) [data-testid="column"] {
+            width: 100% !important;
+            min-width: 0 !important;
         }
         div[data-testid="stHorizontalBlock"]:has(.mc-browse-settings-anchor) div[data-testid="stRadio"] {
             display: flex !important;
             flex-direction: row !important;
             align-items: center !important;
-            flex-wrap: nowrap !important;
+            flex-wrap: wrap !important;
             gap: 0.45rem !important;
             margin: 0 !important;
         }
@@ -672,14 +694,6 @@ def inject_custom_css():
         }
         div[data-testid="stHorizontalBlock"]:has(.mc-browse-settings-anchor) div[data-testid="stSlider"] [data-baseweb="slider"] {
             margin: 0.1rem 0 !important;
-        }
-        /* 标题容器去掉默认上下留白，与工具控件同一基线 */
-        div[data-testid="stHorizontalBlock"]:has(.mc-browse-settings-anchor) [data-testid="stHeadingWithActionElements"] {
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-        div[data-testid="stHorizontalBlock"]:has(.mc-browse-settings-anchor) [data-testid="stHeadingWithActionElements"] h2 {
-            margin: 0 !important;
         }
         .mc-browse-page-indicator {
             font-size: 0.78rem;
@@ -7561,16 +7575,13 @@ def _remember_global_browse_mode():
         st.warning("浏览方式已在本次会话记住，但无法写入本地偏好文件。")
 
 
-def render_time_browse_header(page_title, paper_type_scope):
-    """按录入顺序浏览：标题 + 浏览设置（排序 / 每页数量 / 页码 / 翻页）收进同一行，小字号均匀排布。"""
+def render_time_browse_header(paper_type_scope):
+    """在浏览模式下方按可用宽度排列排序、每页数量与翻页控件。"""
     from services.browse_preferences import prepare_time_browse
     prepare_time_browse(st.session_state)
-    c_title, c_sort, c_count, c_page, c_nav = st.columns(
-        [1.55, 1.55, 1.3, 0.62, 1.05], gap="small", vertical_alignment="center"
+    c_sort, c_count, c_page, c_nav = st.columns(
+        [1.55, 1.3, 0.7, 1.05], gap="small", vertical_alignment="center"
     )
-    with c_title:
-        st.markdown('<span class="mc-browse-settings-anchor"></span>', unsafe_allow_html=True)
-        st.header(page_title)
     with c_sort:
         sort_order = st.radio(
             "排序方式",
@@ -7601,7 +7612,7 @@ def render_time_browse_header(page_title, paper_type_scope):
         _remember_global_time_browse_position()
     with c_page:
         st.markdown(
-            f'<div class="mc-browse-page-indicator">第 {current_page} / {total_pages} 页 · 每页 {max_show} 道</div>',
+            f'<div class="mc-browse-page-indicator mc-browse-settings-anchor">第 {current_page} / {total_pages} 页 · 每页 {max_show} 道</div>',
             unsafe_allow_html=True,
         )
     with c_nav:
@@ -7979,12 +7990,9 @@ def _page_browse_body(is_exam_mode=False, is_delete_mode=False, paper_type_scope
     elif not is_exam_mode:
         from services.browse_preferences import prepare_browse_mode
         prepare_browse_mode(st.session_state)
-        # 按录入顺序浏览：把「浏览设置」（排序 / 每页数量 / 翻页）收进标题行右侧
-        if st.session_state.get("browse_mode") == "按录入顺序浏览":
-            _time_browse_ctx = render_time_browse_header(page_title, paper_type_scope)
-        else:
-            st.header(page_title)
-        browse_mode = st.radio(
+        title_col, mode_col = st.columns([1, 2], vertical_alignment="center")
+        title_col.header(page_title, anchor="mc-browse-heading")
+        browse_mode = mode_col.radio(
             "浏览模式",
             ["按知识板块浏览", "按试卷浏览", "按录入顺序浏览"],
             horizontal=True,
@@ -7992,6 +8000,8 @@ def _page_browse_body(is_exam_mode=False, is_delete_mode=False, paper_type_scope
             key="browse_mode",
             on_change=_remember_global_browse_mode,
         )
+        if browse_mode == "按录入顺序浏览":
+            _time_browse_ctx = render_time_browse_header(paper_type_scope)
 
         search_workspace_active = st.session_state.get("adv_search_active") and _adv_search_has_query()
         if not search_workspace_active:
@@ -12693,6 +12703,21 @@ def render_advanced_search_inline(compact=False, search_result_count=None):
             font-size: 0.9rem !important;
             line-height: 1.2 !important;
           }
+          /* Keep each search type beside its keyword as the three groups wrap. */
+          div[data-testid="stHorizontalBlock"]:has(#adv-search-submit-anchor) {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+            align-items: center !important;
+          }
+          div[data-testid="stHorizontalBlock"]:has(#adv-search-submit-anchor) div[data-testid="stHorizontalBlock"] {
+            display: grid !important;
+            grid-template-columns: minmax(5.25rem, 2fr) minmax(0, 3fr);
+            gap: 0.35rem !important;
+          }
+          div[data-testid="stHorizontalBlock"]:has(#adv-search-submit-anchor) [data-testid="column"] {
+            width: 100% !important;
+            min-width: 0 !important;
+          }
           /* 输入行内部：类型下拉与关键词框并排，行高统一 38px */
           div[data-testid="stHorizontalBlock"]:has(#adv-search-inputs-anchor) div[data-testid="stSelectbox"] > div,
           div[data-testid="stHorizontalBlock"]:has(#adv-search-inputs-anchor) div[data-testid="stTextInput"] input {
@@ -13518,17 +13543,15 @@ def main():
         logo_b64 = _cached_logo_base64(os.path.join(BASE_DIR, "static", "sidebar.webp"))
 
         avatar_html = (
-            f'<img src="data:image/webp;base64,{logo_b64}" class="mc-sidebar-avatar" style="width: 62px !important; height: 62px !important; min-width: 62px !important; min-height: 62px !important; max-width: 62px !important; max-height: 62px !important; border-radius: 18px; object-fit: cover; box-shadow: 0 6px 16px rgba(120, 95, 60, 0.15); margin-bottom: 10px; border: 1.5px solid rgba(214, 202, 185, 0.85); display: block;">'
+            f'<img src="data:image/webp;base64,{logo_b64}" alt="" class="mc-sidebar-avatar">'
             if logo_b64
-            else '<div class="mc-sidebar-avatar" style="width: 62px; height: 62px; min-width: 62px; min-height: 62px; display:flex;align-items:center;justify-content:center;font-size:28px;background:#F5EFE6;border-radius:18px;border:1.5px solid rgba(214,202,185,0.8);margin-bottom:10px;">🏛️</div>'
+            else '<div class="mc-sidebar-avatar" aria-hidden="true">🏛️</div>'
         )
         st.markdown(f"""
-            <div class="mc-sidebar-brand-box" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 0.5rem 0 1rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(214, 202, 185, 0.65); text-align: center;">
+            <div class="mc-sidebar-brand-box">
                 {avatar_html}
                 <div class="mc-brand-line1">乌托邦</div>
                 <div class="mc-brand-line2">高中数学题库</div>
-                <div class="mc-brand-line3">数学命题与</div>
-                <div class="mc-brand-line4">教研工作台</div>
             </div>
         """, unsafe_allow_html=True)
 

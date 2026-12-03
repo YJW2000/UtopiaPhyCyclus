@@ -112,7 +112,7 @@ function initialLayout(document: EditorDocument, layoutKey: string, docked: bool
   const layout: Layout = parseStored<Layout>(layoutKey) ?? {
     mode: exam ? 'review' : 'split',
     view: exam || imageAwaitingPreview ? 'source' : document.pdfPath && !document.source ? 'original' : 'preview',
-    pair: exam || imageAwaitingPreview ? 'preview' : undefined, sync: false, chatWidth: 385, documentWidth: 50,
+    pair: exam || imageAwaitingPreview ? 'preview' : undefined, sync: false, chatWidth: 320, documentWidth: 50,
     pdf: { preview: position(), original: position(document.originalPage), before: position(), after: position() }, sourceScroll: 0, compareText: false,
   }
   return docked ? dockLayout(layout, document) : layout

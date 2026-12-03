@@ -373,36 +373,42 @@ def _generate_theme_css_cached(skin_id: str = None, mode: str = None, revision: 
         padding: 1rem 0.8rem 2rem !important;
     }}
 
-    /* ===== 窄侧栏（宽度减半）：336px → 176px =====
-       Streamlit 用内联 style 写死宽度，必须用 !important 覆盖；
-       折叠态由下方 [aria-expanded="false"] 的 68px 规则接管。 */
+    /* Expanded rail shares one width with Streamlit's inner scroll container. */
     section[data-testid="stSidebar"][aria-expanded="true"] {{
-        width: 176px !important;
-        min-width: 176px !important;
-        max-width: 176px !important;
-        flex-basis: 176px !important;
+        --mc-nav-width: 154px;
+        width: var(--mc-nav-width) !important;
+        min-width: var(--mc-nav-width) !important;
+        max-width: var(--mc-nav-width) !important;
+        flex-basis: var(--mc-nav-width) !important;
     }}
     section[data-testid="stSidebar"][aria-expanded="true"] > div:first-child {{
-        width: 176px !important;
-        min-width: 176px !important;
-        max-width: 176px !important;
-        padding: 0.85rem 0.5rem 1.6rem !important;
+        width: var(--mc-nav-width) !important;
+        min-width: var(--mc-nav-width) !important;
+        max-width: var(--mc-nav-width) !important;
+        padding: 0.45rem 0.25rem 1rem !important;
     }}
     /* 窄栏内排版：图标/字号/内边距统一收一档 */
     section[data-testid="stSidebar"] .mc-sidebar-brand-box {{
-        padding: 0.25rem 0 0.8rem !important;
-        margin-bottom: 0.55rem !important;
+        display: grid;
+        grid-template-columns: 32px max-content;
+        column-gap: 7px;
+        padding: 0.2rem 0 0.55rem !important;
+        margin-bottom: 0.25rem !important;
+        text-align: left;
     }}
     section[data-testid="stSidebar"] .mc-sidebar-avatar {{
-        width: 66px !important;
-        height: 66px !important;
-        min-width: 66px !important;
-        min-height: 66px !important;
-        max-width: 66px !important;
-        max-height: 66px !important;
-        border-radius: 18px !important;
-        margin-bottom: 10px !important;
+        grid-row: 1 / span 2;
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        min-height: 32px !important;
+        max-width: 32px !important;
+        max-height: 32px !important;
+        border-radius: 9px !important;
+        margin: 0 !important;
     }}
+    section[data-testid="stSidebar"] .mc-brand-line1 {{font-size: 18px !important;}}
+    section[data-testid="stSidebar"] .mc-brand-line2 {{font-size: 12px !important;}}
     /* 下半组（当前页面在它上方）不显示选中高亮，避免出现两个"当前页" */
     section[data-testid="stSidebar"][aria-expanded="true"] div[role="radiogroup"][aria-label="工作流导航（续）"] > label:has(input:checked) {{
         background: transparent !important;
