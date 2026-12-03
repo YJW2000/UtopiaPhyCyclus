@@ -21,8 +21,11 @@ final class BankUITests: XCTestCase {
         input.tap()
         input.typeText(String(prompt))
         app.buttons["saveQuestion"].tap()
-        XCTAssertTrue(app.alerts["确认录入题目"].waitForExistence(timeout: 5))
-        app.alerts.buttons["确认保存"].tap()
+        let confirmation = app.alerts["确认录入题目"]
+        XCTAssertTrue(confirmation.waitForExistence(timeout: 5))
+        let confirm = confirmation.buttons.matching(identifier: "confirmSaveQuestion").firstMatch
+        XCTAssertTrue(confirm.exists)
+        confirm.tap()
         XCTAssertTrue(app.staticTexts["questionDetailPrompt"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["questionDetailSource"].label.contains("2026 · M · LocalPaper · 5"))
         app.buttons["togglePaperSelection"].tap()
