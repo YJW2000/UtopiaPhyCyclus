@@ -165,7 +165,7 @@ def build_installer() -> None:
     environment = os.environ.copy()
     environment.setdefault('ELECTRON_BUILDER_COMPRESSION_LEVEL', '1')
     version = json.loads((DESKTOP / 'package.json').read_text(encoding='utf-8'))['version']
-    filename = f'UtopiaPhyCyclus-Desktop-Preview-{version}-windows-x64.exe'
+    filename = f'UtopiaMath-Desktop-Preview-{version}-windows-x64.exe'
     # NSIS executes a temporary uninstaller while building. Keep the executable
     # in the Windows temporary directory so it inherits normal integrity even
     # when the source checkout is marked Low Mandatory Level.
