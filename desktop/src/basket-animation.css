@@ -13,18 +13,19 @@
 
 .app-nav nav button[data-page='exam'] {
   position: relative;
-  column-gap: 8px;
 }
 
 .basket-count {
-  margin-inline-start: auto;
-  padding: 0 5px;
-  min-width: 18px;
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 0;
+  padding: 0 2px;
+  min-width: 13px;
   border-radius: 999px;
   background: var(--mc-accent-soft);
   color: var(--mc-text);
-  font-size: 11px;
-  line-height: 18px;
+  font-size: 9px;
+  line-height: 13px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -34,11 +35,7 @@
 }
 
 .compact .basket-count {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: 0;
   background: var(--mc-surface);
-  line-height: 15px;
 }
 
 .basket-announcement {
