@@ -31,7 +31,7 @@ EMPTY_BANK = '# 本地题库\n\n请在工作台导入自己的题目。\n'.encod
 PLAYGROUND_MANIFEST = 'ios/PlaygroundManifest.swift'
 IOS_FILES = {'ios/App/UtopiaBankApp.swift', 'ios/App/BankViews.swift', 'ios/App/BankStore.swift',
              'ios/App/QuestionEditor.swift', 'ios/App/LocalPaper.swift', 'ios/App/BankBackup.swift',
-             'ios/App/OfflineIntake.swift'}
+             'ios/App/OfflineIntake.swift', 'ios/App/BankUpdates.swift'}
 HOST_PATHS = {GUIDE, '.streamlit/config.toml', 'LICENSE', 'NOTICE.md', 'COPYING-AGPL-3.0',
               'THIRD_PARTY_NOTICES.md', 'dependency-sources.json', 'VERSION', 'env.example',
               'requirements.txt', 'utopia_phycyclus_app.py', 'UtopiaPhyCyclus_book.cls', 'ocr_prompt.txt',
@@ -114,10 +114,10 @@ def read_chapters(sources):
     return chapters
 
 
-def ipad_files(subject, sources):
+def ipad_files(subject, version, sources):
     files = {name: sources[name] for name in (GUIDE, 'LICENSE', 'NOTICE.md', 'VERSION')}
     display_name = f'乌托邦高中{SUBJECTS[subject]}题库助手'
-    config = {'subject': subject, 'displayName': display_name, 'chapters': read_chapters(sources)}
+    config = {'subject': subject, 'displayName': display_name, 'version': version, 'chapters': read_chapters(sources)}
     package = f'Utopia-{subject}.swiftpm/'
     files[package + 'App/BankConfig.json'] = (json.dumps(config, ensure_ascii=False, indent=2) + '\n').encode()
     manifest = sources[PLAYGROUND_MANIFEST].decode()
@@ -126,8 +126,9 @@ def ipad_files(subject, sources):
     manifest, ids = re.subn(r'org\.utopiacyclus\.bank\.(?:physics|math|chemistry)\b',
                             'org.utopiacyclus.bank.' + subject, manifest)
     manifest, titles = re.subn(r'乌托邦高中(?:物理|数学|化学)题库助手', display_name, manifest)
-    if not ids or not titles:
-        raise ValueError(f'Missing app identifier or title in {PLAYGROUND_MANIFEST}')
+    manifest, versions = re.subn(r'displayVersion: "[^"\n]+"', f'displayVersion: "{version}"', manifest)
+    if not ids or not titles or versions != 1:
+        raise ValueError(f'Missing or ambiguous app metadata in {PLAYGROUND_MANIFEST}')
     for name in IOS_FILES:
         files[package + name.removeprefix('ios/')] = sources[name]
     files[package + 'Package.swift'] = manifest.encode()
@@ -136,7 +137,7 @@ def ipad_files(subject, sources):
 
 def package_files(platform, subject, version, commit, sources):
     if platform == 'ipad':
-        files = ipad_files(subject, sources)
+        files = ipad_files(subject, version, sources)
     else:
         # The UI reads the 256px ICO fallback at 192px. The 1254px PNG and README
         # illustrations are only needed in the source checkout.

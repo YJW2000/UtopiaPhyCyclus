@@ -844,6 +844,8 @@ def page_ui_settings():
         page_tools()
         return
 
+    from services.classic_update_ui import render_update_settings
+    render_update_settings(APP_ROOT)
     from services.theme_settings_ui import render_theme_settings
     render_theme_settings(_get_current_theme_skin(),_get_current_theme_mode(),
         _set_current_theme_skin,_set_current_theme_mode)
@@ -13400,6 +13402,8 @@ def main():
     )
 
     # 首屏加载动画：西西弗斯推石 + 进度条（每个浏览器会话仅一次，不影响后续切页速度）
+    from services.classic_update_ui import startup_update_notice
+    startup_update_notice(APP_ROOT)
     _mc_show_boot = not st.session_state.get("_mc_boot_done", False)
     if _mc_show_boot:
         st.markdown(_mc_boot_loader_html(), unsafe_allow_html=True)

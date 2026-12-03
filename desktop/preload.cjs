@@ -1,4 +1,16 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webFrame } = require('electron');
+
+const titlebarHeightArg = process.argv.find(arg => arg.startsWith('--utopia-titlebar-height='));
+if (titlebarHeightArg) {
+  // Electron sizes the native caption buttons in DIP, even when the page is zoomed.
+  const heightDip = Number(titlebarHeightArg.split('=')[1]);
+  const syncTitlebarHeight = () => {
+    const cssHeight = Math.ceil(heightDip / webFrame.getZoomFactor());
+    document.documentElement.style.setProperty('--utopia-titlebar-height', `${cssHeight}px`);
+  };
+  window.addEventListener('DOMContentLoaded', syncTitlebarHeight, { once: true });
+  window.addEventListener('resize', syncTitlebarHeight);
+}
 
 contextBridge.exposeInMainWorld('utopia', {
   call: (method, params) => ipcRenderer.invoke('utopia:call', method, params),
@@ -10,6 +22,14 @@ contextBridge.exposeInMainWorld('utopia', {
   detectEnvironment: () => ipcRenderer.invoke('utopia:detect-environment'),
   installEnvironmentTool: id => ipcRenderer.invoke('utopia:install-environment-tool', id),
   openEnvironmentHelp: id => ipcRenderer.invoke('utopia:open-environment-help', id),
+  checkUpdate: startup => ipcRenderer.invoke('utopia:check-update', startup),
+  downloadUpdate: () => ipcRenderer.invoke('utopia:download-update'),
+  restartForUpdate: () => ipcRenderer.invoke('utopia:restart-for-update'),
+  onUpdateProgress: listener => {
+    const receive = (_event, percent) => listener(percent);
+    ipcRenderer.on('utopia:update-progress', receive);
+    return () => ipcRenderer.off('utopia:update-progress', receive);
+  },
   tintWindowControls: color => ipcRenderer.invoke('utopia:tint-window-controls', color),
   papilotTheme: tokens => ipcRenderer.invoke('utopia:papilot-theme', tokens),
   papilotShow: bounds => ipcRenderer.invoke('utopia:papilot-show', bounds),

@@ -11,6 +11,7 @@ files:
   - papilot-runtime.cjs
   - papilot-view.cjs
   - environment.cjs
+  - updates.cjs
   - winget-bootstrap.cjs
   - THIRD_PARTY_NOTICES.txt
 extraResources:

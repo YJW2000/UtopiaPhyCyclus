@@ -10,6 +10,7 @@ const { fileURLToPath, pathToFileURL } = require('node:url');
 const { createEnvironment } = require('./environment.cjs');
 const { createPapilotRuntime } = require('./papilot-runtime.cjs');
 const { createPapilotView } = require('./papilot-view.cjs');
+const { createUpdates } = require('./updates.cjs');
 
 const PRODUCT_NAME = '乌托邦高中数学题库助手';
 const APPLICATION_ID = 'io.github.yjw2000.utopiamath.desktop.preview';
@@ -59,12 +60,22 @@ let selection;
 let closing;
 let mayExit = false;
 let reopenAfterQuit = false;
+let installAfterQuit = false;
 const maintenance = new Map();
 const activeBankDeletions = new Set();
 const readers = new Set();
 const writers = new Set();
 const assetTokens = new Map();
 const tokenPaths = new Map();
+const updates = createUpdates({
+  app,
+  fetch: globalThis.fetch,
+  packageName: require('./package.json').name,
+  failedInstallation: process.argv.includes('--utopia-update-failed'),
+  notify: percent => {
+    if (window && !window.webContents.isDestroyed()) window.webContents.send('utopia:update-progress', percent);
+  },
+});
 
 const papilot = createPapilotView({
   runtime: createPapilotRuntime({ resources: RESOURCES, profile: app.getPath('userData'), resolveEnvironment: environment.runtimeEnvironment }),
@@ -557,6 +568,28 @@ function registerIpc() {
   handle('detect-environment', environment.detect);
   handle('install-environment-tool', environment.install);
   handle('open-environment-help', id => shell.openExternal(environment.helpUrl(id)));
+  handle('check-update', async startup => {
+    const result = await updates.check(startup);
+    if (!result.prompt || !window || closing) return { ...result, prompt: false };
+    const { response } = await dialog.showMessageBox(window, {
+      type: 'info', title: '版本更新', message: `发现新版题库 ${result.latest.version}，是否下载并重启更新？`,
+      detail: `当前版本 ${result.currentVersion} · 安装包约 ${Math.ceil(result.latest.size / 1024 ** 2)} MB`,
+      buttons: ['下载并重启', '稍后'], defaultId: 1, cancelId: 1, noLink: true,
+    });
+    return { ...result, prompt: response === 0 };
+  });
+  handle('download-update', async () => {
+    await updates.protect([library, state, app.getPath('userData')]);
+    return updates.download();
+  });
+  handle('restart-for-update', async () => {
+    await updates.protect([library, state, app.getPath('userData')]);
+    if (selection || closing || installAfterQuit || !updates.ready()) {
+      throw new Error('正在关闭或切换题库，或安装包尚未准备好。');
+    }
+    installAfterQuit = true;
+    setImmediate(() => app.quit());
+  });
   handle('tint-window-controls', color => {
     if (process.platform === 'win32' && typeof color === 'string' && /^#[a-f\d]{6}$/i.test(color)) {
       window?.setTitleBarOverlay({ ...WINDOW_CONTROLS, symbolColor: color });
@@ -603,6 +636,7 @@ function openWindow() {
     ...(process.platform === 'win32' ? { titleBarStyle: 'hidden', titleBarOverlay: WINDOW_CONTROLS } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
+      additionalArguments: process.platform === 'win32' ? [`--utopia-titlebar-height=${WINDOW_CONTROLS.height}`] : [],
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
@@ -648,9 +682,20 @@ if (app.requestSingleInstanceLock()) {
       rpc?.stop('桌面应用正在关闭。');
       if (library) scheduleMaintenance(library, state, 'shutdown');
       await Promise.all([...maintenance.values(), papilot.close().catch(error => console.error(error))]);
-    })().finally(() => {
+    })().finally(async () => {
       mayExit = true;
-      if (reopenAfterQuit) app.relaunch();
+      if (installAfterQuit) {
+        try {
+          await updates.apply();
+        } catch (error) {
+          dialog.showErrorBox(PRODUCT_NAME, `无法启动更新安装器。\n${error.message}`);
+          app.relaunch();
+          await updates.clear();
+        }
+      } else {
+        await updates.clear();
+        if (reopenAfterQuit) app.relaunch();
+      }
       app.quit();
     });
   });

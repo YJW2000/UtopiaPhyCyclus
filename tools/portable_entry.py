@@ -19,6 +19,8 @@ def main():
     root = Path(sys.executable).resolve().parent if getattr(sys, 'frozen', False) else Path(__file__).resolve().parents[1]
     os.chdir(root)
     sys.path.insert(0, str(root))
+    from services.classic_update_apply import recover
+    recover(root)
     from services.portable_runtime import configure
     configure(root)
     os.environ['STREAMLIT_GLOBAL_DEVELOPMENT_MODE'] = 'false'

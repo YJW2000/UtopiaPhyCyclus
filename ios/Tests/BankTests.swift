@@ -4,13 +4,90 @@ import PDFKit
 @testable import UtopiaBank
 
 final class BankTests: XCTestCase {
-    private let config = BankConfig(subject: "math", displayName: "高中数学题库", chapters: ["函数", "未分类"])
+    private let config = BankConfig(version: "1.2.0", subject: "math", displayName: "高中数学题库", chapters: ["函数", "未分类"])
 
     private func workspace() throws -> URL {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         addTeardownBlock { try FileManager.default.removeItem(at: root) }
         return root
+    }
+
+    func testLatestIPadReleaseMatchesSubjectAssetAndNumericVersion() throws {
+        func entry(_ subject: String, _ version: String, _ platform: String = "ipad",
+                   prerelease: Bool = false, draft: Bool = false, link: String? = nil) -> [String: Any] {
+            let tag = "\(subject)-v\(version)"
+            let name = "Utopia-\(subject)-\(version)-\(platform).zip"
+            return ["tag_name": tag, "draft": draft, "prerelease": prerelease,
+                    "published_at": "2026-12-04T00:00:00Z", "body": "题库更新",
+                    "assets": [["state": "uploaded", "name": name,
+                                "browser_download_url": link ?? "https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/\(tag)/\(name)"]]]
+        }
+        let entries = [entry("math", "1.2.10"), entry("math", "1.2.9"), entry("math", "1.20.0", "windows"),
+                       entry("math", "2.0.0", prerelease: true), entry("math", "2.1.0", draft: true),
+                       entry("math", "3.2.0", link: "https://example.com/other.zip"),
+                       entry("math", "1.02.99"), entry("physics", "3.0.0"), entry("chemistry", "4.0.0")]
+        let data = try JSONSerialization.data(withJSONObject: entries)
+        let release = try XCTUnwrap(BankReleaseFeed.newest(in: data, subject: "math"))
+        XCTAssertEqual(release.version, "1.2.10")
+        XCTAssertEqual(release.notes, "题库更新")
+        XCTAssertEqual(try BankReleaseFeed.newest(in: data, subject: "physics")?.version, "3.0.0")
+        XCTAssertEqual(try BankReleaseFeed.newest(in: data, subject: "chemistry")?.version, "4.0.0")
+        XCTAssertThrowsError(try BankReleaseFeed.newest(in: data, subject: "unknown"))
+        XCTAssertNil(try BankReleaseFeed.newest(in: Data("[]".utf8), subject: "math"))
+    }
+
+    @MainActor
+    func testUpdatePromptOncePerLaunchAndOfflineRetry() async throws {
+        var checks = 0
+        let newer = BankRelease(version: "1.2.1", number: try XCTUnwrap(BankVersion("1.2.1")),
+                                notes: "", published: Date(), download: URL(fileURLWithPath: "/unused"))
+        let updates = BankUpdates { subject in
+            XCTAssertEqual(subject, self.config.subject)
+            checks += 1
+            if checks == 2 { throw URLError(.notConnectedToInternet) }
+            return newer
+        }
+        await updates.check(config, onStartup: true)
+        XCTAssertTrue(updates.startupPrompt)
+        updates.openedSettings()
+        await updates.check(config, onStartup: true)
+        XCTAssertFalse(updates.startupPrompt)
+        XCTAssertEqual(checks, 1)
+        await updates.check(config)
+        XCTAssertNotNil(updates.error)
+        XCTAssertNil(updates.latest)
+        await updates.check(config)
+        XCTAssertEqual(updates.latest?.version, "1.2.1")
+        XCTAssertNil(updates.error)
+        XCTAssertFalse(updates.startupPrompt)
+        let current = BankConfig(version: "1.2.1", subject: config.subject, displayName: config.displayName, chapters: config.chapters)
+        let same = BankUpdates { _ in newer }
+        await same.check(current, onStartup: true)
+        XCTAssertFalse(same.startupPrompt)
+        let fresh = BankUpdates { _ in newer }
+        await fresh.check(config, onStartup: true)
+        XCTAssertTrue(fresh.startupPrompt)
+    }
+
+    @MainActor
+    func testOpeningNextVersionAndRestoringInFreshContainer() throws {
+        let base = try workspace()
+        let store = try BankStore(config: config, directory: base)
+        let bytes = try imageData()
+        let image = try store.stageImage(bytes)
+        let question = BankQuestion(chapter: "函数", prompt: "题干", answer: "答案", solution: "解析", images: [image])
+        try store.save(question)
+        let backup = base.appendingPathComponent("before-update.json")
+        try store.exportJSON(to: backup)
+        let version = BankConfig(version: "1.2.1", subject: config.subject, displayName: config.displayName, chapters: config.chapters)
+        let next = try BankStore(config: version, directory: base)
+        XCTAssertEqual(next.questions, store.questions)
+        let restored = try BankStore(config: version, directory: try workspace())
+        XCTAssertEqual(try restored.importJSON(from: backup), 1)
+        XCTAssertEqual(try restored.importJSON(from: backup), 0)
+        XCTAssertEqual(restored.questions, store.questions)
+        XCTAssertEqual(try Data(contentsOf: restored.imageURL(image)), bytes)
     }
 
     // Deterministic incompressible grayscale fixture spans more than one JSON attachment block.

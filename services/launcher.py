@@ -12,6 +12,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+import uuid
 import webbrowser
 
 
@@ -116,8 +117,12 @@ def library_lifecycle(root):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--repair', action='store_true')
+    parser.add_argument('--port', type=int, choices=range(1, 65536), metavar='PORT')
+    parser.add_argument('--no-browser', action='store_true')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    from services.classic_update_apply import recover
+    recover(root)
     from services.portable_runtime import configure
     configure(root)
     os.chdir(root)
@@ -135,16 +140,27 @@ def main():
     except (OSError, ValueError):
         state = {}
     port = reusable_port(root, state)
-    if port:
-        webbrowser.open(f'http://localhost:{port}')
+    if port and (args.port is None or args.port == port):
+        if not args.no_browser:
+            webbrowser.open(f'http://localhost:{port}')
         print(f'[READY] Reusing this project at http://localhost:{port}')
         return
-    port = available_port()
+    port = args.port or available_port()
+    supervisor = runtime / ('launcher-' + uuid.uuid4().hex)
+    supervisor.touch()
     child = subprocess.Popen([sys.executable, '-m', 'streamlit', 'run', str(root/'utopia_phycyclus_app.py'),
         f'--server.port={port}', '--server.address=127.0.0.1', '--server.headless=true',
         # 代码/样式改动后自动热更新：轮询监听（不依赖 watchdog）+ 自动重跑，
         # 避免服务进程缓存旧脚本、只在浏览器里刷新始终看不到新界面。
-        '--server.fileWatcherType=poll', '--server.runOnSave=true'], cwd=root)
+        '--server.fileWatcherType=poll', '--server.runOnSave=true'], cwd=root, env={
+            **os.environ, 'UTOPIA_UPDATE_ENTRY': 'launcher', 'UTOPIA_UPDATE_SUPERVISOR': str(supervisor)})
+    try:
+        serve_child(root, child, port, state_path, args.no_browser)
+    finally:
+        supervisor.unlink(missing_ok=True)
+
+
+def serve_child(root, child, port, state_path, no_browser):
     with library_lifecycle(root):
         started = time.perf_counter()
         try:
@@ -155,7 +171,8 @@ def main():
                     state_path.write_text(json.dumps(dict(root=str(root.resolve()), python=str(Path(sys.executable).resolve()),
                         pid=child.pid, identity=process_identity(child.pid), port=port)), encoding='utf-8')
                     print(f'[READY] http://localhost:{port} ({time.perf_counter()-started:.2f}s)', flush=True)
-                    webbrowser.open(f'http://localhost:{port}')
+                    if not no_browser:
+                        webbrowser.open(f'http://localhost:{port}')
                     break
                 time.sleep(.1)
             else:
