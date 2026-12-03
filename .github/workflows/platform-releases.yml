@@ -1,6 +1,11 @@
 name: Cross-platform question bank
 on:
   workflow_dispatch:
+    inputs:
+      release_current:
+        description: Build and publish this subject branch's current VERSION
+        type: boolean
+        default: false
   push:
     branches: [main, codex/math-bank, codex/chemistry-bank]
 
@@ -9,7 +14,7 @@ permissions:
 
 jobs:
   version:
-    if: github.event_name == 'push' && !github.event.created && !github.event.deleted
+    if: (github.event_name == 'push' && !github.event.created && !github.event.deleted) || (github.event_name == 'workflow_dispatch' && inputs.release_current)
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.check.outputs.tag }}

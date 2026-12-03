@@ -39,12 +39,23 @@ def release_tag(branch, before, after):
 
 def select_release():
     branch = os.environ['GITHUB_REF_NAME']
-    before = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())['before']
-    if not re.fullmatch(r'[0-9a-f]{40}', before):
-        raise ValueError('Missing push base commit')
-    previous = command('git', 'show', f'{before}:VERSION')
+    event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
+    trigger = os.environ['GITHUB_EVENT_NAME']
+    if trigger == 'workflow_dispatch' and str(event.get('inputs', {}).get('release_current', False)).lower() != 'true':
+        return
+    if branch not in BRANCHES or os.environ['GITHUB_REF_TYPE'] != 'branch':
+        raise ValueError('Only the three subject branches can publish a release')
     version = command('git', 'show', 'HEAD:VERSION')
-    tag = release_tag(branch, previous, version)
+    if trigger == 'workflow_dispatch':
+        version_number(version)
+        tag = f'{BRANCHES[branch]}-v{version}'
+    elif trigger == 'push':
+        before = event['before']
+        if not re.fullmatch(r'[0-9a-f]{40}', before):
+            raise ValueError('Missing push base commit')
+        tag = release_tag(branch, command('git', 'show', f'{before}:VERSION'), version)
+    else:
+        raise ValueError('Unsupported release trigger')
     if tag:
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
             print(f'tag={tag}\nsubject={BRANCHES[branch]}\nversion={version}', file=output)
@@ -146,8 +157,9 @@ def publish(directory):
         print(f'Skipped {tag}: {newer} has already been published for this subject.')
         return
     if release is None:
-        before = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())['before']
-        notes = command('git', 'log', '--format=- %s (%h)', f'{before}..{commit}')
+        event = json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text(encoding='utf-8'))
+        revision = [f'{event["before"]}..{commit}'] if os.environ['GITHUB_EVENT_NAME'] == 'push' else ['-5', commit]
+        notes = command('git', 'log', '--format=- %s (%h)', *revision)
         with tempfile.TemporaryDirectory() as temp:
             body = Path(temp) / 'notes.md'
             body.write_text(f'乌托邦高中{TITLES[subject]}题库助手 {version}\n\n{notes}\n', encoding='utf-8')
