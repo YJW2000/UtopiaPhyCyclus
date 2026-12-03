@@ -35,6 +35,133 @@ def workspace(tmp_path):
     workbench.jobs.close()
 
 
+def test_question_info_replaces_clipboard_placeholders_and_refreshes_preview(workspace, monkeypatch):
+    from services.question_type_service import QUESTION_TYPES
+    from utils.core_config import SUBJECTS
+
+    old_header = r'\begin{problem}{待填写}{M}{剪贴板图片.png}{5}{未分类}'
+    body = r'已知物质的量为 $n$，求粒子数。\end{problem}' + '\n' + r'\begin{answer}$nN_A$\end{answer}'
+    draft = workspace.create({'title': '剪贴板图片.png', 'source': old_header + '\n' + body})
+    request = {'id': draft['id'], 'revision': draft['revision']}
+    get_info = workspace.handlers['workspace.questionInfo']
+    save_info = workspace.handlers['workspace.saveQuestionInfo']
+    form = get_info(request)
+    [question] = form['questions']
+    assert (question['year'], question['paper'], question['number'], question['subject']) == ('', '', '5', '')
+    assert 'QJ' in form['paperTypes'] and set(form['questionTypes']) == set(QUESTION_TYPES)
+    revised = dict(question, year='2026', paperType='QJ', paper='综合测验', subject=SUBJECTS[0])
+
+    for field, invalid in [('year', '26'), ('paper', ''), ('number', '第5题'), ('subject', '非本题库板块')]:
+        with pytest.raises(ValueError):
+            save_info({**request, 'questions': [{**revised, field: invalid}]})
+    assert workspace.open(request)['source'] == draft['source']
+
+    monkeypatch.setattr(desktop_workspace, 'compile_tex_preview', lambda *args, **kwargs: {
+        'ok': True, 'pdf': b'%PDF-1.4', 'log': 'mock compile',
+    })
+    assert wait_task(workspace.jobs.get, workspace.compile(request))['status'] == 'succeeded'
+    assert workspace.open(request)['previewCurrent']
+    edited = save_info({**request, 'questions': [revised]})
+    expected_header = r'\begin{problem}{2026}{QJ}{综合测验}{5}' + '{' + SUBJECTS[0] + '}'
+    assert expected_header in edited['source'] and body in edited['source']
+    assert not edited['previewCurrent'] and edited['revision'] > request['revision']
+    with pytest.raises(ValueError, match='新版本'):
+        save_info({**request, 'questions': [revised]})
+    latest = {'id': draft['id'], 'revision': edited['revision']}
+    assert get_info(latest)['questions'] == [revised]
+    compiled = wait_task(workspace.jobs.get, workspace.compile(latest))
+    assert compiled['result']['source'] == edited['source'] and workspace.open(latest)['previewCurrent']
+
+
+@pytest.mark.parametrize('image_input', [True, False], ids=['image', 'pdf'])
+def test_question_info_prefilled_before_first_recognition(workspace, tmp_path, monkeypatch, image_input):
+    from services.question_type_service import QUESTION_TYPES
+    from utils.core_config import SUBJECTS
+
+    original = tmp_path / '原卷.pdf'
+    with pymupdf.open() as pdf:
+        pdf.new_page()
+        pdf.save(original)
+    document = workspace.create({'path': str(original), **({'inputKind': 'image'} if image_input else {})})
+    request = {'id': document['id'], 'revision': document['revision']}
+    get_info = workspace.handlers['workspace.questionInfo']
+    save_info = workspace.handlers['workspace.saveQuestionInfo']
+    [fields] = get_info(request)['questions']
+    fields.update(year='2026', paperType='G', paper='入学测试', number='15', subject=SUBJECTS[0],
+                  kind=QUESTION_TYPES[1], tags='课后复习')
+    pending = save_info({**request, 'questions': [fields]})
+    assert pending['source'] == '' and get_info({'id': pending['id']})['questions'] == [fields]
+
+    def recognize(_pdf, *, defaults, **options):
+        assert options['image_input'] == image_input and defaults['number'] == fields['number']
+        return r'\begin{problem}{2026}{G}{入学测试}{1}{未分类}识别出的题干。\end{problem}'
+
+    monkeypatch.setattr(desktop_workspace, 'import_pdf', recognize)
+    task = wait_task(workspace.jobs.get, workspace.reconstruct({'id': document['id']}))
+    assert task['status'] == 'succeeded', task
+    recognized = task['result']
+    latest = {'id': document['id'], 'revision': recognized['revision']}
+    assert not recognized['proposals'] and '识别出的题干。' in recognized['source']
+    assert get_info(latest)['questions'] == [fields]
+    changed = dict(fields, number='16', tags='复核完成')
+    edited = save_info({**latest, 'questions': [changed]})
+    assert get_info({**latest, 'revision': edited['revision']})['questions'] == [changed]
+
+
+@pytest.mark.parametrize('save_draft_first', [True, False])
+def test_question_info_exports_each_question_with_its_own_header_and_index(workspace, monkeypatch, save_draft_first):
+    from services import operation_log
+    from services.question_type_service import QUESTION_TYPES
+    from utils import csv_ops, question_index
+    from utils.core_config import SUBJECTS
+
+    chapters = workspace.library / 'chapters'
+    index = workspace.library / 'utils' / '题库索引表.csv'
+    monkeypatch.setattr(desktop_workspace, 'CHAPTERS_DIR', str(chapters))
+    monkeypatch.setattr(csv_ops, 'CHAPTERS_DIR', str(chapters))
+    monkeypatch.setattr(csv_ops, 'CSV_INDEX_PATH', str(index))
+    monkeypatch.setattr(operation_log, 'OPERATION_LOG_PATH', str(index.with_suffix('.operations.sqlite3')))
+    question_index.ensure_index(index, bootstrap_from_tex=False)
+
+    first, second = SUBJECTS[:2]
+    source = (
+        '% 保留导言区与注释\n' + r'\documentclass{article}\begin{document}' + '\n'
+        + rf'\begin{{problem}}{{2024}}{{M}}{{原卷}}{{3}}{{{first}}}第一问。\end{{problem}}' + '\n'
+        + r'\begin{solutions}第一问的推导。\end{solutions}' + '\n'
+        + rf'\begin{{problem}}{{2025}}{{G}}{{另一卷}}{{9}}{{{second}}}第二问。\end{{problem}}' + '\n'
+        + r'\end{document}'
+    )
+    draft = workspace.create({'title': '批量录入', 'source': source})
+    request = {'id': draft['id'], 'revision': draft['revision']}
+    questions = workspace.handlers['workspace.questionInfo'](request)['questions']
+    assert [(q['paper'], q['number']) for q in questions] == [('原卷', '3'), ('另一卷', '9')]
+    questions[0].update(paper='修订卷', number='4', subject=f'{first}，{second}', tags='首题标签', kind=QUESTION_TYPES[0])
+    questions[1].update(tags='次题标签', kind=QUESTION_TYPES[-1])
+    if save_draft_first:
+        edited = workspace.handlers['workspace.saveQuestionInfo']({**request, 'questions': questions})
+        assert source.splitlines()[0] in edited['source'] and r'\end{document}' in edited['source']
+        assert r'\begin{solutions}第一问的推导。\end{solutions}' in edited['source']
+        queued = workspace.export({**request, 'revision': edited['revision']})
+    else:
+        queued = workspace.export({**request, 'source': source, 'questions': questions})
+    task = wait_task(workspace.jobs.get, queued)
+    assert task['status'] == 'succeeded', task
+    saved = task['result']['files']
+    assert [f['status'] for f in saved] == ['success', 'success'], saved
+    if not save_draft_first:
+        assert workspace.open(request)['source'] == source
+    for file, fields in zip(saved, questions):
+        values = [fields[k] for k in ('year', 'paperType', 'paper', 'number', 'subject')]
+        filename = '-'.join(values) + '.tex'
+        path = Path(file['path'])
+        assert path == chapters / fields['subject'].split('，')[0] / fields['year'] / filename
+        header = r'\begin{problem}' + ''.join('{' + v + '}' for v in values)
+        assert header in path.read_text(encoding='utf-8')
+        row = question_index.get_row(path.relative_to(chapters).as_posix(), csv_path=index)
+        assert [row[k] for k in ('年份', '试卷类型', '试卷名称', '原卷题号', '知识板块')] == values
+        assert (row['标签'], row['题型']) == (fields['tags'], fields['kind'])
+
+
 def test_draft_persists_multi_selection_proposal_apply_and_undo(workspace, monkeypatch):
     def compiled(source, *args, **kwargs):
         return {'ok': True, 'pdf': b'%PDF-1.4', 'log': 'mock compile'}

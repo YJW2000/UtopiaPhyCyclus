@@ -189,6 +189,10 @@
 .wb-form :is(input, select) { box-sizing: border-box; width: 100%; padding: 7px 8px; border: 1px solid var(--mc-border, #ded3c5); border-radius: 6px; background: var(--mc-input-bg, #fffdf9); }
 .wb-page-range, .wb-form-actions { display: flex; gap: 7px; }
 .wb-form-actions { justify-content: flex-end; }
+.wb-question-info { width: min(420px, 74vw); }
+.wb-question-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; border: 0; margin: 0; padding: 0; }
+.wb-question-wide { grid-column: 1 / -1; }
+.wb-question-filename { overflow-wrap: anywhere; color: var(--mc-muted, #655e55); }
 .wb-form-error { max-width: 68vw; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--mc-accent, #a64732); font-size: 12px; }
 
 .wb-exam-questions { display: grid; gap: 10px; width: min(590px, 76vw); }

@@ -17,6 +17,7 @@ from uuid import uuid4
 from services.desktop_jobs import DesktopJobs
 from services.desktop_library import exam_question_files, exam_question_source
 from services.desktop_model import requested_model, selected_model, selected_provider
+from services.desktop_question_info import paper_name, question_fields, rewrite_draft_questions, validate_question_fields
 from services.desktop_revision import (
     changed_ranges, chat_revision, decode_attachments, offsets, rebase_selections, utf16_length,
 )
@@ -110,6 +111,8 @@ class DesktopWorkspace:
             'workspace.resume': self.resume,
             'workspace.create': self.create,
             'workspace.save': self.save,
+            'workspace.questionInfo': self.question_info,
+            'workspace.saveQuestionInfo': self.save_question_info,
             'workspace.append_questions': self.append_questions,
             'workspace.import_pdf': self.import_document,
             'workspace.reconstruct': self.reconstruct,
@@ -493,8 +496,55 @@ class DesktopWorkspace:
 
     @staticmethod
     def _defaults(document):
-        return dict(year='待填写', paper_type='M', paper=document['title'], number='1',
-                    subject=document.get('chapter', '未分类'))
+        info = document.get('_questionDefaults', {})
+        return dict(year=info.get('year', '待填写'), paper_type=info.get('paperType', 'M'),
+                    paper=info.get('paper') or paper_name(document['title']) or '待填写',
+                    number=info.get('number', '1'), subject=info.get('subject') or document.get('chapter', '未分类'))
+
+    def _draft_fields(self, document, source):
+        path = Path(document.get('_origin') or document['title'])
+        filename = path.name if path.suffix.lower() in ('', '.tex') else '草稿.tex'
+        return question_fields(source, self._defaults(document), filename, document.get('_questionDefaults'))
+
+    def question_info(self, params):
+        from services.question_type_service import QUESTION_TYPES
+        from utils.core_config import PAPER_TYPES
+
+        with self.lock:
+            document = self._read(params.get('id'))
+            self._check_revision(document, params)
+            return dict(questions=self._draft_fields(document, document['source']),
+                        paperTypes=PAPER_TYPES, questionTypes=list(QUESTION_TYPES))
+
+    def save_question_info(self, params):
+        with self.lock:
+            document = self._read(params.get('id'))
+            self._check_revision(document, params)
+            if document.get('questionPath') or document.get('exam'):
+                raise ValueError('请在文件信息中修改原题，或通过另存入库编辑副本。')
+            source = document['source']
+            old = self._draft_fields(document, source)
+            changes = validate_question_fields(params.get('questions'), old, self.chapters({}))
+            if not any(changes):
+                return self._public(document)
+            if source.strip():
+                self._replace_source(document, _source({'source': rewrite_draft_questions(source, changes)}))
+            else:
+                # Keep an unrecognized image/PDF empty so its first recognition
+                # still publishes directly instead of producing a revision proposal.
+                document['revision'] += 1
+            if len(changes) == 1:
+                fields = changes[0]
+                document['_questionDefaults'] = fields
+                document['title'] = '-'.join(fields[key] for key in ('year', 'paperType', 'paper', 'number', 'subject'))
+            else:
+                papers = {(change or original)['paper'] for change, original in zip(changes, old)}
+                if len(papers) == 1 and '' not in papers:
+                    document['title'] = papers.pop()
+                elif not paper_name(document['title']):
+                    document['title'] = f'{len(changes)} 道题'
+            self._write(document)
+            return self._public(document)
 
     def _agent_provider(self, params):
         provider = params['agent'] if 'agent' in params else selected_provider(self.state)
@@ -604,6 +654,15 @@ class DesktopWorkspace:
                     page=page, total=total, pageCount=page_count),
                 on_stage=job.progress,
             )
+            saved_fields = document.get('_questionDefaults')
+            if saved_fields:
+                recognized = self._draft_fields(document, source)
+                # A one-question draft keeps its explicit number. For a paper,
+                # OCR provides a separate original number for each question.
+                fields = [dict(saved_fields, number=item['number']) for item in recognized]
+                if len(fields) == 1:
+                    fields[0]['number'] = saved_fields['number']
+                source = rewrite_draft_questions(source, fields)
             check_cancelled()
             original_page = min(pages) if pages else first
             proposal = None
@@ -1190,8 +1249,11 @@ class DesktopWorkspace:
         return self.jobs.submit(export_job, document['id'])
 
     def export(self, params):
+        from services.desktop_file_info import update_question_label
+
         with self.lock:
             document = self._read(params.get('id'))
+            self._check_revision(document, params)
         source = _source(params, document['source'])
         chapter = params.get('chapter')
         if chapter is not None and (not isinstance(chapter, str) or chapter not in self.chapters({})):
@@ -1203,6 +1265,14 @@ class DesktopWorkspace:
             if original_key in params:
                 defaults[target] = _title(str(params[original_key]))
         questions = parse_tex_questions(source, '草稿.tex', defaults)
+        if 'questions' in params or 'chapter' not in params:
+            previous = self._draft_fields(document, source)
+            records = validate_question_fields(params.get('questions', previous), previous, self.chapters({}), require_all=True)
+            for question, fields in zip(questions, records):
+                question.year, question.paper_type, question.paper = fields['year'], fields['paperType'], fields['paper']
+                question.number, question.subject = fields['number'], fields['subject']
+                question.content = update_question_label(question.content, '题型', fields['kind'])
+                question.content = update_question_label(question.content, '标签', fields['tags'])
         tags = params.get('tags', [])
         if not isinstance(tags, list) or any(not isinstance(tag, str) or '\n' in tag or '\r' in tag for tag in tags):
             raise ValueError('题目标签应为文本列表。')
@@ -1224,13 +1294,14 @@ class DesktopWorkspace:
             raise RuntimeError('题库目录与当前连接不一致，已取消写入。')
         prepared = []
         for question in questions:
-            names = [s.strip() for s in re.split('[，,]', question.subject)]
-            if chapter is not None:
-                names[0] = chapter
-            known = [name for name in names if name in SUBJECTS and name != '未分类']
-            if chapter and chapter not in SUBJECTS:  # Existing user-defined chapter.
-                known.insert(0, chapter)
-            question.subject = '，'.join(dict.fromkeys(known)) if known and chapter != '未分类' else '未分类'
+            if 'chapter' in params and 'questions' not in params:
+                names = [s.strip() for s in re.split('[，,]', question.subject)]
+                if chapter is not None:
+                    names[0] = chapter
+                known = [name for name in names if name in SUBJECTS and name != '未分类']
+                if chapter and chapter not in SUBJECTS:  # Existing user-defined chapter.
+                    known.insert(0, chapter)
+                question.subject = '，'.join(dict.fromkeys(known)) if known and chapter != '未分类' else '未分类'
             if 'title' in params:
                 question.paper = _title(params['title'])
             if 'year' in params:
@@ -1239,7 +1310,7 @@ class DesktopWorkspace:
                 question.paper_type = _title(params['paperType'])
             filename = question.filename
             year, paper_type, paper, number, subject = filename[:-4].split('-')
-            root = chapters / question.subject.split('，', 1)[0] / year
+            root = chapters / subject.split('，', 1)[0] / year
             path = (root / filename).resolve()
             if not path.is_relative_to(chapters):
                 raise ValueError('题目文件路径超出当前题库。')
