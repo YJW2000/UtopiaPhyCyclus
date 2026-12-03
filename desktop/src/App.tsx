@@ -799,7 +799,7 @@ export default function App() {
                   {doc.inputKind === 'image' ? '原图对照' : '原卷对照'}
                 </button>}
                 {Boolean(doc.proposals?.length) && <button type="button" disabled={!projectReady || projectActionBusy} onClick={() => void openDocumentAction('changes')}>审阅改动</button>}
-                {questionPath && <button type="button" disabled={!projectReady || projectActionBusy} onClick={() => void openDocumentAction('metadata')}>文件信息</button>}
+                {!doc.exam && <button type="button" disabled={!projectReady || projectActionBusy} onClick={() => void openDocumentAction('metadata')}>{doc.questionPath ? '文件信息' : '题目信息'}</button>}
                 {!doc.exam && <button type="button" disabled={!projectReady || projectActionBusy || doc.proposals?.some(item => item.status === 'pending')} onClick={() => void openDocumentAction('save')}>
                   {doc.questionPath ? '保存原题' : '另存入库'}
                 </button>}
@@ -825,7 +825,7 @@ export default function App() {
                   examBasket={basket}
                   docked={docking && !editing}
                   onExpand={rightVisible ? () => setEditing(true) : undefined}
-                  onEditFileInfo={questionPath && (workbenchQuestion || page === 'browse') ? (document) => setFileInfo({ path: questionPath, document }) : undefined}
+                  onEditFileInfo={document => { if (document.questionPath) setFileInfo({ path: document.questionPath, document }) }}
                   active={documentVisible && !showProject}
                   requestProject={requestProject}
                   openProjectManuscript
