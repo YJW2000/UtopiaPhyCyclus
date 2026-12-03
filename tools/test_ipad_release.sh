@@ -39,6 +39,7 @@ bundle=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "${app[0]}/Info.p
 subject=$(python3 -c 'import json; print(json.load(open("App/BankConfig.json"))["subject"])')
 test "$bundle" = "org.utopiacyclus.bank.$subject"
 cmp App/BankConfig.json "${app[0]}/BankConfig.json"
+xcrun simctl bootstatus "$simulator" -b
 if xcrun simctl get_app_container "$simulator" "$bundle" data >/dev/null 2>&1; then
     xcrun simctl uninstall "$simulator" "$bundle"
 fi
