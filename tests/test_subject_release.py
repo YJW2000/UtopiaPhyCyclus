@@ -11,6 +11,27 @@ from tools import subject_release as publisher
 
 
 class SubjectReleaseTests(unittest.TestCase):
+    def test_explicit_dispatch_uses_current_version_only_on_a_subject_branch(self):
+        with TemporaryDirectory() as temp:
+            event = Path(temp) / 'event.json'
+            output = Path(temp) / 'output'
+            with patch.dict(os.environ, GITHUB_REF_NAME='codex/math-bank', GITHUB_REF_TYPE='branch',
+                            GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_EVENT_PATH=str(event),
+                            GITHUB_OUTPUT=str(output)), patch.object(publisher, 'command', return_value='1.2.1') as git:
+                event.write_text('{"inputs":{"release_current":"false"}}')
+                publisher.select_release()
+                git.assert_not_called()
+                self.assertFalse(output.exists())
+                event.write_text('{"inputs":{"release_current":"true"}}')
+                publisher.select_release()
+                self.assertEqual(output.read_text().splitlines(), ['tag=math-v1.2.1', 'subject=math', 'version=1.2.1'])
+                for key, value in [('GITHUB_REF_NAME', 'feature/preview'), ('GITHUB_REF_TYPE', 'tag')]:
+                    with patch.dict(os.environ, {key: value}), self.assertRaises(ValueError):
+                        publisher.select_release()
+                git.return_value = 'preview'
+                with self.assertRaises(ValueError):
+                    publisher.select_release()
+
     def test_only_increased_branch_version_selects_a_release(self):
         for branch, subject in publisher.BRANCHES.items():
             self.assertIsNone(publisher.release_tag(branch, '1.2.9', '1.2.9'))
