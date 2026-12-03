@@ -157,6 +157,44 @@ final class BankTests: XCTestCase {
     }
 
     @MainActor
+    func testStandardSourceSurvivesEditingBackupAndTeXExport() throws {
+        let base = try workspace()
+        let store = try BankStore(config: config, directory: base)
+        var source = QuestionSource(year: "2025", paperType: "G", paper: "综合卷", number: "15",
+                                    secondary: ["未分类"], kind: "填空题", tags: "函数，图像")
+        var question = BankQuestion(chapter: "函数", prompt: "求零点。", answer: "0", solution: "代入计算。", source: source)
+        try store.save(question)
+        source.number = "16"
+        question.source = source
+        try store.save(question)
+        let backup = base.appendingPathComponent("backup.json")
+        try store.exportJSON(to: backup)
+        let restored = try BankStore(config: config, directory: try workspace())
+        _ = try restored.importJSON(from: backup)
+        XCTAssertEqual(restored.questions.first?.source, source)
+
+        let tex = OfflineIntake.tex(prompt: question.prompt, answer: question.answer, solution: question.solution,
+                                    chapter: question.chapter, source: source)
+        let prelude = #"% \begin{problem}{0000}{M}{注释}{1}{无效}"# + "\n"
+        XCTAssertTrue(tex.contains(#"\begin{problem}{2025}{G}{综合卷}{16}{函数，未分类}"#))
+        let fields = try XCTUnwrap(OfflineIntake.header(from: prelude + tex))
+        XCTAssertEqual(fields.source.number, "16")
+        XCTAssertEqual(fields.source.kind, "填空题")
+        XCTAssertEqual(fields.source.tags, "函数，图像")
+        XCTAssertEqual(fields.chapters, ["函数", "未分类"])
+        XCTAssertEqual(OfflineIntake.fields(from: prelude + tex).prompt, question.prompt)
+        source.year = "25"
+        question.source = source
+        XCTAssertThrowsError(try restored.save(question))
+
+        // A backup written before the source fields existed still decodes.
+        var original = question
+        original.source = nil
+        let legacy = try JSONEncoder().encode(original)
+        XCTAssertNil(try JSONDecoder().decode(BankQuestion.self, from: legacy).source)
+    }
+
+    @MainActor
     func testRecognizesSelectableTextInLocalPDF() async throws {
         let base = try workspace()
         let store = try BankStore(config: config, directory: base)

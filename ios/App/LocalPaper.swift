@@ -19,6 +19,9 @@ enum LocalPaper {
             page.text(title, size: 25, weight: .bold)
             for (index, question) in questions.enumerated() {
                 page.heading("第 \(index + 1) 题　\(question.chapter)")
+                if let source = question.source {
+                    page.text("【\(source.year) \(source.paper)，\(source.number)】", size: 11)
+                }
                 page.text(question.prompt)
                 for item in question.images {
                     let drawn = autoreleasepool {

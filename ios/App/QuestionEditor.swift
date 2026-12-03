@@ -29,15 +29,14 @@ private enum IntakeKind {
 
 enum EditorTeXSource {
     // Ignore comments, escaped control characters and verbatim examples when counting questions.
-    static func problemCount(_ source: String) -> Int {
+    static func problemOpenings(_ source: String) -> [NSRange] {
         let pattern = #"%[^\r\n]*|\\\\|\\%|\\verb\*?([^A-Za-z\s]).*?\1|\\begin\{verbatim\*?\}[\s\S]*?\\end\{verbatim\*?\}|\\begin\s*\{\s*(problem)\s*\}"#
-        guard let regex = try? NSRegularExpression(pattern: pattern) else { return 0 }
-        var count = 0
-        regex.enumerateMatches(in: source, range: NSRange(source.startIndex..., in: source)) { match, _, _ in
-            if let match, match.range(at: 2).location != NSNotFound { count += 1 }
-        }
-        return count
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return [] }
+        return regex.matches(in: source, range: NSRange(source.startIndex..., in: source))
+            .filter { $0.range(at: 2).location != NSNotFound }.map(\.range)
     }
+
+    static func problemCount(_ source: String) -> Int { problemOpenings(source).count }
 }
 
 private struct PendingTextImport {
@@ -78,11 +77,7 @@ struct QuestionEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Picker("章节", selection: $draft.chapter) {
-                        ForEach(store.config.chapters, id: \.self) { Text($0).tag($0) }
-                    }.accessibilityIdentifier("questionChapter")
-                }
+                Section("题目信息") { information }
                 Section("题干") {
                     editor("题干", $draft.prompt, id: "questionPrompt", height: 100)
                     Menu {
@@ -98,6 +93,17 @@ struct QuestionEditor: View {
                         if source.isTeX {
                             Button("按题干、答案和解析填入") {
                                 let fields = OfflineIntake.fields(from: source.text)
+                                if let header = OfflineIntake.header(from: source.text) {
+                                    var info = header.source
+                                    let known = header.chapters.filter(store.config.chapters.contains)
+                                    if let first = known.first { draft.chapter = first }
+                                    info.secondary = Array(known.dropFirst())
+                                    draft.source = info
+                                    let unknown = header.chapters.filter { !known.contains($0) }
+                                    if !unknown.isEmpty {
+                                        notice = BankNotice(message: "请核对当前学科目录中缺少的知识板块：" + unknown.joined(separator: "，"))
+                                    }
+                                }
                                 draft.prompt = appended(draft.prompt, fields.prompt)
                                 draft.answer = appended(draft.answer, fields.answer)
                                 draft.solution = appended(draft.solution, fields.solution)
@@ -223,6 +229,51 @@ struct QuestionEditor: View {
             .autocorrectionDisabled()
             .accessibilityLabel(label)
             .accessibilityIdentifier(id)
+    }
+
+    private func sourceField(_ key: WritableKeyPath<QuestionSource, String>) -> Binding<String> {
+        Binding(get: { (draft.source ?? QuestionSource())[keyPath: key] }, set: { value in
+            var source = draft.source ?? QuestionSource()
+            source[keyPath: key] = value
+            draft.source = source == QuestionSource() ? nil : source
+        })
+    }
+
+    @ViewBuilder private var information: some View {
+        TextField("年份（四位数字）", text: sourceField(\.year)).keyboardType(.numberPad)
+            .accessibilityIdentifier("questionYear")
+        Picker("试卷类别", selection: sourceField(\.paperType)) {
+            ForEach(QuestionSource.paperTypes.keys.sorted(), id: \.self) { code in
+                Text("\(code)（\(QuestionSource.paperTypes[code] ?? code)）").tag(code)
+            }
+        }
+        TextField("试卷名称", text: sourceField(\.paper)).accessibilityIdentifier("questionPaper")
+        TextField("原卷题号", text: sourceField(\.number)).keyboardType(.numberPad)
+            .accessibilityIdentifier("questionNumber")
+        Picker("主知识板块", selection: $draft.chapter) {
+            ForEach(store.config.chapters, id: \.self) { Text($0).tag($0) }
+        }.accessibilityIdentifier("questionChapter")
+        DisclosureGroup("更多题目信息") {
+            Menu("其他知识板块") {
+                ForEach(store.config.chapters.filter { $0 != draft.chapter }, id: \.self) { chapter in
+                    Button {
+                        var source = draft.source ?? QuestionSource()
+                        if source.secondary.contains(chapter) { source.secondary.removeAll { $0 == chapter } }
+                        else { source.secondary.append(chapter) }
+                        draft.source = source == QuestionSource() ? nil : source
+                    } label: {
+                        if draft.source?.secondary.contains(chapter) == true { Label(chapter, systemImage: "checkmark") }
+                        else { Text(chapter) }
+                    }
+                }
+            }
+            if let source = draft.source, !source.secondary.isEmpty { Text(source.secondary.joined(separator: "，")) }
+            Picker("题型", selection: sourceField(\.kind)) {
+                Text("未指定").tag("")
+                ForEach(store.config.questionTypes, id: \.self) { Text($0).tag($0) }
+            }
+            TextField("标签（用逗号分隔）", text: sourceField(\.tags))
+        }
     }
 
     private func present(_ kind: IntakeKind) {

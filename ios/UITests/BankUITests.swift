@@ -10,12 +10,19 @@ final class BankUITests: XCTestCase {
         let add = app.buttons["addQuestion"]
         XCTAssertTrue(add.waitForExistence(timeout: 15))
         add.tap()
+        for (field, value) in [("questionYear", "2026"), ("questionPaper", "LocalPaper"), ("questionNumber", "5")] {
+            let input = app.textFields[field]
+            XCTAssertTrue(input.waitForExistence(timeout: 10))
+            input.tap()
+            input.typeText(value)
+        }
         let input = app.textViews["questionPrompt"]
         XCTAssertTrue(input.waitForExistence(timeout: 10))
         input.tap()
         input.typeText(String(prompt))
         app.buttons["saveQuestion"].tap()
         XCTAssertTrue(app.staticTexts["questionDetailPrompt"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["questionDetailSource"].label.contains("2026 · M · LocalPaper · 5"))
         app.buttons["togglePaperSelection"].tap()
         app.buttons["openPaper"].tap()
         XCTAssertTrue(app.buttons["exportPaper"].waitForExistence(timeout: 10))
