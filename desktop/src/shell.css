@@ -106,9 +106,9 @@ summary:focus-visible {
   text-align: center;
 }
 .brand img {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 33px;
+  height: 33px;
+  border-radius: 9px;
   object-fit: cover;
   border: 1px solid var(--mc-border);
   box-shadow: var(--mc-shadow);
@@ -128,6 +128,10 @@ summary:focus-visible {
 }
 .app-nav nav {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2px, calc(6dvh - 37px), 23px);
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
@@ -144,12 +148,12 @@ summary:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  flex: 1 0 clamp(48px, calc(6.5dvh + 9px), 59px);
+  gap: clamp(2px, calc(.6dvh - 1.6px), 3px);
   border-radius: 8px;
-  padding: 2px 0;
-  min-height: 48px;
+  padding: clamp(1px, calc(.7dvh - 3.2px), 2px) 0;
+  max-height: 72px;
   width: 100%;
-  margin-bottom: 1px;
 }
 .app-nav nav button:focus-visible {
   outline-offset: -2px;
@@ -165,14 +169,14 @@ summary:focus-visible {
   font-weight: bold;
 }
 .nav-icon {
-  font-size: 16px;
+  font-size: clamp(18px, calc(2.5dvh + 3px), 22px);
   line-height: 1;
 }
 .nav-caption {
   display: grid;
   justify-items: center;
-  font-size: 12px;
-  line-height: 1.08;
+  font-size: clamp(13px, calc(.6dvh + 9.4px), 14px);
+  line-height: 1.04;
   white-space: nowrap;
 }
 .collapse-nav {
@@ -189,8 +193,31 @@ summary:focus-visible {
 .compact .nav-caption {
   display: none;
 }
+@media (max-height: 660px) {
+  .app-nav .brand {
+    gap: 1px;
+    padding-block: 2px 4px;
+  }
+  .app-nav .brand img {
+    width: 26px;
+    height: 26px;
+  }
+  .app-nav .brand strong {
+    line-height: 1.25;
+  }
+  .app-nav nav {
+    padding-block: 2px;
+  }
+}
+.compact .app-nav nav {
+  justify-content: flex-start;
+  gap: 4px;
+}
 .compact .app-nav nav button {
-  min-height: 32px;
+  flex: 0 0 36px;
+}
+.compact .nav-icon {
+  font-size: 19px;
 }
 .workspace {
   min-width: 0;

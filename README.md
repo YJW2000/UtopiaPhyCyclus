@@ -1,8 +1,8 @@
 # 乌托邦高中化学题库助手
 
-**Windows、Mac 与 iPad 发布版**　Windows 和 Mac 在本机运行经典工作台。iPad 在设备上运行原生 SwiftUI 题库，可离线录题、检索和组卷。[iPad 原生 ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.5/Utopia-chemistry-1.2.0-ipad.zip) · [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.5/Utopia-chemistry-1.2.0-windows.zip) · [Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.5/Utopia-chemistry-1.2.0-macos.zip) · [跨平台安装与数据迁移](docs/跨平台发布.md)
+**Windows、Mac 与 iPad 发布版**　Windows 和 Mac 在本机运行经典工作台。iPad 在设备上运行原生 SwiftUI 题库，可离线录题、检索和组卷。[iPad 原生 ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.6/Utopia-chemistry-1.2.0-ipad.zip) · [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.6/Utopia-chemistry-1.2.0-windows.zip) · [Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.6/Utopia-chemistry-1.2.0-macos.zip) · [跨平台安装与数据迁移](docs/跨平台发布.md)
 
-**Windows 桌面工作台**　支持题目信息确认、PDF 选区批注与魔法笔。[下载化学桌面安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-desktop.20/UtopiaChem-Desktop-Preview-1.2.0-desktop.20-windows-x64.exe)
+**Windows 桌面工作台**　支持题目信息确认、PDF 选区批注与魔法笔。[下载化学桌面安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-desktop.21/UtopiaChem-Desktop-Preview-1.2.0-desktop.21-windows-x64.exe)
 
 UtopiaChem 面向高中化学教师，提供题目归档、检索和 LaTeX 组卷。采用 27 个化学知识板块和“未分类”，支持实验题。板块按桌面 UtopiaChem 化学版分类的顺序排列。
 
