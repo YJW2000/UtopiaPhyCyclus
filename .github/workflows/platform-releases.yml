@@ -27,6 +27,7 @@ jobs:
       - name: Build and verify the subject packages
         run: |
           python -m unittest discover -s tests -p test_platform_releases.py
+          python -m unittest discover -s tests -p test_shared_platform_env.py
           python tools/build_platform_releases.py --output dist/check
           python tools/build_platform_releases.py --output dist/check --verify
       - name: Launch the desktop package and open a real session

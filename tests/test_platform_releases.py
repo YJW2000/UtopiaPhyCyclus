@@ -30,7 +30,6 @@ class PlatformReleases(unittest.TestCase):
                       'utils/subject_catalog.py': 'SUBJECTS = ["集合", "函数", "未分类"]',
                       'services/example.py': 'committed\n', 'chapters/private.tex': 'private bank'}
             inputs.update(dict.fromkeys(builder.IOS_FILES, 'native project\n'))
-            inputs[builder.IOS_PROJECT] = 'UTOPIA_SUBJECT = physics;'
             inputs[builder.PLAYGROUND_MANIFEST] = 'org.utopiacyclus.bank.physics 乌托邦高中物理题库助手'
             for name in (builder.WINDOWS, builder.MACOS, 'launch.py'):
                 inputs[builder.LAUNCHERS + name] = 'launcher\n'
@@ -64,17 +63,15 @@ class PlatformReleases(unittest.TestCase):
                         self.assertNotIn('iPad.html', names)
                         if archive.stem.endswith('-ipad'):
                             self.assertFalse(any(name.endswith('.py') for name in names))
-                            self.assertTrue(builder.IOS_FILES <= names)
-                            self.assertIn(b'UTOPIA_SUBJECT = math;', z.read(f'{archive.stem}/{builder.IOS_PROJECT}'))
+                            self.assertFalse(any(name.startswith('ios/') for name in names))
                             manifest = z.read(f'{archive.stem}/Utopia-math.swiftpm/Package.swift').decode()
                             self.assertIn('org.utopiacyclus.bank.math', manifest)
                             self.assertIn('乌托邦高中数学题库助手', manifest)
                             self.assertNotIn('.package(', manifest)
-                            for item in names:
-                                if item.startswith('ios/App/'):
-                                    member = f'{archive.stem}/Utopia-math.swiftpm/{item.removeprefix("ios/")}'
-                                    self.assertEqual(z.read(member), z.read(f'{archive.stem}/{item}'))
-                            config = json.loads(z.read(f'{archive.stem}/ios/App/BankConfig.json'))
+                            for item in builder.IOS_FILES:
+                                member = f'{archive.stem}/Utopia-math.swiftpm/{item.removeprefix("ios/")}'
+                                self.assertEqual(z.read(member), inputs[item].encode())
+                            config = json.loads(z.read(f'{archive.stem}/Utopia-math.swiftpm/App/BankConfig.json'))
                             self.assertEqual(config, {'subject': 'math', 'displayName': '乌托邦高中数学题库助手',
                                                       'chapters': ['集合', '函数', '未分类']})
                         else:
