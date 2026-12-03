@@ -66,6 +66,7 @@ class BatchAssessmentUITests(unittest.TestCase):
                 if mode == "同卷试题录入":
                     view.text_input(key="u_batch_paper").set_value("另一套卷").run()
                 view.button(key=save_key).click().run()
+                view.button(key=save_key + "_confirm").click().run()
                 self.assertFalse(view.exception)
                 self.assertEqual(request.call_count, 1)
                 self.assertEqual(len(writes), 1)
@@ -96,6 +97,7 @@ class BatchAssessmentUITests(unittest.TestCase):
         self.assertEqual(request.call_count, 2)
         view.run()
         view.button(key="batch_save_btn").click().run()
+        view.button(key="batch_save_btn" + "_confirm").click().run()
         self.assertFalse(view.exception)
         self.assertEqual(request.call_count, 2)
         self.assertEqual([r[4] for r in writes], ["1"])
@@ -103,12 +105,14 @@ class BatchAssessmentUITests(unittest.TestCase):
         view.button(key="batch_assessment_retry_1").click().run()
         self.assertEqual(request.call_count, 3)
         view.button(key="batch_save_btn").click().run()
+        view.button(key="batch_save_btn" + "_confirm").click().run()
         self.assertEqual([r[4] for r in writes], ["1", "2"])
 
     def test_paste_and_direct_save_auto_splits_and_scores(self):
         view, request, writes = self.prepare("批量试题录入", [], lambda *_a, **_kw: evidence())
         view.text_area(key="batch_content_fallback").set_value(draft(4) + "\n" + draft(5, "求滴定液浓度")).run()
         view.button(key="batch_save_btn").click().run()
+        view.button(key="batch_save_btn" + "_confirm").click().run()
         self.assertFalse(view.exception)
         self.assertEqual(request.call_count, 2)
         self.assertEqual([r[4] for r in writes], ["4", "5"])

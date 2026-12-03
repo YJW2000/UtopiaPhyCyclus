@@ -36,8 +36,9 @@ from services.question_service import (
     question_fingerprint,
     scan_duplicate_pairs,
 )
+from services.question_save_review_ui import approve_question_save, render_save_review
 from services.tex_import_service import (
-    decode_tex, detect_tex_questions, join_tex_questions, parse_tex_questions, read_tex, repair_problem_headers,
+    TexQuestion, decode_tex, detect_tex_questions, join_tex_questions, parse_tex_questions, read_tex, repair_problem_headers,
 )
 from services.tex_compile_service import cleanup_preview_cache, compile_tex_preview
 from services.question_image_ui import apply_pending_diagram_update, queue_diagram_update, render_question_image_upload
@@ -3264,10 +3265,8 @@ def _update_csv_index_for_content_change(fpath: str, new_content: str):
         update_csv_index_for_edit(fpath, fpath, new_content, parts[0], parts[1], parts[2], parts[3], parts[4])
 
 
-def _save_and_index_content_edit(fpath, content):
-    """Re-evaluate new batch entries when their answers or solutions are edited later."""
+def _prepare_content_edit(fpath, content):
     from services.batch_assessment_service import VERSION
-    from services.tex_import_service import TexQuestion
     meta, clean = parse_meta_data(content)
     if meta.get(VERSION):
         fields = extract_problem_header_fields(clean)
@@ -3275,18 +3274,30 @@ def _save_and_index_content_edit(fpath, content):
             raise ValueError('评分所需的题目信息不完整，请检查 problem 题头。')
         question = TexQuestion(content, fields['year'], fields['p_type'], fields['paper'],
                                fields['number'], fields['subject_str'])
-        scored = _assess_batch_question(question, source_dir=os.path.dirname(fpath))
-        stored_subject = os.path.basename(fpath).removesuffix('.tex').rsplit('-', 1)[-1]
-        if scored.subject != stored_subject:
-            new_path, final = apply_meta_rename_and_update(
-                fpath, scored.year, scored.paper_type, scored.paper, scored.number, scored.subject,
-                edited_content=scored.content)
+        return _assess_batch_question(question, source_dir=os.path.dirname(fpath)).content
+    return content
+
+
+def _save_and_index_content_edit(fpath, content, *, prepared=False):
+    if not prepared:
+        content = _prepare_content_edit(fpath, content)
+    name = os.path.basename(fpath)
+    if len(name.removesuffix('.tex').split('-')) >= 5:
+        questions = parse_tex_questions(content, name, {})
+        if len(questions) != 1:
+            raise ValueError('保存原题需要保留一道题。')
+        question = questions[0]
+        if parse_meta_data(read_question_text(fpath))[0].get('ID') != parse_meta_data(content)[0].get('ID'):
+            raise ValueError('保存原题需要保留原有题库 ID。')
+        if question.filename != name:
+            # The filename property normalizes separators and sanitizes path components.
+            fields = question.filename[:-4].split('-')
+            new_path, final = apply_meta_rename_and_update(fpath, *fields, edited_content=content)
             st.session_state.setdefault('browse_renamed_paths', {})[_norm_abs_path(fpath)] = new_path
             if 'recent_saved_paths' in st.session_state:
                 st.session_state['recent_saved_paths'] = [new_path if p == fpath else p for p in st.session_state['recent_saved_paths']]
             _keep_renamed_question_selected(fpath, new_path)
             return new_path, final
-        content = scored.content
     final = save_modified_tex_file(fpath, content)
     _update_csv_index_for_content_change(fpath, final)
     return fpath, final
@@ -4496,7 +4507,9 @@ def page_tex_entry():
             for i in indices)
         if pending_edit:
             st.caption("请先在 PDF 中采用或放弃待确认的修改，再保存到题库。")
-        if c_save.button("💾 保存到题库", key="tex_workspace_save", type="primary", disabled=pending_edit, use_container_width=True):
+        start_save = c_save.button("💾 保存到题库", key="tex_workspace_save", type="primary", disabled=pending_edit, use_container_width=True)
+        confirmed = render_save_review('tex_workspace_save', disabled=pending_edit)
+        if (start_save or confirmed) and not pending_edit:
             try:
                 if range_error:
                     raise ValueError(range_error)
@@ -4532,10 +4545,13 @@ def page_tex_entry():
                     raise ValueError('逐题题号不符合起始～终止范围，请修改题号或录入范围。')
                 if any(not q.number for q in pending) or len({(q.year, q.paper_type, q.paper, q.number) for q in pending}) != len(pending):
                     raise ValueError('题号为空或有重复，请在逐题草稿中修改。')
+                if ready and not approve_question_save('tex_workspace_save', ready, context=[scope, selected, failed],
+                                                       warnings=[item['message'] for item in failed]):
+                    st.rerun()
                 st.session_state["tex_workspace_save_logs"] = (_save_tex_workspace_questions(ready) if ready else []) + failed
                 # 题目已入库：立即删除本次录题产生的临时编译目录（预览 PDF 仍在会话内存中）
                 _cleanup_tex_entry_temp()
-                if refresh_review:
+                if refresh_review or confirmed:
                     st.rerun()
             except ValueError as exc:
                 st.error(str(exc))
@@ -6240,7 +6256,7 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                         st.error("请填写统一年份和试卷名称。")
                         return
                     override = (defaults["year"], defaults["paper_type"], defaults["paper"])
-                logs = []
+                logs, prepared = [], []
                 progress = st.progress(0)
                 for index, item in enumerate(current):
                     try:
@@ -6269,13 +6285,28 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                         if os.path.exists(path):
                             logs.append(dict(status="skip", file=filename, msg="同名题目已存在，已跳过。"))
                             continue
-                        meta.update(ID=get_next_id())
                         meta.setdefault("组卷引用次数", "0")
                         question.content = _inject_question_meta(question.content, meta)
                         if batch_overrides:
                             question = _mark_batch_overrides(question, batch_overrides)
-                        ensure_dir(save_dir)
-                        content = extract_and_replace_tikz(question.content, filename, save_dir)
+                        prepared.append((question, path))
+                    except Exception as exc:
+                        logs.append(dict(status="error", file=item["filename"], msg=str(exc)))
+                    finally:
+                        progress.progress((index + 1) / len(current))
+                progress.empty()
+                _replace_drafts(current)
+                if prepared and not approve_question_save(save_key, [q for q, _ in prepared], context=logs,
+                                                          warnings=[log['msg'] for log in logs]):
+                    return
+                for question, path in prepared:
+                    try:
+                        filename = question.filename
+                        meta, _ = _parse_question_meta(question.content)
+                        meta['ID'] = get_next_id()
+                        question.content = _inject_question_meta(question.content, meta)
+                        ensure_dir(os.path.dirname(path))
+                        content = extract_and_replace_tikz(question.content, filename, os.path.dirname(path))
                         matches = []
                         saved = _save_batch_question_if_new(path, content, question.year, question.paper_type,
                                                             question.paper, question.number, question.subject,
@@ -6286,11 +6317,7 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                             detail = f"题干与 {matches[0].get('name', '')} 相同" if matches else "同名题目已存在"
                             logs.append(dict(status="skip", file=filename, msg=detail + "，已跳过。"))
                     except Exception as exc:
-                        logs.append(dict(status="error", file=item["filename"], msg=str(exc)))
-                    finally:
-                        progress.progress((index + 1) / len(current))
-                progress.empty()
-                _replace_drafts(current)
+                        logs.append(dict(status="error", file=question.filename, msg=str(exc)))
                 st.session_state[logs_key] = logs
                 if any(log["status"] == "success" for log in logs):
                     clear_statistics_cache()
@@ -6299,6 +6326,7 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
             c_batch_title.markdown("### 批量处理状态")
             c_batch_btn.button("💾 同卷提取并保存" if same_paper else "💾 批量提取并保存", type="primary",
                                use_container_width=True, key=save_key, on_click=_save_ai_batch)
+            render_save_review(save_key, on_confirm=_save_ai_batch)
             logs = st.session_state.get(logs_key, [])
             if logs:
                 saved = [log for log in logs if log["status"] == "success"]
@@ -6401,7 +6429,6 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                     s_filename = generate_filename(s_year, s_type, s_paper, s_num, s_subj)
                     primary_subj = s_subj.split("，")[0]
                     s_save_dir = os.path.join(CHAPTERS_DIR, primary_subj, s_year)
-                    ensure_dir(s_save_dir)
                     s_file_path = os.path.join(s_save_dir, s_filename)
                     if os.path.exists(s_file_path):
                         st.toast("目标题目文件已存在，请修改题号或试卷信息后再保存", icon="⚠️")
@@ -6412,17 +6439,15 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                         similarity_threshold=0.88,
                         max_results=5,
                     )
-                    duplicate_fingerprint = question_fingerprint(full_text)
-                    pending_duplicate = st.session_state.get("entry_duplicate_warning") or {}
-                    if duplicate_matches and pending_duplicate.get("fingerprint") != duplicate_fingerprint:
-                        st.session_state["entry_duplicate_warning"] = {
-                            "fingerprint": duplicate_fingerprint,
-                            "matches": duplicate_matches,
-                        }
-                        st.toast("发现可能重复的题目，请确认后再次点击保存", icon="⚠️")
+                    reviewed = _inject_question_meta(full_text, {'题型': s_question_type, '标签': s_tag})
+                    question = TexQuestion(reviewed, s_year, s_type, s_paper, s_num, s_subj)
+                    warnings = [f"可能重复的题目：{m.get('name') or m.get('relative_path')}。确认后将保留当前题目。"
+                                for m in duplicate_matches]
+                    if not approve_question_save('entry_save', [question], warnings=warnings,
+                                                 context=[s_diff, s_knowledge_points, s_physics_methods, s_rem]):
                         return
                     allow_duplicate = bool(duplicate_matches)
-                    st.session_state.pop("entry_duplicate_warning", None)
+                    ensure_dir(s_save_dir)
                     full_text = extract_and_replace_tikz(full_text, s_filename, s_save_dir)
                     from utils.csv_ops import get_next_id
                     new_id = get_next_id()
@@ -6486,17 +6511,9 @@ button[kind="secondary"][data-testid="stBaseButton-secondary"][aria-label="放�
                         st.session_state["entry_number"] = ""
                     except Exception as e:
                         st.toast(f"保存失败: {e}", icon="❌")
-                pending_duplicate = st.session_state.get("entry_duplicate_warning") or {}
-                if pending_duplicate.get("matches"):
-                    st.warning("检测到相同或高度相似题目。再次点击保存将保留当前题目。")
-                    for match in pending_duplicate["matches"][:3]:
-                        st.caption(
-                            f"{'完全重复' if match.get('kind') == 'exact' else '相似'} "
-                            f"{match.get('score', 0) * 100:.1f}%：{match.get('name') or match.get('relative_path')}"
-                        )
-                save_label = "⚠️ 确认仍然保存" if pending_duplicate.get("matches") else "💾 保存题目"
                 st.markdown('<span id="entry-save-button-anchor"></span>', unsafe_allow_html=True)
-                st.button(save_label, type="primary", on_click=on_save_entry, use_container_width=True)
+                st.button("💾 保存题目", type="primary", on_click=on_save_entry, use_container_width=True)
+            render_save_review('entry_save', on_confirm=on_save_entry)
             filename = generate_filename(year, p_type_code, paper_name, number, subject or "未分类")
             st.info(f"目标文件名: `{filename}`")
             if cloze_mode:
@@ -6680,15 +6697,20 @@ def _set_pending_question_action(key_prefix, fhash, action, fpath=""):
         if draft is None:
             return
         new_content = st.session_state.get(text_key, draft['source'])
-        if not _duplicate_save_confirmation(fpath, new_content, scope=f"{key_prefix}:{fpath}"):
-            _request_question_scroll_restore(fpath)
-            return
         try:
+            new_content = _prepare_content_edit(fpath, new_content)
+            questions = parse_tex_questions(new_content, os.path.basename(fpath), {})
+            if len(questions) != 1:
+                raise ValueError('保存原题需要保留一道题。')
+            duplicates = find_duplicate_matches(new_content, exclude_path=fpath, similarity_threshold=0.88, max_results=5)
+            warnings = [f"可能重复的题目：{m.get('name') or m.get('relative_path')}。" for m in duplicates]
+            if not approve_question_save(text_key, questions, warnings=warnings, context=[fpath, new_content]):
+                return
             with _browse_save_lock(), timed('browse_save'):
                 if read_question_text(fpath) != draft['base']:
                     st.toast('文件已更新，请先核对保留的草稿。', icon='⚠️')
                     return
-                fpath, final_content = _save_and_index_content_edit(fpath, new_content)
+                fpath, final_content = _save_and_index_content_edit(fpath, new_content, prepared=True)
                 _clear_advanced_search_result_cache()
             st.session_state[text_key] = final_content
             st.session_state.pop(text_key + '_draft', None)
@@ -7095,6 +7117,9 @@ def _render_browse_question_editor_card_body(q_label, content, fpath, key_prefix
     if pending_edit:
         st.caption("请先在 PDF 中采用或放弃待确认的修改，再保存题目。")
     _render_native_question_actions(key_prefix, fhash, fpath, is_tag_editing, is_tex_editing, conflict or pending_edit)
+    if is_tex_editing:
+        render_save_review(text_area_key, disabled=conflict or pending_edit,
+                           on_confirm=lambda: _set_pending_question_action(key_prefix, fhash, 'save_tex', fpath))
 
     if is_tag_editing:
         metadata_column, _ = st.columns([0.95, 1.05], gap="large")

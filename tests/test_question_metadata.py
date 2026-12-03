@@ -71,6 +71,7 @@ class MetadataTests(unittest.TestCase):
                   patch.object(csv_ops, 'CHAPTERS_DIR', str(chapters)),
                   patch.object(csv_ops, 'CSV_INDEX_PATH', str(index_path))):
                 at.button(key=f'metadata_test_tex_edit_{key}').click().run()
+                at.button(key=text_key + '_confirm').click().run()
             self.assertFalse(at.exception)
             self.assertIn('$E=F/q$', path.read_text(encoding='utf-8'), [item.value for item in at.get('toast')])
             row = question_index.get_row(str(path.relative_to(chapters)), csv_path=index_path)
