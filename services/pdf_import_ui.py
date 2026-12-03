@@ -10,6 +10,8 @@ import streamlit as st
 from services.pdf_edit_ui import has_pending_pdf_edit, pdf_revision, render_pdf_edit
 from services.pdf_import_service import import_pdf, inspect_pdf
 from services.question_solution_ui import FILL_SOLUTION_LABEL, generate_solution_draft
+from services.question_save_review_ui import approve_question_save, render_save_review
+from services.tex_import_service import parse_tex_questions
 from services.tex_compile_service import compile_tex_preview
 from utils.core_config import PAPER_TYPES, SUBJECTS
 from utils.pdf_selection import st_pdf_selection
@@ -155,9 +157,14 @@ def _render_draft(draft, project_dir, save_questions):
     pending = current and has_pending_pdf_edit(key + "_edit", revision, preview)
     if pending:
         st.caption("请先在 PDF 框选修改中采用或放弃待确认的修改，再保存到题库。")
-    if c_save.button("保存到题库", key=key + "_save", disabled=not current or pending):
+    start = c_save.button("保存到题库", key=key + "_save", disabled=not current or pending)
+    confirmed = render_save_review(key + '_save', disabled=not current or pending)
+    if (start or confirmed) and current and not pending:
         try:
-            draft["save_logs"] = save_questions(source, draft["defaults"], draft["resources"])
+            questions = parse_tex_questions(source, 'PDF录入.tex', draft['defaults'])
+            if approve_question_save(key + '_save', questions, context=revision):
+                draft["save_logs"] = save_questions(source, draft["defaults"], draft["resources"])
+            st.rerun()
         except (ValueError, RuntimeError, OSError) as exc:
             st.error(f"保存失败：{exc}")
     for log in draft.get("save_logs", []):
