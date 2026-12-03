@@ -10,6 +10,7 @@
   const normalize=s=>s.replace(/\s/g,'');
   const lookup=label=>items.find(i=>normalize(label.textContent).includes(normalize(i.match)));
   const labels=()=>[...sidebar.querySelectorAll('[role="radiogroup"][aria-label^="工作流导航"]>label')];
+  const labelLines=name=>name==='设置'?'应用\n设置':name.replace(/^(TeX|PDF|\p{Script=Han}{2})(\p{Script=Han}{2})$/u,'$1\n$2');
   function hide(){host.clearTimeout(closeTimer);panel.hidden=true;owner?.setAttribute('aria-expanded','false');owner=null;}
   function delayHide(){host.clearTimeout(closeTimer);closeTimer=host.setTimeout(hide,220);}
   function show(label,focus=false){
@@ -40,6 +41,11 @@
       const item=lookup(label);if(!item)continue;
       label.dataset.mcFlyout='true';label.tabIndex=0;label.setAttribute('aria-label',item.label);
       if(item.children.length)label.setAttribute('aria-haspopup','menu');
+      const text=label.querySelector('p');
+      if(text){
+        text.dataset.mcNavIcon=item.label.split('  ',1)[0];
+        text.dataset.mcNavLines=labelLines(item.match);
+      }
     }
   }
   function over(event){const label=event.target.closest('label[data-mc-flyout]');if(label&&sidebar.contains(label))show(label);}
