@@ -40,7 +40,7 @@ extraResources:
 win:
   target: nsis
   icon: ../static/UtopiaPhyCyclus-desktop.ico
-  artifactName: UtopiaPhyCyclus-Desktop-Preview-${version}-windows-${arch}.${ext}
+  artifactName: UtopiaChem-Desktop-Preview-${version}-windows-${arch}.${ext}
 nsis:
   oneClick: false
   perMachine: false
