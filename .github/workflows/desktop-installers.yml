@@ -14,12 +14,19 @@ on:
       tag:
         description: Existing draft desktop release tag
         required: true
+      release_id:
+        description: Numeric ID of the draft release
+        required: true
+      source_run:
+        description: Optional workflow run from which to recover existing installers
+        required: false
 
 permissions:
   contents: read
 
 jobs:
   build:
+    if: ${{ inputs.source_run == '' }}
     runs-on: windows-latest
     strategy:
       fail-fast: false
@@ -77,15 +84,26 @@ jobs:
           retention-days: 1
   attach:
     needs: build
+    if: ${{ always() && (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.source_run != '')) }}
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - uses: actions/download-artifact@v8
+        if: ${{ inputs.source_run == '' }}
         with:
+          pattern: installer-*
+          path: installers
+          merge-multiple: true
+      - uses: actions/download-artifact@v8
+        if: ${{ inputs.source_run != '' }}
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run }}
           pattern: installer-*
           path: installers
           merge-multiple: true
@@ -94,13 +112,30 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
+          RELEASE_ID: ${{ inputs.release_id }}
+          PHYSICS_COMMIT: ${{ inputs.physics }}
         run: |
           set -euo pipefail
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-desktop\.[0-9]+$ ]]
-          test "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)" = true
+          [[ "$RELEASE_ID" =~ ^[0-9]+$ ]]
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID")
+          jq -e --arg tag "$TAG" --arg sha "$PHYSICS_COMMIT" '.draft and .tag_name == $tag and .target_commitish == $sha' <<<"$release"
           for app in UtopiaPhyCyclus UtopiaMath UtopiaChem; do
             test -s "$app-Desktop-Preview-${TAG#v}-windows-x64.exe"
           done
           cp ../desktop/THIRD_PARTY_NOTICES.txt .
           sha256sum *.exe THIRD_PARTY_NOTICES.txt > SHA256SUMS.txt
-          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" *.exe THIRD_PARTY_NOTICES.txt SHA256SUMS.txt
+          for file in *.exe THIRD_PARTY_NOTICES.txt SHA256SUMS.txt; do
+            expected="sha256:$(sha256sum "$file" | cut -d ' ' -f 1)"
+            old=$(jq -r --arg name "$file" '.assets[] | select(.name == $name) | .digest' <<<"$release")
+            if [[ -n "$old" ]]; then
+              test "$old" = "$expected"
+              continue
+            fi
+            curl --silent --show-error --fail-with-body \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H 'Content-Type: application/octet-stream' \
+              --data-binary "@$file" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=$file" \
+              | jq -e --arg digest "$expected" '.digest == $digest and .state == "uploaded"'
+          done
