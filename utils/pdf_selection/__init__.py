@@ -21,9 +21,19 @@ def _page_count(pdf: bytes) -> int:
         return len(doc)
 
 
-@st.cache_data(show_spinner=False, max_entries=16)
-def _page_image(pdf: bytes, page: int) -> str:
-    png, _ = render_pdf_page(pdf, page, scale=2.0)
+def _page_image(pdf: bytes, page: int, document_id: str) -> str:
+    # A source and its revision may be open side by side. Retain their PNGs
+    # only for this session and create the component's base64 payload on demand.
+    cache = st.session_state.setdefault("_pdf_selection_page_images", {})
+    key = (document_id, page)
+    png = cache.get(key)
+    if png is None:
+        png, _ = render_pdf_page(pdf, page, scale=2.0)
+        max_bytes = 8 * 1024 * 1024
+        if len(png) <= max_bytes:
+            while cache and (len(cache) >= 2 or sum(map(len, cache.values())) + len(png) > max_bytes):
+                del cache[next(iter(cache))]
+            cache[key] = png
     return base64.b64encode(png).decode("ascii")
 
 
@@ -63,7 +73,7 @@ def st_pdf_selection(
     prior = _selection(st.session_state.get(component_key), document_id, page)
     colors = palette(st.session_state.get("app_theme_skin"), st.session_state.get("app_theme_mode", "light"))
     value = _component(
-        key=component_key, default=None, document_id=document_id, page=page, image=_page_image(pdf, page),
+        key=component_key, default=None, document_id=document_id, page=page, image=_page_image(pdf, page, document_id),
         initial_rect=prior["rect"] if prior and not disabled else None, readonly=disabled,
         colors={name: colors[name] for name in ("surface", "text", "muted", "border", "accent")},
     )

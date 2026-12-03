@@ -1,0 +1,511 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		BF1CDC6185B886CF35995A15 /* App/UtopiaBankApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "App/UtopiaBankApp.swift";
+			sourceTree = "<group>";
+		};
+		1A0C4675DEA29FE3B3D51C6D /* Build App/UtopiaBankApp.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = BF1CDC6185B886CF35995A15 /* App/UtopiaBankApp.swift */;
+		};
+		4BA46008BBCE384626EE878B /* App/BankViews.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "App/BankViews.swift";
+			sourceTree = "<group>";
+		};
+		40DCD527157EE93192BA3503 /* Build App/BankViews.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 4BA46008BBCE384626EE878B /* App/BankViews.swift */;
+		};
+		A2DC6552D37F47B3D0AB4897 /* App/BankStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "App/BankStore.swift";
+			sourceTree = "<group>";
+		};
+		C97460C8107027749DE70963 /* Build App/BankStore.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = A2DC6552D37F47B3D0AB4897 /* App/BankStore.swift */;
+		};
+		6BE8E6D14D43625784F5E1CA /* App/QuestionEditor.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "App/QuestionEditor.swift";
+			sourceTree = "<group>";
+		};
+		BE56BD9ECBDC9DAC7EE0412E /* Build App/QuestionEditor.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 6BE8E6D14D43625784F5E1CA /* App/QuestionEditor.swift */;
+		};
+		6FE784C071E9C14A8585709B /* App/LocalPaper.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "App/LocalPaper.swift";
+			sourceTree = "<group>";
+		};
+		B10C61A3F12F8094C9F43FE8 /* Build App/LocalPaper.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 6FE784C071E9C14A8585709B /* App/LocalPaper.swift */;
+		};
+		EB36BF02C913E04E151AABA8 /* App/BankBackup.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "App/BankBackup.swift";
+			sourceTree = "<group>";
+		};
+		0854447E77D3DB194A4F9AC0 /* Build App/BankBackup.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = EB36BF02C913E04E151AABA8 /* App/BankBackup.swift */;
+		};
+		29DE86F0A223310AE2CCBBC4 /* App/OfflineIntake.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "App/OfflineIntake.swift";
+			sourceTree = "<group>";
+		};
+		926BA6BE8B8E751FFBFF3A2C /* Build App/OfflineIntake.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 29DE86F0A223310AE2CCBBC4 /* App/OfflineIntake.swift */;
+		};
+		87CED05B058A626B5228964D /* Tests/BankTests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "Tests/BankTests.swift";
+			sourceTree = "<group>";
+		};
+		222388F0619C94E46D550D05 /* Build Tests/BankTests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = 87CED05B058A626B5228964D /* Tests/BankTests.swift */;
+		};
+		AE79A9799C963C80BC9A92A2 /* UITests/BankUITests.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "UITests/BankUITests.swift";
+			sourceTree = "<group>";
+		};
+		409FC53D58D554B83F794AEE /* Build UITests/BankUITests.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = AE79A9799C963C80BC9A92A2 /* UITests/BankUITests.swift */;
+		};
+		AD7135657F55320E7E939861 /* App/BankConfig.json */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json;
+			path = "App/BankConfig.json";
+			sourceTree = "<group>";
+		};
+		0E89F6BEC85DDAF3C6C91AD7 /* Build App/BankConfig.json */ = {
+			isa = PBXBuildFile;
+			fileRef = AD7135657F55320E7E939861 /* App/BankConfig.json */;
+		};
+		28AAD1477D5182D66D4B03B3 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = "Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		1838B1D1E605CF0C99C76362 /* Build Assets.xcassets */ = {
+			isa = PBXBuildFile;
+			fileRef = 28AAD1477D5182D66D4B03B3 /* Assets.xcassets */;
+		};
+		4D7624AA28E8CAAABE99BC18 /* UtopiaBank.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = "UtopiaBank.app";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		BF67CCE2F6107A7C8E526ED4 /* UtopiaBankTests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = "UtopiaBankTests.xctest";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		C0FB69AF9839A0E9C1031D74 /* UtopiaBankUITests.xctest */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = "UtopiaBankUITests.xctest";
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		FE0A091FDBFB3E9C31B7A1BD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4D7624AA28E8CAAABE99BC18 /* UtopiaBank.app */,
+				BF67CCE2F6107A7C8E526ED4 /* UtopiaBankTests.xctest */,
+				C0FB69AF9839A0E9C1031D74 /* UtopiaBankUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		171A0606F7C74580FD3982CF /* Group */ = {
+			isa = PBXGroup;
+			children = (
+				BF1CDC6185B886CF35995A15 /* App/UtopiaBankApp.swift */,
+				4BA46008BBCE384626EE878B /* App/BankViews.swift */,
+				A2DC6552D37F47B3D0AB4897 /* App/BankStore.swift */,
+				6BE8E6D14D43625784F5E1CA /* App/QuestionEditor.swift */,
+				6FE784C071E9C14A8585709B /* App/LocalPaper.swift */,
+				EB36BF02C913E04E151AABA8 /* App/BankBackup.swift */,
+				29DE86F0A223310AE2CCBBC4 /* App/OfflineIntake.swift */,
+				87CED05B058A626B5228964D /* Tests/BankTests.swift */,
+				AE79A9799C963C80BC9A92A2 /* UITests/BankUITests.swift */,
+				AD7135657F55320E7E939861 /* App/BankConfig.json */,
+				28AAD1477D5182D66D4B03B3 /* Assets.xcassets */,
+				FE0A091FDBFB3E9C31B7A1BD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E36DF09BFB3C7A0AEC094557 /* UtopiaBank Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1A0C4675DEA29FE3B3D51C6D /* Build App/UtopiaBankApp.swift */,
+				40DCD527157EE93192BA3503 /* Build App/BankViews.swift */,
+				C97460C8107027749DE70963 /* Build App/BankStore.swift */,
+				BE56BD9ECBDC9DAC7EE0412E /* Build App/QuestionEditor.swift */,
+				B10C61A3F12F8094C9F43FE8 /* Build App/LocalPaper.swift */,
+				0854447E77D3DB194A4F9AC0 /* Build App/BankBackup.swift */,
+				926BA6BE8B8E751FFBFF3A2C /* Build App/OfflineIntake.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CDB132B324D6D19C2DEA9377 /* UtopiaBank Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FDDFC86EC6172BC78E7908D6 /* UtopiaBank Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E89F6BEC85DDAF3C6C91AD7 /* Build App/BankConfig.json */,
+				1838B1D1E605CF0C99C76362 /* Build Assets.xcassets */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A4D82DA4CD190D4641BC3E99 /* UtopiaBank */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6ABC30DEC2FB1366E432DC4E /* UtopiaBank configurations */;
+			buildPhases = (
+				E36DF09BFB3C7A0AEC094557 /* UtopiaBank Sources */,
+				CDB132B324D6D19C2DEA9377 /* UtopiaBank Frameworks */,
+				FDDFC86EC6172BC78E7908D6 /* UtopiaBank Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+			);
+			name = UtopiaBank;
+			productName = UtopiaBank;
+			productReference = 4D7624AA28E8CAAABE99BC18 /* UtopiaBank.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C4DDAD0CF5540FCBE8A67791 /* UtopiaBankTests Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				222388F0619C94E46D550D05 /* Build Tests/BankTests.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		69EFD093DBC6E4B14F710137 /* UtopiaBankTests Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		76EF4C24CB2FD8DF3FD41B60 /* UtopiaBankTests Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3987BAE9ED2D82B3E1F7322C /* UtopiaBankTests proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6F4DA8D93E88A08220E03B7 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = A4D82DA4CD190D4641BC3E99;
+			remoteInfo = UtopiaBank;
+		};
+		ACECEE3AFC4657D1EBFED01E /* UtopiaBankTests dependency */ = {
+			isa = PBXTargetDependency;
+			target = A4D82DA4CD190D4641BC3E99 /* UtopiaBank */;
+			targetProxy = 3987BAE9ED2D82B3E1F7322C /* UtopiaBankTests proxy */;
+		};
+		98AA3E1084CAAF5FB1D7CA82 /* UtopiaBankTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E11149C9EE9727725DF36DE1 /* UtopiaBankTests configurations */;
+			buildPhases = (
+				C4DDAD0CF5540FCBE8A67791 /* UtopiaBankTests Sources */,
+				69EFD093DBC6E4B14F710137 /* UtopiaBankTests Frameworks */,
+				76EF4C24CB2FD8DF3FD41B60 /* UtopiaBankTests Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				ACECEE3AFC4657D1EBFED01E /* UtopiaBankTests dependency */,
+			);
+			name = UtopiaBankTests;
+			productName = UtopiaBankTests;
+			productReference = BF67CCE2F6107A7C8E526ED4 /* UtopiaBankTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		8832A6497E33A5FC962B458B /* UtopiaBankUITests Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				409FC53D58D554B83F794AEE /* Build UITests/BankUITests.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A062D5E1101F483B3812F356 /* UtopiaBankUITests Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9D3F073F09A599F2F2C35E4B /* UtopiaBankUITests Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		61932285A192D3DEE574B449 /* UtopiaBankUITests proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F6F4DA8D93E88A08220E03B7 /* Project */;
+			proxyType = 1;
+			remoteGlobalIDString = A4D82DA4CD190D4641BC3E99;
+			remoteInfo = UtopiaBank;
+		};
+		BE18491F7FA9CF98FD314582 /* UtopiaBankUITests dependency */ = {
+			isa = PBXTargetDependency;
+			target = A4D82DA4CD190D4641BC3E99 /* UtopiaBank */;
+			targetProxy = 61932285A192D3DEE574B449 /* UtopiaBankUITests proxy */;
+		};
+		E91E023681D52F4D8C4A7630 /* UtopiaBankUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C9D97D1E6BA2DFC9582B8B51 /* UtopiaBankUITests configurations */;
+			buildPhases = (
+				8832A6497E33A5FC962B458B /* UtopiaBankUITests Sources */,
+				A062D5E1101F483B3812F356 /* UtopiaBankUITests Frameworks */,
+				9D3F073F09A599F2F2C35E4B /* UtopiaBankUITests Resources */,
+			);
+			buildRules = ();
+			dependencies = (
+				BE18491F7FA9CF98FD314582 /* UtopiaBankUITests dependency */,
+			);
+			name = UtopiaBankUITests;
+			productName = UtopiaBankUITests;
+			productReference = C0FB69AF9839A0E9C1031D74 /* UtopiaBankUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		40609A412964FFB79DAE9C3A /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = singlefile;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+				UTOPIA_SUBJECT = physics;
+			};
+			name = Debug;
+		};
+		24B7DFA423B1C8A2130AE03E /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_TESTABILITY = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-Osize";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+				UTOPIA_SUBJECT = physics;
+			};
+			name = Release;
+		};
+		EA4CB304C2116E38EA8A7F98 /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				40609A412964FFB79DAE9C3A /* Project Debug */,
+				24B7DFA423B1C8A2130AE03E /* Project Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C65D8488F42CA5C4F9F621F8 /* UtopiaBank Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(UTOPIA_NAME_$(UTOPIA_SUBJECT))";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.utopiacyclus.bank.$(UTOPIA_SUBJECT)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				UTOPIA_NAME_chemistry = "化学题库";
+				UTOPIA_NAME_math = "数学题库";
+				UTOPIA_NAME_physics = "物理题库";
+			};
+			name = Debug;
+		};
+		8C398927A350AEDC5F4D48D4 /* UtopiaBank Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(UTOPIA_NAME_$(UTOPIA_SUBJECT))";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.utopiacyclus.bank.$(UTOPIA_SUBJECT)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				UTOPIA_NAME_chemistry = "化学题库";
+				UTOPIA_NAME_math = "数学题库";
+				UTOPIA_NAME_physics = "物理题库";
+			};
+			name = Release;
+		};
+		6ABC30DEC2FB1366E432DC4E /* UtopiaBank configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C65D8488F42CA5C4F9F621F8 /* UtopiaBank Debug */,
+				8C398927A350AEDC5F4D48D4 /* UtopiaBank Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		80C78472DC892D56CE03F75A /* UtopiaBankTests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.utopiacyclus.bank.$(UTOPIA_SUBJECT).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/UtopiaBank.app/UtopiaBank";
+			};
+			name = Debug;
+		};
+		30C106E0663DD103D4AA79E9 /* UtopiaBankTests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.utopiacyclus.bank.$(UTOPIA_SUBJECT).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/UtopiaBank.app/UtopiaBank";
+			};
+			name = Release;
+		};
+		E11149C9EE9727725DF36DE1 /* UtopiaBankTests configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				80C78472DC892D56CE03F75A /* UtopiaBankTests Debug */,
+				30C106E0663DD103D4AA79E9 /* UtopiaBankTests Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A162CAD6FCB80D104E374FE6 /* UtopiaBankUITests Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.utopiacyclus.bank.$(UTOPIA_SUBJECT).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TEST_TARGET_NAME = UtopiaBank;
+			};
+			name = Debug;
+		};
+		BF6C59ACFB1EC85DC1A45316 /* UtopiaBankUITests Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.utopiacyclus.bank.$(UTOPIA_SUBJECT).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TEST_TARGET_NAME = UtopiaBank;
+			};
+			name = Release;
+		};
+		C9D97D1E6BA2DFC9582B8B51 /* UtopiaBankUITests configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A162CAD6FCB80D104E374FE6 /* UtopiaBankUITests Debug */,
+				BF6C59ACFB1EC85DC1A45316 /* UtopiaBankUITests Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F6F4DA8D93E88A08220E03B7 /* Project */ = {
+			isa = PBXProject;
+			attributes = { LastUpgradeCheck = 1600; BuildIndependentTargetsInParallel = YES; };
+			buildConfigurationList = EA4CB304C2116E38EA8A7F98 /* Project configurations */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh-Hans;
+			knownRegions = ("zh-Hans", en, Base);
+			mainGroup = 171A0606F7C74580FD3982CF /* Group */;
+			productRefGroup = FE0A091FDBFB3E9C31B7A1BD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A4D82DA4CD190D4641BC3E99 /* UtopiaBank */,
+				98AA3E1084CAAF5FB1D7CA82 /* UtopiaBankTests */,
+				E91E023681D52F4D8C4A7630 /* UtopiaBankUITests */,
+			);
+		};
+	};
+	rootObject = F6F4DA8D93E88A08220E03B7 /* Project */;
+}
