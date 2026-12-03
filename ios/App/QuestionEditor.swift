@@ -59,6 +59,7 @@ struct QuestionEditor: View {
     @State private var recognition: Task<Void, Never>?
     @State private var loadingPhoto = false
     @State private var confirmDiscard = false
+    @State private var saveConflict = false
     @State private var notice: BankNotice?
     @State private var pendingImport: PendingTextImport?
 
@@ -162,10 +163,7 @@ struct QuestionEditor: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("保存") {
-                        do { try onSave(draft); closeEditor() }
-                        catch { notice = BankNotice(message: error.localizedDescription) }
-                    }
+                    Button("保存") { save(draft) }
                     .disabled(!canSave)
                     .accessibilityIdentifier("saveQuestion")
                 }
@@ -209,6 +207,14 @@ struct QuestionEditor: View {
             }
         }
         .alert(item: $notice) { Alert(title: Text("编辑题目"), message: Text($0.message)) }
+        .alert("原题已更新或删除", isPresented: $saveConflict) {
+            Button("另存为新题") {
+                var copy = draft
+                copy.id = UUID()
+                save(copy)
+            }
+            Button("返回编辑", role: .cancel) {}
+        } message: { Text("可将本窗口的草稿保存为新题，保留其他窗口中的修改。") }
     }
 
     private func editor(_ label: String, _ binding: Binding<String>, id: String, height: CGFloat) -> some View {
@@ -228,6 +234,12 @@ struct QuestionEditor: View {
         recognition?.cancel()
         store.discardStaged(staged)
         dismiss()
+    }
+
+    private func save(_ value: BankQuestion) {
+        do { try onSave(value); closeEditor() }
+        catch is DraftConflict { saveConflict = true }
+        catch { notice = BankNotice(message: error.localizedDescription) }
     }
 
     private func importText(_ url: URL, splitFields: Bool) {

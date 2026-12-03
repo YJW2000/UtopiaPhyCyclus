@@ -1,21 +1,115 @@
-"""Bootstrap the extracted bank in its own environment and run the local workbench."""
+"""Prepare this user's compatible Python environment and start the selected bank."""
 import argparse
+from contextlib import contextmanager
+import errno
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import subprocess
 import sys
+import sysconfig
 from tempfile import NamedTemporaryFile
+import time
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def pinned_dependencies(root):
+    pins = {}
+    for raw in (root / "requirements.txt").read_text(encoding="utf-8-sig").splitlines():
+        line = raw.partition("#")[0].strip()
+        if not line:
+            continue
+        match = re.fullmatch(r"([A-Za-z0-9][A-Za-z0-9_.-]*)\s*==\s*([A-Za-z0-9][A-Za-z0-9.!+_-]*)", line)
+        if not match:
+            raise ValueError(f"题库依赖需要准确版本号：{line}")
+        name = re.sub(r"[-_.]+", "-", match[1]).lower()
+        if name in pins and pins[name] != match[2]:
+            raise ValueError(f"依赖版本冲突：{name}")
+        pins[name] = match[2]
+    return dict(sorted(pins.items()))
+
+
+def environment_root(root, pins):
+    local = root / ".venv"
+    if local.is_dir():
+        return local
+    cache = os.getenv("UTOPIA_SHARED_ENV_DIR")
+    if cache:
+        shared = Path(cache).expanduser().resolve()
+    elif os.name == "nt":
+        shared = Path(os.getenv("LOCALAPPDATA") or Path.home() / "AppData/Local") / "UtopiaCyclus/Python"
+    else:
+        shared = Path.home() / ("Library/Caches" if sys.platform == "darwin" else ".cache") / "UtopiaCyclus/Python"
+    identity = [sys.implementation.name, list(sys.version_info[:3]), sysconfig.get_platform(),
+                os.path.normcase(str(Path(sys.base_prefix).resolve())), pins]
+    key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()[:24]
+    return shared / key
+
+
+@contextmanager
+def install_lock(path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+b") as handle:
+        if os.name == "nt":
+            import msvcrt
+            if handle.seek(0, os.SEEK_END) == 0:
+                handle.write(b"\0")
+                handle.flush()
+            handle.seek(0)
+            while True:
+                try:
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError as error:
+                    if error.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                        raise
+                    time.sleep(.2)
+        else:
+            import fcntl
+            fcntl.flock(handle, fcntl.LOCK_EX)
+        # Closing the handle releases the OS lock even after an interrupted setup.
+        yield
+
+
+def prepare_runtime(root):
+    pins = pinned_dependencies(root)
+    directory = environment_root(root, pins)
+    python = directory / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    marker = root / ".runtime/platform-python.json"
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    lock = marker.parent / "platform-install.lock" if directory.parent == root else directory.with_suffix(".lock")
+    with install_lock(lock):
+        if not python.is_file() or not (directory / "pyvenv.cfg").is_file():
+            print("正在创建题库的 Python 环境……", flush=True)
+            subprocess.run([sys.executable, "-m", "venv", str(directory)], check=True)
+        check = ("import sys,json,importlib.metadata as m; from pathlib import Path; "
+                 "sys.exit(not (Path(sys.prefix).resolve() == Path(sys.argv[1]).resolve() and "
+                 "all(m.version(k) == v for k,v in json.loads(sys.argv[2]).items())))")
+        probe = [str(python), "-I", "-c", check, str(directory), json.dumps(pins)]
+        if subprocess.run(probe, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
+            if subprocess.run([str(python), "-m", "pip", "--version"], stdout=subprocess.DEVNULL,
+                              stderr=subprocess.DEVNULL).returncode:
+                subprocess.run([str(python), "-m", "ensurepip", "--upgrade"], check=True)
+            print("正在安装题库依赖，首次启动需要联网……", flush=True)
+            subprocess.run([str(python), "-m", "pip", "install", "--disable-pip-version-check",
+                            "--no-compile", "-r", str(root / "requirements.txt")], check=True)
+            subprocess.run(probe, check=True)
+        with NamedTemporaryFile(mode="w", dir=marker.parent, encoding="utf-8", delete=False) as pending:
+            json.dump({"python": str(python)}, pending)
+        os.replace(pending.name, marker)
+    return python
 
 
 def main():
     for stream in (sys.stdout, sys.stderr):
         if stream is not None and hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
+    os.environ["PYTHONIOENCODING"] = "utf-8:replace"
     parser = argparse.ArgumentParser(description="启动本学科题库的浏览器工作台")
     parser.add_argument("--check", action="store_true", help="安装依赖并检查运行环境")
     parser.add_argument("--no-browser", action="store_true", help="保持服务运行，不自动打开浏览器")
@@ -28,28 +122,9 @@ def main():
         raise SystemExit("请安装 64 位 CPython 3.10、3.11 或 3.12，然后重新启动。")
 
     os.chdir(ROOT)
-    env_dir = ROOT / ".venv"
-    if Path(sys.prefix).resolve() != env_dir.resolve():
-        python = env_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-        if not python.is_file():
-            print("正在创建本学科的 Python 环境……", flush=True)
-            subprocess.run([sys.executable, "-m", "venv", str(env_dir)], check=True)
-        command = [str(python), str(Path(__file__).resolve()), *sys.argv[1:]]
-        raise SystemExit(subprocess.call(command))
-
+    python = prepare_runtime(ROOT)
     sys.path.insert(0, str(ROOT))
-    from services.launcher import available_port, dependencies_ready, environment_fingerprint
-
-    marker = ROOT / ".runtime" / "dependencies.json"
-    if not dependencies_ready(ROOT, marker):
-        print("正在安装题库依赖，首次启动需要联网……", flush=True)
-        subprocess.run([sys.executable, "-m", "pip", "install", "--disable-pip-version-check",
-                        "-r", str(ROOT / "requirements.txt")], check=True)
-        marker.parent.mkdir(exist_ok=True)
-        with NamedTemporaryFile(mode="w", dir=marker.parent, encoding="utf-8", delete=False) as pending:
-            json.dump({"fingerprint": environment_fingerprint(ROOT)}, pending)
-        os.replace(pending.name, marker)
-
+    from services.launcher import available_port
     entry = ROOT / "tools" / "portable_entry.py"
     if args.check:
         sys.argv = [str(entry), "--check"]
@@ -59,7 +134,10 @@ def main():
         sys.argv = [str(entry), "--port", str(port)]
         if args.no_browser:
             sys.argv.append("--no-browser")
-    runpy.run_path(str(entry), run_name="__main__")
+    if Path(sys.prefix).resolve() == python.parent.parent.resolve():
+        runpy.run_path(str(entry), run_name="__main__")
+    else:
+        raise SystemExit(subprocess.call([str(python), *sys.argv]))
 
 
 if __name__ == "__main__":

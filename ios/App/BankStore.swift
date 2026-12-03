@@ -10,12 +10,13 @@ struct BankConfig: Codable, Equatable {
     let chapters: [String]
 
     static func bundled() throws -> Self {
-        #if SWIFT_PACKAGE
-        let bundle = Bundle.module
-        #else
-        let bundle = Bundle.main
-        #endif
-        guard let file = bundle.url(forResource: "BankConfig", withExtension: "json") else { throw BankError.invalidConfig }
+        let app = Bundle.main
+        var file = app.url(forResource: "BankConfig", withExtension: "json")
+        if file == nil {
+            let embedded = app.urls(forResourcesWithExtension: "bundle", subdirectory: nil) ?? []
+            file = embedded.lazy.compactMap { Bundle(url: $0)?.url(forResource: "BankConfig", withExtension: "json") }.first
+        }
+        guard let file else { throw BankError.invalidConfig }
         return try JSONDecoder().decode(Self.self, from: Data(contentsOf: file))
     }
 }

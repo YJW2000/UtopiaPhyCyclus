@@ -34,6 +34,8 @@ struct BankNotice: Identifiable {
     let message: String
 }
 
+enum DraftConflict: Error { case changedInAnotherWindow }
+
 func withPickedFile<T>(_ url: URL, _ operation: (URL) throws -> T) rethrows -> T {
     let scoped = url.startAccessingSecurityScopedResource()
     defer { if scoped { url.stopAccessingSecurityScopedResource() } }
@@ -90,6 +92,7 @@ private struct LibraryView: View {
     @State private var chapter = ""
     @State private var selectedID: UUID?
     @State private var editing: BankQuestion?
+    @State private var editingExisting = false
     @State private var deletion: BankQuestion?
     @State private var basket: [UUID] = []
     @State private var showingPaper = false
@@ -113,6 +116,7 @@ private struct LibraryView: View {
 
     private func addQuestion() {
         let initialChapter = chapter.isEmpty ? (chapters.first ?? "未分类") : chapter
+        editingExisting = false
         editing = BankQuestion(chapter: initialChapter)
     }
 
@@ -226,17 +230,20 @@ private struct LibraryView: View {
                             Label(basket.contains(question.id) ? "移出试卷" : "加入试卷",
                                   systemImage: basket.contains(question.id) ? "checkmark.circle.fill" : "plus.circle")
                         }.accessibilityIdentifier("togglePaperSelection")
-                        Button { editing = question } label: { Label("编辑", systemImage: "pencil") }
-                            .accessibilityIdentifier("editQuestion")
+                        Button {
+                            editingExisting = true
+                            editing = question
+                        } label: { Label("编辑", systemImage: "pencil") }
+                        .accessibilityIdentifier("editQuestion")
                         Menu {
                             Button("查看组卷") { showingPaper = true }
                             Menu("导出题文（仅文字）") {
-                            Button("题干、答案与解析（.tex）") { exportText(question, format: .wrappedTeX) }
-                            Button("题干原文（.tex）") { exportText(question, format: .rawTeX) }
-                            Button("纯文本（.txt）") { exportText(question, format: .plain) }
-                        }
-                        if !question.images.isEmpty {
-                            Button("连同原图导出整库备份") { exportBackup() }
+                                Button("题干、答案与解析（.tex）") { exportText(question, format: .wrappedTeX) }
+                                Button("题干原文（.tex）") { exportText(question, format: .rawTeX) }
+                                Button("纯文本（.txt）") { exportText(question, format: .plain) }
+                            }
+                            if !question.images.isEmpty {
+                                Button("连同原图导出整库备份", action: exportBackup)
                             }
                             Button("删除题目", role: .destructive) { deletion = question }
                         } label: { Label("更多", systemImage: "ellipsis.circle") }
@@ -267,6 +274,10 @@ private struct LibraryView: View {
         }
         .sheet(item: $editing) { question in
             QuestionEditor(question: question, store: store) { saved in
+                if editingExisting, saved.id == question.id,
+                   store.questions.first(where: { $0.id == saved.id })?.updatedAt != question.updatedAt {
+                    throw DraftConflict.changedInAnotherWindow
+                }
                 try store.save(saved)
                 if chapter != saved.chapter { chapter = "" }
                 search = ""

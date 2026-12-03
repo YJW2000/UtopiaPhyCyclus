@@ -143,6 +143,19 @@ final class BankTests: XCTestCase {
         XCTAssertTrue(methods.contains("【法二】\n构造辅助函数。"))
     }
 
+    func testTeXEditorCountsOnlyRealProblemEnvironments() {
+        let example = #"""
+        % \begin{problem} appears in this comment
+        \verb|\begin{problem}|
+        """#
+        XCTAssertEqual(EditorTeXSource.problemCount(example), 0)
+        let pair = #"""
+        \begin{problem}第一道题。\end{problem}
+        \begin{problem}第二道题。\end{problem}
+        """#
+        XCTAssertEqual(EditorTeXSource.problemCount(example + "\n" + pair), 2)
+    }
+
     @MainActor
     func testRecognizesSelectableTextInLocalPDF() async throws {
         let base = try workspace()
