@@ -225,7 +225,7 @@ def _write_new_file(path, payload):
         Path(temporary).unlink(missing_ok=True)
 
 
-def save_file_info(library: Path, path: str, fields: dict, expected_hash: str) -> dict:
+def save_file_info(library: Path, path: str, fields: dict, expected_hash: str, *, prepare_draft=None) -> dict:
     library, chapters, old_path = _question_path(library, path)
     relative = old_path.relative_to(chapters).as_posix()
     with index.connection(_index_path(library), bootstrap_from_tex=False) as conn:
@@ -241,18 +241,19 @@ def save_file_info(library: Path, path: str, fields: dict, expected_hash: str) -
         values = tuple(updated_fields[field] for field in _FIELDS)
 
         new_path = old_path
-        if header_changed:
+        if header_changed or (prepare_draft is not None and old_path.name != generate_filename(*values)):
             chapter = updated_fields['subject'].split('，', 1)[0]
             new_path = chapters / chapter / updated_fields['year'] / generate_filename(*values)
             if not new_path.is_relative_to(chapters) or new_path.resolve() != new_path:
                 raise ValueError('目标目录不在当前题库内。')
+        if prepare_draft is None and header_changed:
             source = update_question_header(source, values)
-        else:
+        elif prepare_draft is None:
             restored = _restore_missing_problem_header(source, values)
             if restored == source and updated_fields['tags'] == previous['tags']:
                 return previous
             source = restored
-        if updated_fields['tags'] != previous['tags']:
+        if prepare_draft is None and updated_fields['tags'] != previous['tags']:
             source = update_question_tags(source, updated_fields['tags'])
         moved = new_path != old_path
         new_relative = new_path.relative_to(chapters).as_posix()
@@ -260,12 +261,17 @@ def save_file_info(library: Path, path: str, fields: dict, expected_hash: str) -
             existing = _get_row(conn, new_relative) if index._key(new_relative) != index._key(relative) else {}
             if new_path.exists() or existing:
                 raise FileExistsError('目标题目文件或索引已存在，请调整文件信息。')
+        if prepare_draft is not None:
+            source = prepare_draft(new_path, source)
+        elif moved:
             source = rebase_question_assets(source, library, old_path.parent, new_path.parent)
             from utils.instrument_figures import PREFIX
             if PREFIX in source:
                 from utils.image_assets import package_question_images
                 source = package_question_images(source, new_path.name, new_path.parent, library, old_path.parent)
-        payload = _encode_source(source, previous_bytes)
+        if not moved and source == decode_tex(previous_bytes):
+            return previous
+        payload = source.encode('utf-8') if prepare_draft is not None else _encode_source(source, previous_bytes)
 
         def recheck_source():
             if old_path.read_bytes() != previous_bytes:

@@ -307,13 +307,15 @@ export default function App() {
     void work('正在打开题目…', () => loadWorkspace({ questionPath: row.path }, page, undefined,
       undefined, row))
   }
-  function savedFileInfo(file: QuestionFileInfo, document: EditorDocument) {
-    const previousPath = fileInfo && normalizedPath(fileInfo.path)
+  function savedFileInfo(file: Pick<QuestionFileInfo, 'path' | 'year' | 'paper' | 'number' | 'subject' | 'tags'> & { kind?: string },
+    document: EditorDocument, previous = fileInfo?.path) {
+    const previousPath = previous && normalizedPath(previous)
     const update = (question: Question) => normalizedPath(question.path) === previousPath ? {
       ...question, path: file.path, year: file.year, paper: file.paper,
-      number: file.number, subject: file.subject, tags: file.tags,
+      number: file.number, subject: file.subject, type: file.kind ?? question.type, tags: file.tags,
     } : question
     setWorkbenchQuestion((question) => question && update(question))
+    setRows(current => current.map(update))
     setDoc(document)
     changeBasket(basket.map(update))
     setFileInfo(undefined)
@@ -846,7 +848,10 @@ export default function App() {
                     setDoc(current => current?.id === next.id ? next : current)
                     solutionBatch.trackReview(next)
                   }}
-                  onQuestionSaved={next => solutionBatch.trackReview(next, true)}
+                  onQuestionSaved={(next, previous, info) => {
+                    if (next.questionPath) savedFileInfo({ ...info, path: next.questionPath }, next, previous)
+                    solutionBatch.trackReview(next, true)
+                  }}
                   onClose={() => {
                     if (doc.exam && page !== 'exam') {
                       navigate('exam')

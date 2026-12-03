@@ -20,9 +20,11 @@ interface InfoResponse {
   questionTypes: string[]
 }
 
+export type QuestionInfoMode = 'edit' | 'export' | 'save-original'
+
 interface Props {
   document: EditorDocument
-  mode: 'edit' | 'export'
+  mode: QuestionInfoMode
   onSave: (questions: QuestionInfo[]) => Promise<void>
   onClose: () => void
 }
@@ -44,7 +46,8 @@ export default function QuestionInfoDialog({ document, mode, onSave, onClose }: 
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const chapterList = useId()
-  const exporting = mode === 'export'
+  const confirming = mode !== 'edit'
+  const action = mode === 'export' ? '确认另存入库' : mode === 'save-original' ? '确认保存原题' : '保存题目信息'
 
   useEffect(() => {
     let active = true
@@ -75,7 +78,7 @@ export default function QuestionInfoDialog({ document, mode, onSave, onClose }: 
     event.preventDefault()
     if (saving || !info) return
     for (const [index, item] of questions.entries()) {
-      if (!exporting && !changed(index)) continue
+      if (!confirming && !changed(index)) continue
       const missing = ([...headerFields, 'kind'] as const).find(field => !item[field].trim())
       if (missing || !/^\d{4}$/.test(item.year.trim())) {
         setCurrent(index)
@@ -94,7 +97,7 @@ export default function QuestionInfoDialog({ document, mode, onSave, onClose }: 
     catch (reason) { setError(errorMessage(reason)); setSaving(false) }
   }
 
-  return <EditorModal title={exporting ? '另存入题库' : '编辑题目信息'} onClose={() => { if (!saving) onClose() }}>
+  return <EditorModal title={confirming ? '核对题目信息' : '编辑题目信息'} onClose={() => { if (!saving) onClose() }}>
     {info && question ? <form className="wb-form wb-question-info" onSubmit={submit} noValidate>
       {questions.length > 1 && <label>选择题目<select value={current} disabled={saving} onChange={event => { setCurrent(Number(event.target.value)); setError('') }}>
         {questions.map((item, index) => <option key={index} value={index}>第 {index + 1} 道 · {item.paper || '卷名待填'}{item.number && ` · 原卷第 ${item.number} 题`}</option>)}
@@ -119,7 +122,7 @@ export default function QuestionInfoDialog({ document, mode, onSave, onClose }: 
       {error && <p className="wb-form-error" role="alert">{error}</p>}
       <div className="wb-form-actions">
         <button type="button" className="wb-btn" disabled={saving} onClick={onClose}>取消</button>
-        <button type="submit" className="wb-btn wb-primary" disabled={saving || (!exporting && !questions.some((_, index) => changed(index)))}>{saving ? '正在保存…' : exporting ? '另存入库' : '保存题目信息'}</button>
+        <button type="submit" className="wb-btn wb-primary" disabled={saving || (!confirming && !questions.some((_, index) => changed(index)))}>{saving ? '正在保存…' : action}</button>
       </div>
     </form> : error ? <p className="wb-form-error" role="alert">{error}</p> : <p role="status">正在读取题目信息…</p>}
   </EditorModal>
