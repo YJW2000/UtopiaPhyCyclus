@@ -1,0 +1,36 @@
+import XCTest
+
+final class BankUITests: XCTestCase {
+    func testCreateSearchAndReopenLocalQuestion() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let app = XCUIApplication()
+        let prompt = "Offline " + UUID().uuidString.prefix(8)
+        app.launch()
+        let add = app.buttons["addQuestion"]
+        XCTAssertTrue(add.waitForExistence(timeout: 15))
+        add.tap()
+        let input = app.textViews["questionPrompt"]
+        XCTAssertTrue(input.waitForExistence(timeout: 10))
+        input.tap()
+        input.typeText(String(prompt))
+        app.buttons["saveQuestion"].tap()
+        XCTAssertTrue(app.staticTexts["questionDetailPrompt"].waitForExistence(timeout: 10))
+        app.buttons["togglePaperSelection"].tap()
+        app.buttons["openPaper"].tap()
+        XCTAssertTrue(app.buttons["exportPaper"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["exportPaper"].isEnabled)
+        app.terminate()
+        app.launch()
+        let search = app.textFields["searchQuestions"]
+        XCTAssertTrue(search.waitForExistence(timeout: 15))
+        search.tap()
+        search.typeText(String(prompt))
+        let row = app.descendants(matching: .any).matching(identifier: "questionRow").matching(
+            NSPredicate(format: "label == %@", String(prompt))
+        ).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 10))
+        row.tap()
+        XCTAssertEqual(app.staticTexts["questionDetailPrompt"].label, String(prompt))
+    }
+}
