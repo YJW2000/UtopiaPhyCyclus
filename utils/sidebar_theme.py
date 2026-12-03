@@ -11,9 +11,11 @@ html body .stApp section[data-testid="stSidebar"][aria-expanded] :is([data-testi
 html body .stApp [data-testid="stVerticalBlock"]:has(>[data-testid="element-container"] #mc-hover-nav-bridge) {display:none!important;}
 html body .stApp section[data-testid="stSidebar"] [data-testid="stRadio"]:has([role="radiogroup"]:is([aria-label="录入模式"],[aria-label="设置子功能"])) {display:none!important;}
 html body .stApp section[data-testid="stSidebar"][aria-expanded] [role="radiogroup"]>label {background:transparent!important;color:var(--mc-text)!important;border-color:transparent!important;}
-html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] [role="radiogroup"] {gap:3px!important;}
+html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] [role="radiogroup"][aria-label^="工作流导航"] {
+ gap:clamp(6px,1.3vh,14px)!important;
+}
 html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] [role="radiogroup"][aria-label^="工作流导航"]>label {
- min-height:54px!important;margin:0!important;padding:3px 0!important;justify-content:center!important;transform:none!important;
+ min-height:66px!important;margin:0!important;padding:3px 0!important;justify-content:center!important;transform:none!important;
 }
 html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] [role="radiogroup"][aria-label^="工作流导航"]>label>div:last-child {
  justify-content:center!important;
@@ -24,10 +26,10 @@ html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] label p[
  gap:0!important;font-size:0!important;line-height:0!important;text-align:center!important;
 }
 html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] label p[data-mc-nav-icon]::before {
- content:attr(data-mc-nav-icon);content:attr(data-mc-nav-icon) / "";font-size:16px;line-height:19px;margin-bottom:2px;
+ content:attr(data-mc-nav-icon);content:attr(data-mc-nav-icon) / "";font-size:22px;line-height:24px;margin-bottom:3px;
 }
 html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] label p[data-mc-nav-lines]::after {
- content:attr(data-mc-nav-lines);content:attr(data-mc-nav-lines) / "";font-size:12px;line-height:13px;white-space:pre;
+ content:attr(data-mc-nav-lines);content:attr(data-mc-nav-lines) / "";font-size:14px;line-height:16px;white-space:pre;
 }
 html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] label[data-mc-flyout][aria-haspopup="menu"]::after {
  content:"";position:absolute;right:4px;top:9px;width:4px;height:4px;
