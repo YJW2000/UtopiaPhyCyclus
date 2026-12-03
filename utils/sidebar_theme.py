@@ -11,6 +11,8 @@ html body .stApp section[data-testid="stSidebar"][aria-expanded] :is([data-testi
 html body .stApp [data-testid="stVerticalBlock"]:has(>[data-testid="element-container"] #mc-hover-nav-bridge) {display:none!important;}
 html body .stApp section[data-testid="stSidebar"] [data-testid="stRadio"]:has([role="radiogroup"]:is([aria-label="录入模式"],[aria-label="设置子功能"])) {display:none!important;}
 html body .stApp section[data-testid="stSidebar"][aria-expanded] [role="radiogroup"]>label {background:transparent!important;color:var(--mc-text)!important;border-color:transparent!important;}
+html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] [role="radiogroup"] {gap:3px!important;}
+html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] [role="radiogroup"]>label {min-height:34px!important;margin:0!important;padding:0 8px!important;}
 html body .stApp section[data-testid="stSidebar"][aria-expanded="false"] [role="radiogroup"]>label {background:var(--mc-surface)!important;border-color:var(--mc-border-strong)!important;box-shadow:var(--mc-shadow)!important;}
 html body .stApp section[data-testid="stSidebar"][aria-expanded] [role="radiogroup"]>label:hover {background:var(--mc-accent-soft)!important;color:var(--mc-text)!important;border-color:var(--mc-border-strong)!important;}
 html body .stApp section[data-testid="stSidebar"][aria-expanded] [role="radiogroup"]>label:has(input:checked) {background:var(--mc-action-bg)!important;color:var(--mc-action-text)!important;border-color:var(--mc-action-border)!important;}
@@ -34,7 +36,8 @@ html body .stApp section[data-testid="stSidebar"] label[data-mc-flyout]:focus-vi
 #mc-sidebar-flyout .mc-flyout-item:is(:hover,:focus-visible) {background:var(--mc-accent-soft)!important;outline:2px solid var(--mc-accent);outline-offset:-2px;}
 #mc-sidebar-flyout .mc-flyout-item.is-current {background:var(--mc-action-bg)!important;color:var(--mc-action-text)!important;}
 @media (pointer:coarse) {
- html body .stApp section[data-testid="stSidebar"][aria-expanded] [role="radiogroup"]>label,
+ html body .stApp section[data-testid="stSidebar"][aria-expanded="true"] [role="radiogroup"]>label,
+ html body .stApp section[data-testid="stSidebar"][aria-expanded="false"] [role="radiogroup"]>label,
  #mc-sidebar-flyout .mc-flyout-item {min-height:44px!important;}
  #mc-sidebar-flyout {max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;}
 }

@@ -88,6 +88,7 @@ private struct ExportPicker: UIViewControllerRepresentable {
 @MainActor
 private struct LibraryView: View {
     @ObservedObject var store: BankStore
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var visibility = NavigationSplitViewVisibility.all
     @State private var search = ""
     @State private var chapter = ""
@@ -129,15 +130,20 @@ private struct LibraryView: View {
                 Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
                 TextField("搜索题干、答案或章节", text: $search)
                     .textInputAutocapitalization(.never)
+                    .frame(minHeight: 44)
                     .accessibilityIdentifier("searchQuestions")
                 if !search.isEmpty {
-                    Button { search = "" } label: { Image(systemName: "xmark.circle.fill") }
-                        .accessibilityLabel("清除搜索")
+                    Button { search = "" } label: {
+                        Image(systemName: "xmark.circle.fill").frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityLabel("清除搜索")
                 }
             }
-            .padding(10)
+            .padding(.leading, 10)
+            .padding(.trailing, search.isEmpty ? 10 : 0)
             .background(Color(uiColor: .tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10))
-            .padding(.horizontal)
+            .padding(.horizontal, 12)
 
             HStack {
                 Menu {
@@ -147,13 +153,14 @@ private struct LibraryView: View {
                     }
                 } label: {
                     Label(chapter.isEmpty ? "全部章节" : chapter, systemImage: "line.3.horizontal.decrease.circle")
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("chapterFilter")
                 Spacer()
                 Text("\(visible.count) 题").font(.footnote).foregroundStyle(.secondary)
             }
-            .padding(.horizontal)
-            .frame(minHeight: 48)
+            .padding(.horizontal, 12)
 
             if visible.isEmpty {
                 VStack(spacing: 12) {
@@ -174,7 +181,7 @@ private struct LibraryView: View {
                 List(selection: $selectedID) {
                     ForEach(visible) { question in
                         NavigationLink(value: question.id) {
-                            VStack(alignment: .leading, spacing: 5) {
+                            VStack(alignment: .leading, spacing: 3) {
                                 Text(question.prompt.isEmpty ? "图片题" : question.prompt)
                                     .lineLimit(2).font(.body)
                                 HStack {
@@ -186,7 +193,7 @@ private struct LibraryView: View {
                                         Label("已选", systemImage: "checkmark")
                                     }
                                 }.font(.caption).foregroundStyle(.secondary)
-                            }.padding(.vertical, 4)
+                            }.frame(minHeight: 44, alignment: .leading)
                         }
                         .accessibilityLabel(question.prompt.isEmpty ? "图片题" : question.prompt)
                         .accessibilityValue(question.chapter)
@@ -196,11 +203,13 @@ private struct LibraryView: View {
             }
         }
         .navigationTitle(store.config.displayName)
-        .navigationSplitViewColumnWidth(min: 260, ideal: 340, max: 460)
-        .safeAreaInset(edge: .bottom) {
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationSplitViewColumnWidth(min: 240, ideal: textSize.isAccessibilitySize ? 340 : 280, max: 460)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             Button { showingPaper = true } label: {
                 Label("组卷（\(basket.count)）", systemImage: "doc.on.doc")
-                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .contentShape(Rectangle())
             }
             .background(.bar)
             .accessibilityIdentifier("openPaper")

@@ -4,9 +4,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3px 5px;
-  min-height: 39px;
-  padding: 4px 8px;
+  gap: 2px 4px;
+  min-height: 33px;
+  padding: 2px 5px;
   border-bottom: 1px solid var(--mc-border, #ded3c5);
   background: var(--mc-surface, #fffdf9);
   box-sizing: border-box;
@@ -103,22 +103,37 @@
 
 .wb-chrome-rail {
   display: flex;
-  flex: 0 0 38px;
+  flex: 0 0 32px;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   min-height: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: thin;
-  padding: 5px 0;
+  padding: 3px 0;
   border-right: 1px solid var(--mc-border, #ded3c5);
   background: var(--mc-surface, #fffdf9);
   box-sizing: border-box;
 }
-.wb-chrome-rail > div { display: grid; gap: 4px; }
+.wb-chrome-rail > div { display: grid; width: 100%; justify-items: center; gap: 2px; }
 .wb-chrome-rail-bottom { border-top: 1px solid var(--mc-border, #ded3c5); padding-top: 5px; }
-.wb-workbench .wb-chrome-rail .wb-chrome-btn { width: 28px; height: 28px; padding: 0; }
+.wb-workbench .wb-chrome-rail .wb-chrome-btn { min-width: 0; width: min(28px, 100%); height: 28px; padding: 0; }
+
+@container editor-workbench (max-width: 850px) {
+  .wb-chrome-actions > .wb-chrome-btn > svg + span { display: none; }
+  .wb-chrome-zoom .wb-chrome-menu > button { min-width: 58px; }
+}
+
+@container editor-workbench (max-width: 640px) {
+  .wb-chrome { gap: 2px; }
+  .wb-chrome-views .wb-chrome-btn > svg,
+  .wb-chrome > .wb-chrome-menu > button > span,
+  .wb-chrome > .wb-chrome-menu > button > svg:last-child { display: none; }
+  .wb-chrome-page-controls input { width: 2.6em; }
+  .wb-chrome-task { margin-inline-start: auto; }
+}
 
 .wb-chrome-find {
   display: flex;
