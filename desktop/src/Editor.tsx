@@ -7,7 +7,7 @@ import './instrument-figures.css'
 import type { PdfAnnotationAction, PdfFit, PdfNavigation, PdfPosition, PdfTool, PdfViewState } from './EditorPdf'
 import ExamQuestions from './ExamQuestions'
 import QuestionInfoDialog from './QuestionInfoDialog'
-import type { QuestionInfo } from './QuestionInfoDialog'
+import type { QuestionInfo, QuestionInfoMode } from './QuestionInfoDialog'
 import type { Question } from './Bank'
 import PaneDivider from './PaneDivider'
 import { WorkbenchBookmarks, WorkbenchFind, WorkbenchIcon, WorkbenchRail, WorkbenchToolbar } from './WorkbenchToolbar'
@@ -46,7 +46,7 @@ interface Props {
   onOpenPdfRevision?: () => void
   reviewProposalId?: string
   onChange: (document: EditorDocument) => void
-  onQuestionSaved?: (document: EditorDocument) => void
+  onQuestionSaved?: (document: EditorDocument, previousPath: string, info: QuestionInfo) => void
   onClose: () => void
 }
 
@@ -70,7 +70,7 @@ interface Layout {
   compareText: boolean
 }
 
-interface ChatRun { controller: AbortController; id?: string; message: EditorMessage; fillSolution: boolean }
+interface ChatRun { controller: AbortController; id?: string; message: EditorMessage; prompt: string; fillSolution: boolean }
 interface CompareState { id: string; before?: string; after?: string; loading: boolean; error?: string }
 interface BankExport { files: { file: string; status: 'success' | 'skip' | 'error'; message: string }[] }
 
@@ -179,7 +179,7 @@ function Workbench({
   const [compare, setCompare] = useState<CompareState>()
   const [pageRangeOpen, setPageRangeOpen] = useState(false)
   const [rangeError, setRangeError] = useState('')
-  const [questionInfo, setQuestionInfo] = useState<{ mode: 'edit' | 'export'; document: EditorDocument }>()
+  const [questionInfo, setQuestionInfo] = useState<{ mode: QuestionInfoMode; document: EditorDocument }>()
   const [sourceRange, setSourceRange] = useState({ start: 0, end: 0 })
   const [renaming, setRenaming] = useState(false)
   const [selectExamQuestions, setSelectExamQuestions] = useState(false)
@@ -345,10 +345,19 @@ function Workbench({
         event.preventDefault()
         void persist().catch(() => {})
       }
+      const target = event.target as HTMLElement | null
+      if (!activePdf || !pdfView?.pageCount || event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
+          target?.closest('input, textarea, select, [contenteditable=true], dialog, [role=dialog]')) return
+      const shortcut = { q: 'magic', t: 'note' }[event.key.toLowerCase()] as PdfTool | undefined
+      if (shortcut) {
+        event.preventDefault()
+        setLocateMode(false)
+        setTool(previous => previous === shortcut ? 'select' : shortcut)
+      }
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
-  }, [document.id, active])
+  }, [document.id, active, activePdf, pdfView?.pageCount])
 
   async function runTask<T>(method: string, params: Record<string, unknown>, signal = lifecycle.current?.signal, onProgress?: (progress: string) => void) {
     const job = await editorCall<{ taskId: string }>(method, { id: document.id, ...params })
@@ -438,10 +447,11 @@ function Workbench({
   }
 
   function annotatePdf(item: EditorAttachment, note: string) {
-    addCapture(item)
-    if (attachments.length < 8) {
-      setPrompt(previous => previous.trim() ? `${previous.trimEnd()}\n${note}` : note)
-    }
+    if (!attachments.some(existing => existing.id === item.id) && attachments.length >= 8) return false
+    const attachment = { ...item, annotation: note, previewPath: item.panel === 'preview' ? preview.path ?? undefined : undefined }
+    setAttachments(previous => [...previous.filter(existing => existing.id !== item.id), attachment])
+    if (layout.mode === 'review') setLayout(previous => ({ ...previous, mode: 'split' }))
+    return true
   }
 
   async function attachFiles(files: File[]) {
@@ -455,9 +465,10 @@ function Workbench({
   async function requestAgent(method: 'workspace.chat' | 'workspace.fill_solution', selectionOnly = false) {
     if (chatRun.current) return
     const fillSolution = method === 'workspace.fill_solution'
-    const text = fillSolution ? '补充答案与解析' : prompt.trim() || '根据所附截图检查当前题目，并给出需要的修改。'
+    const notes = attachments.flatMap((item, index) => item.annotation ? [`截图 ${index + 1}（${item.title}）\n${item.annotation}`] : [])
+    const text = fillSolution ? '补充答案与解析' : [prompt.trim(), ...notes].filter(Boolean).join('\n\n') || '根据所附截图检查当前题目，并给出需要的修改。'
     const pendingMessage: EditorMessage = { id: crypto.randomUUID(), role: 'user', text, attachments: fillSolution ? [] : attachments }
-    const run: ChatRun = { controller: new AbortController(), message: pendingMessage, fillSolution }
+    const run: ChatRun = { controller: new AbortController(), message: pendingMessage, prompt, fillSolution }
     chatRun.current = run
     if (fillSolution) setLayout(previous => previous.mode === 'review' ? { ...previous, mode: 'split' } : previous)
     setPending(pendingMessage)
@@ -517,7 +528,7 @@ function Workbench({
     setPending(undefined)
     setChatStatus('已停止生成')
     if (!run.fillSolution) {
-      setPrompt(value => value || run.message.text)
+      setPrompt(value => value || run.prompt)
       setAttachments(items => items.length ? items : run.message.attachments ?? [])
     }
     if (run.id) {
@@ -854,7 +865,7 @@ function Workbench({
     void recognize(firstPage, lastPage)
   }
 
-  async function openQuestionInfo(mode: 'edit' | 'export') {
+  async function openQuestionInfo(mode: QuestionInfoMode) {
     try {
       const saved = await persist()
       if (lifecycle.current?.signal.aborted) return
@@ -873,7 +884,18 @@ function Workbench({
       if (failures.length) throw new Error([`已另存 ${result.files.length - failures.length} 道题。`, ...failures.map(item => `${item.file}　${item.message}`)].join('\n'))
       setNotice(`已另存 ${result.files.length} 道题到题库`)
     } else {
-      const next = await editorCall<EditorDocument>('workspace.saveQuestionInfo', params)
+      let next: EditorDocument
+      if (mode === 'save-original' && saved.questionPath) {
+        setSavingQuestion(true)
+        try {
+          const { confirmedInfo, ...updated } = await editorCall<EditorDocument & { confirmedInfo: QuestionInfo }>('workspace.save_question', params)
+          next = updated
+          onQuestionSaved?.(next, saved.questionPath, confirmedInfo)
+          setNotice('已保存原题')
+        } finally { setSavingQuestion(false) }
+      } else {
+        next = await editorCall<EditorDocument>('workspace.saveQuestionInfo', params)
+      }
       accept(next, true)
       if (next.source !== saved.source) {
         if (compileRun.current) queuedCompileSource.current = next.source
@@ -891,20 +913,6 @@ function Workbench({
       await editorCall('workspace.export_tex', { id: document.id, path, source: latestDraft.current.source })
       setNotice('已导出 LaTeX')
     } catch (error) { setNotice(errorMessage(error)) }
-  }
-
-  async function saveQuestion() {
-    setSavingQuestion(true)
-    setNotice('')
-    setCompileLog('')
-    try {
-      const saved = await persist()
-      const next = await editorCall<EditorDocument>('workspace.save_question', { id: document.id, revision: saved.revision })
-      accept(next)
-      onQuestionSaved?.(next)
-      setNotice('已保存原题')
-    } catch (error) { setNotice(errorMessage(error)) }
-    finally { setSavingQuestion(false) }
   }
 
   async function exportPdf() {
@@ -962,8 +970,7 @@ function Workbench({
     if (action === 'changes') changeView('compare')
     if (action === 'metadata') void openQuestionInfo('edit')
     if (action === 'save') {
-      if (latestRecord.current.questionPath) void saveQuestion()
-      else void openQuestionInfo('export')
+      void openQuestionInfo(latestRecord.current.questionPath ? 'save-original' : 'export')
     }
   }
 
@@ -1012,7 +1019,7 @@ function Workbench({
       : { id: 'file-info', label: record.questionPath ? '修改文件信息' : '编辑题目信息',
           disabled: reconstructing, onClick: () => void openQuestionInfo('edit') },
     { id: 'save', label: savingQuestion ? '正在保存…' : record.questionPath ? '保存原题' : '另存入库', icon: 'save',
-      disabled: librarySaveDisabled || Boolean(record.questionPath && pending), onClick: () => { if (record.questionPath) void saveQuestion(); else void openQuestionInfo('export') } },
+      disabled: librarySaveDisabled || Boolean(record.questionPath && pending), onClick: () => void openQuestionInfo(record.questionPath ? 'save-original' : 'export') },
     ...(record.questionPath ? [{ id: 'save-copy', label: '另存入库', disabled: librarySaveDisabled, onClick: () => void openQuestionInfo('export') }] : []),
     ...(record.pdfPath ? [{ id: 'recognize', label: reconstructing ? '正在识别…' : recognitionLabel, disabled: reconstructing, onClick: startRecognition }] : []),
     ...(draft.source.trim() ? [{ id: 'fill-solution', label: pendingSolution ? '审阅答案与解析' : fillingSolution ? '正在补充…' : '补充答案与解析',

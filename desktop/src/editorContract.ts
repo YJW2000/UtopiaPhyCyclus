@@ -10,6 +10,7 @@ export interface EditorAttachment {
   panel?: PdfPanel
   rect?: [number, number, number, number]
   previewPath?: string
+  annotation?: string
 }
 
 export interface EditorSelection {

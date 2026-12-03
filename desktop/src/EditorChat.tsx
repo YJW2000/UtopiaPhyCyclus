@@ -126,8 +126,8 @@ function ProposalCard({ item, source, busy, onApply, onDismiss, onCompare }: { i
 
 function AttachmentCard({ item, onOpen, onRemove }: { item: EditorAttachment; onOpen: (item: EditorAttachment) => void; onRemove?: (id: string) => void }) {
   return <div className="wb-attachment">
-    <button type="button" className="wb-attachment-preview" title={`查看 ${item.title}`} onClick={() => onOpen(item)}>
-      <img src={item.dataUrl} alt="" /><span>{item.title}</span>
+    <button type="button" className="wb-attachment-preview" title={item.annotation ?? `查看 ${item.title}`} onClick={() => onOpen(item)}>
+      <img src={item.dataUrl} alt="" /><span>{item.annotation ?? item.title}</span>
     </button>
     {onRemove && <button type="button" className="wb-icon wb-attachment-remove" onClick={() => onRemove(item.id)} aria-label={`移除 ${item.title}`}>×</button>}
   </div>
