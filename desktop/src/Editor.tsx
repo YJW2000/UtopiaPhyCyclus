@@ -27,6 +27,7 @@ export type ProjectDocumentAction = 'source' | 'original' | 'changes' | 'metadat
 
 export interface EditorHandle {
   saveDraft(): Promise<EditorDocument>
+  prepareForUpdate(): Promise<void>
   syncProject(): Promise<void>
   openProjectAction(action: ProjectDocumentAction): void
 }
@@ -81,6 +82,9 @@ const pdfTools = [
   ['trim', '裁剪页边距', 'crop'],
 ] as const
 const activeChatDrafts = new Map<string, { prompt: string; attachments: EditorAttachment[] }>()
+export function hasUnsentChatDraft() {
+  return Array.from(activeChatDrafts.values()).some(draft => draft.prompt.trim() || draft.attachments.length)
+}
 const chatPanelId = 'workbench-chat-pane'
 const chatMinWidth = 280
 const chatMaxWidth = 680
@@ -310,7 +314,15 @@ function Workbench({
     return request
   }
 
-  useImperativeHandle(ref, () => ({ saveDraft: persist, syncProject, openProjectAction }))
+  async function prepareForUpdate() {
+    if (savingQuestion || recognitionRun.current || reconstructing || chatRun.current || proposalBusy || exporting || papilotBusy || questionInfo) {
+      throw new Error('当前文稿正在处理，请完成后重试更新。')
+    }
+    if (prompt.trim() || attachments.length) throw new Error('请处理当前文稿中尚未发送的聊天草稿再更新。')
+    await persist()
+  }
+
+  useImperativeHandle(ref, () => ({ saveDraft: persist, prepareForUpdate, syncProject, openProjectAction }))
 
   useEffect(() => {
     if (!changed) return

@@ -1,10 +1,35 @@
 import XCTest
 
 final class BankUITests: XCTestCase {
+    func testUpdatePromptCanBeDeferredUntilNextLaunch() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .landscapeLeft
+        let app = XCUIApplication()
+        let releases: [[String: Any]] = ["math", "physics", "chemistry"].map { subject in
+            let tag = "\(subject)-v99.0.0"
+            let name = "Utopia-\(subject)-99.0.0-ipad.zip"
+            return ["tag_name": tag, "draft": false, "prerelease": false, "body": "测试更新",
+                    "published_at": "2026-12-04T00:00:00Z",
+                    "assets": [["name": name, "state": "uploaded",
+                                "browser_download_url": "https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/\(tag)/\(name)"]]]
+        }
+        app.launchEnvironment["UTOPIA_UI_TEST_RELEASES"] = String(decoding: try JSONSerialization.data(withJSONObject: releases), as: UTF8.self)
+        app.launch()
+        XCTAssertTrue(app.buttons["backupAndUpdate"].waitForExistence(timeout: 15))
+        let later = app.buttons["closeUpdateSettings"]
+        later.tap()
+        XCTAssertTrue(app.buttons["addQuestion"].waitForExistence(timeout: 5))
+        XCTAssertFalse(later.exists)
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(later.waitForExistence(timeout: 15))
+    }
+
     func testCreateSearchAndReopenLocalQuestion() throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .landscapeLeft
         let app = XCUIApplication()
+        app.launchEnvironment["UTOPIA_UI_TEST_RELEASES"] = "[]"
         let prompt = "Offline " + UUID().uuidString.prefix(8)
         app.launch()
         let add = app.buttons["addQuestion"]

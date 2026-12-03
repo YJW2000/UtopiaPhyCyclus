@@ -30,7 +30,7 @@ class PlatformReleases(unittest.TestCase):
                       'utils/subject_catalog.py': 'SUBJECTS = ["集合", "函数", "未分类"]',
                       'services/example.py': 'committed\n', 'chapters/private.tex': 'private bank'}
             inputs.update(dict.fromkeys(builder.IOS_FILES, 'native project\n'))
-            inputs[builder.PLAYGROUND_MANIFEST] = 'org.utopiacyclus.bank.physics 乌托邦高中物理题库助手'
+            inputs[builder.PLAYGROUND_MANIFEST] = 'org.utopiacyclus.bank.physics 乌托邦高中物理题库助手 displayVersion: "1.0.0"'
             for name in (builder.WINDOWS, builder.MACOS, 'launch.py'):
                 inputs[builder.LAUNCHERS + name] = 'launcher\n'
             for name, contents in inputs.items():
@@ -67,13 +67,14 @@ class PlatformReleases(unittest.TestCase):
                             manifest = z.read(f'{archive.stem}/Utopia-math.swiftpm/Package.swift').decode()
                             self.assertIn('org.utopiacyclus.bank.math', manifest)
                             self.assertIn('乌托邦高中数学题库助手', manifest)
+                            self.assertIn('displayVersion: "1.2.3"', manifest)
                             self.assertNotIn('.package(', manifest)
                             for item in builder.IOS_FILES:
                                 member = f'{archive.stem}/Utopia-math.swiftpm/{item.removeprefix("ios/")}'
                                 self.assertEqual(z.read(member), inputs[item].encode())
                             config = json.loads(z.read(f'{archive.stem}/Utopia-math.swiftpm/App/BankConfig.json'))
                             self.assertEqual(config, {'subject': 'math', 'displayName': '乌托邦高中数学题库助手',
-                                                      'chapters': ['集合', '函数', '未分类']})
+                                                      'version': '1.2.3', 'chapters': ['集合', '函数', '未分类']})
                         else:
                             self.assertEqual(z.read(f'{archive.stem}/services/example.py'), b'committed\n')
                             self.assertFalse(names & builder.IOS_FILES)

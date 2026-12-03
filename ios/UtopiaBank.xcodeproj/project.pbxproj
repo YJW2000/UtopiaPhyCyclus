@@ -4,6 +4,16 @@
 	classes = {};
 	objectVersion = 56;
 	objects = {
+		B33D7961EBAB48FC8CE7C829 /* App/BankUpdates.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "App/BankUpdates.swift";
+			sourceTree = "<group>";
+		};
+		72419759F56D4CB59BDFC55C /* Build App/BankUpdates.swift */ = {
+			isa = PBXBuildFile;
+			fileRef = B33D7961EBAB48FC8CE7C829 /* App/BankUpdates.swift */;
+		};
 		BF1CDC6185B886CF35995A15 /* App/UtopiaBankApp.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -150,6 +160,7 @@
 			children = (
 				BF1CDC6185B886CF35995A15 /* App/UtopiaBankApp.swift */,
 				4BA46008BBCE384626EE878B /* App/BankViews.swift */,
+				B33D7961EBAB48FC8CE7C829 /* App/BankUpdates.swift */,
 				A2DC6552D37F47B3D0AB4897 /* App/BankStore.swift */,
 				6BE8E6D14D43625784F5E1CA /* App/QuestionEditor.swift */,
 				6FE784C071E9C14A8585709B /* App/LocalPaper.swift */,
@@ -169,6 +180,7 @@
 			files = (
 				1A0C4675DEA29FE3B3D51C6D /* Build App/UtopiaBankApp.swift */,
 				40DCD527157EE93192BA3503 /* Build App/BankViews.swift */,
+				72419759F56D4CB59BDFC55C /* Build App/BankUpdates.swift */,
 				C97460C8107027749DE70963 /* Build App/BankStore.swift */,
 				BE56BD9ECBDC9DAC7EE0412E /* Build App/QuestionEditor.swift */,
 				B10C61A3F12F8094C9F43FE8 /* Build App/LocalPaper.swift */,
@@ -322,6 +334,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = singlefile;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 2;

@@ -8,6 +8,20 @@ permissions:
   contents: read
 
 jobs:
+  version:
+    if: github.event_name == 'push' && !github.event.created && !github.event.deleted
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.check.outputs.tag }}
+      subject: ${{ steps.check.outputs.subject }}
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: check
+        run: python3 tools/subject_release.py select
   host:
     name: ${{ matrix.platform }} / ${{ github.ref_name }}
     runs-on: ${{ matrix.runner }}
@@ -24,10 +38,24 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v5
+        if: runner.os == 'Windows'
+        with:
+          node-version: '24'
+      - name: Check desktop updates and build the renderer
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          node --test desktop/updates.test.cjs
+          npm --prefix desktop ci --no-audit --no-fund
+          npm --prefix desktop run build
       - name: Build and verify the subject packages
+        shell: bash
         run: |
           python -m unittest discover -s tests -p test_platform_releases.py
           python -m unittest discover -s tests -p test_shared_platform_env.py
+          python -m unittest discover -s tests -p test_subject_release.py
+          python -m unittest discover -s tests -p test_classic_update.py
           python tools/build_platform_releases.py --output dist/check
           python tools/build_platform_releases.py --output dist/check --verify
       - name: Launch the desktop package and open a real session
@@ -44,3 +72,89 @@ jobs:
           name: question-bank-${{ github.sha }}
           path: dist/check/
           if-no-files-found: error
+          overwrite: true
+  installer:
+    needs: version
+    if: needs.version.outputs.tag != ''
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Restore verified public offline resources
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $name = 'UtopiaPhyCyclus-Desktop-Preview-1.2.0-desktop.17-windows-x64.exe'
+          gh release download v1.2.0-desktop.17 --repo $env:GITHUB_REPOSITORY --pattern $name --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'Baseline download failed' }
+          $archive = Join-Path $env:RUNNER_TEMP $name
+          if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne '4b04ce89fc833692cc7f251e1545e927446e318fb20da579b227a3e093b801c9') { throw 'Unexpected baseline hash' }
+          $extract = Join-Path $env:RUNNER_TEMP 'public-desktop-runtime'
+          & 7z x -t7z -y "-o$extract" $archive 'resources/python/*' 'resources/runtimes/*' 'resources/papilot/*' 'resources/runtime-manifest.json'
+          if ($LASTEXITCODE) { throw 'Unable to extract desktop runtimes' }
+          $stage = Join-Path $env:GITHUB_WORKSPACE '.release-work/desktop-preview'
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          foreach ($item in 'python','papilot','runtimes','runtime-manifest.json') {
+            $source = (Resolve-Path -LiteralPath (Join-Path $extract "resources/$item")).Path
+            if (!$source.StartsWith("$extract\resources\", [StringComparison]::OrdinalIgnoreCase)) { throw 'Unexpected runtime path' }
+            Move-Item -LiteralPath $source -Destination (Join-Path $stage $item) -ErrorAction Stop
+          }
+      - name: Build and verify this subject's Windows installer
+        shell: pwsh
+        env:
+          RELEASE_VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          npm.cmd --prefix desktop ci --no-audit --no-fund
+          if ($LASTEXITCODE) { throw 'Dependency installation failed' }
+          python -c "import os,sys; sys.path.insert(0,'tools'); import build_desktop_preview as b; b.stage_source(); b.build_installer(os.environ['RELEASE_VERSION'])"
+          if ($LASTEXITCODE) { throw 'Installer build failed' }
+          $installer = @(Get-ChildItem -Path dist/desktop-preview/installer/*.exe)
+          if ($installer.Count -ne 1 -or $installer[0].VersionInfo.ProductVersion -ne $env:RELEASE_VERSION) { throw 'Unexpected installer version' }
+          & 7z t -t7z $installer[0].FullName
+          if ($LASTEXITCODE) { throw 'Installer verification failed' }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-installer-${{ github.sha }}
+          path: dist/desktop-preview/installer/*.exe
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+          retention-days: 7
+  publish:
+    needs: [version, host, installer]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: subject-release-${{ needs.version.outputs.subject }}
+      queue: max
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: question-bank-${{ github.sha }}
+          path: assets
+      - uses: actions/download-artifact@v8
+        with:
+          name: desktop-installer-${{ github.sha }}
+          path: assets
+      - name: Publish the verified assets to the subject release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUBJECT: ${{ needs.version.outputs.subject }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          python3 tools/build_platform_releases.py --output assets --verify
+          cp desktop/THIRD_PARTY_NOTICES.txt assets/
+          python3 tools/subject_release.py publish assets

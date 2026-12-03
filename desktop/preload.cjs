@@ -22,6 +22,14 @@ contextBridge.exposeInMainWorld('utopia', {
   detectEnvironment: () => ipcRenderer.invoke('utopia:detect-environment'),
   installEnvironmentTool: id => ipcRenderer.invoke('utopia:install-environment-tool', id),
   openEnvironmentHelp: id => ipcRenderer.invoke('utopia:open-environment-help', id),
+  checkUpdate: startup => ipcRenderer.invoke('utopia:check-update', startup),
+  downloadUpdate: () => ipcRenderer.invoke('utopia:download-update'),
+  restartForUpdate: () => ipcRenderer.invoke('utopia:restart-for-update'),
+  onUpdateProgress: listener => {
+    const receive = (_event, percent) => listener(percent);
+    ipcRenderer.on('utopia:update-progress', receive);
+    return () => ipcRenderer.off('utopia:update-progress', receive);
+  },
   tintWindowControls: color => ipcRenderer.invoke('utopia:tint-window-controls', color),
   papilotTheme: tokens => ipcRenderer.invoke('utopia:papilot-theme', tokens),
   papilotShow: bounds => ipcRenderer.invoke('utopia:papilot-show', bounds),

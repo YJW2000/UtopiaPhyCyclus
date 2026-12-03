@@ -159,20 +159,25 @@ def stage_portable(root: Path, synctex: Path | None) -> None:
     print(f'TeX Live, SyncTeX and speech: {len(source_files)} runtime files', flush=True)
 
 
-def build_installer() -> None:
+def build_installer(version: str | None = None) -> None:
     subprocess.run(['node', 'node_modules/typescript/bin/tsc', '--noEmit'], cwd=DESKTOP, check=True)
     subprocess.run(['node', 'node_modules/vite/bin/vite.js', 'build'], cwd=DESKTOP, check=True)
     environment = os.environ.copy()
     environment.setdefault('ELECTRON_BUILDER_COMPRESSION_LEVEL', '1')
-    version = json.loads((DESKTOP / 'package.json').read_text(encoding='utf-8'))['version']
-    filename = f'UtopiaPhyCyclus-Desktop-Preview-{version}-windows-x64.exe'
+    package = json.loads((DESKTOP / 'package.json').read_text(encoding='utf-8'))
+    # The older, manually dispatched preview workflow uses the package version.
+    version = version or package['version']
+    product = {'utopia-phycyclus-desktop': 'UtopiaPhyCyclus', 'utopia-math-desktop': 'UtopiaMath',
+               'utopia-chem-desktop': 'UtopiaChem'}[package['name']]
+    filename = f'{product}-Desktop-Preview-{version}-windows-x64.exe'
     # NSIS executes a temporary uninstaller while building. Keep the executable
     # in the Windows temporary directory so it inherits normal integrity even
     # when the source checkout is marked Low Mandatory Level.
     with tempfile.TemporaryDirectory(prefix='UtopiaDesktopInstaller-') as output:
         subprocess.run(
             ['node', 'node_modules/electron-builder/cli.js', '--win', 'nsis', '--x64', '--publish', 'never',
-             f'--config.directories.output={output}'], cwd=DESKTOP, env=environment, check=True,
+             f'--config.directories.output={output}', f'--config.extraMetadata.version={version}'],
+            cwd=DESKTOP, env=environment, check=True,
         )
         INSTALLERS.mkdir(parents=True, exist_ok=True)
         destination = INSTALLERS / filename
@@ -205,7 +210,7 @@ def main() -> None:
         from bundle_papilot import stage_papilot
 
         stage_papilot(STAGE / 'papilot')
-        build_installer()
+        build_installer((ROOT / 'VERSION').read_text(encoding='utf-8').strip())
 
 
 if __name__ == '__main__':
