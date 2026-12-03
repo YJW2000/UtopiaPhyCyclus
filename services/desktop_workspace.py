@@ -1222,7 +1222,7 @@ class DesktopWorkspace:
         previous = self._draft_fields(document, draft)
         if len(previous) != 1 or not draft.strip():
             raise ValueError('保存原题需要一份包含一道题的工作稿。')
-        fields, = validate_question_fields(requested, previous, require_all=True)
+        fields, = validate_question_fields(requested, previous, self.chapters({}), require_all=True)
         if fields != previous[0]:
             draft = rewrite_draft_questions(draft, [fields])
         directory = self._directory(document['id'])
