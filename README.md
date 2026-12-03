@@ -1,12 +1,12 @@
 # 📚 乌托邦高中物理题库助手
 
-**Windows、Mac 与 iPad 发布版**　Windows 和 Mac 在本机运行经典工作台。iPad 在设备上运行原生 SwiftUI 题库，可离线录题、检索和组卷。[iPad 原生 ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.4/Utopia-physics-1.2.0-ipad.zip) · [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.4/Utopia-physics-1.2.0-windows.zip) · [Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.4/Utopia-physics-1.2.0-macos.zip) · [跨平台安装与数据迁移](docs/跨平台发布.md)
+**Windows、Mac 与 iPad 发布版**　Windows 和 Mac 在本机运行经典工作台。iPad 在设备上运行原生 SwiftUI 题库，可离线录题、检索和组卷。[iPad 原生 ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.5/Utopia-physics-1.2.0-ipad.zip) · [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.5/Utopia-physics-1.2.0-windows.zip) · [Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.5/Utopia-physics-1.2.0-macos.zip) · [跨平台安装与数据迁移](docs/跨平台发布.md)
 
 UtopiaPhyCyclus（乌托邦高中物理题库助手）面向高中物理教师和教研团队，支持 LaTeX 题目录入、检索、编校和组卷。Windows 桌面版在当前文稿内集成 PDF 校订，也可通过 Streamlit 在浏览器中使用经典界面。
 
 本项目基于 **JinLingxi（槿灵兮）** 的 [MathCyclus 数学题库助手](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant) 改造，物理版由 [YJW2000](https://github.com/YJW2000) 维护。原作 MIT 许可及署名见 [LICENSE](LICENSE) 和 [NOTICE.md](NOTICE.md)。
 
-- **Windows x64 桌面预览版** [下载 v1.2.0-desktop.19 安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-desktop.19/UtopiaPhyCyclus-Desktop-Preview-1.2.0-desktop.19-windows-x64.exe) · [发行说明与校验值](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/v1.2.0-desktop.19)
+- **Windows x64 桌面预览版** [下载 v1.2.0-desktop.20 安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-desktop.20/UtopiaPhyCyclus-Desktop-Preview-1.2.0-desktop.20-windows-x64.exe) · [发行说明与校验值](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/v1.2.0-desktop.20)
 - **Windows x64 经典便携版** [下载 v1.2.0 ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0/UtopiaPhyCyclus-1.2.0-windows-x64.zip)，完整解压后双击 `UtopiaPhyCyclus.exe`。
 
 桌面版安装后，在「设置 → 本地题库」中选择原来包含 `chapters` 的目录即可继续使用已有题库。「架构介绍」提供截图教程和「规范指南」，「TeX 录入」可打开演示题。更多说明见[安装与重新构建](docs/发行与安装.md)和[更新记录](CHANGELOG.md)。

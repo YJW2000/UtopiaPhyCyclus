@@ -25,15 +25,15 @@ const Editor = lazy(() => import('./Editor'))
 const ArchitectureGuide = lazy(() => import('./ArchitectureGuide'))
 const PapilotWorkspace = lazy(() => import('./PapilotWorkspace'))
 const pages = {
-  stats: ['📊', '数据统计'],
-  entry: ['📝', '图片识别'],
-  tex: ['📄', 'TeX录入'],
-  pdf: ['📑', 'PDF录入'],
-  browse: ['🔍', '全局浏览'],
-  exam: ['🖨️', '组卷排版'],
-  search: ['🔎', '题目查找'],
-  intro: ['📘', '架构介绍'],
-  settings: ['⚙️', '设置'],
+  stats: ['📊', '数据统计', ['数据', '统计']],
+  entry: ['📝', '图片识别', ['图片', '识别']],
+  tex: ['📄', 'TeX录入', ['TeX', '录入']],
+  pdf: ['📑', 'PDF录入', ['PDF', '录入']],
+  browse: ['🔍', '全局浏览', ['全局', '浏览']],
+  exam: ['🖨️', '组卷排版', ['组卷', '排版']],
+  search: ['🔎', '题目查找', ['题目', '查找']],
+  intro: ['📘', '架构介绍', ['架构', '介绍']],
+  settings: ['⚙️', '设置', ['应用', '设置']],
 } as const
 type Page = keyof typeof pages
 type DocumentView = 'project' | 'draft'
@@ -93,15 +93,7 @@ export default function App() {
   const [deleteResult, setDeleteResult] = useState<DeleteQuestionsResult>()
   const [busy, setBusy] = useState(''),
     [error, setError] = useState('')
-  const [navChoice, setNavChoice] = useState(() => localStorage.getItem('nav.compact'))
-  const [narrowWindow, setNarrowWindow] = useState(() => window.matchMedia('(max-width: 1100px)').matches)
-  useEffect(() => {
-    const query = window.matchMedia('(max-width: 1100px)')
-    const resize = () => setNarrowWindow(query.matches)
-    query.addEventListener('change', resize)
-    return () => query.removeEventListener('change', resize)
-  }, [])
-  const collapsed = navChoice === null ? narrowWindow : navChoice === 'yes'
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem('nav.compact') === 'yes')
   const [query, setQuery] = useState(''),
     [rows, setRows] = useState<Question[]>([]),
     [basket, setBasket] = useState<Question[]>([])
@@ -437,27 +429,32 @@ export default function App() {
           <img src={logo} alt="乌托邦西西弗斯图标" />
           <div>
             <b>乌托邦</b>
-            <strong>高中物理题库</strong>
+            <strong>物理题库</strong>
           </div>
         </div>
         <nav aria-label="题库导航">
-          {(Object.entries(pages) as [Page, readonly [string, string]][]).map(
-            ([id, [icon, name]]) => (
+          {(Object.keys(pages) as Page[]).map(id => {
+            const [icon, name, [firstLine, secondLine]] = pages[id]
+            const label = id === 'settings' ? firstLine + secondLine : name
+            return (
               <button
                 key={id}
                 data-page={id}
-                title={id === 'exam' ? `组卷排版 · 试题篮 ${basket.length} 题` : name}
-                aria-label={name}
+                title={id === 'exam' ? `组卷排版 · 试题篮 ${basket.length} 题` : label}
+                aria-label={label}
                 disabled={deletingQuestions}
                 aria-current={page === id ? 'page' : undefined}
                 onClick={() => navigate(id)}
               >
-                <span ref={id === 'exam' ? basketIcon : undefined}>{icon}</span>
-                <span>{name}</span>
+                <span className="nav-icon" ref={id === 'exam' ? basketIcon : undefined} aria-hidden="true">{icon}</span>
+                <span className="nav-caption" aria-hidden="true">
+                  <span>{firstLine}</span>
+                  <span>{secondLine}</span>
+                </span>
                 {id === 'exam' && basket.length > 0 && <small className="basket-count" aria-hidden="true">{basket.length}</small>}
               </button>
             )
-          )}
+          })}
         </nav>
         <span className="basket-announcement" role="status" aria-atomic="true">试题篮共 {basket.length} 题</span>
         <button
@@ -465,12 +462,11 @@ export default function App() {
           aria-label={collapsed ? '展开导航' : '收起导航'}
           title={collapsed ? '展开导航' : '收起导航'}
           onClick={() => {
-            const choice = collapsed ? 'no' : 'yes'
-            setNavChoice(choice)
-            localStorage.setItem('nav.compact', choice)
+            setCollapsed(!collapsed)
+            localStorage.setItem('nav.compact', collapsed ? 'no' : 'yes')
           }}
         >
-          {collapsed ? '›' : '‹　收起导航'}
+          {collapsed ? '›' : '‹ 收起'}
         </button>
       </aside>
       <main className="workspace">
@@ -552,7 +548,7 @@ export default function App() {
                 {['tex', 'pdf', 'entry'].includes(page) && (
                   <>
                     <div className="page-head">
-                      <h1>{pages[page].join(' ')}</h1>
+                      <h1>{pages[page][0]} {pages[page][1]}</h1>
                       <button disabled={imageBusy} onClick={demo}>打开演示题 ↗</button>
                     </div>
                     {page === 'entry' ? (
