@@ -97,6 +97,7 @@ class SubjectReleaseTests(unittest.TestCase):
              patch.object(publisher, 'newer_release', return_value=None), \
              patch.object(publisher, 'prepare_assets', return_value=sums), \
              patch.object(publisher, 'get_release', side_effect=lambda _: copy.deepcopy(draft)), \
+             patch.object(publisher, 'verify_public_downloads') as verify_downloads, \
              patch.object(publisher, 'verify_published') as verify:
             publisher.publish(Path('out'))
             self.assertFalse(draft['draft'])
@@ -105,6 +106,7 @@ class SubjectReleaseTests(unittest.TestCase):
             publisher.publish(Path('out'))
             self.assertEqual(calls, [('git', 'rev-parse', 'HEAD')])
             verify.assert_called_once()
+            self.assertEqual(verify_downloads.call_count, 2)
             pinned[0] = 'b' * 40
             with self.assertRaisesRegex(ValueError, 'another commit'):
                 publisher.publish(Path('out'))

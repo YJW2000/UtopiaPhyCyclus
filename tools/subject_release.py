@@ -119,6 +119,19 @@ def uploaded_digests(release):
     return {asset['name']: asset['digest'] for asset in release['assets'] if asset['state'] == 'uploaded'}
 
 
+def verify_public_downloads(release):
+    """Check the same anonymous download links used by a new visitor."""
+    with tempfile.TemporaryDirectory() as folder:
+        target = Path(folder) / 'download'
+        for asset in release['assets']:
+            subprocess.run(['curl', '--fail', '--location', '--silent', '--show-error',
+                            '--retry', '3', '--retry-all-errors', '--max-time', '600',
+                            '--output', str(target), asset['browser_download_url']], check=True)
+            if target.stat().st_size != asset['size'] or file_digest(target) != asset['digest']:
+                raise ValueError(f'Public download differs from the released asset: {asset["name"]}')
+            print(f'Public download verified: {asset["name"]} ({asset["size"]} bytes)', flush=True)
+
+
 def verify_published(release, names):
     uploaded = uploaded_digests(release)
     if set(uploaded) != set(names):
@@ -151,6 +164,7 @@ def publish(directory):
         if remote_tag(tag) != commit:
             raise ValueError('Published tag does not match the built commit')
         verify_published(release, sums)
+        verify_public_downloads(release)
         return
     newer = newer_release(subject, version)
     if newer:
@@ -188,6 +202,7 @@ def publish(directory):
     published = get_release(tag)
     if published['draft'] or not published['published_at'] or uploaded_digests(published) != sums:
         raise ValueError('Published release could not be verified')
+    verify_public_downloads(published)
 
 
 if __name__ == '__main__':
