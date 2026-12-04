@@ -1,12 +1,23 @@
 # 乌托邦高中化学题库助手
 
-**Windows、Mac 与 iPad 发布版**　Windows 和 Mac 在本机运行经典工作台。iPad 在设备上运行原生 SwiftUI 题库，可离线录题、检索和组卷。[iPad 原生 ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.6/Utopia-chemistry-1.2.0-ipad.zip) · [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.6/Utopia-chemistry-1.2.0-windows.zip) · [Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.6/Utopia-chemistry-1.2.0-macos.zip) · [跨平台安装与数据迁移](docs/跨平台发布.md) · [版本更新与发布](docs/版本更新.md)
+## 下载化学题库
 
-**Windows 桌面工作台**　支持题目信息确认、PDF 选区批注与魔法笔。[下载化学桌面安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-desktop.21/UtopiaChem-Desktop-Preview-1.2.0-desktop.21-windows-x64.exe)
+Windows x64 可直接安装桌面版，Python、PDF 批注工具和题库使用的 TeX 运行环境已随包。经典版在本机浏览器中打开，首次启动需要联网。iPad 版使用设备上的 Swift Playground。校验值见[化学版 1.2.2 发行页](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/chemistry-v1.2.2)。
+
+| 使用方式 | 下载 | 启动 |
+| --- | --- | --- |
+| Windows x64 桌面版 | [桌面安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.2/UtopiaChem-Desktop-Preview-1.2.2-windows-x64.exe) | 安装后打开「乌托邦高中化学题库助手」。 |
+| Windows 经典版 | [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.2/Utopia-chemistry-1.2.2-windows.zip) | 完整解压到可写目录，双击 `Start-Windows.cmd`。 |
+| macOS 经典版 | [Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.2/Utopia-chemistry-1.2.2-macos.zip) | 完整解压后打开 `Start-Mac.command`，也可在解压目录运行 `sh Start-Mac.command`。 |
+| iPad 原生版 | [iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.2/Utopia-chemistry-1.2.2-ipad.zip) | 用「文件」解压，在 Apple 的 Swift Playground 中打开 `Utopia-chemistry.swiftpm` 并运行。 |
+
+将解压后的题库目录交给有终端权限的 Agent，然后说「请按题库里的《跨平台发布》为这台电脑配置题库、中文 PDF 和 AI 识题，并实际验证。」首次连接 AI 服务时，请在所选 Agent 中完成本人账号登录。[跨平台安装与数据迁移](docs/跨平台发布.md)
+
+后续更新可以在「设置 → 版本更新」检查。[版本更新与发布](docs/版本更新.md)
 
 UtopiaChem 面向高中化学教师，提供题目归档、检索和 LaTeX 组卷。采用 27 个化学知识板块和“未分类”，支持实验题。板块按桌面 UtopiaChem 化学版分类的顺序排列。
 
-**从源码启动**　在 Windows 上安装 64 位 Python 3.10–3.12 后，双击 `启动乌托邦高中化学题库助手.bat` 打开经典工作台。桌面界面需先安装 Python 依赖，再到 `desktop` 目录执行 `npm ci`、`npm run build` 和 `npm start`。编译 PDF 需要 XeLaTeX。
+**从源码启动经典版**　在 Windows 双击 `启动乌托邦高中化学题库助手.bat`。在 macOS 进入项目目录执行 `sh tools/platform_launchers/Start-Mac.command --source`。首次启动会准备 Python 环境。要调试 Electron 前端，请先在项目根目录创建 `.venv`，安装 `requirements.txt`，再在 `desktop` 目录运行 `npm ci`、`npm run build`、`npm start`。
 
 经典版默认把题目保存在本项目的 `chapters` 目录。桌面版首次启动使用独立空库，可以在设置中连接已有化学库。两个界面要读写同一套题时，在桌面版中选择经典版所在的项目目录。
 
@@ -111,9 +122,7 @@ Harness v2 在「LLM 生成 + 编译重试」之上补齐了**确定性校验与
 
 ## 🚀 源码快速启动
 
-1. Windows 一键启动支持 **64 位 CPython 3.10 - 3.12**，推荐 Python 3.12。安装 Python 时建议勾选 **Python Launcher** 和 **Add python.exe to PATH**；若本机只有 Python 3.13 或更高版本，可并行安装 Python 3.12，无需卸载新版。
-
-   `启动乌托邦高中化学题库助手.bat` 会优先通过 Python Launcher 选择 3.12、3.11 或 3.10；Launcher 不可用时会尝试 `PATH` 中的 `python`。首次运行会自动创建 `.venv` 并安装依赖。
+1. 从上面的源码启动器打开经典工作台。启动器使用 64 位 CPython 3.10–3.12，准备本机 Python 依赖。若目录中已有 `.venv`，启动器会使用该环境。
 
 2. 如需手动创建虚拟环境并安装依赖，可执行：
 
