@@ -31,7 +31,7 @@ class PlatformReleases(unittest.TestCase):
                       'services/example.py': 'committed\n', 'chapters/private.tex': 'private bank'}
             inputs.update(dict.fromkeys(builder.IOS_FILES, 'native project\n'))
             inputs[builder.PLAYGROUND_MANIFEST] = 'org.utopiacyclus.bank.physics 乌托邦高中物理题库助手 displayVersion: "1.0.0"'
-            for name in (builder.WINDOWS, builder.MACOS, 'launch.py'):
+            for name in (builder.WINDOWS, builder.MACOS, 'launch.py', 'bootstrap-windows.ps1'):
                 inputs[builder.LAUNCHERS + name] = 'launcher\n'
             for name, contents in inputs.items():
                 target = root / name
@@ -60,6 +60,7 @@ class PlatformReleases(unittest.TestCase):
                         self.assertEqual(names & {'services/untracked.py', 'chapters/private.tex'}, set())
                         self.assertEqual(builder.WINDOWS in names, 'windows' in archive.stem)
                         self.assertEqual(builder.MACOS in names, 'macos' in archive.stem)
+                        self.assertEqual(builder.LAUNCHERS + 'bootstrap-windows.ps1' in names, archive.stem.endswith('-windows'))
                         self.assertNotIn('iPad.html', names)
                         if archive.stem.endswith('-ipad'):
                             self.assertFalse(any(name.endswith('.py') for name in names))

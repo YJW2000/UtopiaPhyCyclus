@@ -37,7 +37,17 @@ def pinned_dependencies(root):
 def environment_root(root, pins):
     local = root / ".venv"
     if local.is_dir():
-        return local
+        local_python = local / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+        if Path(sys.prefix).resolve() == local.resolve() or not any(local.iterdir()):
+            return local
+        if local_python.is_file() and (local / "pyvenv.cfg").is_file():
+            probe = ("import sys; sys.exit(not (sys.implementation.name == 'cpython' and "
+                     "(3,10) <= sys.version_info[:2] <= (3,12) and sys.maxsize > 2**32))")
+            try:
+                if subprocess.run([str(local_python), "-I", "-c", probe], capture_output=True).returncode == 0:
+                    return local
+            except OSError:
+                pass
     cache = os.getenv("UTOPIA_SHARED_ENV_DIR")
     if cache:
         shared = Path(cache).expanduser().resolve()
@@ -114,7 +124,12 @@ def main():
     parser.add_argument("--check", action="store_true", help="安装依赖并检查运行环境")
     parser.add_argument("--no-browser", action="store_true", help="保持服务运行，不自动打开浏览器")
     parser.add_argument("--port", type=int, help="指定本机端口（默认选择 8501–8510 中的空闲端口）")
+    parser.add_argument("--source", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--repair", action="store_true", help="重新检查源码环境并修复依赖")
+    parser.add_argument("--setup-components", action="store_true", help="准备配置并验证中文 PDF 与本机 Codex 登录")
     args = parser.parse_args()
+    if args.repair and not args.source:
+        parser.error("--repair 用于源码启动器")
     if args.port is not None and not 1 <= args.port <= 65535:
         parser.error("--port 须在 1 到 65535 之间")
     if not ((3, 10) <= sys.version_info[:2] <= (3, 12)
@@ -126,6 +141,15 @@ def main():
     sys.path.insert(0, str(ROOT))
     from services.launcher import available_port
     entry = ROOT / "tools" / "portable_entry.py"
+    if args.setup_components:
+        raise SystemExit(subprocess.call([str(python), str(entry), "--setup-components"]))
+    if args.source and not args.check:
+        options = ["--port", str(args.port)] if args.port else []
+        if args.no_browser:
+            options.append("--no-browser")
+        if args.repair:
+            options.append("--repair")
+        raise SystemExit(subprocess.call([str(python), "-m", "services.launcher", *options], cwd=ROOT))
     if args.check:
         sys.argv = [str(entry), "--check"]
     else:
