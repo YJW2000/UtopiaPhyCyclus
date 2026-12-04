@@ -15,14 +15,17 @@ final class BankUITests: XCTestCase {
         }
         app.launchEnvironment["UTOPIA_UI_TEST_RELEASES"] = String(decoding: try JSONSerialization.data(withJSONObject: releases), as: UTF8.self)
         app.launch()
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15))
         XCTAssertTrue(app.buttons["backupAndUpdate"].waitForExistence(timeout: 15))
-        let later = app.buttons["closeUpdateSettings"]
-        later.tap()
+        app.buttons["closeUpdateSettings"].tap()
         XCTAssertTrue(app.buttons["addQuestion"].waitForExistence(timeout: 5))
-        XCTAssertFalse(later.exists)
+        XCTAssertFalse(app.buttons["closeUpdateSettings"].exists)
         app.terminate()
+        XCTAssertTrue(app.wait(for: .notRunning, timeout: 15))
         app.launch()
-        XCTAssertTrue(later.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.wait(for: .runningForeground, timeout: 15))
+        XCTAssertTrue(app.buttons["closeUpdateSettings"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["backupAndUpdate"].exists)
     }
 
     func testCreateSearchAndReopenLocalQuestion() throws {

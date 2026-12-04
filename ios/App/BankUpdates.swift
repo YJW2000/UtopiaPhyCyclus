@@ -96,7 +96,7 @@ final class BankUpdates: ObservableObject {
     @Published private(set) var error: String?
     @Published private(set) var startupPrompt = false
     private var startupChecked = false
-    private var presented = false
+    private var dismissed = false
     private let load: (String) async throws -> BankRelease?
 
     init(load: @escaping (String) async throws -> BankRelease? = BankReleaseFeed.latest) {
@@ -119,7 +119,7 @@ final class BankUpdates: ObservableObject {
         do {
             latest = try await load(config.subject)
             checked = true
-            if onStartup, !presented, let latest, latest.number > installed {
+            if onStartup, !dismissed, let latest, latest.number > installed {
                 startupPrompt = true
             }
         } catch {
@@ -129,8 +129,8 @@ final class BankUpdates: ObservableObject {
         }
     }
 
-    func openedSettings() {
-        presented = true
+    func dismissStartupPrompt() {
+        dismissed = true
         startupPrompt = false
     }
 }

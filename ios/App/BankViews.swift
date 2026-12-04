@@ -89,7 +89,6 @@ private struct ExportPicker: UIViewControllerRepresentable {
 private struct LibraryView: View {
     @ObservedObject var store: BankStore
     @ObservedObject var updates: BankUpdates
-    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var visibility = NavigationSplitViewVisibility.all
     @State private var search = ""
@@ -105,14 +104,9 @@ private struct LibraryView: View {
     @State private var outgoing: BankExport?
     @State private var notice: BankNotice?
 
-    private var canOfferUpdate: Bool {
-        scenePhase == .active && updates.startupPrompt && !showingUpdates && editing == nil &&
-            !showingPaper && !importing && outgoing == nil && deletion == nil && notice == nil
-    }
-
-    private func showUpdates() {
-        updates.openedSettings()
-        showingUpdates = true
+    private var updateSettingsVisible: Bool {
+        showingUpdates || (updates.startupPrompt && editing == nil && !showingPaper &&
+            !importing && outgoing == nil && deletion == nil && notice == nil)
     }
 
     var chapters: [String] {
@@ -233,7 +227,7 @@ private struct LibraryView: View {
                     .accessibilityIdentifier("addQuestion")
             }
             ToolbarItem(placement: .secondaryAction) {
-                Button(action: showUpdates) { Label("设置", systemImage: "gearshape") }
+                Button { showingUpdates = true } label: { Label("设置", systemImage: "gearshape") }
                     .accessibilityIdentifier("updateSettings")
             }
             ToolbarItem(placement: .secondaryAction) {
@@ -293,13 +287,22 @@ private struct LibraryView: View {
     }
 
     var body: some View {
+        ZStack {
+            library
+                .allowsHitTesting(!updateSettingsVisible)
+                .accessibilityHidden(updateSettingsVisible)
+            if updateSettingsVisible {
+                BankUpdateSettings(store: store, updates: updates) {
+                    updates.dismissStartupPrompt()
+                    showingUpdates = false
+                }
+            }
+        }
+    }
+
+    private var library: some View {
         NavigationSplitView(columnVisibility: $visibility) { sidebar } detail: { detail }
         .navigationSplitViewStyle(.balanced)
-        .onAppear { if canOfferUpdate { showUpdates() } }
-        .onChange(of: canOfferUpdate) { ready in
-            if ready && canOfferUpdate { showUpdates() }
-        }
-        .sheet(isPresented: $showingUpdates) { BankUpdateSettings(store: store, updates: updates) }
         .onReceive(store.$questions) { questions in
             let ids = Set(questions.map(\.id))
             basket.removeAll { !ids.contains($0) }
@@ -376,7 +379,7 @@ private struct LibraryView: View {
 private struct BankUpdateSettings: View {
     let store: BankStore
     @ObservedObject var updates: BankUpdates
-    @Environment(\.dismiss) private var dismiss
+    let close: () -> Void
     @Environment(\.openURL) private var openURL
     @State private var backup: BankExport?
     @State private var pendingRelease: BankRelease?
@@ -427,8 +430,8 @@ private struct BankUpdateSettings: View {
             }
             .navigationTitle("设置")
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(available == nil ? "完成" : "稍后") { dismiss() }
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button(available == nil ? "完成" : "稍后", action: close)
                         .accessibilityIdentifier("closeUpdateSettings")
                 }
             }

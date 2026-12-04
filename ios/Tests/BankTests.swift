@@ -50,7 +50,9 @@ final class BankTests: XCTestCase {
         }
         await updates.check(config, onStartup: true)
         XCTAssertTrue(updates.startupPrompt)
-        updates.openedSettings()
+        await updates.check(config, onStartup: true)
+        XCTAssertTrue(updates.startupPrompt)
+        updates.dismissStartupPrompt()
         await updates.check(config, onStartup: true)
         XCTAssertFalse(updates.startupPrompt)
         XCTAssertEqual(checks, 1)
@@ -65,6 +67,10 @@ final class BankTests: XCTestCase {
         let same = BankUpdates { _ in newer }
         await same.check(current, onStartup: true)
         XCTAssertFalse(same.startupPrompt)
+        let alreadyDismissed = BankUpdates { _ in newer }
+        alreadyDismissed.dismissStartupPrompt()
+        await alreadyDismissed.check(config, onStartup: true)
+        XCTAssertFalse(alreadyDismissed.startupPrompt)
         let fresh = BankUpdates { _ in newer }
         await fresh.check(config, onStartup: true)
         XCTAssertTrue(fresh.startupPrompt)
