@@ -181,7 +181,7 @@ def build_installer(version: str | None = None, *, verify_launch: bool = False) 
         )
         if verify_launch:
             executable = Path(output) / 'win-unpacked' / f'{product}Desktop.exe'
-            subprocess.run([sys.executable, str(ROOT / 'tools/smoke_desktop_installer.py'), str(executable)],
+            subprocess.run([sys.executable, '-X', 'utf8', str(ROOT / 'tools/smoke_desktop_installer.py'), str(executable)],
                            check=True, timeout=360)
         INSTALLERS.mkdir(parents=True, exist_ok=True)
         destination = INSTALLERS / filename
