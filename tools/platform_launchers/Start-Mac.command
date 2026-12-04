@@ -36,7 +36,8 @@ if [ ! -x "$runtime/bin/python3" ]; then
     url="https://github.com/astral-sh/python-build-standalone/releases/download/$tag/$name.tar.gz"
     for attempt in 1 2 3; do
         archive="python-$attempt.tar.gz"
-        if curl -fL "$url" -o "$stage/$archive"; then break; fi
+        if curl -fL --connect-timeout 20 --speed-limit 1024 --speed-time 60 --max-time 600 \
+                -o "$stage/$archive" "$url"; then break; fi
         if [ "$attempt" = 3 ]; then
             echo "Python 下载失败，请检查网络并重试。" >&2
             exit 1
