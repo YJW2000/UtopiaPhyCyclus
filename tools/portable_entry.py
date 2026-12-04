@@ -42,7 +42,11 @@ def main():
     parser.add_argument('--no-browser', action='store_true')
     parser.add_argument('--check', action='store_true')
     parser.add_argument('--self-test', action='store_true', help='Verify bundled TeX and offline speech without an API key')
+    parser.add_argument('--setup-components', action='store_true', help='Prepare local config and check optional PDF and AI tools')
     args = parser.parse_args()
+    if args.setup_components:
+        from services.component_setup import configure_components
+        raise SystemExit(configure_components(root))
     if args.self_test:
         from services.portable_diagnostics import run
         run(root)
