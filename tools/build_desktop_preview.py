@@ -59,7 +59,7 @@ def stage_source() -> None:
     approved_files = {
         'VERSION', 'README.md', 'LICENSE', 'NOTICE.md', 'COPYING-AGPL-3.0',
         'THIRD_PARTY_NOTICES.md', 'env.example', 'main.tex', 'UtopiaPhyCyclus_book.cls', 'ocr_prompt.txt',
-        'tools/desktop_backend_entry.py',
+        'tools/desktop_backend_entry.py', 'docs/跨平台发布.md',
         'desktop/sample/物质的量计算.tex', 'desktop/sample/物质的量计算.pdf',
     }
     files = approved_files | {file for file in selected_files() if file.startswith(approved_trees)
