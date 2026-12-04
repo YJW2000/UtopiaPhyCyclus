@@ -31,11 +31,20 @@ runtime="$cache/$name"
 if [ ! -x "$runtime/bin/python3" ]; then
     mkdir -p "$cache"
     stage=$(mktemp -d "$cache/.python-XXXXXXXX")
-    trap 'rm -rf "$stage"' EXIT
-    echo "正在为当前用户下载 Python $version……"
-    curl -fL --retry 2 "https://github.com/astral-sh/python-build-standalone/releases/download/$tag/$name.tar.gz" -o "$stage/python.tar.gz"
-    (cd "$stage" && printf '%s  python.tar.gz\n' "$digest" | shasum -a 256 -c -)
-    tar -xzf "$stage/python.tar.gz" -C "$stage"
+    trap 'status=$?; rm -rf "$stage"; exit "$status"' EXIT
+    echo "正在为当前用户下载 Python ${version}……"
+    url="https://github.com/astral-sh/python-build-standalone/releases/download/$tag/$name.tar.gz"
+    for attempt in 1 2 3; do
+        archive="python-$attempt.tar.gz"
+        if curl -fL "$url" -o "$stage/$archive"; then break; fi
+        if [ "$attempt" = 3 ]; then
+            echo "Python 下载失败，请检查网络并重试。" >&2
+            exit 1
+        fi
+        sleep "$attempt"
+    done
+    (cd "$stage" && printf '%s  %s\n' "$digest" "$archive" | shasum -a 256 -c -)
+    tar -xzf "$stage/$archive" -C "$stage"
     # POSIX rename publishes the complete tree, including during simultaneous first launches.
     "$stage/python/bin/python3" -I -c '
 import errno, os, sys

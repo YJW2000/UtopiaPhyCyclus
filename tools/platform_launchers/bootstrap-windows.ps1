@@ -16,16 +16,21 @@ if (!(Test-Path -LiteralPath $python -PathType Leaf)) {
     [void][IO.Directory]::CreateDirectory($stage)
     try {
         Write-Host "Downloading Python $version for this user..."
-        $archive = Join-Path $stage 'python.tar.gz'
         $url = "https://github.com/astral-sh/python-build-standalone/releases/download/$tag/$name.tar.gz"
-        & curl.exe --fail --location --retry 2 --output $archive $url
-        if ($LASTEXITCODE) { throw 'Python download failed. Check the connection and retry.' }
+        $system = [Environment]::SystemDirectory
+        for ($attempt = 1; $attempt -le 3; $attempt++) {
+            $archive = Join-Path $stage "python-$attempt.tar.gz"
+            & (Join-Path $system 'curl.exe') --fail --location --output $archive $url
+            if ($LASTEXITCODE -eq 0) { break }
+            if ($attempt -eq 3) { throw 'Python download failed. Check the connection and retry.' }
+            Start-Sleep -Seconds $attempt
+        }
         $sha = [Security.Cryptography.SHA256]::Create()
         $stream = [IO.File]::OpenRead($archive)
         try { $actual = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '') }
         finally { $stream.Dispose(); $sha.Dispose() }
         if ($actual -ne $expected) { throw 'Python archive checksum mismatch.' }
-        & tar.exe -xzf $archive -C $stage
+        & (Join-Path $system 'tar.exe') -xzf $archive -C $stage
         if ($LASTEXITCODE) { throw 'Cannot extract the Python archive.' }
         try { [IO.Directory]::Move((Join-Path $stage 'python'), $runtime) }
         catch [IO.IOException] { if (!(Test-Path -LiteralPath $python -PathType Leaf)) { throw } }
