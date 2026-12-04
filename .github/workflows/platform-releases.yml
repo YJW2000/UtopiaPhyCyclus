@@ -122,7 +122,9 @@ jobs:
         run: |
           npm.cmd --prefix desktop ci --no-audit --no-fund
           if ($LASTEXITCODE) { throw 'Dependency installation failed' }
-          python -c "import os,sys; sys.path.insert(0,'tools'); import build_desktop_preview as b; b.stage_source(); b.build_installer(os.environ['RELEASE_VERSION'])"
+          python -m pip install pymupdf==1.26.7 "websockets>=15,<16"
+          if ($LASTEXITCODE) { throw 'Desktop smoke test dependencies failed to install' }
+          python -c "import os,sys; sys.path.insert(0,'tools'); import build_desktop_preview as b; b.stage_source(); b.build_installer(os.environ['RELEASE_VERSION'], verify_launch=True)"
           if ($LASTEXITCODE) { throw 'Installer build failed' }
           $installer = @(Get-ChildItem -Path dist/desktop-preview/installer/*.exe)
           if ($installer.Count -ne 1 -or $installer[0].VersionInfo.ProductVersion -ne $env:RELEASE_VERSION) { throw 'Unexpected installer version' }
