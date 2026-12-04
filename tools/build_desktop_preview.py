@@ -159,7 +159,7 @@ def stage_portable(root: Path, synctex: Path | None) -> None:
     print(f'TeX Live, SyncTeX and speech: {len(source_files)} runtime files', flush=True)
 
 
-def build_installer(version: str | None = None) -> None:
+def build_installer(version: str | None = None, *, verify_launch: bool = False) -> None:
     subprocess.run(['node', 'node_modules/typescript/bin/tsc', '--noEmit'], cwd=DESKTOP, check=True)
     subprocess.run(['node', 'node_modules/vite/bin/vite.js', 'build'], cwd=DESKTOP, check=True)
     environment = os.environ.copy()
@@ -179,6 +179,10 @@ def build_installer(version: str | None = None) -> None:
              f'--config.directories.output={output}', f'--config.extraMetadata.version={version}'],
             cwd=DESKTOP, env=environment, check=True,
         )
+        if verify_launch:
+            executable = Path(output) / 'win-unpacked' / f'{product}Desktop.exe'
+            subprocess.run([sys.executable, str(ROOT / 'tools/smoke_desktop_installer.py'), str(executable)],
+                           check=True, timeout=360)
         INSTALLERS.mkdir(parents=True, exist_ok=True)
         destination = INSTALLERS / filename
         with tempfile.NamedTemporaryFile(dir=INSTALLERS, suffix='.partial', delete=False) as temporary:
