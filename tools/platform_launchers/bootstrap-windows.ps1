@@ -17,10 +17,23 @@ if (!(Test-Path -LiteralPath $python -PathType Leaf)) {
     try {
         Write-Host "Downloading Python $version for this user..."
         $url = "https://github.com/astral-sh/python-build-standalone/releases/download/$tag/$name.tar.gz"
+        # curl honors its proxy environment, but not Windows Internet Options.
+        $proxyArgs = @()
+        if (!$env:HTTPS_PROXY -and !$env:ALL_PROXY) {
+            try {
+                $uri = [Uri]$url
+                $route = [Net.WebRequest]::GetSystemWebProxy().GetProxy($uri)
+                if ($route -and $route -ne $uri -and !$route.UserInfo -and $route.Scheme -in 'http','https','socks4','socks4a','socks5','socks5h') {
+                    $proxyArgs = @('--proxy', $route.GetComponents([UriComponents]::SchemeAndServer, [UriFormat]::UriEscaped))
+                }
+            } catch {
+                Write-Host 'System proxy discovery unavailable; using curl defaults.'
+            }
+        }
         $system = [Environment]::SystemDirectory
         for ($attempt = 1; $attempt -le 3; $attempt++) {
             $archive = Join-Path $stage "python-$attempt.tar.gz"
-            & (Join-Path $system 'curl.exe') --fail --location --output $archive $url
+            & (Join-Path $system 'curl.exe') --fail --location --connect-timeout 20 --speed-limit 1024 --speed-time 60 --max-time 600 @proxyArgs --output $archive $url
             if ($LASTEXITCODE -eq 0) { break }
             if ($attempt -eq 3) { throw 'Python download failed. Check the connection and retry.' }
             Start-Sleep -Seconds $attempt
