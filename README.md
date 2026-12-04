@@ -1,12 +1,23 @@
 # 乌托邦高中数学题库助手
 
-**Windows、Mac 与 iPad 发布版**　Windows 和 Mac 在本机运行经典工作台。iPad 在设备上运行原生 SwiftUI 题库，可离线录题、检索和组卷。[iPad 原生 ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.6/Utopia-math-1.2.0-ipad.zip) · [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.6/Utopia-math-1.2.0-windows.zip) · [Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-multiplatform.6/Utopia-math-1.2.0-macos.zip) · [跨平台安装与数据迁移](docs/跨平台发布.md) · [版本更新与发布](docs/版本更新.md)
+**数学版 1.2.2 下载**
 
-**Windows 桌面工作台**　支持题目信息确认、PDF 选区批注与魔法笔。[下载数学桌面安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/v1.2.0-desktop.21/UtopiaMath-Desktop-Preview-1.2.0-desktop.21-windows-x64.exe)
+| 设备 | 下载与使用 |
+| --- | --- |
+| Windows 桌面版（x64） | [下载安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.2/UtopiaMath-Desktop-Preview-1.2.2-windows-x64.exe)，安装后从开始菜单打开题库。 |
+| Windows 经典版 | [下载 Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.2/Utopia-math-1.2.2-windows.zip)，完整解压后双击 `Start-Windows.cmd`。 |
+| Mac 经典版 | [下载 Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.2/Utopia-math-1.2.2-macos.zip)，完整解压后双击 `Start-Mac.command`。 |
+| iPad 原生版 | [下载 iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.2/Utopia-math-1.2.2-ipad.zip)，解压后用 Apple 的 Swift Playground 打开 `Utopia-math.swiftpm`，轻点运行。 |
+
+Windows 和 Mac 经典版首次启动需要联网准备运行环境。在解压目录打开可运行本机命令的 Agent，输入一句话即可配置选用的组件：
+
+> 请按题库里的《跨平台发布》为这台电脑配置题库、中文 PDF 和 AI 识题，并实际验证。
+
+[跨平台安装与数据迁移](docs/跨平台发布.md) · [上一正式版 1.2.1](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/math-v1.2.1) · [版本更新与发布](docs/版本更新.md)
 
 UtopiaMath 面向高中数学教师，提供题目归档、检索和 LaTeX 组卷。采用 19 个数学知识板块和“未分类”，支持单项选择题、多项选择题、填空题和解答题。板块按[JinLingxi 数学版分类](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant/blob/ea520622fa28dbd7e9dc8df14f1d9e08b6c6a7a1/utils/core_config.py#L28-L32)的顺序排列。
 
-**从源码启动**　在 Windows 上安装 64 位 Python 3.10–3.12 后，双击 `启动乌托邦高中数学题库助手.bat` 打开经典工作台。桌面界面需先安装 Python 依赖，再到 `desktop` 目录执行 `npm ci`、`npm run build` 和 `npm start`。编译 PDF 需要 XeLaTeX。
+**从源码启动**　Windows 双击 `启动乌托邦高中数学题库助手.bat`。Mac 在项目目录运行 `sh tools/platform_launchers/Start-Mac.command --source`。桌面界面需先安装 Python 依赖，再到 `desktop` 目录执行 `npm ci`、`npm run build` 和 `npm start`。编译 PDF 需要 XeLaTeX。
 
 经典版默认把题目保存在本项目的 `chapters` 目录。桌面版首次启动使用独立空库，可以在设置中连接已有数学库。两个界面要读写同一套题时，在桌面版中选择经典版所在的项目目录。
 
@@ -111,9 +122,7 @@ Harness v2 在「LLM 生成 + 编译重试」之上补齐了**确定性校验与
 
 ## 🚀 源码快速启动
 
-1. Windows 一键启动支持 **64 位 CPython 3.10 - 3.12**，推荐 Python 3.12。安装 Python 时建议勾选 **Python Launcher** 和 **Add python.exe to PATH**；若本机只有 Python 3.13 或更高版本，可并行安装 Python 3.12，无需卸载新版。
-
-   `启动乌托邦高中数学题库助手.bat` 会优先通过 Python Launcher 选择 3.12、3.11 或 3.10；Launcher 不可用时会尝试 `PATH` 中的 `python`。首次运行会自动创建 `.venv` 并安装依赖。
+1. Windows 双击 `启动乌托邦高中数学题库助手.bat`，Mac 在项目目录运行 `sh tools/platform_launchers/Start-Mac.command --source`。启动器会查找 64 位 CPython 3.10–3.12，准备题库所需的依赖并打开工作台。已有项目虚拟环境会优先使用。首次运行请保持联网。
 
 2. 如需手动创建虚拟环境并安装依赖，可执行：
 
