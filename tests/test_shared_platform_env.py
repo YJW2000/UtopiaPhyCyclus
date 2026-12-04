@@ -62,3 +62,5 @@ class SharedEnvironment(unittest.TestCase):
                                     launch.environment_root(banks[0], {'utopia-test-pin': '2.0'}))
                 (banks[0] / '.venv').mkdir()
                 self.assertEqual(launch.environment_root(banks[0], pins), banks[0] / '.venv')
+                (banks[0] / '.venv/pyvenv.cfg').write_text('home = missing', encoding='utf-8')
+                self.assertNotEqual(launch.environment_root(banks[0], pins), banks[0] / '.venv')

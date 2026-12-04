@@ -33,6 +33,8 @@ FILES = [
     'fig/UtopiaPhyCyclus_sisyphus_icon.png', 'fig/utopia_phycyclus_workflow.png',
     'fig/buy-me-a-coffee.png',
     'tools/release.py', 'tools/portable_entry.py', 'tools/package_entry.py',
+    'tools/platform_launchers/Start-Windows.cmd', 'tools/platform_launchers/Start-Mac.command',
+    'tools/platform_launchers/launch.py', 'tools/platform_launchers/bootstrap-windows.ps1', 'docs/跨平台发布.md',
     'tools/UtopiaPhyCyclus.spec', 'tools/fetch_release_licenses.py',
     'tools/verify_release.py',
     'tools/slim_portable.py', 'docs/便携版体积优化.md',

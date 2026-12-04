@@ -9,11 +9,42 @@ if [ ! -f "$entry" ]; then
 fi
 # Finder's Terminal may not inherit the paths set by the user's login shell.
 export PATH="/Library/Frameworks/Python.framework/Versions/3.12/bin:/Library/Frameworks/Python.framework/Versions/3.11/bin:/Library/Frameworks/Python.framework/Versions/3.10/bin:/opt/homebrew/bin:/usr/local/bin:/Library/TeX/texbin:$PATH"
-if [ -x .venv/bin/python ]; then exec .venv/bin/python "$entry" "$@"; fi
-for python in python3.12 python3.11 python3.10 python3; do
-    if command -v "$python" >/dev/null 2>&1 && "$python" -c 'import sys; sys.exit(not ((3,10) <= sys.version_info[:2] <= (3,12) and sys.maxsize > 2**32))' 2>/dev/null; then
+for python in .venv/bin/python python3.12 python3.11 python3.10 python3; do
+    if [ "${UTOPIA_MANAGED_PYTHON:-0}" = 1 ]; then break; fi
+    # /usr/bin/python3 can trigger an interactive Xcode tools install on a clean Mac.
+    command_path=$(command -v "$python" 2>/dev/null) || continue
+    if [ "$command_path" = /usr/bin/python3 ] && ! xcode-select -p >/dev/null 2>&1; then continue; fi
+    if "$python" -I -c 'import sys; sys.exit(not (sys.implementation.name == "cpython" and (3,10) <= sys.version_info[:2] <= (3,12) and sys.maxsize > 2**32))' 2>/dev/null; then
         exec "$python" "$entry" "$@"
     fi
 done
-echo "请安装 64 位 Python 3.12（python.org），再重新启动题库。" >&2
-exit 1
+tag=20261201
+version=3.12.16
+case "$(uname -m)" in
+    arm64) arch=aarch64; digest=36a3944fac60849b70a557f7b3ae6bbe71ffd8776a903b836e9517067de83f65 ;;
+    x86_64) arch=x86_64; digest=67787e702e1deee0e5b718668371b122ae3df669298890c47a5a1b03874b1607 ;;
+    *) echo "需要 Intel 或 Apple Silicon 的 64 位 Mac。" >&2; exit 1 ;;
+esac
+name="cpython-$version+$tag-$arch-apple-darwin-install_only_stripped"
+cache="${UTOPIA_SHARED_ENV_DIR:-$HOME/Library/Caches/UtopiaCyclus/Python}/interpreters"
+runtime="$cache/$name"
+if [ ! -x "$runtime/bin/python3" ]; then
+    mkdir -p "$cache"
+    stage=$(mktemp -d "$cache/.python-XXXXXXXX")
+    trap 'rm -rf "$stage"' EXIT
+    echo "正在为当前用户下载 Python $version……"
+    curl -fL --retry 2 "https://github.com/astral-sh/python-build-standalone/releases/download/$tag/$name.tar.gz" -o "$stage/python.tar.gz"
+    (cd "$stage" && printf '%s  python.tar.gz\n' "$digest" | shasum -a 256 -c -)
+    tar -xzf "$stage/python.tar.gz" -C "$stage"
+    # POSIX rename publishes the complete tree, including during simultaneous first launches.
+    "$stage/python/bin/python3" -I -c '
+import errno, os, sys
+try:
+    os.rename(sys.argv[1], sys.argv[2])
+except OSError as error:
+    if error.errno not in (errno.ENOTEMPTY, errno.EEXIST) or not os.path.isfile(os.path.join(sys.argv[2], "bin/python3")):
+        raise' "$stage/python" "$runtime"
+    rm -rf "$stage"
+    trap - EXIT
+fi
+exec "$runtime/bin/python3" "$entry" "$@"

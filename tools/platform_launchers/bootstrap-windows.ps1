@@ -1,0 +1,40 @@
+# Bootstrap only when there is no compatible local interpreter.
+$ErrorActionPreference = 'Stop'
+$tag = '20261201'
+$version = '3.12.16'
+$cache = $env:UTOPIA_SHARED_ENV_DIR
+if (!$cache) { $cache = Join-Path $env:LOCALAPPDATA 'UtopiaCyclus\Python' }
+# Use the x64 distribution: the pinned Python dependencies provide win_amd64 wheels.
+$name = "cpython-$version+$tag-x86_64-pc-windows-msvc-install_only_stripped"
+$expected = '952f83b16f7e8023bac5e1c48dba9e4c1b9a14d63341eb5433c05869093acb97'
+$cache = [IO.Path]::GetFullPath((Join-Path $cache 'interpreters'))
+$runtime = Join-Path $cache $name
+$python = Join-Path $runtime 'python.exe'
+if (!(Test-Path -LiteralPath $python -PathType Leaf)) {
+    [void][IO.Directory]::CreateDirectory($cache)
+    $stage = Join-Path $cache ([guid]::NewGuid().ToString('N'))
+    [void][IO.Directory]::CreateDirectory($stage)
+    try {
+        Write-Host "Downloading Python $version for this user..."
+        $archive = Join-Path $stage 'python.tar.gz'
+        $url = "https://github.com/astral-sh/python-build-standalone/releases/download/$tag/$name.tar.gz"
+        & curl.exe --fail --location --retry 2 --output $archive $url
+        if ($LASTEXITCODE) { throw 'Python download failed. Check the connection and retry.' }
+        $sha = [Security.Cryptography.SHA256]::Create()
+        $stream = [IO.File]::OpenRead($archive)
+        try { $actual = [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '') }
+        finally { $stream.Dispose(); $sha.Dispose() }
+        if ($actual -ne $expected) { throw 'Python archive checksum mismatch.' }
+        & tar.exe -xzf $archive -C $stage
+        if ($LASTEXITCODE) { throw 'Cannot extract the Python archive.' }
+        try { [IO.Directory]::Move((Join-Path $stage 'python'), $runtime) }
+        catch [IO.IOException] { if (!(Test-Path -LiteralPath $python -PathType Leaf)) { throw } }
+    } finally {
+        $resolved = (Resolve-Path -LiteralPath $stage).Path
+        if ([IO.Path]::GetDirectoryName($resolved) -eq $cache) {
+            Remove-Item -LiteralPath $resolved -Recurse -Force
+        }
+    }
+}
+& $python (Join-Path $PSScriptRoot 'launch.py') @args
+exit $LASTEXITCODE

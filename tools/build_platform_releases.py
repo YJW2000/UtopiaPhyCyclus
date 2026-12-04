@@ -48,7 +48,7 @@ def git(*args, input_data=None):
 
 def read_release_sources():
     commit = git('rev-parse', '--verify', 'HEAD^{commit}').decode().strip()
-    launcher_paths = {LAUNCHERS + name for name in (WINDOWS, MACOS, 'launch.py')}
+    launcher_paths = {LAUNCHERS + name for name in (WINDOWS, MACOS, 'launch.py', 'bootstrap-windows.ps1')}
     required = set(release.FILES) | {GUIDE, 'utils/core_config.py', PLAYGROUND_MANIFEST} | launcher_paths | IOS_FILES
     selected = {}
     # Resolve names and blobs from one immutable tree, including in detached CI checkouts.
@@ -144,6 +144,9 @@ def package_files(platform, subject, version, commit, sources):
         files = {name: data for name, data in sources.items() if name in HOST_PATHS or name.startswith(HOST_FOLDERS)}
         files['chapters/README.md'] = EMPTY_BANK
         files[LAUNCHERS + 'launch.py'] = sources[LAUNCHERS + 'launch.py']
+        if platform == 'windows':
+            helper = LAUNCHERS + 'bootstrap-windows.ps1'
+            files[helper] = sources[helper]
         launcher = WINDOWS if platform == 'windows' else MACOS
         data = sources[LAUNCHERS + launcher].replace(b'\r\n', b'\n')
         files[launcher] = data.replace(b'\n', b'\r\n') if launcher == WINDOWS else data
