@@ -16,6 +16,7 @@ from services.local_codex import run_local_codex_json
 from services.local_process import check_cancelled
 from services.ocr_toolkit import dispatch_hint, route_page
 from services.pdf_import_images import crop_pdf_region
+from services.pdf_import_workflow import FIGURE_POLICY, inspect_page, restore_crop
 from services.physics_ocr_skill import build_ocr_prompt, read_ocr_prompt
 from services.tex_import_service import parse_tex_questions
 from utils.instrument_figures import PAIR_INSTRUCTIONS, read_pair_requests, safe_ocr_body, substitute_crop
@@ -87,10 +88,10 @@ class _Question:
     solutions: list[str] = field(default_factory=list)
 
 
-def _prompt(questions, last_fragment, native_text, page_number, source_prompt):
+def _prompt(questions, last_fragment, native_text, page_number, source_prompt, figure_candidates=()):
     known = [{'id': key, 'number': q.number, 'start': ' '.join(q.stem)[:70]} for key, q in questions.items()]
     context = json.dumps({'当前PDF页码': page_number, '已识别题目': known, '上页最后片段': last_fragment,
-                          '本页原生文字（可能乱码或错序）': native_text[:24000]}, ensure_ascii=False)
+                          '本页原生文字（可能乱码或错序）': native_text[:24000], '候选图框': figure_candidates}, ensure_ascii=False)
     task = (
         '将附件这一页数学试题忠实转写为可编辑的 LaTeX。保留原文语种及措辞（英文仍为英文），不翻译。'
         '页面图片是最终依据，原生文字用于核对；'
@@ -113,7 +114,7 @@ def _prompt(questions, last_fragment, native_text, page_number, source_prompt):
         '公式、普通文本和可辨识数据表转写成 LaTeX；不把整道题截图。不要自行写文件名、链接命令或图片命令。'
         '请核对本页每题、每图、单位及上下标后返回。'
     )
-    return build_ocr_prompt(task, source_prompt) + '\n\n【页面辅助材料】\n' + context
+    return build_ocr_prompt(task, source_prompt) + '\n\n【页面辅助材料】\n' + context + "\n\n" + FIGURE_POLICY
 
 
 def _image_prompt(source_prompt):
@@ -307,12 +308,14 @@ def import_pdf(pdf: bytes, *, resource_dir, defaults=None, first_page=1, last_pa
                 try:
                     with pdf_lock or nullcontext():
                         page = document[number - 1]
-                        scale = (_image_page_scale(page) if image_input
-                                 else min(2.5, 2400 / max(page.rect.width, page.rect.height)))
+                        if image_input:
+                            native_text, candidates, scale = '', [], _image_page_scale(page)
+                        else:
+                            native_text, candidates, scale = inspect_page(page)
                         bitmap = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), colorspace=pymupdf.csRGB, alpha=False)
-                        native_text = '' if image_input else page.get_text('text', sort=True)
                         png = bitmap.tobytes('png')
-                    prompt = image_prompt if image_input else _prompt(questions, previous, native_text, number, source_prompt)
+                    prompt = image_prompt if image_input else _prompt(questions, previous, native_text, number,
+                                                                       source_prompt, candidates)
                     cli_options = {'timeout': image_timeout} if image_input else {}
 
                     def recognize(page_prompt):
@@ -321,7 +324,7 @@ def import_pdf(pdf: bytes, *, resource_dir, defaults=None, first_page=1, last_pa
 
                     if image_input and on_stage:
                         on_stage('正在等待模型转录图片')
-                    result = route_page(prompt, recognize, native_text=native_text)
+                    result = route_page(prompt, recognize, native_text=native_text) if image_input else recognize(prompt)
                     if image_input and on_stage:
                         on_stage('正在整理 LaTeX 和插图')
                     check_cancelled()
@@ -332,10 +335,20 @@ def import_pdf(pdf: bytes, *, resource_dir, defaults=None, first_page=1, last_pa
                         name = f'p{number}-fig{i}.png'
                         images.mkdir(exist_ok=True)
                         with pdf_lock or nullcontext():
-                            (images / name).write_bytes(crop_pdf_region(pdf, number, rect))
+                            original = crop_pdf_region(pdf, number, rect)
+                        (images / name).write_bytes(original)
                         fraction = rect[2] - rect[0]
                         graphics[ident] = r'\includegraphics[width=%.3f\linewidth]{%s/%s}' % (
                             fraction, asset_folder, name)
+                        if not image_input and (enhanced := restore_crop(original)):
+                            enhanced_name = name.removesuffix('.png') + '-ai.png'
+                            (images / enhanced_name).write_bytes(enhanced)
+                            # Keep both explicit references so exports package both variants.
+                            graphics[ident] = (r'\iffalse' + '\n' + graphics[ident] + '\n' + r'\else' + '\n'
+                                               + graphics[ident].replace('/' + name, '/' + enhanced_name)
+                                               + '\n' + r'\fi')
+                        elif not image_input:
+                            graphics[ident] += '% PDF 原图：后台增强暂不可用或未通过原图比对。\n'
                     for fragment in fragments:
                         ident, printed, kind = fragment['question_id'], fragment['number'].strip(), fragment['kind']
                         question = questions.setdefault(ident, _Question(printed))

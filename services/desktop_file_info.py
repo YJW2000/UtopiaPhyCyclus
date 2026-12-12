@@ -20,6 +20,7 @@ from utils.latex_ops import generate_filename, parse_meta_data
 
 _FIELDS = ('year', 'paperType', 'paper', 'number', 'subject')
 _COLUMNS = ('年份', '试卷类型', '试卷名称', '原卷题号', '知识板块')
+_LABEL_FIELDS = {'tags': '标签', 'methods': '物理方法'}
 _INVALID_COMPONENT = re.compile(r'[<>:"/\\|?*{}%#$^~&_\[\]\x00-\x1f]')
 _META = re.compile(
     r'(?m)^%(?: === Meta Data ===| === Begin Label Data ===)\n'
@@ -47,7 +48,8 @@ def _file_info(relative, payload, source, row):
     fallback = [*parts[:2], '-'.join(parts[2:-2]), *parts[-2:]] if len(parts) >= 5 else [''] * 5
     fields = {field: row.get(column) or value for field, column, value in zip(_FIELDS, _COLUMNS, fallback)}
     meta, _ = parse_meta_data(source)
-    return dict(path=relative, **fields, tags=meta.get('标签', row.get('标签', '')),
+    labels = {field: meta.get(label, row.get(label, '')) for field, label in _LABEL_FIELDS.items()}
+    return dict(path=relative, **fields, **labels,
                 id=row.get('题目ID') or meta.get('ID', ''), sourceHash=hashlib.sha256(payload).hexdigest())
 
 
@@ -73,16 +75,16 @@ def read_file_info(library: Path, path: str) -> dict:
 
 
 def _updated_fields(fields, previous):
-    if not isinstance(fields, dict) or fields.keys() - {*_FIELDS, 'tags'}:
+    if not isinstance(fields, dict) or fields.keys() - {*_FIELDS, *_LABEL_FIELDS}:
         raise ValueError('文件信息字段无效。')
-    updated = {field: previous[field] for field in (*_FIELDS, 'tags')}
+    updated = {field: previous[field] for field in (*_FIELDS, *_LABEL_FIELDS) if field in previous}
     for field, incoming in fields.items():
-        if not isinstance(incoming, str) or len(incoming) > (1000 if field == 'tags' else 120):
+        if not isinstance(incoming, str) or len(incoming) > (1000 if field in _LABEL_FIELDS else 120):
             raise ValueError('文件信息太长或格式无效。')
         if incoming == previous[field]:
             continue
         value = incoming.strip()
-        if field == 'tags':
+        if field in _LABEL_FIELDS:
             if any(ord(char) < 32 for char in value):
                 raise ValueError('标签不能包含控制字符。')
             updated[field] = '，'.join(dict.fromkeys(t.strip() for t in re.split(r'[,，]', value) if t.strip()))
@@ -137,10 +139,6 @@ def update_question_label(source, key, value):
     else:
         body += label_line + '\n'
     return source[:block.start('body')] + body + source[block.end('body'):]
-
-
-def update_question_tags(source, tags):
-    return update_question_label(source, '标签', tags)
 
 
 def _resolve_input(name, library, parent):
@@ -240,6 +238,8 @@ def save_file_info(library: Path, path: str, fields: dict, expected_hash: str, *
             raise ValueError('原题文件已有新版本，请重新打开文件信息后重试。')
         updated_fields = _updated_fields(fields, previous)
         header_changed = any(updated_fields[field] != previous[field] for field in _FIELDS)
+        changed_labels = {label: updated_fields[field] for field, label in _LABEL_FIELDS.items()
+                          if updated_fields[field] != previous[field]}
         values = tuple(updated_fields[field] for field in _FIELDS)
 
         new_path = old_path
@@ -252,11 +252,12 @@ def save_file_info(library: Path, path: str, fields: dict, expected_hash: str, *
             source = update_question_header(source, values)
         elif prepare_draft is None:
             restored = _restore_missing_problem_header(source, values)
-            if restored == source and updated_fields['tags'] == previous['tags']:
+            if restored == source and not changed_labels:
                 return previous
             source = restored
-        if prepare_draft is None and updated_fields['tags'] != previous['tags']:
-            source = update_question_tags(source, updated_fields['tags'])
+        if prepare_draft is None:
+            for label, value in changed_labels.items():
+                source = update_question_label(source, label, value)
         moved = new_path != old_path
         new_relative = new_path.relative_to(chapters).as_posix()
         if moved:

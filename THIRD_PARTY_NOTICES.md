@@ -1,5 +1,9 @@
 # 第三方组件与源码
 
+## PDF 录入
+
+PDF 工作流参考 [DodgeHo/physics-pdf-to-latex](https://github.com/DodgeHo/physics-pdf-to-latex/tree/0052e07b7006829674d9ba8971b1c44cbbe117d6)。
+
 ## MathCyclus
 
 本项目基于 JinLingxi（槿灵兮）及贡献者开发的 MathCyclus 数学题库助手。

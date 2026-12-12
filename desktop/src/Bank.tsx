@@ -232,7 +232,7 @@ export function Statistics({ prefs }: { prefs: ChartPreferences | null }) {
         <h1>📊 数据统计</h1>
         {stats && metrics ? <>
           <dl className="statistics-metrics">
-            {metrics.map(([label, value]) => <div className="mc-card" key={label}>
+            {metrics.map(([label, value]) => <div className={label === '热门标签' ? 'mc-card statistics-tags' : 'mc-card'} key={label}>
               <dt>{label}</dt>
               <dd>{value}</dd>
             </div>)}

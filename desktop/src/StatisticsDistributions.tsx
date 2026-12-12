@@ -18,10 +18,10 @@ export function StatisticsDistributions({ subjects, types, difficulty, theme }: 
     return {
       color: theme.palette,
       tooltip: { trigger: 'axis', renderMode: 'richText', confine: true, axisPointer: { type: 'shadow' } },
-      grid: { left: 8, right: 14, bottom: 10, top: 24, containLabel: true },
+      grid: { left: 4, right: 12, bottom: 4, top: 12, containLabel: true },
       xAxis: {
         type: 'category', data: rows.map(([name]) => name),
-        axisLabel: { rotate: 30, color: theme.text, interval: 0, hideOverlap: true },
+        axisLabel: { rotate: 30, color: theme.text, interval: 0, hideOverlap: true, width: 90, overflow: 'truncate' },
         axisLine: { lineStyle: { color: theme.border } },
       },
       yAxis: { type: 'value', minInterval: 1, axisLabel: { color: theme.muted },
@@ -33,21 +33,23 @@ export function StatisticsDistributions({ subjects, types, difficulty, theme }: 
   const pie = useMemo(() => {
     const legend = (counts: Counts, top: number) => ({
       type: 'scroll', top, left: 'center', width: '92%', data: Object.keys(counts),
-      textStyle: { color: theme.text }, pageTextStyle: { color: theme.text }, pageIconColor: theme.accent,
+      itemWidth: 14, itemHeight: 8, itemGap: 6,
+      textStyle: { color: theme.text, fontSize: 11 }, pageTextStyle: { color: theme.text }, pageIconColor: theme.accent,
     })
-    const center = ['50%', '58%']
+    const center = ['50%', '65%']
     return {
       color: theme.palette,
       tooltip: { trigger: 'item', renderMode: 'richText', confine: true, formatter: '{a}\n{b}：{c} 道（{d}%）' },
-      legend: [legend(types, 0), legend(difficulty, 25)],
+      legend: [legend(types, 0), legend(difficulty, 18)],
       series: [
         { name: '题型分布', type: 'pie', center, radius: [0, '40%'], selectedMode: 'single',
           showEmptyCircle: false, label: { position: 'inner', color: '#fff', fontWeight: 'bold' },
           labelLine: { show: false }, data: slices(types) },
-        { name: '难度星级分布', type: 'pie', center, radius: ['55%', '75%'], showEmptyCircle: false,
+        { name: '难度星级分布', type: 'pie', center, radius: ['50%', '64%'], showEmptyCircle: false,
+          labelLine: { length: 4, length2: 6 },
           itemStyle: { borderRadius: 4, borderColor: theme.surface, borderWidth: 2 },
-          label: { formatter: '{b|{b}}\n{c|{c}道}', rich: {
-            b: { color: theme.text, fontWeight: 'bold', lineHeight: 20 },
+          label: { formatter: '{b|{b}} {c|{c}道}', rich: {
+            b: { color: theme.text, fontWeight: 'bold' },
             c: { color: theme.muted },
           } }, data: slices(difficulty) },
       ],
