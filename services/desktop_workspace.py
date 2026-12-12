@@ -572,15 +572,17 @@ class DesktopWorkspace:
 
     def file_info(self, params):
         from services.desktop_file_info import read_file_info
+        from utils.core_config import PAPER_TYPES
 
         with self.lock:
             document = self._read(params.get('id'))
             self._linked_bank_file(document, params.get('path'))
-            return read_file_info(self.library, params['path'])
+            return {**read_file_info(self.library, params['path']),
+                    'paperTypes': PAPER_TYPES, 'chapters': self.chapters({})}
 
     def save_file_info(self, params):
         from services.desktop_file_info import (
-            read_file_info, rebase_question_assets, save_file_info, update_question_header, update_question_tags,
+            read_file_info, rebase_question_assets, save_file_info, update_question_header, update_question_label,
         )
 
         with self.lock, self.bank_lock:
@@ -598,8 +600,9 @@ class DesktopWorkspace:
             saved = save_file_info(self.library, params['path'], params.get('fields'), params.get('expectedHash'))
             target, chapter = self._question(saved['path'])
             updated = update_question_header(source, tuple(saved[key] for key in keys))
-            if saved['tags'] != before['tags']:
-                updated = update_question_tags(updated, saved['tags'])
+            for field, label in (('tags', '标签'), ('methods', '物理方法')):
+                if saved[field] != before[field]:
+                    updated = update_question_label(updated, label, saved[field])
             original_dir = Path(document.get('_sourceDirectory', path.parent))
             updated = rebase_question_assets(updated, self.library, original_dir, target.parent,
                                              draft_dir=self._directory(document['id']))

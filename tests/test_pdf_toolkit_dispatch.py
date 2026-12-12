@@ -41,10 +41,9 @@ def result(body):
     return dict(status='ok', fragments=[fragment], figures=[])
 
 
-@pytest.mark.parametrize('image_input', [False, True], ids=['pdf-scan', 'desktop-screenshot'])
 @pytest.mark.parametrize('lookup', [False, True], ids=['ordinary', 'instrument'])
 def test_image_routing_uses_original_page_and_preserves_cli_contract(
-        tmp_path, monkeypatch, instrument, image_input, lookup):
+        tmp_path, monkeypatch, instrument, lookup):
     query, shape, subject = instrument
     expected = r'\begin{tikzpicture}\pic {lab/' + shape + r'};\end{tikzpicture}' if lookup else '求三角形的面积。'
     custom = '按原题保留小问次序'
@@ -55,14 +54,13 @@ def test_image_routing_uses_original_page_and_preserves_cli_contract(
         assert custom in prompt and prompt.count(dispatch_hint()) == 1
         assert schema is pdf_import_service._PAGE_SCHEMA
         assert len(images) == 1 and images[0].startswith(b'\x89PNG\r\n\x1a\n')
-        assert options == ({'timeout': 73} if image_input else {})
+        assert options == {'timeout': 73}
         if not calls:
             assert '【本题仪器资料' not in prompt
             with Image.open(io.BytesIO(images[0])) as submitted:
                 w, h = submitted.size
                 assert submitted.getpixel((w // 2, h // 2)) == (40, 80, 120)
-                if image_input:
-                    assert (w, h) == (320, 180)
+                assert (w, h) == (320, 180)
         else:
             assert images[0] == calls[0]
             assert f'【本题仪器资料·{subject}】' in prompt and f'lab/{shape}' in prompt
@@ -72,26 +70,29 @@ def test_image_routing_uses_original_page_and_preserves_cli_contract(
     monkeypatch.setattr(pdf_import_service, 'run_local_codex_json', cli)
     stages, progress = [], []
     source = pdf_import_service.import_pdf(
-        scan(), resource_dir=tmp_path, prompt_library=tmp_path, image_input=image_input, image_timeout=73,
+        scan(), resource_dir=tmp_path, prompt_library=tmp_path, image_input=True, image_timeout=73,
         on_stage=stages.append, on_progress=lambda page, total: progress.append((page, total)))
     assert expected in source and '[[LAB_LOOKUP:' not in source
     assert len(calls) == (2 if lookup else 1)
     assert progress == [(1, 1)]
-    assert stages == (['正在等待模型转录图片', '正在整理 LaTeX 和插图'] if image_input else [])
+    assert stages == ['正在等待模型转录图片', '正在整理 LaTeX 和插图']
 
 
-def test_searchable_pdf_routes_by_native_text_on_first_call(tmp_path, monkeypatch, instrument):
-    query, shape, subject = instrument
+@pytest.mark.parametrize('native', [False, True])
+def test_pdf_uses_source_crop_policy(tmp_path, monkeypatch, instrument, native):
+    query, _, _ = instrument
     prompts = []
 
     def cli(prompt, schema, images):
         prompts.append(prompt)
-        assert f'{subject}题识别只调用{subject}题库仪器资料' in prompt
-        assert prompt.count(dispatch_hint()) == 1 and f'【本题仪器资料·{subject}】' in prompt
-        assert f'lab/{shape}' in prompt and query in prompt
-        assert schema is pdf_import_service._PAGE_SCHEMA and images[0].startswith(b'\x89PNG')
+        assert '整套实验装置' in prompt and '可编辑 tikzpicture' in prompt
+        assert '【本题仪器资料' not in prompt
+        if native:
+            assert query in prompt
+        assert 'subjects' in schema['properties']['fragments']['items']['properties']
+        assert images[0].startswith(b'\x89PNG')
         return result('按题图读数。')
 
     monkeypatch.setattr(pdf_import_service, 'run_local_codex_json', cli)
-    source = pdf_import_service.import_pdf(scan('读出图中' + query + '的示数'), resource_dir=tmp_path)
+    source = pdf_import_service.import_pdf(scan('读出图中' + query + '的示数' if native else ''), resource_dir=tmp_path)
     assert len(prompts) == 1 and '按题图读数。' in source

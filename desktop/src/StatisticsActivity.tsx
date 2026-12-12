@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { StatisticsChart, type StatisticsChartTheme } from './StatisticsChart'
 import './statistics-activity.css'
 
@@ -99,7 +99,7 @@ function activityOptions(timeline: Hour[], startHour: number, theme: StatisticsC
 
   return {
     animationDurationUpdate: 280,
-    grid: { top: 25, left: 15, right: 15, bottom: 48, containLabel: true },
+    grid: { top: 14, left: 22, right: 22, bottom: 30 },
     xAxis: {
       type: 'value',
       min: 0,
@@ -113,6 +113,7 @@ function activityOptions(timeline: Hour[], startHour: number, theme: StatisticsC
         color: theme.muted,
         fontSize: 11,
         fontFamily: 'monospace',
+        margin: 3,
         hideOverlap: true,
       },
     },
@@ -127,8 +128,8 @@ function activityOptions(timeline: Hour[], startHour: number, theme: StatisticsC
       {
         ...fixedWindow,
         type: 'slider',
-        bottom: 8,
-        height: 18,
+        bottom: 3,
+        height: 10,
         showDetail: false,
         borderColor: theme.border,
         fillerColor: theme.surface,
@@ -162,7 +163,7 @@ function activityOptions(timeline: Hour[], startHour: number, theme: StatisticsC
         data: icons,
         symbolSize: 0,
         silent: true,
-        label: { show: true, position: 'top', distance: 14, fontSize: 16 },
+        label: { show: true, position: 'top', distance: 5, fontSize: 13 },
       },
     ],
     tooltip: {
@@ -191,13 +192,8 @@ export function StatisticsActivity({ daily, hourly, theme }: {
   const calendar = useMemo(calendarDays, [])
   const months = useMemo(() => {
     const labels = calendar.filter(day => day.month)
-    return labels[1].week < 3 ? labels.slice(1) : labels
+    return labels[1].week < 4 ? labels.slice(1) : labels
   }, [calendar])
-  const heatmap = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const scrollArea = heatmap.current
-    if (scrollArea) scrollArea.scrollLeft = scrollArea.scrollWidth
-  }, [])
   const yearCount = calendar.reduce((total, day) => total + (daily[day.date] ?? 0), 0)
   const days = useMemo(() => calendar.slice(-activityDays).map(({ date }, index) => ({
     date,
@@ -233,20 +229,20 @@ export function StatisticsActivity({ daily, hourly, theme }: {
     <section className="mc-card statistics-card statistics-heatmap">
       <h2>活跃指标</h2>
       <p className="statistics-activity-summary">最近 365 天 · {numberFormat.format(yearCount)} 次活动</p>
-      <div ref={heatmap} className="statistics-heatmap-scroll" tabIndex={0} role="group" aria-label="每日活动，可横向滚动查看">
+      <div className="statistics-heatmap-calendar" role="group" aria-label="最近 365 天的每日活动">
         <div className="statistics-heatmap-grid">
           {weekdays.map((day, index) => (
             <span key={day} className="statistics-heatmap-weekday" style={{ gridRow: index + 2 }}>
               {index % 2 ? day : ''}
             </span>
           ))}
-          {calendar.map(({ date, week, weekday, month }) => (
+          {calendar.map(({ date, week, weekday }) => (
             <span key={date} className="statistics-heatmap-cell" data-level={activityLevel(daily[date] ?? 0)}
               style={{ gridRow: weekday + 2, gridColumn: week + 2 }}
               title={`${date} · ${numberFormat.format(daily[date] ?? 0)} 次活动`} />
           ))}
           {months.map(({ date, week, month }) => (
-            <span key={date} className="statistics-heatmap-month" style={{ gridColumn: week + 2 }}>{month}</span>
+            <span key={date} className="statistics-heatmap-month" style={{ gridColumnStart: week + 2 }}>{month}</span>
           ))}
         </div>
       </div>

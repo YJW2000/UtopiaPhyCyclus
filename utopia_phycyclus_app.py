@@ -13666,7 +13666,6 @@ def main():
     nav_options = [
         stats_nav_option,
         entry_nav_option,
-        tex_entry_nav_option,
         pdf_entry_nav_option,
         browse_nav_option,
         exam_nav_option,
@@ -13697,11 +13696,11 @@ def main():
         "📝  AI智能录题": entry_nav_option,
         "📝\nAI录入": entry_nav_option,
         "📝\n录题": entry_nav_option,
-        "TeX录入": tex_entry_nav_option,
+        "TeX录入": pdf_entry_nav_option,
         "PDF录入": pdf_entry_nav_option,
-        "📄  TeX代码录入": tex_entry_nav_option,
-        "📄\nTeX录入": tex_entry_nav_option,
-        "📄\nTeX": tex_entry_nav_option,
+        "📄  TeX代码录入": pdf_entry_nav_option,
+        "📄\nTeX录入": pdf_entry_nav_option,
+        "📄\nTeX": pdf_entry_nav_option,
         "全局浏览与编辑": browse_nav_option,
         "🔍  全局浏览与编辑": browse_nav_option,
         "全局浏览\n与编辑": browse_nav_option,
@@ -13730,7 +13729,7 @@ def main():
         # 新四字短标签
         "📊  数据统计": stats_nav_option,
         "📝  智能录题": entry_nav_option,
-        "📄  TeX录入": tex_entry_nav_option,
+        "📄  TeX录入": pdf_entry_nav_option,
         "🔍  全局浏览": browse_nav_option,
         "🖨️  组卷排版": exam_nav_option,
         "🛠️  维护工具": settings_nav_option,
@@ -13819,7 +13818,7 @@ def main():
 
         # === 导航：分组渲染，使二级功能紧跟在其一级功能下方 ===
         # 有二级导航的一级项 → 允许插入的位置（索引）
-        _subnav_parents = {nav: nav_options.index(nav) for nav in (entry_nav_option, tex_entry_nav_option)}
+        _subnav_parents = {nav: nav_options.index(nav) for nav in (entry_nav_option,)}
         _active_nav = st.session_state.get("main_nav_selection", default_nav_option)
         _split_at = _subnav_parents.get(_active_nav)
 
@@ -13889,7 +13888,7 @@ def main():
         from services.sidebar_navigation import render_sidebar_flyouts
         render_sidebar_flyouts(nav_options, _select_main_navigation, {
             entry_nav_option: ('entry_mode_sidebar', ['单题录入', '批量试题录入', '同卷试题录入']),
-            tex_entry_nav_option: ('tex_workspace_mode', ['单题录入', '批量试题录入', '同卷试题录入']),
+
             advanced_nav_option: ('search_subpage', ['精确查找', '模糊查找']),
         })
 
@@ -13922,6 +13921,8 @@ def main():
     elif selected_nav == pdf_entry_nav_option:
         from services.pdf_import_ui import render_pdf_import
         render_pdf_import(BASE_DIR, _save_pdf_questions)
+        with st.expander("TeX 草稿和文件"):
+            page_tex_entry()
     elif selected_nav == browse_nav_option:
         page_browse()
     elif selected_nav == exam_nav_option:

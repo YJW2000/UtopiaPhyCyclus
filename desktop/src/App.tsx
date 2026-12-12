@@ -441,7 +441,7 @@ export default function App() {
           </div>
         </div>
         <nav aria-label="题库导航">
-          {(Object.keys(pages) as Page[]).map(id => {
+          {(Object.keys(pages) as Page[]).filter(id => id !== 'tex').map(id => {
             const [icon, name, [firstLine, secondLine]] = pages[id]
             const label = id === 'settings' ? firstLine + secondLine : name
             return (
