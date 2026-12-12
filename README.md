@@ -1,13 +1,13 @@
 # 乌托邦高中数学题库助手
 
-**数学版 1.2.4 下载**
+**数学版 1.2.5 下载**
 
 | 设备 | 下载与使用 |
 | --- | --- |
-| Windows 桌面版（x64） | [下载安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.4/UtopiaMath-Desktop-Preview-1.2.4-windows-x64.exe)，安装后从开始菜单打开题库。 |
-| Windows 经典版 | [下载 Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.4/Utopia-math-1.2.4-windows.zip)，完整解压后双击 `Start-Windows.cmd`。 |
-| Mac 经典版 | [下载 Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.4/Utopia-math-1.2.4-macos.zip)，完整解压后双击 `Start-Mac.command`。 |
-| iPad 原生版 | [下载 iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.4/Utopia-math-1.2.4-ipad.zip)，解压后用 Apple 的 Swift Playground 打开 `Utopia-math.swiftpm`，轻点运行。 |
+| Windows 桌面版（x64） | [下载安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.5/UtopiaMath-Desktop-Preview-1.2.5-windows-x64.exe)，安装后从开始菜单打开题库。 |
+| Windows 经典版 | [下载 Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.5/Utopia-math-1.2.5-windows.zip)，完整解压后双击 `Start-Windows.cmd`。 |
+| Mac 经典版 | [下载 Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.5/Utopia-math-1.2.5-macos.zip)，完整解压后双击 `Start-Mac.command`。 |
+| iPad 原生版 | [下载 iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.5/Utopia-math-1.2.5-ipad.zip)，解压后用 Apple 的 Swift Playground 打开 `Utopia-math.swiftpm`，轻点运行。 |
 
 Windows 和 Mac 经典版首次启动需要联网准备运行环境。在解压目录打开可运行本机命令的 Agent，输入一句话即可配置选用的组件：
 
