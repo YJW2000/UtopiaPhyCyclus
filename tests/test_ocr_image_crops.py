@@ -65,6 +65,23 @@ class OcrImageCropTests(unittest.TestCase):
         with Image.open(io.BytesIO(base64.b64decode(parts[2]['image_url']['url'].split(',')[1]))) as sent:
             self.assertEqual(sent.size, (1200, 800))
 
+    def test_recognition_prompts_default_to_tikz_for_schematic_figures(self):
+        from services.pdf_import_service import _image_prompt
+
+        _, parts = prepare_ocr_images(self.images, 'OCR')
+        prompts = (
+            parts[0]['text'],
+            _image_prompt(''),
+        )
+        for prompt in prompts:
+            with self.subTest(prompt=prompt[:60]):
+                self.assertIn('质谱仪', prompt)
+                self.assertIn('默认', prompt)
+                self.assertTrue('TikZ' in prompt or 'tikzpicture' in prompt)
+                self.assertTrue('实验仪器图' in prompt or '仪器图' in prompt)
+                self.assertIn('曲线', prompt)
+                self.assertNotIn('仅在简单且能完整核对的图上使用 TikZ', prompt)
+
     def test_crop_uses_exact_original_pixels_and_preserves_inline_location(self):
         text = r'前文\UtopiaImageCrop{1}{250,250,750,750}后文'
         result = materialize_ocr_crops(text, self.images, self.directory, padding_ratio=0)

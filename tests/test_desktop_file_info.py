@@ -67,7 +67,7 @@ def test_edit_file_information_moves_index_and_rebases_existing_assets(bank):
     assert indexed['标签'] == '测试，霍尔效应' and indexed['知识板块'] == '电路，电场'
 
 
-@pytest.mark.parametrize('changed_fields', [{'paper': '回滚卷'}, {'tags': '同路径回滚'}])
+@pytest.mark.parametrize('changed_fields', [{'paper': '回滚卷'}, {'tags': '同路径回滚'}, {'methods': '整体法'}])
 def test_failed_index_update_rolls_back_original_bytes(bank, monkeypatch, changed_fields):
     root, relative, original, _assets, csv = bank
     source = original.read_bytes()
@@ -127,6 +127,7 @@ def test_workspace_repairs_missing_opening_when_updating_file_info(bank, tmp_pat
         })
         request = {'id': draft['id'], 'path': relative, 'revision': draft['revision']}
         info = workspace.file_info(request)
+        assert info['paperTypes']['G'] == '高考题' and '电场' in info['chapters']
         saved = workspace.save_file_info({
             **request, 'fields': {'paperType': 'G', 'year': '2026'}, 'expectedHash': info['sourceHash'],
         })
@@ -149,10 +150,28 @@ def test_workspace_repairs_missing_opening_when_updating_file_info(bank, tmp_pat
         indexed = question_index.get_row(new_relative, csv_path=csv)
         assert indexed['题目ID'] == '72' and indexed['试卷类型'] == 'G'
 
+        request = {'id': updated['id'], 'path': new_relative, 'revision': updated['revision']}
+        tagged = workspace.save_file_info({
+            **request, 'fields': {'tags': '自由标签', 'methods': '微圆元法,等效法,微圆元法'},
+            'expectedHash': saved['file']['sourceHash'],
+        })
+        assert tagged['file']['path'] == new_relative and tagged['file']['methods'] == '微圆元法，等效法'
+        updated = tagged['document']
+        assert '% 物理方法: 微圆元法，等效法' in updated['source']
+        assert workspace.file_info(request)['methods'] == '微圆元法，等效法'
+        indexed = question_index.get_row(new_relative, csv_path=csv)
+        assert (indexed['标签'], indexed['物理方法']) == ('自由标签', '微圆元法，等效法')
+
         workspace.save_question({'id': updated['id'], 'revision': updated['revision']})
         saved_source = current.read_text(encoding='utf-8')
         assert '这是草稿中修改过的题干。' in saved_source
         assert new_input in saved_source
+        assert '% 物理方法: 微圆元法，等效法' in saved_source
+
+        info = read_file_info(root, new_relative)
+        cleared = save_file_info(root, new_relative, {'methods': ''}, info['sourceHash'])
+        assert cleared['methods'] == '' and cleared['tags'] == '自由标签'
+        assert question_index.get_row(new_relative, csv_path=csv)['物理方法'] == ''
     finally:
         workspace.jobs.close()
 

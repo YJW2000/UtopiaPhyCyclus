@@ -441,7 +441,7 @@ export default function App() {
           </div>
         </div>
         <nav aria-label="题库导航">
-          {(Object.keys(pages) as Page[]).map(id => {
+          {(Object.keys(pages) as Page[]).filter(id => id !== 'tex').map(id => {
             const [icon, name, [firstLine, secondLine]] = pages[id]
             const label = id === 'settings' ? firstLine + secondLine : name
             return (
@@ -478,13 +478,13 @@ export default function App() {
         </button>
       </aside>
       <main className="workspace" inert={versionUpdates.stage === 'restarting'}>
-        {browseWorkbench ? <header className="browse-filter-slot" aria-label="全局浏览" ref={setBrowseFilters} /> : !editing && (
+        {browseWorkbench ? <header className="browse-filter-slot" aria-label="全局浏览" ref={setBrowseFilters} /> : !editing && page !== 'stats' && (
           <header className="top-strip">
             <span>
               高中物理题库 <b> / </b> {pages[page][1]}
             </span>
             <div>
-              {doc && page !== 'stats' && page !== 'exam' && !browseWorkbench && (
+              {doc && page !== 'exam' && !browseWorkbench && (
                 <button
                   disabled={imageBusy}
                   onClick={() => setEditing(true)}
@@ -599,6 +599,12 @@ export default function App() {
                         >
                           在工作台打开
                         </button>
+                      </details>
+                    )}
+                    {page === 'pdf' && (
+                      <details className="mc-card">
+                        <summary>打开已有 TeX 文稿</summary>
+                        <button onClick={() => void choose('tex')}>选择 TeX 文件</button>
                       </details>
                     )}
                     <section className="mc-card">

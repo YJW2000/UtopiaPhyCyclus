@@ -2,18 +2,18 @@
 
 面向高中物理教师的本地题库。可以从截图、试卷 PDF 或已有 LaTeX 录入题目，按知识板块、年份和题型查找，再把同一组选题排成学生练习和教师解析。发行包提供空题库和模板，首次使用可以从一道自己的题或桌面版演示题开始。
 
-另外两科也提供独立的 Windows、macOS 和 iPad 下载。[数学题库 1.2.2](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/math-v1.2.2) · [化学题库 1.2.2](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/chemistry-v1.2.2)
+另外两科也提供独立的 Windows、macOS 和 iPad 下载。[数学题库 1.2.3](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/math-v1.2.3) · [化学题库 1.2.3](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/chemistry-v1.2.3)
 
 ## 下载与安装
 
-物理版 **1.2.2** 对应 Git 分支 `main`。按设备选择下表中的一个包，文件校验值见 [物理版 1.2.2 发行页](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/physics-v1.2.2)。
+物理版 **1.2.3** 对应 Git 分支 `main`。按设备选择下表中的一个包，文件校验值见 [物理版 1.2.3 发行页](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/physics-v1.2.3)。
 
 | 使用方式 | 下载 | 首次启动 |
 | --- | --- | --- |
-| Windows x64 桌面版，适合边看 PDF 边改题 | [桌面安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/physics-v1.2.2/UtopiaPhyCyclus-Desktop-Preview-1.2.2-windows-x64.exe) | 安装器内置 Python 与题库所需的 TeX 运行环境。已有题库可在「设置 → 本地题库」选择**题库根目录**（打开后能看到 `chapters/`）。 |
-| Windows 经典版，在浏览器中操作 | [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/physics-v1.2.2/Utopia-physics-1.2.2-windows.zip) | 完整解压到可写目录，双击 `Start-Windows.cmd`。 |
-| macOS 经典版，在浏览器中操作 | [macOS ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/physics-v1.2.2/Utopia-physics-1.2.2-macos.zip) | 完整解压到可写目录，双击 `Start-Mac.command`，也可在解压目录运行 `sh Start-Mac.command`。 |
-| iPad 原生版，可离线录题和组卷 | [iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/physics-v1.2.2/Utopia-physics-1.2.2-ipad.zip) | 用「文件」解压，在 Apple 的 **Swift Playground** 中打开 `Utopia-physics.swiftpm` 并运行。 |
+| Windows x64 桌面版，适合边看 PDF 边改题 | [桌面安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/physics-v1.2.3/UtopiaPhyCyclus-Desktop-Preview-1.2.3-windows-x64.exe) | 安装器内置 Python 与题库所需的 TeX 运行环境。已有题库可在「设置 → 本地题库」选择**题库根目录**（打开后能看到 `chapters/`）。 |
+| Windows 经典版，在浏览器中操作 | [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/physics-v1.2.3/Utopia-physics-1.2.3-windows.zip) | 完整解压到可写目录，双击 `Start-Windows.cmd`。 |
+| macOS 经典版，在浏览器中操作 | [macOS ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/physics-v1.2.3/Utopia-physics-1.2.3-macos.zip) | 完整解压到可写目录，双击 `Start-Mac.command`，也可在解压目录运行 `sh Start-Mac.command`。 |
+| iPad 原生版，可离线录题和组卷 | [iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/physics-v1.2.3/Utopia-physics-1.2.3-ipad.zip) | 用「文件」解压，在 Apple 的 **Swift Playground** 中打开 `Utopia-physics.swiftpm` 并运行。 |
 
 Windows 和 macOS 经典 ZIP 首次启动时联网准备 Python 和依赖，已安装的 64 位 CPython 3.10–3.12 会被复用。随后会打开本机浏览器。需要中文 PDF、TikZ 或 AI 识题时，用能执行终端命令的 Agent 打开题库目录，对它说一句话：**请按题库里的《跨平台发布》为这台电脑配置题库、中文 PDF 和 AI 识题，并实际验证。** 旧版 Windows 完整便携包另有内置运行环境及启动说明。[跨平台安装与迁移](docs/跨平台发布.md) · [旧版便携包说明](docs/发行与安装.md)
 

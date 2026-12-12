@@ -1,12 +1,24 @@
-.statistics-dashboard {
-  container-type: inline-size;
+.page-content.statistics-dashboard {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  max-width: 1480px;
+  padding: 8px clamp(10px, 1.4vw, 20px);
+}
+
+.page-content.statistics-dashboard > h1 {
+  margin: 0;
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.2;
 }
 
 .statistics-metrics,
 .statistics-charts {
   display: grid;
-  gap: 14px;
-  margin: 0 0 16px;
+  gap: 8px;
+  margin: 0;
 }
 
 .statistics-metrics {
@@ -14,8 +26,10 @@
 }
 
 .statistics-charts {
+  flex: 1;
+  min-height: 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
+  grid-template-rows: minmax(174px, 1fr) minmax(166px, 1.1fr);
 }
 
 .statistics-metrics .mc-card,
@@ -26,7 +40,7 @@
 
 .statistics-metrics .mc-card {
   --metric-color: #cd8291;
-  padding: 14px 18px;
+  padding: 5px 10px;
   border-inline-start: 3px solid var(--metric-color);
   background: color-mix(in srgb, var(--metric-color) 14%, var(--mc-surface));
 }
@@ -37,26 +51,48 @@
 
 .statistics-metrics dt {
   color: var(--mc-muted);
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1.25;
 }
 
 .statistics-metrics dd {
-  margin: 4px 0 0;
-  font-size: clamp(19px, 2vw, 28px);
+  margin: 2px 0 0;
+  font-size: clamp(16px, 1.6vw, 22px);
   font-weight: 650;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
+.statistics-metrics .statistics-tags dd {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.statistics-charts .statistics-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 8px 10px;
+}
+
+.statistics-charts .statistics-card h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+
 .statistics-chart {
+  flex: 1 1 0;
+  min-height: 0;
   width: 100%;
-  height: 350px;
 }
 
-@container (max-width: 800px) {
-  .statistics-charts { grid-template-columns: 1fr; }
+@media (max-width: 680px) {
+  .page-content.statistics-dashboard { height: auto; }
   .statistics-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@container (max-width: 340px) {
-  .statistics-metrics { grid-template-columns: 1fr; }
+  .statistics-charts {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-rows: minmax(174px, auto);
+  }
 }

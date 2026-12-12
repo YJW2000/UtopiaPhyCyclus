@@ -54,7 +54,8 @@ class PdfImportTests(unittest.TestCase):
                  fragment('q2', 'solutions', r'$a=\frac{F}{m}$.', '10')),
         ]
         progress = []
-        with patch('services.pdf_import_service.run_local_codex_json', side_effect=pages) as agent:
+        with (patch('services.pdf_import_service.restore_crop', return_value=None),
+              patch('services.pdf_import_service.run_local_codex_json', side_effect=pages) as agent):
             source = import_pdf(self.pdf, resource_dir=self.assets,
                                 defaults=dict(year='2026', paper_type='G', paper='试卷', subject='力学'),
                                 first_page=2, last_page=4, on_progress=lambda p, n: progress.append((p, n)))
@@ -62,8 +63,8 @@ class PdfImportTests(unittest.TestCase):
         for call in agent.call_args_list:
             self.assertEqual(len(call.args[2]), 1)
             self.assertTrue(call.args[2][0].startswith(b'\x89PNG'))
-            self.assertIn('【内置技能：physics-image-to-latex】', call.args[0])
-            self.assertIn('【原有题库识别提示词】', call.args[0])
+            self.assertIn('PDF 插图规则', call.args[0])
+            self.assertIn('螺线管', call.args[0])
             self.assertIn('印写分离', call.args[0])
             self.assertIn('[[FIG:f1]]', call.args[0])
         self.assertIn('Continue question 10.', agent.call_args_list[1].args[0])
