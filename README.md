@@ -2,14 +2,14 @@
 
 ## 下载化学题库
 
-Windows x64 可直接安装桌面版，Python、PDF 批注工具和题库使用的 TeX 运行环境已随包。经典版在本机浏览器中打开，首次启动需要联网。iPad 版使用设备上的 Swift Playground。校验值见[化学版 1.2.3 发行页](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/chemistry-v1.2.3)。
+Windows x64 可直接安装桌面版，Python、PDF 批注工具和题库使用的 TeX 运行环境已随包。经典版在本机浏览器中打开，首次启动需要联网。iPad 版使用设备上的 Swift Playground。校验值见[化学版 1.2.4 发行页](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/chemistry-v1.2.4)。
 
 | 使用方式 | 下载 | 启动 |
 | --- | --- | --- |
-| Windows x64 桌面版 | [桌面安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.3/UtopiaChem-Desktop-Preview-1.2.3-windows-x64.exe) | 安装后打开「乌托邦高中化学题库助手」。 |
-| Windows 经典版 | [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.3/Utopia-chemistry-1.2.3-windows.zip) | 完整解压到可写目录，双击 `Start-Windows.cmd`。 |
-| macOS 经典版 | [Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.3/Utopia-chemistry-1.2.3-macos.zip) | 完整解压后打开 `Start-Mac.command`，也可在解压目录运行 `sh Start-Mac.command`。 |
-| iPad 原生版 | [iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.3/Utopia-chemistry-1.2.3-ipad.zip) | 用「文件」解压，在 Apple 的 Swift Playground 中打开 `Utopia-chemistry.swiftpm` 并运行。 |
+| Windows x64 桌面版 | [桌面安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.4/UtopiaChem-Desktop-Preview-1.2.4-windows-x64.exe) | 安装后打开「乌托邦高中化学题库助手」。 |
+| Windows 经典版 | [Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.4/Utopia-chemistry-1.2.4-windows.zip) | 完整解压到可写目录，双击 `Start-Windows.cmd`。 |
+| macOS 经典版 | [Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.4/Utopia-chemistry-1.2.4-macos.zip) | 完整解压后打开 `Start-Mac.command`，也可在解压目录运行 `sh Start-Mac.command`。 |
+| iPad 原生版 | [iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/chemistry-v1.2.4/Utopia-chemistry-1.2.4-ipad.zip) | 用「文件」解压，在 Apple 的 Swift Playground 中打开 `Utopia-chemistry.swiftpm` 并运行。 |
 
 将解压后的题库目录交给有终端权限的 Agent，然后说「请按题库里的《跨平台发布》为这台电脑配置题库、中文 PDF 和 AI 识题，并实际验证。」首次连接 AI 服务时，请在所选 Agent 中完成本人账号登录。[跨平台安装与数据迁移](docs/跨平台发布.md)
 

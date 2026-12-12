@@ -12511,7 +12511,7 @@ def page_system_intro(*, section_key="intro_section", initial_section="使用教
         st.markdown("""
 **示例**　把已有的 TeX 试题整理成可搜索的单题文件。
 
-1. 打开「TeX 录入」，展开「上传 TeX 文件 / 新建草稿」。没有现成的文件时可先用「下载示例」。上传后点「载入文件」，也可以在「LaTeX 源码」粘贴已有代码。
+1. 在「PDF 录入」勾选「打开已有 TeX 草稿或文件」，展开「上传 TeX 文件 / 新建草稿」。没有现成的文件时可先用「下载示例」。上传后点「载入文件」，也可以在「LaTeX 源码」粘贴已有代码。
 2. 展开「录入信息与编译设置」，补齐缺少的题目信息。若源码包含外部插图，检查「图片 / input 资源目录」能找到被引用的文件。
 3. 点「编译预览」，在「PDF 框选修改」检查公式、图片与分页。编译失败时从「编译诊断与修复建议」查看来源行，修正后重新编译。
 4. 在「逐题核对与保存」点「检测分题并生成逐题草稿」。已有题目结构时可取消 AI 分类或辅助分题。逐题检查题号、分类和题型后点「保存到题库」。
@@ -13920,9 +13920,12 @@ def main():
         page_tex_entry()
     elif selected_nav == pdf_entry_nav_option:
         from services.pdf_import_ui import render_pdf_import
-        render_pdf_import(BASE_DIR, _save_pdf_questions)
-        with st.expander("TeX 草稿和文件"):
+        if st.checkbox("打开已有 TeX 草稿或文件", key="pdf_show_tex_workspace"):
+            st.radio("录入模式", ["单题录入", "批量试题录入", "同卷试题录入"],
+                     key="tex_workspace_mode")
             page_tex_entry()
+        else:
+            render_pdf_import(BASE_DIR, _save_pdf_questions)
     elif selected_nav == browse_nav_option:
         page_browse()
     elif selected_nav == exam_nav_option:
