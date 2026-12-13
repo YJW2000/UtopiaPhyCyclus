@@ -18,7 +18,7 @@ const TOOLS = new Map([
   ['agy', { label: 'Antigravity CLI (agy)', command: 'agy', installer: 'https://antigravity.google/cli/install.ps1', helpUrl: 'https://antigravity.google/docs/getting-started?tab=cli' }],
   ['workbuddy', { label: 'WorkBuddy', launcher: true, helpUrl: 'https://cloud.tencent.com/document/product/1831/137025' }],
   ['pi', { label: 'Pi', command: 'pi', installer: 'https://pi.dev/install.ps1', helpUrl: 'https://docs.pi.dev/latest/quickstart' }],
-  ['grok', { label: 'Grok Build CLI', command: 'grok', winget: 'xAI.GrokBuild', helpUrl: 'https://docs.x.ai/build/overview' }],
+  ['grok', { label: 'Grok Build CLI', command: 'grok', winget: 'xAI.GrokBuild', helpUrl: 'https://docs.grok.com/build/overview' }],
   ['kimi', { label: 'Kimi Code CLI', command: 'kimi', installer: 'https://code.kimi.com/kimi-code/install.ps1', helpUrl: 'https://www.kimi.com/code/docs/en/kimi-code-cli/guides/getting-started' }],
   ['qwen', { label: 'Qwen Code CLI', command: 'qwen', installer: 'https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.ps1', helpUrl: 'https://qwenlm.github.io/qwen-code-docs/en/users/quickstart/' }],
   ['deepseek', { label: 'DeepSeek Harness', command: 'dsh', helpUrl: 'https://www.deepseek.com/download/' }],
@@ -32,7 +32,7 @@ const POWERSHELL_UTF8 = '[Console]::OutputEncoding = [Text.UTF8Encoding]::new($f
 const WINDOWS_LOCATIONS = `${POWERSHELL_UTF8}
   $codex = Get-AppxPackage -Name OpenAI.Codex -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty InstallLocation;
   $userLaunchers = @{}; $machineLaunchers = @{};
-  foreach ($name in @(${[...launchers.values()].flat().map(name => `'${name}'`).join(', ')})) {
+  foreach ($name in @('GROK_HOME', ${[...launchers.values()].flat().map(name => `'${name}'`).join(', ')})) {
     $userLaunchers[$name] = [Environment]::GetEnvironmentVariable($name, 'User');
     $machineLaunchers[$name] = [Environment]::GetEnvironmentVariable($name, 'Machine');
   }
@@ -142,6 +142,11 @@ function createEnvironment({ resources, env = process.env, platform = process.pl
     return !/[/\\:]/.test(value) ? 'command' : null;
   }
 
+  // grok-build.cmd opens the editor and even accepts --version, but cannot serve ACP.
+  function isGrokEditor(value) {
+    return /^grok-build(?:\.(?:exe|cmd|bat))?$/i.test(path.basename(value));
+  }
+
   async function context() {
     let registry = {};
     if (windows) {
@@ -150,10 +155,14 @@ function createEnvironment({ resources, env = process.env, platform = process.pl
         try { registry = JSON.parse(response.output.trim()); } catch { /* Use inherited PATH. */ }
       }
     }
+    const setting = key => [env[key], registry.userLaunchers?.[key], registry.machineLaunchers?.[key]]
+      .find(item => typeof item === 'string' && item.trim())?.trim().replace(/^"|"$/g, '');
+    const grokHome = setting('GROK_HOME');
     const pathValues = [env.PATH, registry.machine, registry.user].filter(Boolean)
       .flatMap(value => value.split(path.delimiter)).map(value => value.trim().replace(/^"|"$/g, ''));
-    const defaults = [path.join(home, '.local', 'bin'), path.join(home, '.codex', 'bin'),
-      path.join(home, '.grok', 'bin'), path.join(home, '.kimi-code', 'bin')];
+    const defaults = [path.join(home, '.local', 'bin'), path.join(home, '.codex', 'bin')];
+    if (grokHome && path.isAbsolute(grokHome)) defaults.push(path.join(grokHome, 'bin'));
+    defaults.push(path.join(home, '.grok', 'bin'), path.join(home, '.kimi-code', 'bin'));
     if (windows) {
       const programFiles = uniquePaths([env.PROGRAMW6432, env.ProgramFiles || env.PROGRAMFILES, env['ProgramFiles(x86)'],
         path.join(local, 'Programs')], true);
@@ -172,13 +181,17 @@ function createEnvironment({ resources, env = process.env, platform = process.pl
     const fallback = managedAgy && await isFile(managedAgy) ? [path.dirname(managedAgy)] : [];
     const directories = uniquePaths([...runtime, ...pathValues, ...defaults, ...fallback], windows);
     const extended = { ...env, PATH: directories.join(path.delimiter) };
+    if (grokHome && path.isAbsolute(grokHome)) extended.GROK_HOME = grokHome;
     const configured = new Map();
     for (const [id, keys] of launchers) {
       for (const key of keys) {
-        const value = [env[key], registry.userLaunchers?.[key], registry.machineLaunchers?.[key]]
-          .find(item => typeof item === 'string' && item.trim())?.trim().replace(/^"|"$/g, '');
+        const value = setting(key);
         if (!value) continue;
         configured.set(id, { key, value });
+        if (id === 'grok' && isGrokEditor(value)) {
+          delete extended.PAPILOT_GROK_BIN;
+          break;
+        }
         const shape = launcherShape(value);
         if (shape && (id !== 'workbuddy' || shape === 'absolute')) extended[keys[1]] = value;
         break;
@@ -197,6 +210,7 @@ function createEnvironment({ resources, env = process.env, platform = process.pl
 
   async function probeLauncher(tool, host, launcher) {
     const { value } = launcher;
+    if (tool.command === 'grok' && isGrokEditor(value)) return null;
     const shape = launcherShape(value);
     if (!shape || (tool.launcher && shape !== 'absolute')) return null;
     const extensions = windows && !/\.(exe|cmd|bat)$/i.test(value) ? ['.exe', '.cmd', '.bat'] : [''];
@@ -260,6 +274,8 @@ function createEnvironment({ resources, env = process.env, platform = process.pl
       (managedLauncher && await probeLauncher(tool, host, { value: managedLauncher }))
     );
     const bundled = result?.path === bundledTex;
+    const desktopDetected = id === 'grok' && !result && !launcher &&
+      (await Promise.all(locations('grok-build', host).map(isFile))).some(Boolean);
     const texDirectories = result ? [path.dirname(result.path), ...host.directories] : host.directories;
     const syncTeX = id === 'latex' && result
       ? (await Promise.all(locations('synctex', { directories: texDirectories }).map(isFile))).some(Boolean) : null;
@@ -279,6 +295,7 @@ function createEnvironment({ resources, env = process.env, platform = process.pl
       if (active && !installing) detail = '请等待当前安装完成。';
       else if (failures.has(id)) detail = failures.get(id);
       else if (launcher) detail = `无法启动 ${launcher.key} 指定的 ${tool.label}。请检查设置或清除此环境变量后重新检测。`;
+      else if (desktopDetected) detail = '已检测到 Grok Build 桌面版。题库助手还需要命令行工具 grok，请安装 CLI 后运行 grok login 登录。';
       else if (tool.launcher) detail = '请将 UTOPIA_WORKBUDDY_BIN 指向已登录的 WorkBuddy ACP 启动器，再重新检测。也可沿用 PAPILOT_WORKBUDDY_BIN。';
       else if (!installMethod) detail = '请按安装说明准备 CLI，再重新检测。';
       else if (!windows) detail = '自动安装适用于 Windows，请参阅官方说明。';
@@ -291,7 +308,7 @@ function createEnvironment({ resources, env = process.env, platform = process.pl
     return { id, label: tool.label, installed: Boolean(result), path: result?.path ?? null, version: tool.launcher ? null : result?.version ?? null,
       source: result ? (bundled ? 'bundled' : 'system') : null, helpUrl: tool.helpUrl, installMethod, installing,
       canInstall: Boolean(!result && !active && installerAvailable), detail, progress: installing ? active.progress : null,
-      ...(id === 'latex' ? { syncTeX } : {}) };
+      ...(desktopDetected ? { desktopDetected } : {}), ...(id === 'latex' ? { syncTeX } : {}) };
   }
 
   async function detect() {

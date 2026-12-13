@@ -6,8 +6,63 @@ import sys
 
 import pytest
 
-from services import local_agent_acp
+from services import desktop_tool_paths, local_agent, local_agent_acp
 from services.local_agent_papilot_acp import papilot_acp_command
+
+
+@pytest.fixture
+def grok_registry(tmp_path, monkeypatch):
+    for name in ('GROK_HOME', 'UTOPIA_GROK_BIN', 'PAPILOT_GROK_BIN'):
+        monkeypatch.delenv(name, raising=False)
+    for name in ('HOME', 'USERPROFILE', 'LOCALAPPDATA', 'APPDATA', 'PATH',
+                 'PROGRAMW6432', 'ProgramFiles', 'ProgramFiles(x86)'):
+        monkeypatch.setenv(name, str(tmp_path))
+    monkeypatch.setenv('NoDefaultCurrentDirectoryInExePath', '1')
+    monkeypatch.setattr(desktop_tool_paths, '_registered_paths', lambda: ())
+    monkeypatch.setattr(desktop_tool_paths, '_tex_live_bins', lambda: ())
+    registry = {}
+    monkeypatch.setattr(desktop_tool_paths, 'registered_tool_variable', lambda name: registry.get(name, ''))
+    return registry
+
+
+@pytest.mark.parametrize('source', [
+    'environment',
+    pytest.param('registry', marks=pytest.mark.skipif(os.name != 'nt', reason='Windows registry')),
+])
+def test_grok_home_refresh_and_launcher_priority(tmp_path, monkeypatch, grok_registry, source):
+    def find_grok():
+        found = local_agent._find_agent('grok', desktop_tool_paths.fresh_tool_path())
+        return Path(found) if found else None
+
+    name = 'grok.exe' if os.name == 'nt' else 'grok'
+    home = tmp_path / 'Grok Build'
+    custom = home / 'bin' / name
+    custom.parent.mkdir(parents=True)
+    custom.touch(mode=0o700)
+    assert find_grok() is None
+
+    if source == 'registry':
+        grok_registry['GROK_HOME'] = f'"{home}"'
+    else:
+        monkeypatch.setenv('GROK_HOME', str(home))
+    assert find_grok() == custom
+    assert local_agent._agent_environment(desktop_tool_paths.fresh_tool_path())['GROK_HOME'] == str(home)
+    on_path = tmp_path / name
+    on_path.touch(mode=0o700)
+    assert find_grok() == on_path
+    monkeypatch.setenv('UTOPIA_GROK_BIN', str(custom))
+    assert find_grok() == custom
+    assert os.environ['PATH'] == str(tmp_path)
+
+
+@pytest.mark.skipif(os.name != 'nt', reason='Windows Grok Build desktop launcher')
+def test_grok_desktop_launcher_is_not_a_cli(tmp_path, monkeypatch, grok_registry):
+    launcher = tmp_path / 'grok-build.cmd'
+    launcher.touch()
+    tool_path = desktop_tool_paths.fresh_tool_path()
+    assert local_agent._find_agent('grok', tool_path) is None
+    monkeypatch.setenv('UTOPIA_GROK_BIN', str(launcher))
+    assert local_agent._find_agent('grok', tool_path) is None
 
 
 def test_deepseek_desktop_shim_uses_bundled_cli_and_local_policy(tmp_path):

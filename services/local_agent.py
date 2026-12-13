@@ -13,7 +13,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from services.desktop_tool_paths import (
-    configured_agent_command, fresh_tool_path, managed_papilot_agent, resolve_agent_command,
+    configured_agent_command, fresh_tool_path, grok_home, managed_papilot_agent, resolve_agent_command,
 )
 from services.local_codex import _find_codex, _run_codex_json
 from services.local_process import run
@@ -41,7 +41,7 @@ LOCAL_AGENTS = {
     'agy': LocalAgent('Antigravity CLI (agy)', 'agy', 'agy acp --login', '用本机 Antigravity CLI 登录 Google 账号后返回题库。'),
     'workbuddy': LocalAgent('WorkBuddy', 'workbuddy', '', '沿用独立 WorkBuddy ACP 启动器的登录。图片需由该启动器和模型支持。'),
     'pi': LocalAgent('Pi', 'pi', 'pi', '在终端运行 Pi，输入 /login 登录，然后选择模型。图片需由所选模型支持。'),
-    'grok': LocalAgent('Grok Build', 'grok', 'grok login', '使用 Grok Build CLI 的现有登录。图片需由所选模型支持。'),
+    'grok': LocalAgent('Grok Build', 'grok', 'grok login', '首次使用 Grok Build CLI 时，请在终端运行 grok login 登录。'),
     'kimi': LocalAgent('Kimi Code', 'kimi', 'kimi login', '使用本机 Kimi Code CLI 的登录。图片需由所选模型支持。'),
     'deepseek': LocalAgent('DeepSeek Harness', 'dsh', 'dsh web', '在 DeepSeek Harness 中登录，再使用本机 dsh 启动器。', images=False),
     'qwen': LocalAgent('Qwen Code', 'qwen', 'qwen', '在终端启动 Qwen Code 并完成登录。图片需由所选模型支持。'),
@@ -60,6 +60,9 @@ def _find_agent(agent_id, tool_path):
         return None
     command = configured_agent_command('CURSOR' if agent_id == 'cursor' else agent.binary.upper())
     if command is not None:
+        # The editor's grok-build launcher cannot run the grok agent stdio protocol.
+        if agent_id == 'grok' and re.fullmatch(r'grok-build(?:\.(?:exe|cmd|bat))?', Path(command).name, re.I):
+            return None
         return resolve_agent_command(command, tool_path)
     executable = shutil.which(agent.binary, path=tool_path)
     if not executable and agent.alias:
@@ -108,7 +111,11 @@ def _agent_environment(tool_path):
     # The legacy OpenAI-shaped adapter uses app credentials internally. The
     # local CLI selects its own account and must never receive those values.
     app_credentials = {'AI_BASE_URL', 'AI_API_KEY', 'AI_MODEL_NAME', 'AI_SOLVER_MODEL_NAME'}
-    return {**{key: value for key, value in os.environ.items() if key.upper() not in app_credentials}, 'PATH': tool_path}
+    env = {key: value for key, value in os.environ.items() if key.upper() not in app_credentials}
+    env['PATH'] = tool_path
+    if custom_home := grok_home():
+        env['GROK_HOME'] = str(custom_home)
+    return env
 
 
 def _invoke(command, directory, payload, env, timeout):

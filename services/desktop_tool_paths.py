@@ -62,6 +62,12 @@ def configured_agent_command(suffix):
     return None
 
 
+def grok_home():
+    value = os.environ.get('GROK_HOME', '').strip() or registered_tool_variable('GROK_HOME').strip()
+    directory = Path(value.strip('"'))
+    return directory if directory.is_absolute() else None
+
+
 def resolve_agent_command(command, tool_path):
     if not Path(command).is_absolute() and any(separator in command for separator in ('/', '\\', ':')):
         return None
@@ -93,7 +99,10 @@ def fresh_tool_path() -> str:
     """Keep the inherited bundled-runtime order and include newly registered PATH entries."""
     inherited = os.environ.get('PATH', '')
     home = Path.home()
-    agent_defaults = [home / directory for directory in ('.local/bin', '.codex/bin', '.grok/bin', '.kimi-code/bin')]
+    agent_defaults = [home / '.local/bin', home / '.codex/bin']
+    if custom_home := grok_home():
+        agent_defaults.append(custom_home / 'bin')
+    agent_defaults.extend([home / '.grok/bin', home / '.kimi-code/bin'])
     if os.name != 'nt':
         directories = [directory for directory in inherited.split(os.pathsep) if directory]
         return os.pathsep.join(dict.fromkeys([*directories, *map(str, agent_defaults)]))

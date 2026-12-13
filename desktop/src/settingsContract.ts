@@ -45,6 +45,7 @@ export interface EnvironmentTool {
   installing: boolean
   detail: string | null
   progress?: string | null
+  desktopDetected?: boolean
   syncTeX?: boolean | null
 }
 

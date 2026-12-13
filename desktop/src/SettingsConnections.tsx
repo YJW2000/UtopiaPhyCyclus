@@ -34,7 +34,7 @@ function ToolControls({ tool, active, pending, feedback, install, help }: ToolAc
 }) {
   const installing = tool.installing || pending === tool.id
   const notice = feedback[tool.id]
-  const installLabel = notice?.error ? '重试安装' : '一键安装'
+  const installLabel = notice?.error ? '重试安装' : tool.desktopDetected ? '安装 CLI' : '一键安装'
   return (
     <>
       {(!tool.installed || installing) && (
@@ -288,6 +288,7 @@ export default function SettingsConnections({
                 if (agent.id === 'glm') status = ready ? '已配置' : '待配置'
                 else if (installing) status = '正在安装'
                 else if (ready) status = '已检测到'
+                else if (tool?.desktopDetected) status = '已检测到桌面版'
                 else if (tool) status = agent.installed || tool.installed ? '尚未就绪' : '未检测到'
                 const command = agent.loginCommand
                 return (

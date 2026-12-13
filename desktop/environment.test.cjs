@@ -128,6 +128,52 @@ test('detects Papilot launchers, including fresh registry overrides and the Deep
   assert.ok(!launched.some(launch => launch.versionTarget === defaultPi));
 });
 
+test('distinguishes the Grok Build editor from the CLI without starting the editor', windowsOnly, async t => {
+  const { env, environment, file, launched, host } = await fixture(t);
+  const bin = path.join(env.USERPROFILE, 'Cursor', 'resources', 'app', 'bin');
+  host.paths.user = bin;
+  await file(path.join(bin, 'cursor.cmd'), '3.33.23');
+  assert.ok(!(await environment.detect()).tools.grok.desktopDetected);
+
+  const editor = await file(path.join(bin, 'grok-build.cmd'), '3.33.23');
+  const desktop = (await environment.detect()).tools.grok;
+  assert.equal(desktop.desktopDetected, true);
+  assert.equal(desktop.installed, false);
+  assert.equal(desktop.path, null);
+  assert.equal(desktop.canInstall, true);
+  assert.match(desktop.detail, /桌面版.*grok/);
+
+  const cli = await file(path.join(env.LOCALAPPDATA, 'Microsoft', 'WinGet', 'Links', 'grok.exe'), 'grok 1.0.106');
+  const ready = (await environment.detect()).tools.grok;
+  assert.equal(ready.installed, true);
+  assert.equal(ready.path, cli);
+  assert.equal(ready.detail, null);
+  assert.equal(ready.canInstall, false);
+
+  env.UTOPIA_GROK_BIN = editor;
+  const invalid = (await environment.detect()).tools.grok;
+  assert.equal(invalid.installed, false);
+  assert.match(invalid.detail, /UTOPIA_GROK_BIN/);
+  assert.equal((await environment.runtimeEnvironment()).PAPILOT_GROK_BIN, undefined);
+  assert.ok(!launched.some(launch => launch.versionTarget === editor));
+});
+
+test('refreshes GROK_HOME for detection and runtime, respecting PATH and explicit launchers', windowsOnly, async t => {
+  const { env, environment, file, host } = await fixture(t);
+  const home = path.join(env.USERPROFILE, 'Grok Home');
+  const custom = await file(path.join(home, 'bin', 'grok.exe'), 'grok 1.0.106');
+  assert.equal((await environment.detect()).tools.grok.installed, false);
+  host.paths.userLaunchers = { GROK_HOME: home };
+  assert.equal((await environment.detect()).tools.grok.path, custom);
+  const runtime = await environment.runtimeEnvironment();
+  assert.equal(runtime.GROK_HOME, home);
+  assert.ok(runtime.PATH.split(path.delimiter).includes(path.dirname(custom)));
+  const system = await file(path.join(env.PATH, 'grok.exe'), 'grok 1.0.105');
+  assert.equal((await environment.detect()).tools.grok.path, system);
+  env.UTOPIA_GROK_BIN = custom;
+  assert.equal((await environment.detect()).tools.grok.path, custom);
+});
+
 test('uses managed Papilot launchers after PATH and keeps WorkBuddy on its own launcher', windowsOnly, async t => {
   const { environment, env, launched, file } = await fixture(t);
   const managed = path.join(env.LOCALAPPDATA, 'Papilot', 'agents');

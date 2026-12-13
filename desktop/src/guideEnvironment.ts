@@ -20,6 +20,7 @@ export const environmentLessons: GuideLesson[] = [
     check: '「模型连接」显示「当前使用」及所选 Agent，「题目助手」能回复演示题的考点。要验证图片能力，可继续用一张清楚的单题截图尝试「图片识别」。',
     tips: [
       '「已检测到」表示应用找到了 CLI。若测试消息提示需要登录、配置模型或检查额度，在对应 CLI 中处理后重新发送。',
+      'Grok Build 显示「已检测到桌面版」时，点击「安装 CLI」，在终端运行 grok login 登录，再回到这里重新检测。',
       '已有 Papilot 安装的 WorkBuddy ACP 启动器可自动检测。也可以将 UTOPIA_WORKBUDDY_BIN 或 PAPILOT_WORKBUDDY_BIN 指向其他已登录的 WorkBuddy ACP 启动器。',
     ],
     action: { page: 'settings', label: '打开模型连接设置' },
