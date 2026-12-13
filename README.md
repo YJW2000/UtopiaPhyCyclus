@@ -1,19 +1,19 @@
 # 乌托邦高中数学题库助手
 
-**数学版 1.2.5 下载**
+**数学版 1.2.6 下载**
 
 | 设备 | 下载与使用 |
 | --- | --- |
-| Windows 桌面版（x64） | [下载安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.5/UtopiaMath-Desktop-Preview-1.2.5-windows-x64.exe)，安装后从开始菜单打开题库。 |
-| Windows 经典版 | [下载 Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.5/Utopia-math-1.2.5-windows.zip)，完整解压后双击 `Start-Windows.cmd`。 |
-| Mac 经典版 | [下载 Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.5/Utopia-math-1.2.5-macos.zip)，完整解压后双击 `Start-Mac.command`。 |
-| iPad 原生版 | [下载 iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.5/Utopia-math-1.2.5-ipad.zip)，解压后用 Apple 的 Swift Playground 打开 `Utopia-math.swiftpm`，轻点运行。 |
+| Windows 桌面版（x64） | [下载安装器](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.6/UtopiaMath-Desktop-Preview-1.2.6-windows-x64.exe)，安装后从开始菜单打开题库。 |
+| Windows 经典版 | [下载 Windows ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.6/Utopia-math-1.2.6-windows.zip)，完整解压后双击 `Start-Windows.cmd`。 |
+| Mac 经典版 | [下载 Mac ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.6/Utopia-math-1.2.6-macos.zip)，完整解压后双击 `Start-Mac.command`。 |
+| iPad 原生版 | [下载 iPad ZIP](https://github.com/YJW2000/UtopiaPhyCyclus/releases/download/math-v1.2.6/Utopia-math-1.2.6-ipad.zip)，解压后用 Apple 的 Swift Playground 打开 `Utopia-math.swiftpm`，轻点运行。 |
 
 Windows 和 Mac 经典版首次启动需要联网准备运行环境。在解压目录打开可运行本机命令的 Agent，输入一句话即可配置选用的组件：
 
 > 请按题库里的《跨平台发布》为这台电脑配置题库、中文 PDF 和 AI 识题，并实际验证。
 
-[跨平台安装与数据迁移](docs/跨平台发布.md) · [上一正式版 1.2.1](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/math-v1.2.1) · [版本更新与发布](docs/版本更新.md)
+[跨平台安装与数据迁移](docs/跨平台发布.md) · [上一正式版 1.2.5](https://github.com/YJW2000/UtopiaPhyCyclus/releases/tag/math-v1.2.5) · [版本更新与发布](docs/版本更新.md)
 
 UtopiaMath 面向高中数学教师，提供题目归档、检索和 LaTeX 组卷。采用 19 个数学知识板块和“未分类”，支持单项选择题、多项选择题、填空题和解答题。板块按[JinLingxi 数学版分类](https://github.com/JinLingxi/MathCyclus---Lingxi-Question-Bank-Assistant/blob/ea520622fa28dbd7e9dc8df14f1d9e08b6c6a7a1/utils/core_config.py#L28-L32)的顺序排列。
 

@@ -368,24 +368,39 @@ def _generate_theme_css_cached(skin_id: str = None, mode: str = None, revision: 
     section[data-testid="stSidebar"] div[role="radiogroup"][aria-label="录入模式"] > label:has(input:checked) p {{
         color: #B56345 !important;
     }}
-    section[data-testid="stSidebar"] > div:first-child {{
-        background: transparent !important;
-        padding: 1rem 0.8rem 2rem !important;
+    /* Keep the icon centreline fixed while only the outer edge moves. */
+    section[data-testid="stSidebar"][aria-expanded="false"] {{
+        --mc-nav-width: var(--mc-icon-column);
+        transform: none !important;
     }}
-
-    /* Expanded rail shares one width with Streamlit's inner scroll container. */
-    section[data-testid="stSidebar"][aria-expanded="true"] {{
-        --mc-nav-width: 76px;
-        width: var(--mc-nav-width) !important;
-        min-width: var(--mc-nav-width) !important;
-        max-width: var(--mc-nav-width) !important;
-        flex-basis: var(--mc-nav-width) !important;
+    section[data-testid="stSidebar"][aria-expanded] {{
+        --mc-icon-column: 68px;
+        width: var(--mc-nav-width, 76px) !important;
+        min-width: var(--mc-nav-width, 76px) !important;
+        max-width: var(--mc-nav-width, 76px) !important;
+        flex-basis: var(--mc-nav-width, 76px) !important;
     }}
-    section[data-testid="stSidebar"][aria-expanded="true"] > div:first-child {{
-        width: var(--mc-nav-width) !important;
-        min-width: var(--mc-nav-width) !important;
-        max-width: var(--mc-nav-width) !important;
+    section[data-testid="stSidebar"][aria-expanded] > div:first-child {{
+        width: var(--mc-nav-width, 76px) !important;
         padding: 0.45rem 0 1rem !important;
+        overflow: hidden auto !important;
+    }}
+    section[data-testid="stSidebar"][aria-expanded] :is([data-testid="stSidebarHeader"], [data-testid="stSidebarUserContent"]) {{
+        width: var(--mc-icon-column) !important;
+        max-width: none !important;
+    }}
+    section[data-testid="stSidebar"][aria-expanded] [data-testid="stSidebarHeader"] {{
+        padding: 8px 0 !important;
+        justify-content: center !important;
+    }}
+    section[data-testid="stSidebar"][aria-expanded="false"] .mc-sidebar-brand-box {{
+        border-color: transparent !important;
+    }}
+    section[data-testid="stSidebar"][aria-expanded="false"] :is(.mc-brand-line1, .mc-brand-line2, .mc-sidebar-status) {{
+        visibility: hidden !important;
+    }}
+    section[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarCollapseButton"] svg {{
+        transform: rotate(180deg);
     }}
     /* 窄栏内排版：图标/字号/内边距统一收一档 */
     section[data-testid="stSidebar"] .mc-sidebar-brand-box {{
@@ -1175,119 +1190,6 @@ def _generate_theme_css_cached(skin_id: str = None, mode: str = None, revision: 
     div[data-testid="stToggle"] label[data-baseweb="checkbox"] span[aria-checked="true"] {{
         background: #CC785C !important;
         border-color: #CC785C !important;
-    }}
-
-    /* ============================================================
-       侧边栏收起态：纯 CSS 图标栏（零 JS、零 iframe，切换零额外开销）
-       收起后侧栏固定为 68px，仅显示 emoji 图标；悬浮时向右浮出完整文字
-       ============================================================ */
-    section[data-testid="stSidebar"][aria-expanded="false"] {{
-        transform: none !important;
-        width: 68px !important;
-        min-width: 68px !important;
-        max-width: 68px !important;
-        overflow: visible !important;
-        border-right: 1px solid rgba(214, 202, 185, 0.85) !important;
-    }}
-    section[data-testid="stSidebar"][aria-expanded="false"] > div,
-    section[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarContent"],
-    section[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarUserContent"] {{
-        width: 68px !important;
-        min-width: 68px !important;
-        max-width: 68px !important;
-        padding-left: 6px !important;
-        padding-right: 6px !important;
-        overflow: visible !important;
-    }}
-    /* 收起时隐藏品牌区 / 状态条 / 设置按钮，只留导航图标 */
-    section[data-testid="stSidebar"][aria-expanded="false"] .mc-sidebar-brand-box,
-    section[data-testid="stSidebar"][aria-expanded="false"] .mc-sidebar-status,
-    section[data-testid="stSidebar"][aria-expanded="false"] div[data-testid="stButton"],
-    section[data-testid="stSidebar"][aria-expanded="false"] div[data-testid="stLogoSpacer"] {{
-        display: none !important;
-    }}
-    /* 收起态：二级导航（录入模式）整块隐藏，避免文字被裁成「单题/批量/同卷」 */
-    section[data-testid="stSidebar"][aria-expanded="false"] div[data-testid="stRadio"]:has(div[role="radiogroup"][aria-label="录入模式"]),
-    section[data-testid="stSidebar"][aria-expanded="false"] div[data-testid="stRadio"]:has(div[role="radiogroup"][aria-label="设置子功能"]) {{
-        display: none !important;
-    }}
-    section[data-testid="stSidebar"][aria-expanded="false"] div[role="radiogroup"][aria-label="工作流导航（续）"] {{
-        margin-top: 2px !important;
-    }}
-    /* 收起态：容器与按钮都严格居中，留出 1px 边框空间避免被裁 */
-    section[data-testid="stSidebar"][aria-expanded="false"] [data-testid="stSidebarUserContent"] {{
-        padding-left: 6px !important;
-        padding-right: 6px !important;
-    }}
-    section[data-testid="stSidebar"][aria-expanded="false"] div[role="radiogroup"] {{
-        align-items: center !important;
-        overflow: visible !important;
-    }}
-
-    /* 收起时每个导航项变成 44×44 图标按钮 */
-    section[data-testid="stSidebar"][aria-expanded="false"] div[role="radiogroup"] {{
-        gap: 8px !important;
-        padding-top: 4px !important;
-    }}
-    section[data-testid="stSidebar"][aria-expanded="false"] div[role="radiogroup"] > label {{
-        position: relative !important;
-        width: 44px !important;
-        min-width: 44px !important;
-        height: 44px !important;
-        min-height: 44px !important;
-        padding: 0 !important;
-        margin: 0 auto !important;
-        border-radius: 14px !important;
-        border: 1px solid rgba(214, 202, 185, 0.85) !important;
-        background: #FFFDF9 !important;
-        justify-content: center !important;
-        box-shadow: 0 3px 10px rgba(120, 95, 60, 0.08) !important;
-    }}
-    section[data-testid="stSidebar"][aria-expanded="false"] div[role="radiogroup"] > label:hover {{
-        background: #EDE5D8 !important;
-        border-color: #CC785C !important;
-        transform: none !important;
-    }}
-    section[data-testid="stSidebar"][aria-expanded="false"] div[role="radiogroup"] > label:has(input:checked) {{
-        background: #26231E !important;
-        border-color: #26231E !important;
-        box-shadow: 0 4px 14px rgba(38, 35, 30, 0.24) !important;
-    }}
-    /* 图标：只露出 emoji，其余文字裁掉 */
-    section[data-testid="stSidebar"][aria-expanded="false"] div[role="radiogroup"] > label p {{
-        display: block !important;
-        width: 22px !important;
-        height: 22px !important;
-        overflow: hidden !important;
-        white-space: nowrap !important;
-        font-size: 16px !important;
-        line-height: 22px !important;
-        text-align: center !important;
-        color: #26231E !important;
-    }}
-    section[data-testid="stSidebar"][aria-expanded="false"] div[role="radiogroup"] > label:has(input:checked) p {{
-        color: #FFFDF9 !important;
-    }}
-    /* 悬浮：向右浮出完整功能名（纯 CSS tooltip） */
-    section[data-testid="stSidebar"][aria-expanded="false"] div[role="radiogroup"] > label:hover p {{
-        position: absolute !important;
-        left: 54px !important;
-        top: 50% !important;
-        transform: translateY(-50%) !important;
-        width: auto !important;
-        height: auto !important;
-        overflow: visible !important;
-        padding: 6px 12px !important;
-        border-radius: 9px !important;
-        background: #26231E !important;
-        color: #FFFDF9 !important;
-        font-size: 12.5px !important;
-        font-weight: 650 !important;
-        line-height: 1.2 !important;
-        white-space: nowrap !important;
-        box-shadow: 0 10px 24px rgba(38, 35, 30, 0.28) !important;
-        z-index: 10050 !important;
-        pointer-events: none !important;
     }}
 
     /* 滚动条 */

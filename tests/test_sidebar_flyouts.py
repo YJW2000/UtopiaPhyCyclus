@@ -10,7 +10,7 @@ class SidebarFlyoutTests(unittest.TestCase):
         nav_labels = at.radio(key='nav_group_a').options
         for child,route,state,value in (
             (1,'📝  图片识别','entry_mode_sidebar','批量试题录入'),
-            (2,'📄  TeX录入','tex_workspace_mode','同卷试题录入'),
+            (2,'📝  图片识别','entry_mode_sidebar','同卷试题录入'),
             (1,'🔎  题目查找','search_subpage','模糊查找'),
             (0,'🔎  题目查找','search_subpage','精确查找'),
         ):
@@ -34,7 +34,9 @@ class SidebarFlyoutTests(unittest.TestCase):
                 css=generate_theme_css(skin,mode)
                 self.assertIn('#mc-sidebar-flyout',css)
                 self.assertIn('--mc-sidebar-backdrop',css)
-                self.assertIn('label[data-mc-flyout]:hover p',css)
+                self.assertIn('[aria-expanded] label p[data-mc-nav-icon]::before',css)
+                self.assertIn('[aria-expanded="true"] label p[data-mc-nav-lines]::after',css)
+                self.assertIn('top:calc(var(--mc-caption-height) / -2)',css)
                 self.assertIn(tokens['--mc-sidebar'],css)
         self.assertEqual(len(backgrounds),8)
 

@@ -467,6 +467,7 @@ export default function App() {
         <span className="basket-announcement" role="status" aria-atomic="true">试题篮共 {basket.length} 题</span>
         <button
           className="collapse-nav"
+          aria-expanded={!collapsed}
           aria-label={collapsed ? '展开导航' : '收起导航'}
           title={collapsed ? '展开导航' : '收起导航'}
           onClick={() => {
@@ -474,7 +475,8 @@ export default function App() {
             localStorage.setItem('nav.compact', collapsed ? 'no' : 'yes')
           }}
         >
-          {collapsed ? '›' : '‹ 收起'}
+          <span aria-hidden="true">{collapsed ? '›' : '‹'}</span>
+          <span>收起</span>
         </button>
       </aside>
       <main className="workspace" inert={versionUpdates.stage === 'restarting'}>
